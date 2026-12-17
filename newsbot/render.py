@@ -48,20 +48,3 @@ def digest_email(items: list[dict]) -> tuple[str, str]:
     html_out = f'<div style="{STYLE}"><h2 style="margin:0">Daily digest</h2>' \
                f'<div style="color:#57606a;font-size:13px">{day} · {len(items)} items</div>{"".join(parts)}</div>'
     return html_out, "\n".join(text)
-
-
-def archive_page(items: list[dict]) -> str:
-    rows = "".join(
-        f'<div class="it" data-cat="{_e(i["category"])}">{_card(i)}<div class="when">{_e(i.get("found","")[:16].replace("T"," "))} UTC</div></div>'
-        for i in sorted(items, key=lambda x: x.get("found", ""), reverse=True)[:400]
-    )
-    cats = sorted({i["category"] for i in items})
-    buttons = "".join(f'<button onclick="f(\'{_e(c)}\')">{_e(c)}</button>' for c in cats)
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI News Alerts archive</title>
-<style>body{{background:#fff;margin:24px}} .when{{font-size:11px;color:#8c959f;margin:-8px 0 0 16px}}
-button{{margin:2px;padding:4px 10px;border:1px solid #d0d7de;border-radius:14px;background:#fff;cursor:pointer}}</style>
-</head><body><div style="{STYLE}"><h1>AI News Alerts</h1>
-<div><button onclick="f('')">All</button>{buttons}</div>{rows}</div>
-<script>function f(c){{document.querySelectorAll('.it').forEach(e=>e.style.display=(!c||e.dataset.cat===c)?'':'none')}}</script>
-</body></html>"""

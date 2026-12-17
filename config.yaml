@@ -44,7 +44,8 @@ topics:            # used for the cheap keyword pre-filter on high-volume feeds 
   - state space
 
 scoring:
-  model: claude-opus-5-5        # change to claude-haiku-5-5 to cut cost ~40x
+  model: claude-opus-5-5        # used with an API key (ANTHROPIC_API_KEY). claude-haiku-5-5 is ~40x cheaper
+  subscription_model: sonnet    # used with a Claude subscription token (CLAUDE_CODE_OAUTH_TOKEN): sonnet | opus | haiku
   alert_threshold: 8            # score >= this sends an instant email (0-10). GUESS
   digest_threshold: 6           # score >= this goes into the daily digest. GUESS
   max_items_per_run: 60         # safety cap on how many new items get scored per run

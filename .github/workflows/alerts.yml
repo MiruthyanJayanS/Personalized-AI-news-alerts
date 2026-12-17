@@ -11,15 +11,21 @@ concurrency:
 jobs:
   alert:
     runs-on: ubuntu-latest
+    env:
+      HAS_CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
+      - name: Install Claude Code CLI (only when scoring with a Claude subscription)
+        if: env.HAS_CLAUDE_TOKEN == 'true'
+        run: npm install -g @anthropic-ai/claude-code
       - run: python -m newsbot.main alert
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
@@ -27,5 +33,5 @@ jobs:
         run: |
           git config user.name "newsbot"
           git config user.email "newsbot@users.noreply.github.com"
-          git add state archive
+          git add state docs
           git diff --cached --quiet || (git commit -m "newsbot: alert run" && git pull --rebase && git push)

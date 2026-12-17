@@ -8,9 +8,10 @@ your profile (hype and drama get scored down), and:
   common tooling, breakthrough paper),
 - sends **one daily digest** with everything that scored 6+, plus new arXiv papers and
   journal articles filtered to your topics,
-- keeps a browsable **archive page** at `archive/index.html`.
+- publishes **AI Radar**, an installable web app (GitHub Pages) with every kept item,
+  filters, search, read/unread, saved items and desktop notifications while it's open.
 
-Runs free on GitHub Actions. No server to manage.
+Runs free on GitHub Actions + GitHub Pages. No server to manage.
 
 ## How it works
 
@@ -22,18 +23,51 @@ Runs free on GitHub Actions. No server to manage.
 | De-duplication + seen-items state | `newsbot/state.py`, `state/state.json` |
 | Email (Gmail SMTP) | `newsbot/mailer.py` |
 | Every-10-min alert run / daily digest run | `.github/workflows/*.yml` |
+| Web app (reads `items.json` / `status.json`) | `docs/` |
 
 ## Setup (about 10 minutes)
 
-1. **Gmail App Password**: turn on 2-Step Verification on the Google account that will send
-   the mail, then create an App Password at https://myaccount.google.com/apppasswords.
-2. **Anthropic API key**: https://console.anthropic.com/ -> API keys.
-3. In the GitHub repo: Settings -> Secrets and variables -> Actions -> New repository secret:
-   - `ANTHROPIC_API_KEY`
-   - `SMTP_USER` (the Gmail address that sends)
-   - `SMTP_PASSWORD` (the 16-character App Password)
-   - `MAIL_TO` (where alerts go; can be the same address)
-4. Actions tab -> enable workflows -> run **news-alerts** once by hand.
+### 1. Pick how Claude scores the news (one of these)
+
+**A. Your Claude subscription (Pro / Max) - no API key.** On your own computer:
+
+```bash
+npm install -g @anthropic-ai/claude-code   # or see https://code.claude.com/docs/en/setup
+claude setup-token
+```
+
+It opens a browser sign-in and prints a token valid for one year. Save it as the
+`CLAUDE_CODE_OAUTH_TOKEN` secret (step 3). Usage counts against your plan's limits.
+The model is set by `scoring.subscription_model` in `config.yaml` (default `sonnet`).
+
+**B. An Anthropic API key** from https://platform.claude.com -> API keys, saved as
+`ANTHROPIC_API_KEY`. Pay-as-you-go; model set by `scoring.model`.
+
+With neither, it still runs, using a crude keyword score (no instant alerts).
+
+### 2. Gmail App Password
+
+Turn on 2-Step Verification on the Google account that will send the mail, then create
+an App Password at https://myaccount.google.com/apppasswords.
+
+### 3. Add repository secrets
+
+Settings -> Secrets and variables -> Actions -> New repository secret:
+- `CLAUDE_CODE_OAUTH_TOKEN` **or** `ANTHROPIC_API_KEY`
+- `SMTP_USER` (the Gmail address that sends)
+- `SMTP_PASSWORD` (the 16-character App Password)
+- `MAIL_TO` (where alerts go; can be the same address)
+
+### 4. Turn on the web app
+
+Settings -> Pages -> Build and deployment -> Source: *Deploy from a branch*,
+Branch: `main`, folder `/docs`. The app appears at
+`https://<your-user>.github.io/<repo>/`. Open it on your phone and use
+"Add to Home Screen" to install it like an app.
+
+### 5. Start it
+
+Actions tab -> enable workflows -> run **news-alerts** once by hand.
    The first run only looks at the last 24 hours and sends no instant alerts, so you
    are not flooded with backlog.
 

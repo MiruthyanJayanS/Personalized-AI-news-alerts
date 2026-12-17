@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
+import tempfile
 
 import anthropic
 
@@ -52,12 +55,42 @@ def _client() -> anthropic.Anthropic:
     return anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
 
 
+def backend() -> str:
+    """Which scorer to use: an API key wins, then a Claude subscription token, then keywords."""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return "api"
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and shutil.which("claude"):
+        return "claude-subscription"
+    return "keywords"
+
+
+def _listing(chunk: list[Item]) -> str:
+    return "\n\n".join(
+        f"[{n}] source: {it.source}\ntitle: {it.title}\nsummary: {it.summary[:500]}"
+        + (f"\nsignal: {json.dumps(it.extra)}" if it.extra else "")
+        for n, it in enumerate(chunk)
+    )
+
+
+def _apply(results: list[dict], chunk: list[Item], out: dict) -> None:
+    for r in results:
+        i = r.get("i", -1)
+        if 0 <= i < len(chunk):
+            score = min(r["score"], 3) if r["hype"] else r["score"]
+            out[chunk[i].id] = {"score": max(0, min(10, int(score))), "category": r["category"],
+                                "hype": bool(r["hype"]), "why_it_matters": r["why_it_matters"]}
+
+
 def score_items(items: list[Item], cfg: dict) -> dict[str, dict]:
     """Return {item_id: {score, category, hype, why_it_matters}}."""
     if not items:
         return {}
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    mode = backend()
+    print(f"scoring {len(items)} items with: {mode}")
+    if mode == "keywords":
         return {it.id: keyword_score(it, cfg) for it in items}
+    if mode == "claude-subscription":
+        return _score_with_claude_code(items, cfg)
 
     client = _client()
     model = cfg["scoring"].get("model", "claude-opus-5-5")
@@ -65,11 +98,7 @@ def score_items(items: list[Item], cfg: dict) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for start in range(0, len(items), BATCH):
         chunk = items[start:start + BATCH]
-        listing = "\n\n".join(
-            f"[{n}] source: {it.source}\ntitle: {it.title}\nsummary: {it.summary[:500]}"
-            + (f"\nsignal: {json.dumps(it.extra)}" if it.extra else "")
-            for n, it in enumerate(chunk)
-        )
+        listing = _listing(chunk)
         # Server-side refusal fallback is on for Opus/Sonnet/Fable; Haiku has none.
         fallback = {} if "haiku" in model else {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
         try:
@@ -84,18 +113,46 @@ def score_items(items: list[Item], cfg: dict) -> dict[str, dict]:
             if resp.stop_reason == "refusal":
                 raise RuntimeError("model declined this batch")
             text = next(b.text for b in resp.content if b.type == "text")
-            for r in json.loads(text)["results"]:
-                i = r["i"]
-                if 0 <= i < len(chunk):
-                    score = min(r["score"], 3) if r["hype"] else r["score"]
-                    out[chunk[i].id] = {"score": max(0, min(10, score)), "category": r["category"],
-                                        "hype": r["hype"], "why_it_matters": r["why_it_matters"]}
+            _apply(json.loads(text)["results"], chunk, out)
         except (anthropic.APIStatusError, anthropic.APIConnectionError, RuntimeError, StopIteration,
                 json.JSONDecodeError, KeyError) as exc:
             print(f"scoring batch failed ({type(exc).__name__}: {exc}); using keyword fallback")
             for it in chunk:
                 out.setdefault(it.id, keyword_score(it, cfg))
     for it in items:  # anything the model skipped
+        out.setdefault(it.id, keyword_score(it, cfg))
+    return out
+
+
+def _score_with_claude_code(items: list[Item], cfg: dict) -> dict[str, dict]:
+    """Score through the Claude Code CLI, signed in with a Claude subscription.
+
+    Uses CLAUDE_CODE_OAUTH_TOKEN (made with `claude setup-token`), so usage counts
+    against your Pro/Max plan instead of API billing. Tools are switched off; the CLI
+    only reads the prompt and returns JSON that matches SCHEMA.
+    """
+    model = cfg["scoring"].get("subscription_model", "sonnet")
+    system = SYSTEM.format(profile=cfg["profile"].strip()) + \
+        "\nReturn one result per item, using the item's [number] as i."
+    out: dict[str, dict] = {}
+    workdir = tempfile.mkdtemp(prefix="newsbot-")  # empty dir: no CLAUDE.md or settings to pick up
+    for start in range(0, len(items), BATCH):
+        chunk = items[start:start + BATCH]
+        cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
+               "--system-prompt", system, "--model", model, "--tools", "",
+               "--strict-mcp-config", "--no-session-persistence", "--max-turns", "3"]
+        try:
+            proc = subprocess.run(cmd, input=f"Score these {len(chunk)} items:\n\n{_listing(chunk)}",
+                                  capture_output=True, text=True, timeout=300, cwd=workdir)
+            data = json.loads(proc.stdout)
+            if data.get("is_error") or "structured_output" not in data:
+                raise RuntimeError(str(data.get("result") or proc.stderr)[:300])
+            _apply(data["structured_output"]["results"], chunk, out)
+        except (subprocess.SubprocessError, json.JSONDecodeError, RuntimeError, KeyError, TypeError) as exc:
+            print(f"claude CLI batch failed ({type(exc).__name__}: {exc}); using keyword fallback")
+            for it in chunk:
+                out.setdefault(it.id, keyword_score(it, cfg))
+    for it in items:
         out.setdefault(it.id, keyword_score(it, cfg))
     return out
 

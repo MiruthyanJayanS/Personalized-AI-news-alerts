@@ -7,13 +7,14 @@ Flags: --dry-run (print instead of email, don't save state)
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from datetime import datetime, timedelta
 
 import yaml
 
 from . import mailer, render, state
-from .scoring import keyword_prefilter, score_items
+from .scoring import backend, keyword_prefilter, score_items
 from .sources import Item, fetch_all
 
 ROOT = state.ROOT
@@ -59,12 +60,24 @@ def deliver(subject: str, html_body: str, text_body: str, dry: bool) -> None:
     print(f"sent: {subject}")
 
 
-def write_archive(st: dict) -> None:
-    (ROOT / "archive").mkdir(exist_ok=True)
-    (ROOT / "archive" / "index.html").write_text(render.archive_page(st["archive"]))
+SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra")
 
 
-def run_alert(cfg: dict, st: dict, dry: bool) -> None:
+def write_site(st: dict, errors: list[str]) -> None:
+    """Data files read by the web app in docs/ (served by GitHub Pages)."""
+    site = ROOT / "docs"
+    site.mkdir(exist_ok=True)
+    items = [{k: i.get(k) for k in SITE_FIELDS} for i in st["archive"]]
+    (site / "items.json").write_text(json.dumps(items, separators=(",", ":")))
+    (site / "status.json").write_text(json.dumps({
+        "last_run": state.now().isoformat(),
+        "backend": backend(),
+        "feed_errors": errors,
+        "repo": os.environ.get("GITHUB_REPOSITORY", ""),
+    }, indent=1))
+
+
+def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
     items, errors = fetch_all(cfg["sources"], {"fast"})
     print(f"fetched {len(items)} items, {len(errors)} feed errors")
     for e in errors:
@@ -101,9 +114,10 @@ def run_alert(cfg: dict, st: dict, dry: bool) -> None:
         subject = f'{cfg["email"]["subject_prefix"]} {lead[:90]}' + (f" (+{len(alerts)-1} more)" if len(alerts) > 1 else "")
         deliver(subject, html_body, text_body, dry)
     print(f"alerts: {len(alerts)}, queued for digest: {len(keep)}")
+    return errors
 
 
-def run_digest(cfg: dict, st: dict, dry: bool) -> None:
+def run_digest(cfg: dict, st: dict, dry: bool) -> list[str]:
     items, errors = fetch_all(cfg["sources"], {"daily"})
     print(f"fetched {len(items)} daily-tier items, {len(errors)} feed errors")
     for e in errors:
@@ -133,6 +147,7 @@ def run_digest(cfg: dict, st: dict, dry: bool) -> None:
     else:
         print("nothing for the digest today")
     st["digest_queue"] = []
+    return errors
 
 
 def main() -> None:
@@ -141,10 +156,10 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     cfg, st = load_cfg(), state.load()
-    (run_alert if args.mode == "alert" else run_digest)(cfg, st, args.dry_run)
+    errors = (run_alert if args.mode == "alert" else run_digest)(cfg, st, args.dry_run)
     if not args.dry_run:
         state.save(st)
-        write_archive(st)
+        write_site(st, errors)
 
 
 if __name__ == "__main__":
