@@ -73,7 +73,19 @@ sources:
   - {name: Ollama releases,        kind: rss, tier: fast,  url: "https://github.com/ollama/ollama/releases.atom"}
   - {name: scikit-learn releases,  kind: rss, tier: fast,  url: "https://github.com/scikit-learn/scikit-learn/releases.atom"}
   # --- Community signal ---
-  - {name: Hacker News,            kind: hn,  tier: fast,  url: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50", min_points: 150}
+  - name: Hacker News
+    kind: hn
+    tier: fast
+    url: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50"
+    min_points: 150
+    # Only keep HN stories that link to these publishers (official sources and established outlets).
+    trusted_domains: [openai.com, anthropic.com, claude.com, deepmind.google, blog.google, research.google,
+      ai.meta.com, about.fb.com, microsoft.com, nvidia.com, apple.com, amazon.science, aws.amazon.com,
+      huggingface.co, mistral.ai, github.com, github.blog, arxiv.org, pytorch.org, tensorflow.org,
+      nature.com, science.org, ieee.org, acm.org, cisa.gov, nist.gov, kernel.org, lwn.net, python.org,
+      googleprojectzero.blogspot.com, security.googleblog.com, krebsonsecurity.com, bleepingcomputer.com,
+      thehackernews.com, arstechnica.com, theverge.com, reuters.com, bloomberg.com, wired.com,
+      technologyreview.com, theregister.com, zdnet.com, techcrunch.com, ft.com, nytimes.com, bbc.co.uk, bbc.com]
   - {name: HF Daily Papers,        kind: hf_papers, tier: fast, url: "https://huggingface.co/api/daily_papers", min_upvotes: 30}
   # --- Security ---
   - {name: CISA KEV,               kind: cisa_kev, tier: fast, url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"}

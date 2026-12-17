@@ -83,13 +83,26 @@ def fetch_rss(src: dict) -> list[Item]:
     return out
 
 
+def _domain(url: str) -> str:
+    m = re.match(r"https?://([^/:]+)", url or "")
+    return (m.group(1).lower() if m else "").removeprefix("www.")
+
+
+def trusted(url: str, allow: list[str]) -> bool:
+    d = _domain(url)
+    return any(d == a or d.endswith("." + a) for a in allow)
+
+
 def fetch_hn(src: dict) -> list[Item]:
     data = _get(src["url"]).json()
     min_points = src.get("min_points", 150)
+    allow = src.get("trusted_domains") or []
     out = []
     for h in data.get("hits", []):
         if (h.get("points") or 0) < min_points:
             continue
+        if allow and not trusted(h.get("url") or "", allow):
+            continue  # Hacker News links anywhere; keep only stories from trusted publishers
         hn_link = f"https://news.ycombinator.com/item?id={h['objectID']}"
         out.append(Item(
             source=src["name"], tier=src["tier"], title=h.get("title") or "",

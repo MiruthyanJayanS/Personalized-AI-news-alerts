@@ -25,6 +25,7 @@ def save(st: dict) -> None:
     st["seen"] = {k: v for k, v in st["seen"].items() if v >= cutoff}
     st["titles"] = {k: v for k, v in st["titles"].items() if v >= cutoff}
     st["arxiv_scored"] = {k: v for k, v in st.get("arxiv_scored", {}).items() if k >= cutoff[:10]}
+    st["stories"] = [x for x in st.get("stories", []) if x["ts"] >= (now() - timedelta(days=7)).isoformat()]
     st["archive"] = st["archive"][-1500:]
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(st, indent=1, sort_keys=True))

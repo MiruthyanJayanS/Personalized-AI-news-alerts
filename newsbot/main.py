@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 import yaml
 
 from . import mailer, render, state
+from .dedupe import fingerprint, same_story
 from .scoring import backend, keyword_prefilter, score_items
 from .sources import Item, fetch_all
 
@@ -25,21 +26,48 @@ def load_cfg() -> dict:
 
 
 def dedupe(items: list[Item], st: dict) -> list[Item]:
-    fresh, keys = [], set()
+    """Drop items already seen, including the same story from a different outlet."""
+    if not st.get("stories"):  # older state: seed from what's already in the feed
+        st["stories"] = [{"ts": e.get("found", state.now().isoformat()), "fp": fingerprint(e["title"], e.get("summary", ""))}
+                         for e in st.get("archive", [])]
+    known = [s["fp"] for s in st["stories"]]
+    fresh, keys, batch = [], set(), []
     for it in items:
         if it.id in st["seen"] or (it.title_key and it.title_key in st["titles"]) or it.title_key in keys:
             continue
+        fp = fingerprint(it.title, it.summary)
+        if any(same_story(fp, k) for k in known) or any(same_story(fp, k) for k in batch):
+            mark_seen([it], st)
+            continue
         keys.add(it.title_key)
+        batch.append(fp)
         fresh.append(it)
     return fresh
 
 
 def mark_seen(items: list[Item], st: dict) -> None:
     ts = state.now().isoformat()
+    stories = st.setdefault("stories", [])
     for it in items:
+        if it.id in st["seen"]:
+            continue
         st["seen"][it.id] = ts
         if it.title_key:
             st["titles"][it.title_key] = ts
+        stories.append({"ts": ts, "fp": fingerprint(it.title, it.summary)})
+
+
+def unique_stories(entries: list[dict]) -> list[dict]:
+    """Collapse duplicates in already-stored items, keeping the highest-scored copy."""
+    kept: list[dict] = []
+    fps: list[dict] = []
+    for e in sorted(entries, key=lambda x: (-x.get("score", 0), x.get("found", ""))):
+        fp = fingerprint(e.get("title", ""), e.get("summary", ""))
+        if any(same_story(fp, k) for k in fps):
+            continue
+        fps.append(fp)
+        kept.append(e)
+    return sorted(kept, key=lambda x: x.get("found", ""))
 
 
 def recent_first(items: list[Item]) -> list[Item]:
@@ -63,10 +91,18 @@ def deliver(subject: str, html_body: str, text_body: str, dry: bool) -> None:
 SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra")
 
 
-def write_site(st: dict, errors: list[str]) -> None:
+def drop_untrusted(entries: list[dict], cfg: dict) -> list[dict]:
+    """Remove stored Hacker News items that link outside the trusted publisher list."""
+    from .sources import trusted
+    allow = {s["name"]: s.get("trusted_domains") for s in cfg["sources"] if s.get("trusted_domains")}
+    return [e for e in entries if e.get("source") not in allow or trusted(e.get("url", ""), allow[e["source"]])]
+
+
+def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
     """Data files read by the web app in docs/ (served by GitHub Pages)."""
     site = ROOT / "docs"
     site.mkdir(exist_ok=True)
+    st["archive"] = unique_stories(drop_untrusted(st["archive"], cfg) if cfg else st["archive"])
     items = [{k: i.get(k) for k in SITE_FIELDS} for i in st["archive"]]
     (site / "items.json").write_text(json.dumps(items, separators=(",", ":")))
     (site / "status.json").write_text(json.dumps({
@@ -140,7 +176,7 @@ def run_digest(cfg: dict, st: dict, dry: bool) -> list[str]:
     keep = [s for s in scored if s["score"] >= cfg["scoring"]["digest_threshold"]]
     st["archive"].extend(keep)
 
-    queue = st["digest_queue"] + keep
+    queue = unique_stories(st["digest_queue"] + keep)
     if queue:
         html_body, text_body = render.digest_email(queue)
         deliver(f'{cfg["email"]["digest_subject"]} ({len(queue)} items)', html_body, text_body, dry)
@@ -159,7 +195,7 @@ def main() -> None:
     errors = (run_alert if args.mode == "alert" else run_digest)(cfg, st, args.dry_run)
     if not args.dry_run:
         state.save(st)
-        write_site(st, errors)
+        write_site(st, errors, cfg)
 
 
 if __name__ == "__main__":
