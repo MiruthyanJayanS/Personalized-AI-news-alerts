@@ -218,13 +218,15 @@ footer a:hover{color:var(--primary)}
   .chips{margin-bottom:2px}
   .wire-list{flex:1 1 0;min-height:0;overflow:hidden;margin-top:4px;display:flex;flex-direction:column}
   .wire-list>.story{flex:none}
-  .wire-list.fill{justify-content:space-between}
+  .wire-list.fill>.story{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .wire-list.fill>.story>*{flex:none}
+  .wire-list.fill>.story .s-acts{margin-top:auto;padding-top:6px}
   .wire-list>.story:last-child{border-bottom:0}
   .wire-list .s-why{display:-webkit-box;-webkit-line-clamp:var(--why,2);-webkit-box-orient:vertical;overflow:hidden}
   .wire-list .story{padding:10px 0}
   .wire-list .s-title{margin:2px 0}
   .wire-list .s-title a{font-size:17px;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .wire-list .share-btn{width:30px;height:30px}
+  .wire-list .share-btn{width:30px;height:30px;margin:-4px 0;flex:none}
   .wire-list .s-acts{margin-top:4px}
   .chips{gap:5px}
   .chip{padding:4px 10px}
@@ -419,23 +421,26 @@ function render(){
   drawWire();
   const list = $('#wire-list');
   list.classList.remove('tight','fill');
+  list.style.setProperty('--why', 2);
   if (fit){
     while (per > 2 && list.scrollHeight > list.clientHeight + 2){ per--; drawWire(); }
-    if (list.scrollHeight > list.clientHeight + 2) list.classList.add('tight');   // short screens: one-line notes
     wirePage = keep; drawWire();
-    // Use spare height to show more of each note, so the column is filled with text, not gaps
+    // A full page splits the column into equal slots (same top, same bottom for every story);
+    // a short last page stays stacked at the top
+    if (list.children.length === per) list.classList.add('fill');
+    const over = () => list.classList.contains('fill')
+      ? [...list.children].some(c => c.scrollHeight > c.clientHeight + 1)
+      : list.scrollHeight > list.clientHeight + 2;
+    if (over()) list.classList.add('tight');   // short screens: one-line notes
+    // Use spare height to show more of each note, so slots hold text rather than gaps
     let lines = 2;
-    list.style.setProperty('--why', lines);
     if (!list.classList.contains('tight')){
       while (lines < 8){
         list.style.setProperty('--why', lines + 1);
-        if (list.scrollHeight > list.clientHeight + 2){ list.style.setProperty('--why', lines); break; }
+        if (over()){ list.style.setProperty('--why', lines); break; }
         lines++;
       }
     }
-    if (list.scrollHeight > list.clientHeight + 2) list.classList.add('tight');   // this page's stories run longer
-    // A full page is spread evenly down the column; a short last page stays at the top
-    if (list.children.length === per) list.classList.add('fill');
   }
 
   // Section B: earlier editions (older than 24 h), best first
