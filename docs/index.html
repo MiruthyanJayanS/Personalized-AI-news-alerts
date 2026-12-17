@@ -24,11 +24,14 @@ html.dark{
   --bg:#141219; --ink:#E6E0EB; --muted:#D0C2D5; --dim:#998D9E; --line:#4D4353;
   --s-low:#1D1A22; --s:#211E26; --s-high:#2B2930; --s-highest:#36333B;
   --primary:#E0B6FF; --on-primary:#2E004E; --secondary:#4AE176; --tertiary:#F3B9AA;
+  --res:#FAD2E1; --cloud:#7DD3FC;
 }
 html:not(.dark){
-  --bg:#FDF7FF; --ink:#1D1A22; --muted:#4D4353; --dim:#7E7384; --line:#D0C2D5;
-  --s-low:#F8F1FC; --s:#F2ECF6; --s-high:#ECE6F0; --s-highest:#E6E0EB;
-  --primary:#8231C2; --on-primary:#FFFFFF; --secondary:#006E2F; --tertiary:#7E5246; --hard:#1B1C1A;
+  /* Warm newsprint paper instead of stark white; every text colour is at least 5:1 on it */
+  --bg:#EFE8DC; --ink:#1A1720; --muted:#3F3747; --dim:#625868; --line:#C9BFAF;
+  --s-low:#F6F1E8; --s:#F6F1E8; --s-high:#E6DECF; --s-highest:#DDD4C3;
+  --primary:#6A1FA8; --on-primary:#FFFFFF; --secondary:#0B6B2E; --tertiary:#8A3B26; --hard:#1B1C1A;
+  --rose:#B9705C; --res:#9D1C4F; --cloud:#0B5F8A;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -114,11 +117,14 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
   transition:transform 120ms var(--ease),border-color 120ms var(--ease)}
 .share-btn:hover{border-color:var(--primary);color:var(--primary);transform:translate(-1px,-1px)}
 .share-btn svg{width:16px;height:16px}
-.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--pink)} .c-cloud{color:#7DD3FC} .c-lead{color:var(--ink)}
+.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--res)} .c-cloud{color:var(--cloud)} .c-lead{color:var(--ink)}
 .card{background:var(--s-low);border:2px solid var(--line);border-radius:8px;padding:20px;box-shadow:4px 4px 0 var(--hard)}
 .card + .card{margin-top:20px}
 .card.violet{border-color:var(--violet)}
 .card.rose{border-color:var(--rose)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 16px;align-items:baseline}
+.facts dt{font:600 11px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim);margin:0}
+.facts dd{margin:0;font:600 14px/18px var(--f-body);color:var(--ink);text-align:right}
 .leaders{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .leaders .ld a{font:700 15px/20px var(--f-display);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .leaders .ld a:hover{text-decoration:underline}
@@ -288,7 +294,7 @@ footer a:hover{color:var(--primary)}
       <div class="card violet">
         <div class="row"><span class="mono" style="color:var(--primary)" id="edition">Edition status</span><span class="live" id="live"></span></div>
         <h3 id="next">Next edition soon</h3>
-        <p id="checked">Waiting for the first run.</p>
+        <dl class="facts" id="checked"><dt>Status</dt><dd>Waiting for the first run</dd></dl>
         <button class="btn press" id="alerts2" style="width:100%">Turn on alerts</button>
         <div class="errs" id="errs"></div>
       </div>
@@ -492,7 +498,9 @@ function render(){
   $('#live').classList.toggle('stale', !!stale);
   $('#edition').textContent = last ? (stale ? 'Edition delayed' : 'Live edition') : 'Edition status';
   $('#next').textContent = `Next edition at ${nextRun()}`;
-  $('#checked').textContent = last ? `Last checked ${ago(last)} · ${items.length} stories on file · scored by ${status.backend === 'claude-subscription' ? 'your Claude plan' : (status.backend || 'Claude')}.` : 'Waiting for the first run.';
+  $('#checked').innerHTML = last
+    ? `<dt>Last checked</dt><dd>${ago(last)}</dd><dt>Stories on file</dt><dd>${items.length}</dd><dt>Scored by</dt><dd>${status.backend === 'claude-subscription' ? 'Claude plan' : esc(status.backend || 'Claude')}</dd>`
+    : '<dt>Status</dt><dd>Waiting for the first run</dd>';
   const errs = status.feed_errors || [];
   $('#errs').textContent = errs.length ? `${errs.length} source(s) failed last run: ` + errs.map(e => e.split(':')[0]).join(', ') : '';
   $('#issue').textContent = `Vol. 01 · Issue #${String(issueNo(new Date().toISOString())).padStart(3,'0')}`;
@@ -620,7 +628,7 @@ $('#markall').onclick = e => {
 };
 $('#alerts').onclick = toggleAlerts; $('#alerts2').onclick = toggleAlerts;
 function applyTheme(t){ document.documentElement.classList.toggle('dark', t !== 'light'); $('#theme').textContent = t === 'light' ? 'Dark' : 'Light';
-  document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#FDF7FF' : '#141219'; }
+  document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#EFE8DC' : '#141219'; }
 applyTheme(store.get('theme', 'dark'));
 $('#theme').onclick = () => { const t = document.documentElement.classList.contains('dark') ? 'light' : 'dark'; store.set('theme', t); applyTheme(t); };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
