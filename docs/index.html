@@ -130,7 +130,7 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .nums b{display:block;font:700 28px/32px var(--f-display);color:var(--ink)}
 .nums span{font:600 11px/14px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim)}
-@media (min-width:981px) and (min-height:1000px){.card.tally{display:block}}
+@media (min-width:981px) and (min-height:900px){.card.tally{display:block}}
 .errs{color:var(--tertiary);font-size:13px;line-height:18px;margin-top:10px}
 .empty{color:var(--dim);padding:28px 0}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:2px solid var(--green)}
@@ -212,15 +212,15 @@ footer a:hover{color:var(--primary)}
   .lead h2{font-size:clamp(26px,4.4vh,40px);line-height:1.15;margin:12px 0 8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:none}
   .lead .byline{margin-bottom:10px;flex:none}
   .lead .deck{flex:1 1 0;min-height:3em;margin:0 0 14px!important;overflow:hidden;font-size:clamp(15px,2.1vh,18px);line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical}
-  .lead .quote{flex:none;margin:0 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .lead .quote{flex:none;margin:auto 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .lead .lead-foot{flex:none;margin-top:auto}
   .lead-meta,.wire-head,.chips{flex:none}
   .chips{margin-bottom:2px}
   .wire-list{flex:1 1 0;min-height:0;overflow:hidden;margin-top:4px;display:flex;flex-direction:column}
   .wire-list>.story{flex:none}
-  .wire-list.fill>.story{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-start}
+  .wire-list.fill{justify-content:space-between}
   .wire-list>.story:last-child{border-bottom:0}
-  .wire-list .s-why{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .wire-list .s-why{display:-webkit-box;-webkit-line-clamp:var(--why,2);-webkit-box-orient:vertical;overflow:hidden}
   .wire-list .story{padding:10px 0}
   .wire-list .s-title{margin:2px 0}
   .wire-list .s-title a{font-size:17px;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -234,9 +234,9 @@ footer a:hover{color:var(--primary)}
   aside.col:last-child{padding-right:6px;padding-bottom:24px}
   aside .card + .card{margin-top:0}
   aside .card{flex:none}
-  aside .card.rose{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  aside .card.rose{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
   aside .card.rose .links{margin-top:auto;padding-top:10px}
-  aside .card.rose p{flex:1 1 0;min-height:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}
+  aside .card.rose p{flex:none;margin-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -291,7 +291,7 @@ footer a:hover{color:var(--primary)}
       <div class="card rose">
         <span class="mono" style="color:var(--tertiary)">Editor's note</span>
         <h3>How this paper is made</h3>
-        <p>Three times a day Claude reads about twenty trusted sources (AI labs, release notes, CISA, security outlets, arXiv) and keeps only what an engineer needs. No hype, no repeats.</p>
+        <p>Claude reads about 20 trusted sources three times a day and keeps only what engineers need. No hype, no repeats.</p>
         <div class="links"><a id="repo" href="#">GitHub repo →</a><a id="prefs" href="#">Edit interests →</a></div>
       </div>
     </aside>
@@ -357,7 +357,7 @@ function storyHTML(i, opts = {}){
     <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${esc(i.category)}</span><span style="color:var(--dim)">${i.score}/10 · ${opts.issue ? day(i.found) : ago(i.found)}</span></div>
     <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-open>${esc(i.title)}</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></div>
-    <p class="s-why">${esc(i.why_it_matters)}</p>
+    <p class="s-why" title="${esc(i.why_it_matters)}">${esc(i.why_it_matters)}</p>
     <div class="s-acts"><span class="mono" style="color:var(--dim)">${esc(i.source)}</span>
       <button class="link-btn" data-save>${saved.has(i.id)?'★ Saved':'☆ Save'}</button>
       <button class="link-btn" data-read>${read.has(i.id)?'Mark unread':'Mark read'}</button></div>
@@ -366,7 +366,10 @@ function storyHTML(i, opts = {}){
 
 // Clamp long text to the whole lines that fit its box (no faded half-lines)
 function fitText(){
-  document.querySelectorAll('.lead .deck, aside .card.rose p').forEach(el => {
+  // Editor's note: on very short screens drop its heading rather than cut the note
+  const note = document.querySelector('aside .card.rose'), h = note && note.querySelector('h3');
+  if (h){ h.style.display = ''; if (foldMode() && note.scrollHeight > note.clientHeight + 1) h.style.display = 'none'; }
+  document.querySelectorAll('.lead .deck').forEach(el => {
     el.style.webkitLineClamp = ''; el.style.flex = '';
     if (!foldMode()) return;
     const lh = parseFloat(getComputedStyle(el).lineHeight) || 24;
@@ -420,10 +423,20 @@ function render(){
     while (per > 2 && list.scrollHeight > list.clientHeight + 2){ per--; drawWire(); }
     if (list.scrollHeight > list.clientHeight + 2) list.classList.add('tight');   // short screens: one-line notes
     wirePage = keep; drawWire();
+    // Use spare height to show more of each note, so the column is filled with text, not gaps
+    let lines = 2;
+    list.style.setProperty('--why', lines);
+    if (!list.classList.contains('tight')){
+      while (lines < 8){
+        list.style.setProperty('--why', lines + 1);
+        if (list.scrollHeight > list.clientHeight + 2){ list.style.setProperty('--why', lines); break; }
+        lines++;
+      }
+    }
+    if (list.scrollHeight > list.clientHeight + 2) list.classList.add('tight');   // this page's stories run longer
     // A full page is spread evenly down the column; a short last page stays at the top
     if (list.children.length === per) list.classList.add('fill');
   }
-  fitText();
 
   // Section B: earlier editions (older than 24 h), best first
   const older = items.filter(i => new Date(i.found) < todayCut && i.score >= +$('#min').value)
@@ -452,6 +465,7 @@ function render(){
   document.querySelectorAll('.navlink').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   const on = store.get('notify', false);
   ['#alerts', '#alerts2'].forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
+  fitText();   // last, once every card has its final text and height
 }
 
 function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 520px)').matches; }
