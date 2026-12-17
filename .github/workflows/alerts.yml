@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      HAS_CHATGPT_LOGIN: ${{ secrets.CODEX_AUTH_JSON != '' }}
+      SCORER: ${{ vars.SCORER }}          # which login goes first: claude (default) or openai
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +24,18 @@ jobs:
       - name: Install Claude Code CLI (only when scoring with a Claude subscription)
         if: env.HAS_CLAUDE_TOKEN == 'true'
         run: npm install -g @anthropic-ai/claude-code
+      - name: Set up Codex CLI with a ChatGPT login (optional; OpenAI advises against this in public repos)
+        if: env.HAS_CHATGPT_LOGIN == 'true'
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+        run: |
+          npm install -g @openai/codex
+          export CODEX_HOME="$RUNNER_TEMP/codex"
+          mkdir -p "$CODEX_HOME" && chmod 700 "$CODEX_HOME"
+          printf '%s' "$CODEX_AUTH_JSON" > "$CODEX_HOME/auth.json"
+          cp "$CODEX_HOME/auth.json" "$RUNNER_TEMP/auth.seed"
+          chmod 600 "$CODEX_HOME/auth.json" "$RUNNER_TEMP/auth.seed"
+          echo "CODEX_HOME=$CODEX_HOME" >> "$GITHUB_ENV"
       - run: python -m newsbot.main alert
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -29,6 +43,20 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+      - name: Store refreshed ChatGPT login (Codex rotates its tokens about weekly)
+        if: always() && env.HAS_CHATGPT_LOGIN == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          f="$CODEX_HOME/auth.json"
+          if [ -f "$f" ] && ! cmp -s "$f" "$RUNNER_TEMP/auth.seed"; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set CODEX_AUTH_JSON --repo "$GITHUB_REPOSITORY" < "$f" && echo "ChatGPT login refreshed and saved"
+            else
+              echo "::warning::Codex refreshed its ChatGPT login but SECRETS_PAT is not set, so it could not be saved. Add SECRETS_PAT or re-run 'codex login' in about a week."
+            fi
+          fi
+          rm -f "$f" "$RUNNER_TEMP/auth.seed"
       - name: Save state
         run: |
           git config user.name "newsbot"

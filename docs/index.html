@@ -500,7 +500,7 @@ function render(){
   $('#edition').textContent = last ? (stale ? 'Edition delayed' : 'Live edition') : 'Edition status';
   $('#next').textContent = `Next edition at ${nextRun()}`;
   $('#checked').innerHTML = last
-    ? `<dt>Last checked</dt><dd>${ago(last)}</dd><dt>Stories on file</dt><dd>${items.length}</dd><dt>Scored by</dt><dd>${status.backend === 'claude-subscription' ? 'Claude plan' : esc(status.backend || 'Claude')}</dd>`
+    ? `<dt>Last checked</dt><dd>${ago(last)}</dd><dt>Stories on file</dt><dd>${items.length}</dd><dt>Scored by</dt><dd>${({'claude-subscription':'Claude plan','chatgpt-subscription':'ChatGPT plan','api':'Claude API','keywords':'Keywords only'})[status.backend] || esc(status.backend || 'Claude')}</dd>`
     : '<dt>Status</dt><dd>Waiting for the first run</dd>';
   const errs = status.feed_errors || [];
   $('#errs').textContent = errs.length ? `${errs.length} source(s) failed last run: ` + errs.map(e => e.split(':')[0]).join(', ') : '';

@@ -64,13 +64,33 @@ def _client() -> anthropic.Anthropic:
     return anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
 
 
-def backend() -> str:
-    """Which scorer to use: an API key wins, then a Claude subscription token, then keywords."""
+def _has_claude_login() -> bool:
+    return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")) and bool(shutil.which("claude"))
+
+
+def _has_chatgpt_login() -> bool:
+    home = os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex")
+    return os.path.isfile(os.path.join(home, "auth.json")) and bool(shutil.which("codex"))
+
+
+def backends() -> list[str]:
+    """Scorers available on this run, best first.
+
+    SCORER (a repo variable) picks the login to try first: "claude" or "openai".
+    The other login, if set up, is the backup when the first one fails (for example
+    when its plan's usage limit is hit). An API key always wins; keywords are last.
+    """
     if os.environ.get("ANTHROPIC_API_KEY"):
-        return "api"
-    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and shutil.which("claude"):
-        return "claude-subscription"
-    return "keywords"
+        return ["api"]
+    logins = {"claude-subscription": _has_claude_login(), "chatgpt-subscription": _has_chatgpt_login()}
+    order = ["chatgpt-subscription", "claude-subscription"] if os.environ.get("SCORER", "").lower() in ("openai", "chatgpt", "codex") \
+        else ["claude-subscription", "chatgpt-subscription"]
+    return [b for b in order if logins[b]] or ["keywords"]
+
+
+def backend() -> str:
+    """The scorer used first on this run (shown on the site)."""
+    return backends()[0]
 
 
 def _listing(chunk: list[Item]) -> str:
@@ -94,12 +114,13 @@ def score_items(items: list[Item], cfg: dict) -> dict[str, dict]:
     """Return {item_id: {score, category, hype, why_it_matters}}."""
     if not items:
         return {}
-    mode = backend()
-    print(f"scoring {len(items)} items with: {mode}")
+    chain = backends()
+    mode = chain[0]
+    print(f"scoring {len(items)} items with: {' -> '.join(chain)}")
     if mode == "keywords":
         return {it.id: keyword_score(it, cfg) for it in items}
-    if mode == "claude-subscription":
-        return _score_with_claude_code(items, cfg)
+    if mode != "api":
+        return _score_with_logins(items, cfg, chain)
 
     client = _client()
     model = cfg["scoring"].get("model", "claude-opus-5-5")
@@ -133,32 +154,71 @@ def score_items(items: list[Item], cfg: dict) -> dict[str, dict]:
     return out
 
 
-def _score_with_claude_code(items: list[Item], cfg: dict) -> dict[str, dict]:
-    """Score through the Claude Code CLI, signed in with a Claude subscription.
+def _system(cfg: dict) -> str:
+    return SYSTEM.format(profile=cfg["profile"].strip()) + \
+        "\nReturn one result per item, using the item's [number] as i."
+
+
+def _claude_batch(chunk: list[Item], cfg: dict, workdir: str) -> list[dict]:
+    """One batch through the Claude Code CLI, signed in with a Claude subscription.
 
     Uses CLAUDE_CODE_OAUTH_TOKEN (made with `claude setup-token`), so usage counts
-    against your Pro/Max plan instead of API billing. Tools are switched off; the CLI
-    only reads the prompt and returns JSON that matches SCHEMA.
+    against your Pro/Max plan instead of API billing. Tools are switched off.
     """
     model = cfg["scoring"].get("subscription_model", "sonnet")
-    system = SYSTEM.format(profile=cfg["profile"].strip()) + \
-        "\nReturn one result per item, using the item's [number] as i."
+    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
+           "--system-prompt", _system(cfg), "--model", model, "--tools", "",
+           "--strict-mcp-config", "--no-session-persistence", "--max-turns", "3"]
+    proc = subprocess.run(cmd, input=f"Score these {len(chunk)} items:\n\n{_listing(chunk)}",
+                          capture_output=True, text=True, timeout=300, cwd=workdir)
+    data = json.loads(proc.stdout)
+    if data.get("is_error") or "structured_output" not in data:
+        raise RuntimeError(str(data.get("result") or proc.stderr)[:300])
+    return data["structured_output"]["results"]
+
+
+def _codex_batch(chunk: list[Item], cfg: dict, workdir: str) -> list[dict]:
+    """One batch through OpenAI's Codex CLI, signed in with a ChatGPT plan (auth.json in CODEX_HOME).
+
+    Read-only sandbox, no git repo, nothing saved; the answer must match SCHEMA.
+    """
+    schema_path = os.path.join(workdir, "schema.json")
+    out_path = os.path.join(workdir, "out.json")
+    with open(schema_path, "w") as f:
+        json.dump(SCHEMA, f)
+    if os.path.exists(out_path):
+        os.remove(out_path)
+    cmd = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only",
+           "--output-schema", schema_path, "-o", out_path]
+    if cfg["scoring"].get("openai_model"):
+        cmd += ["--model", cfg["scoring"]["openai_model"]]
+    prompt = (_system(cfg) + "\n\nDo not run any commands or read any files; just answer.\n\n"
+              f"Score these {len(chunk)} items:\n\n{_listing(chunk)}")
+    proc = subprocess.run(cmd + ["-"], input=prompt, capture_output=True, text=True, timeout=300, cwd=workdir)
+    if proc.returncode != 0 or not os.path.exists(out_path):
+        raise RuntimeError(f"codex exit {proc.returncode}: {proc.stderr[-300:]}")
+    with open(out_path) as f:
+        return json.load(f)["results"]
+
+
+LOGIN_SCORERS = {"claude-subscription": _claude_batch, "chatgpt-subscription": _codex_batch}
+
+
+def _score_with_logins(items: list[Item], cfg: dict, chain: list[str]) -> dict[str, dict]:
+    """Score with a plan login (Claude or ChatGPT). If one fails on a batch, try the next."""
     out: dict[str, dict] = {}
-    workdir = tempfile.mkdtemp(prefix="newsbot-")  # empty dir: no CLAUDE.md or settings to pick up
+    workdir = tempfile.mkdtemp(prefix="newsbot-")  # empty dir: no project instructions to pick up
+    fails: dict[str, int] = {}
     for start in range(0, len(items), BATCH):
         chunk = items[start:start + BATCH]
-        cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
-               "--system-prompt", system, "--model", model, "--tools", "",
-               "--strict-mcp-config", "--no-session-persistence", "--max-turns", "3"]
-        try:
-            proc = subprocess.run(cmd, input=f"Score these {len(chunk)} items:\n\n{_listing(chunk)}",
-                                  capture_output=True, text=True, timeout=300, cwd=workdir)
-            data = json.loads(proc.stdout)
-            if data.get("is_error") or "structured_output" not in data:
-                raise RuntimeError(str(data.get("result") or proc.stderr)[:300])
-            _apply(data["structured_output"]["results"], chunk, out)
-        except (subprocess.SubprocessError, json.JSONDecodeError, RuntimeError, KeyError, TypeError) as exc:
-            print(f"claude CLI batch failed ({type(exc).__name__}: {exc}); using keyword fallback")
+        for name in [b for b in chain if b in LOGIN_SCORERS and fails.get(b, 0) < 2]:
+            try:
+                _apply(LOGIN_SCORERS[name](chunk, cfg, workdir), chunk, out)
+                break
+            except (subprocess.SubprocessError, OSError, json.JSONDecodeError, RuntimeError, KeyError, TypeError) as exc:
+                print(f"{name} batch failed ({type(exc).__name__}: {str(exc)[:200]}); trying the next scorer")
+                fails[name] = fails.get(name, 0) + 1  # after 2 failures (limit hit, expired login) skip it
+        else:
             for it in chunk:
                 out.setdefault(it.id, keyword_score(it, cfg))
     for it in items:

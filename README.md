@@ -43,7 +43,36 @@ The model is set by `scoring.subscription_model` in `config.yaml` (default `sonn
 **B. An Anthropic API key** from https://platform.claude.com -> API keys, saved as
 `ANTHROPIC_API_KEY`. Pay-as-you-go; model set by `scoring.model`.
 
-With neither, it still runs, using a crude keyword score (no instant alerts).
+**C. Your ChatGPT plan through OpenAI's Codex CLI - no API key.** OpenAI advises
+against this for public repositories (see the warning below), but it works. On your own
+computer, make Codex keep its login in a file, then sign in:
+
+```bash
+npm install -g @openai/codex
+mkdir -p ~/.codex && echo 'cli_auth_credentials_store = "file"' >> ~/.codex/config.toml
+codex login                    # browser sign-in with your ChatGPT account
+cat ~/.codex/auth.json         # copy ALL of it into the CODEX_AUTH_JSON secret, then close the terminal
+```
+
+Codex renews this login about once a week. So the renewed login is saved back into the
+secret, also add a `SECRETS_PAT` secret: a fine-grained GitHub token for this repository
+only, with **Secrets: Read and write** permission. Without it, run `codex login` again
+and replace `CODEX_AUTH_JSON` whenever runs start failing (about weekly).
+
+**Using both logins.** Set up A and C and the bot uses Claude first and falls back to
+ChatGPT when a batch fails (for example when the Claude plan's limit is hit). To try
+ChatGPT first, add a repository *variable* (Settings -> Secrets and variables -> Actions ->
+Variables) named `SCORER` with the value `openai`. The model is `scoring.openai_model`
+in `config.yaml` (empty = Codex's default).
+
+> **Warning for option C.** `auth.json` holds live tokens for your ChatGPT account.
+> GitHub keeps secrets encrypted and never gives them to pull requests from forks, and
+> this workflow never prints the file. But anyone you give write access to this repo
+> could change a workflow to read it. Never add collaborators with write access, never
+> paste the file anywhere else, and sign out of all sessions at chatgpt.com if you ever
+> think it leaked.
+
+With none of these, it still runs, using a crude keyword score (no instant alerts).
 
 ### 2. Gmail App Password
 
@@ -53,7 +82,7 @@ an App Password at https://myaccount.google.com/apppasswords.
 ### 3. Add repository secrets
 
 Settings -> Secrets and variables -> Actions -> New repository secret:
-- `CLAUDE_CODE_OAUTH_TOKEN` **or** `ANTHROPIC_API_KEY`
+- `CLAUDE_CODE_OAUTH_TOKEN` and/or `CODEX_AUTH_JSON` (+ optional `SECRETS_PAT`), **or** `ANTHROPIC_API_KEY`
 - `SMTP_USER` (the Gmail address that sends)
 - `SMTP_PASSWORD` (the 16-character App Password)
 - `MAIL_TO` (where alerts go; can be the same address)

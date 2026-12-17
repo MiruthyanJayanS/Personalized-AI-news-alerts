@@ -55,6 +55,7 @@ topics:            # used for the cheap keyword pre-filter on high-volume feeds 
 scoring:
   model: claude-opus-5-5        # used with an API key (ANTHROPIC_API_KEY). claude-haiku-5-5 is ~40x cheaper
   subscription_model: sonnet    # used with a Claude subscription token (CLAUDE_CODE_OAUTH_TOKEN): sonnet | opus | haiku
+  openai_model: ""              # used with a ChatGPT login (Codex CLI). Empty = Codex's default model
   alert_threshold: 8            # score >= this sends an instant email (0-10). GUESS
   digest_threshold: 6           # score >= this goes into the daily digest. GUESS
   max_age_hours: 72             # ignore items older than this (stops a new source dumping its backlog)
