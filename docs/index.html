@@ -100,7 +100,8 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .wire-list{margin-top:6px}
 .story{padding:16px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
 .story:last-child{border-bottom:0}
-.story.read{opacity:.55}
+.story.read{opacity:.72}
+.story.read:hover{opacity:1}
 .s-top{display:flex;justify-content:space-between;gap:10px}
 .s-title{display:flex;align-items:flex-start;gap:10px;margin:4px 0}
 .s-title a{flex:1;font:700 18px/24px var(--f-display);text-decoration:none}
@@ -396,7 +397,7 @@ function render(){
       <span class="mono">Section A · Page 1</span>
       <span style="display:flex;gap:12px;align-items:center"><a class="mono" href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
       <button class="share-btn" data-share="${esc(lead.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></span>
-    </div>` : `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${items.length ? 'Nothing matches these filters.' : 'The presses are warming up.'}</h2><p class="deck" style="color:var(--muted)">${items.length ? 'Try a wider time range or a lower score.' : 'The first edition prints after the next run.'}</p>`;
+    </div>` : `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${items.length ? (onlyUnread ? 'You are all caught up.' : 'Nothing matches these filters.') : 'The presses are warming up.'}</h2><p class="deck" style="color:var(--muted)">${items.length ? (onlyUnread ? 'Every story here is read. Turn off "Unread only" to see them again.' : 'Try a wider time range or a lower score.') : 'The first edition prints after the next run.'}</p>`;
 
   // Wire: everything in range except the lead (or saved items in Saved view)
   const rest = all.filter(i => !lead || i.id !== lead.id || view === 'saved');
@@ -577,7 +578,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ 
 ['#q','#range','#min'].forEach(s => $(s).addEventListener('input', () => { wirePage = 0; backPage = 0; render(); }));
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
 $('#unread').onclick = () => { wirePage = 0; onlyUnread = !onlyUnread; $('#unread').classList.toggle('on', onlyUnread); render(); };
-$('#markall').onclick = e => { e.preventDefault(); pool().forEach(i => read.add(i.id)); store.set('read', [...read]); render(); };
+$('#markall').onclick = e => {
+  e.preventDefault(); pool().forEach(i => read.add(i.id)); store.set('read', [...read]);
+  // Keep every story on the page (just dimmed): switch off "Unread only" so nothing vanishes
+  onlyUnread = false; $('#unread').classList.remove('on'); render();
+  toast('All marked read. Stories stay on the page; tap "Unread only" to hide them.');
+};
 $('#alerts').onclick = toggleAlerts; $('#alerts2').onclick = toggleAlerts;
 function applyTheme(t){ document.documentElement.classList.toggle('dark', t !== 'light'); $('#theme').textContent = t === 'light' ? 'Dark' : 'Light';
   document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#FDF7FF' : '#141219'; }
