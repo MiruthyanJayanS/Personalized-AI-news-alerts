@@ -1,0 +1,150 @@
+"""Fetch items from every configured source into one common shape."""
+from __future__ import annotations
+
+import hashlib
+import html
+import re
+import time
+from dataclasses import dataclass, field, asdict
+from datetime import datetime, timezone
+
+import feedparser
+import requests
+
+UA = "ai-news-alerts/0.1 (+personal news filter)"
+TIMEOUT = 20
+
+
+@dataclass
+class Item:
+    source: str
+    tier: str
+    title: str
+    url: str
+    summary: str = ""
+    published: str = ""          # ISO 8601 UTC
+    extra: dict = field(default_factory=dict)
+
+    @property
+    def id(self) -> str:
+        return hashlib.sha1(norm_url(self.url).encode()).hexdigest()[:16]
+
+    @property
+    def title_key(self) -> str:
+        """Loose key used to merge the same story reported by several sources."""
+        words = re.findall(r"[a-z0-9]+", self.title.lower())
+        return " ".join(w for w in words if len(w) > 2)[:80]
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d["id"] = self.id
+        return d
+
+
+def norm_url(url: str) -> str:
+    url = url.strip()
+    url = re.sub(r"[?#].*$", "", url) if "arxiv.org" not in url else url
+    url = re.sub(r"^http://", "https://", url)
+    url = url.replace("arxiv.org/pdf/", "arxiv.org/abs/").rstrip("/")
+    url = re.sub(r"v\d+$", "", url) if "arxiv.org/abs/" in url else url
+    return url
+
+
+def clean(text: str, limit: int = 600) -> str:
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
+
+
+def _iso(struct) -> str:
+    if not struct:
+        return ""
+    return datetime.fromtimestamp(time.mktime(struct), tz=timezone.utc).isoformat()
+
+
+def _get(url: str) -> requests.Response:
+    r = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT)
+    r.raise_for_status()
+    return r
+
+
+def fetch_rss(src: dict) -> list[Item]:
+    feed = feedparser.parse(_get(src["url"]).content)
+    out = []
+    for e in feed.entries[:100]:
+        link = e.get("link") or ""
+        if not link:
+            continue
+        out.append(Item(
+            source=src["name"], tier=src["tier"], title=clean(e.get("title", ""), 300),
+            url=link, summary=clean(e.get("summary", "")),
+            published=_iso(e.get("published_parsed") or e.get("updated_parsed")),
+        ))
+    return out
+
+
+def fetch_hn(src: dict) -> list[Item]:
+    data = _get(src["url"]).json()
+    min_points = src.get("min_points", 150)
+    out = []
+    for h in data.get("hits", []):
+        if (h.get("points") or 0) < min_points:
+            continue
+        hn_link = f"https://news.ycombinator.com/item?id={h['objectID']}"
+        out.append(Item(
+            source=src["name"], tier=src["tier"], title=h.get("title") or "",
+            url=h.get("url") or hn_link, summary=clean(h.get("story_text") or ""),
+            published=h.get("created_at", ""),
+            extra={"points": h.get("points"), "comments": h.get("num_comments"), "discussion": hn_link},
+        ))
+    return out
+
+
+def fetch_hf_papers(src: dict) -> list[Item]:
+    data = _get(src["url"]).json()
+    min_up = src.get("min_upvotes", 30)
+    out = []
+    for p in data:
+        paper = p.get("paper", {})
+        if (paper.get("upvotes") or 0) < min_up:
+            continue
+        pid = paper.get("id", "")
+        out.append(Item(
+            source=src["name"], tier=src["tier"], title=clean(paper.get("title", ""), 300),
+            url=f"https://arxiv.org/abs/{pid}", summary=clean(paper.get("summary", "")),
+            published=p.get("publishedAt", ""), extra={"upvotes": paper.get("upvotes")},
+        ))
+    return out
+
+
+def fetch_cisa_kev(src: dict) -> list[Item]:
+    data = _get(src["url"]).json()
+    vulns = sorted(data.get("vulnerabilities", []), key=lambda v: v.get("dateAdded", ""), reverse=True)[:30]
+    out = []
+    for v in vulns:
+        cve = v.get("cveID", "")
+        out.append(Item(
+            source=src["name"], tier=src["tier"],
+            title=f"Actively exploited: {cve} in {v.get('vendorProject','')} {v.get('product','')}",
+            url=f"https://nvd.nist.gov/vuln/detail/{cve}",
+            summary=clean(f"{v.get('vulnerabilityName','')}. {v.get('shortDescription','')} "
+                          f"Required action: {v.get('requiredAction','')} Due: {v.get('dueDate','')}"),
+            published=(v.get("dateAdded", "") + "T00:00:00+00:00") if v.get("dateAdded") else "",
+            extra={"ransomware": v.get("knownRansomwareCampaignUse")},
+        ))
+    return out
+
+
+FETCHERS = {"rss": fetch_rss, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "cisa_kev": fetch_cisa_kev}
+
+
+def fetch_all(sources: list[dict], tiers: set[str]) -> tuple[list[Item], list[str]]:
+    items, errors = [], []
+    for src in sources:
+        if src.get("tier", "fast") not in tiers:
+            continue
+        try:
+            items.extend(FETCHERS[src["kind"]](src))
+        except Exception as exc:  # one broken feed must never stop the rest
+            errors.append(f"{src['name']}: {type(exc).__name__}: {exc}"[:200])
+    return items, errors

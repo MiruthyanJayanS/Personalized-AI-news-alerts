@@ -1,0 +1,86 @@
+# ---------------------------------------------------------------
+# AI News Alerts - your preferences. Edit freely.
+# Lines marked GUESS are my assumptions; change them if they are wrong.
+# ---------------------------------------------------------------
+
+profile: |
+  I am an AI engineer working across AI, data science, machine learning,
+  deep learning and cyber security. I want only items that change what I
+  build, deploy or defend: new model / framework / library releases, new
+  techniques with real results, important papers, breaking changes,
+  actively exploited vulnerabilities (especially in AI/ML tooling, Python,
+  cloud, containers), and major platform or API changes.
+  I do NOT want: funding rounds, opinion pieces, drama, lawsuits,
+  personalities, hype, "AI will take your job" stories, listicles,
+  marketing posts with no technical substance.
+
+topics:            # used for the cheap keyword pre-filter on high-volume feeds (arXiv)
+  - llm
+  - language model
+  - transformer
+  - diffusion
+  - agent
+  - reinforcement learning
+  - retrieval
+  - rag
+  - fine-tuning
+  - quantization
+  - inference
+  - multimodal
+  - benchmark
+  - adversarial
+  - jailbreak
+  - prompt injection
+  - privacy
+  - vulnerability
+  - malware
+  - intrusion
+  - anomaly detection
+  - time series
+  - graph neural
+  - federated
+  - self-supervised
+  - mixture of experts
+  - state space
+
+scoring:
+  model: claude-opus-5-5        # change to claude-haiku-5-5 to cut cost ~40x
+  alert_threshold: 8            # score >= this sends an instant email (0-10). GUESS
+  digest_threshold: 6           # score >= this goes into the daily digest. GUESS
+  max_items_per_run: 60         # safety cap on how many new items get scored per run
+  arxiv_daily_cap: 120          # max arXiv papers scored per day after keyword filter
+
+email:
+  subject_prefix: "[AI Alert]"
+  digest_subject: "AI / ML / Security daily digest"
+
+# Feeds. kind: rss | hn | hf_papers | cisa_kev
+# tier: "fast" = checked every run and can trigger instant alerts
+#       "daily" = only scored for the daily digest (high-volume sources)
+sources:
+  # --- AI labs and frameworks ---
+  - {name: OpenAI News,            kind: rss, tier: fast,  url: "https://openai.com/news/rss.xml"}
+  - {name: Google DeepMind,        kind: rss, tier: fast,  url: "https://deepmind.google/blog/rss.xml"}
+  - {name: Google Research,        kind: rss, tier: fast,  url: "https://research.google/blog/rss/"}
+  - {name: Hugging Face Blog,      kind: rss, tier: fast,  url: "https://huggingface.co/blog/feed.xml"}
+  - {name: Microsoft Research,     kind: rss, tier: fast,  url: "https://www.microsoft.com/en-us/research/feed/"}
+  - {name: NVIDIA Technical Blog,  kind: rss, tier: fast,  url: "https://developer.nvidia.com/blog/feed"}
+  - {name: AWS ML Blog,            kind: rss, tier: fast,  url: "https://aws.amazon.com/blogs/machine-learning/feed/"}
+  - {name: PyTorch releases,       kind: rss, tier: fast,  url: "https://github.com/pytorch/pytorch/releases.atom"}
+  - {name: Transformers releases,  kind: rss, tier: fast,  url: "https://github.com/huggingface/transformers/releases.atom"}
+  - {name: vLLM releases,          kind: rss, tier: fast,  url: "https://github.com/vllm-project/vllm/releases.atom"}
+  - {name: Ollama releases,        kind: rss, tier: fast,  url: "https://github.com/ollama/ollama/releases.atom"}
+  - {name: scikit-learn releases,  kind: rss, tier: fast,  url: "https://github.com/scikit-learn/scikit-learn/releases.atom"}
+  # --- Community signal ---
+  - {name: Hacker News,            kind: hn,  tier: fast,  url: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50", min_points: 150}
+  - {name: HF Daily Papers,        kind: hf_papers, tier: fast, url: "https://huggingface.co/api/daily_papers", min_upvotes: 30}
+  # --- Security ---
+  - {name: CISA KEV,               kind: cisa_kev, tier: fast, url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"}
+  - {name: CISA Advisories,        kind: rss, tier: fast,  url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"}
+  - {name: The Hacker News,        kind: rss, tier: fast,  url: "https://feeds.feedburner.com/TheHackersNews"}
+  - {name: BleepingComputer,       kind: rss, tier: fast,  url: "https://www.bleepingcomputer.com/feed/"}
+  - {name: Krebs on Security,      kind: rss, tier: fast,  url: "https://krebsonsecurity.com/feed/"}
+  # --- Papers and journals ---
+  - {name: arXiv (AI/ML/CL/CV/CR),  kind: rss, tier: daily, url: "https://rss.arxiv.org/rss/cs.AI+cs.LG+cs.CL+cs.CV+cs.CR+stat.ML", keyword_filter: true}
+  - {name: JMLR,                   kind: rss, tier: daily, url: "https://www.jmlr.org/jmlr.xml"}
+  - {name: Nature Machine Intelligence, kind: rss, tier: daily, url: "https://www.nature.com/natmachintell.rss"}
