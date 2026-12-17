@@ -1,7 +1,7 @@
 {
   "name": "The Daily Gradient",
   "short_name": "Gradient",
-  "description": "Your personal AI, ML and security broadsheet",
+  "description": "MJ's personalized AI, ML, Cloud & Security. Signal over noise.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#141219",
