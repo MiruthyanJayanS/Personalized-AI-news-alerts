@@ -127,6 +127,12 @@ def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
         backlog = [i for i in fresh if i.published < cutoff]
         mark_seen(backlog, st)
         fresh = [i for i in fresh if i.published >= cutoff]
+    else:
+        # Newly added sources also have a backlog: skip anything older than max_age_hours.
+        cutoff = (state.now() - timedelta(hours=cfg["scoring"].get("max_age_hours", 72))).isoformat()
+        stale = [i for i in fresh if i.published and i.published < cutoff]
+        mark_seen(stale, st)
+        fresh = [i for i in fresh if not (i.published and i.published < cutoff)]
 
     cap = cfg["scoring"]["max_items_per_run"]
     to_score, overflow = fresh[:cap], fresh[cap:]

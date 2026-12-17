@@ -6,13 +6,22 @@
 profile: |
   I am an AI engineer working across AI, data science, machine learning,
   deep learning and cyber security. I want only items that change what I
-  build, deploy or defend: new model / framework / library releases, new
-  techniques with real results, important papers, breaking changes,
-  actively exploited vulnerabilities (especially in AI/ML tooling, Python,
-  cloud, containers), and major platform or API changes.
+  build, deploy or defend. PRIORITY ORDER:
+  1. New AI/ML tools, models, frameworks and libraries; techniques with real
+     results; important papers; breaking changes in tools I use.
+  2. Cloud platform changes that affect ML and app workloads (AWS, Google
+     Cloud, Azure, Kubernetes): new services, GPU/accelerator options,
+     pricing or quota changes, deprecations, outages with lessons.
+  3. Concrete announcements from tech leaders and company heads (CEOs, CTOs,
+     heads of AI): product direction, platform or API strategy, open-source
+     or model-release plans. Only what changes what engineers build.
+  4. Cyber security, kept to the essentials: actively exploited or critical
+     flaws in widely used developer, cloud, AI/ML or Python infrastructure.
+     Routine breaches, ransomware news, scams and vendor patch notes are low.
   I do NOT want: funding rounds, opinion pieces, drama, lawsuits,
   personalities, hype, "AI will take your job" stories, listicles,
-  marketing posts with no technical substance.
+  executive gossip or interviews with no concrete news, marketing posts
+  with no technical substance.
 
 topics:            # used for the cheap keyword pre-filter on high-volume feeds (arXiv)
   - llm
@@ -48,6 +57,7 @@ scoring:
   subscription_model: sonnet    # used with a Claude subscription token (CLAUDE_CODE_OAUTH_TOKEN): sonnet | opus | haiku
   alert_threshold: 8            # score >= this sends an instant email (0-10). GUESS
   digest_threshold: 6           # score >= this goes into the daily digest. GUESS
+  max_age_hours: 72             # ignore items older than this (stops a new source dumping its backlog)
   max_items_per_run: 150        # safety cap on how many new items get scored per run
   arxiv_daily_cap: 120          # max arXiv papers scored per day after keyword filter
 
@@ -72,6 +82,25 @@ sources:
   - {name: vLLM releases,          kind: rss, tier: fast,  url: "https://github.com/vllm-project/vllm/releases.atom"}
   - {name: Ollama releases,        kind: rss, tier: fast,  url: "https://github.com/ollama/ollama/releases.atom"}
   - {name: scikit-learn releases,  kind: rss, tier: fast,  url: "https://github.com/scikit-learn/scikit-learn/releases.atom"}
+  - {name: TensorFlow Blog,        kind: rss, tier: fast,  url: "https://blog.tensorflow.org/feeds/posts/default"}
+  - {name: Google Developers Blog, kind: rss, tier: fast,  url: "https://developers.googleblog.com/feeds/posts/default"}
+  - {name: Apple ML Research,      kind: rss, tier: fast,  url: "https://machinelearning.apple.com/rss.xml"}
+  - {name: BAIR Blog,              kind: rss, tier: fast,  url: "https://bair.berkeley.edu/blog/feed.xml"}
+  - {name: GitHub Changelog,       kind: rss, tier: fast,  url: "https://github.blog/changelog/feed/"}
+  - {name: Simon Willison,         kind: rss, tier: fast,  url: "https://simonwillison.net/atom/everything/"}
+  - {name: LangChain releases,     kind: rss, tier: fast,  url: "https://github.com/langchain-ai/langchain/releases.atom"}
+  - {name: llama.cpp releases,     kind: rss, tier: daily, url: "https://github.com/ggml-org/llama.cpp/releases.atom"}
+  # --- Cloud ---
+  - {name: AWS News Blog,          kind: rss, tier: fast,  url: "https://aws.amazon.com/blogs/aws/feed/"}
+  - {name: Google Cloud Blog,      kind: rss, tier: fast,  url: "https://cloudblog.withgoogle.com/rss/"}
+  - {name: Azure Blog,             kind: rss, tier: fast,  url: "https://azure.microsoft.com/en-us/blog/feed/"}
+  - {name: Kubernetes Blog,        kind: rss, tier: fast,  url: "https://kubernetes.io/feed.xml"}
+  # --- Tech leaders (official company and leader channels; Claude keeps only concrete news) ---
+  - {name: Sam Altman (OpenAI CEO), kind: rss, tier: fast, url: "https://blog.samaltman.com/posts.atom"}
+  - {name: Google - The Keyword,   kind: rss, tier: fast,  url: "https://blog.google/rss/"}
+  - {name: Official Microsoft Blog, kind: rss, tier: fast, url: "https://blogs.microsoft.com/feed/"}
+  - {name: NVIDIA Newsroom,        kind: rss, tier: fast,  url: "https://nvidianews.nvidia.com/rss.xml"}
+  - {name: Meta Newsroom,          kind: rss, tier: fast,  url: "https://about.fb.com/feed/"}
   # --- Community signal ---
   - name: Hacker News
     kind: hn
@@ -82,7 +111,7 @@ sources:
     trusted_domains: [openai.com, anthropic.com, claude.com, deepmind.google, blog.google, research.google,
       ai.meta.com, about.fb.com, microsoft.com, nvidia.com, apple.com, amazon.science, aws.amazon.com,
       huggingface.co, mistral.ai, github.com, github.blog, arxiv.org, pytorch.org, tensorflow.org,
-      nature.com, science.org, ieee.org, acm.org, cisa.gov, nist.gov, kernel.org, lwn.net, python.org,
+      nature.com, science.org, cloud.google.com, cloudblog.withgoogle.com, azure.microsoft.com, kubernetes.io, simonwillison.net, blog.samaltman.com, nvidianews.nvidia.com, ieee.org, acm.org, cisa.gov, nist.gov, kernel.org, lwn.net, python.org,
       googleprojectzero.blogspot.com, security.googleblog.com, krebsonsecurity.com, bleepingcomputer.com,
       thehackernews.com, arstechnica.com, theverge.com, reuters.com, bloomberg.com, wired.com,
       technologyreview.com, theregister.com, zdnet.com, techcrunch.com, ft.com, nytimes.com, bbc.co.uk, bbc.com]
@@ -91,8 +120,7 @@ sources:
   - {name: CISA KEV,               kind: cisa_kev, tier: fast, url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"}
   - {name: CISA Advisories,        kind: rss, tier: fast,  url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"}
   - {name: The Hacker News,        kind: rss, tier: fast,  url: "https://feeds.feedburner.com/TheHackersNews"}
-  - {name: BleepingComputer,       kind: rss, tier: fast,  url: "https://www.bleepingcomputer.com/feed/"}
-  - {name: Krebs on Security,      kind: rss, tier: fast,  url: "https://krebsonsecurity.com/feed/"}
+  - {name: BleepingComputer,       kind: rss, tier: daily, url: "https://www.bleepingcomputer.com/feed/"}
   # --- Papers and journals ---
   - {name: arXiv (AI/ML/CL/CV/CR),  kind: rss, tier: daily, url: "https://rss.arxiv.org/rss/cs.AI+cs.LG+cs.CL+cs.CV+cs.CR+stat.ML", keyword_filter: true}
   - {name: JMLR,                   kind: rss, tier: daily, url: "https://www.jmlr.org/jmlr.xml"}

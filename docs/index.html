@@ -114,11 +114,16 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
   transition:transform 120ms var(--ease),border-color 120ms var(--ease)}
 .share-btn:hover{border-color:var(--primary);color:var(--primary);transform:translate(-1px,-1px)}
 .share-btn svg{width:16px;height:16px}
-.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--pink)}
+.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--pink)} .c-cloud{color:#7DD3FC} .c-lead{color:var(--ink)}
 .card{background:var(--s-low);border:2px solid var(--line);border-radius:8px;padding:20px;box-shadow:4px 4px 0 var(--hard)}
 .card + .card{margin-top:20px}
 .card.violet{border-color:var(--violet)}
 .card.rose{border-color:var(--rose)}
+.leaders{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.leaders .ld a{font:700 15px/20px var(--f-display);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.leaders .ld a:hover{text-decoration:underline}
+.leaders .ld .mono{color:var(--dim);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leaders .empty-ld{color:var(--muted);font-size:14px;line-height:20px;margin:0}
 .card h3{font:700 22px/28px var(--f-display);letter-spacing:-.2px;margin:8px 0}
 .card p{font:400 14px/20px var(--f-body);color:var(--muted);margin:0 0 12px}
 .card .row{display:flex;justify-content:space-between;align-items:center}
@@ -292,9 +297,9 @@ footer a:hover{color:var(--primary)}
         <div class="nums" id="nums"></div>
       </div>
       <div class="card rose">
-        <span class="mono" style="color:var(--tertiary)">Editor's note</span>
-        <h3>How this paper is made</h3>
-        <p>Claude reads about 20 trusted sources three times a day and keeps only what engineers need. No hype, no repeats.</p>
+        <span class="mono" style="color:var(--tertiary)">Leaders' desk</span>
+        <h3>From the tech leaders</h3>
+        <div class="leaders" id="leaders"></div>
         <div class="links"><a id="repo" href="#">GitHub repo →</a><a id="prefs" href="#">Edit interests →</a></div>
       </div>
     </aside>
@@ -310,7 +315,7 @@ footer a:hover{color:var(--primary)}
   </section>
 
   <footer>
-    <div><b>The Daily Gradient</b><div style="font-size:14px">Static-built and hosted on GitHub Pages. Zero trackers.</div></div>
+    <div><b>The Daily Gradient</b><div style="font-size:14px">Claude reads trusted sources three times a day and keeps only what engineers need. No hype, no repeats. Hosted on GitHub Pages, zero trackers.</div></div>
     <div class="links mono"><a href="#front" data-view="front">Front page</a><a href="#wire" data-view="wire">Today's wire</a><a href="#archive" data-view="archive">Archive</a><a href="#" id="markall">Mark all read</a></div>
   </footer>
 </div>
@@ -331,7 +336,21 @@ const ago = iso => { const m = (Date.now() - new Date(iso)) / 6e4;
   return m < 1 ? 'just now' : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${Math.round(m/60)} h ago` : `${Math.round(m/1440)} d ago`; };
 const day = iso => new Date(iso).toLocaleDateString(undefined, {month:'short', day:'numeric'}).toUpperCase();
 const issueNo = iso => Math.max(1, Math.floor((new Date(iso) - FIRST_ISSUE) / 864e5) + 1);
-const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : 'c-ai';
+const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : /cloud/i.test(c) ? 'c-cloud' : /leader/i.test(c) ? 'c-lead' : 'c-ai';
+const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data'};
+const isSec = i => /secur/i.test(i.category || '');
+const isLeader = i => /leader/i.test(i.category || '');
+// Front-page order: most important first, but security may take at most one slot in three,
+// so AI, ML, tools and cloud news lead the paper. Held-back security stories follow after.
+function balance(list){
+  const ranked = [...list].sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
+  const out = [], held = [];
+  for (const i of ranked){
+    const sec = out.filter(isSec).length;
+    if (isSec(i) && (sec + 1) * 3 > out.length + 1) held.push(i); else out.push(i);
+  }
+  return out.concat(held);
+}
 const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 
 /* ---------- Data ---------- */
@@ -371,7 +390,14 @@ function storyHTML(i, opts = {}){
 function fitText(){
   // Editor's note: on very short screens drop its heading rather than cut the note
   const note = document.querySelector('aside .card.rose'), h = note && note.querySelector('h3');
-  if (h){ h.style.display = ''; if (foldMode() && note.scrollHeight > note.clientHeight + 1) h.style.display = 'none'; }
+  if (h){
+    h.style.display = '';
+    const lds = [...note.querySelectorAll('.ld')]; lds.forEach(d => d.style.display = '');
+    if (foldMode()){
+      while (lds.length > 1 && note.scrollHeight > note.clientHeight + 1) lds.pop().style.display = 'none';
+      if (note.scrollHeight > note.clientHeight + 1) h.style.display = 'none';
+    }
+  }
   document.querySelectorAll('.lead .deck').forEach(el => {
     el.style.webkitLineClamp = ''; el.style.flex = '';
     if (!foldMode()) return;
@@ -385,7 +411,9 @@ function render(){
   const todayCut = Date.now() - 24 * 36e5;
   // Lead: top-scored story of the last 24 h (falls back to the newest top story in range)
   const leadPool = all.filter(i => new Date(i.found) >= todayCut);
-  const lead = [...(leadPool.length ? leadPool : all)].sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''))[0];
+  const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i)).sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
+  const top = ranked[0], alt = ranked.find(i => !isSec(i));
+  const lead = top && isSec(top) && alt && alt.score >= top.score - 1 ? alt : top;
 
   $('#lead').innerHTML = lead ? `
     <div class="lead-meta"><span class="pill pink">Lead dispatch</span><span class="mono">${lead.score}/10 · ${ago(lead.found)}</span></div>
@@ -403,8 +431,9 @@ function render(){
   const rest = all.filter(i => !lead || i.id !== lead.id || view === 'saved');
   const counts = {}; rest.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
   $('#chips').innerHTML = [`<button class="chip ${cat?'':'on'}" data-cat="">All<span class="n">${rest.length}</span></button>`]
-    .concat(Object.keys(counts).sort((a,b) => counts[b]-counts[a]).map(c => `<button class="chip ${cat===c?'on':''}" data-cat="${esc(c)}">${esc(c)}<span class="n">${counts[c]}</span></button>`)).join('');
-  const wire = rest.filter(i => !cat || i.category === cat);
+    .concat(Object.keys(counts).sort((a,b) => counts[b]-counts[a]).map(c => `<button class="chip ${cat===c?'on':''}" data-cat="${esc(c)}" title="${esc(c)}">${esc(SHORT[c] || c)}<span class="n">${counts[c]}</span></button>`)).join('');
+  const wire = view === 'saved' ? rest.filter(i => !cat || i.category === cat)
+    : balance(rest.filter(i => cat ? i.category === cat : !isLeader(i)));   // leaders live in their own desk
   $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : "Today's wire";
   // On a desktop screen the front page is one screen tall: show as many stories as fit, then page.
   const fit = foldMode();
@@ -471,6 +500,11 @@ function render(){
   document.querySelectorAll('.navlink').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   const on = store.get('notify', false);
   ['#alerts', '#alerts2'].forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
+  // Leaders' desk: concrete updates from tech leaders and company heads (no hype; Claude filters those out)
+  const leaders = items.filter(i => isLeader(i) && i.score >= +$('#min').value)
+    .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score).slice(0, 3);
+  $('#leaders').innerHTML = leaders.length ? leaders.map(i => `<div class="ld"><a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.why_it_matters)}">${esc(i.title)}</a><span class="mono">${esc(i.source)} · ${i.score}/10 · ${ago(i.found)}</span></div>`).join('')
+    : `<p class="empty-ld">Nothing from tech leaders worth your time yet. Only concrete product, platform or strategy updates show up here.</p>`;
   fitText();   // last, once every card has its final text and height
 }
 

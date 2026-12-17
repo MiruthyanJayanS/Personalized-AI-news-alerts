@@ -16,7 +16,15 @@ deserves the reader's attention TODAY, given their profile. Be harsh: most items
 below 6. Reserve 8-10 for things an engineer would regret missing for a day: a major model or
 framework release, a breaking change or deprecation in widely used tools, an actively exploited
 vulnerability in common AI/ML, Python, cloud or developer infrastructure, or a paper with a clear,
-substantial advance. Mark hype=true for drama, funding, lawsuits, personalities, predictions,
+substantial advance. Follow the reader's priority order. Cyber security is important but must not crowd out the
+rest: give security items 8+ only when a flaw is actively exploited or critical in widely used
+developer, cloud, AI/ML or Python infrastructure; routine breaches, ransomware, scams and patch
+round-ups score 5 or lower.
+Use category "Cloud" for cloud platform news (AWS, Google Cloud, Azure, Kubernetes) and
+"Leaders & Strategy" for announcements by tech leaders or company heads. A leader item scores
+well only if it states something concrete (product direction, platform or API strategy,
+model or open-source plans); interviews, personal views and corporate PR are hype.
+Mark hype=true for drama, funding, lawsuits, personalities, predictions,
 marketing with no technical content, or clickbait; hype items must score 3 or lower.
 Write why_it_matters as one plain sentence aimed at a practising engineer (max 30 words).
 
@@ -35,7 +43,8 @@ SCHEMA = {
                     "score": {"type": "integer"},
                     "category": {"type": "string", "enum": [
                         "AI/LLM", "Machine Learning", "Deep Learning", "Data Science",
-                        "Cyber Security", "AI Security", "Tools & Releases", "Research", "Other"]},
+                        "Cyber Security", "AI Security", "Tools & Releases", "Cloud", "Leaders & Strategy",
+                        "Research", "Other"]},
                     "hype": {"type": "boolean"},
                     "why_it_matters": {"type": "string"},
                 },
@@ -159,7 +168,7 @@ def _score_with_claude_code(items: list[Item], cfg: dict) -> dict[str, dict]:
 
 STRONG = ["release", "released", "launch", "introduc", "open-source", "open source", "cve-",
           "actively exploited", "zero-day", "0-day", "critical", "deprecat", "breaking"]
-HYPE = ["funding", "raises", "valuation", "lawsuit", "sues", "ceo", "drama", "fired", "rumor", "opinion"]
+HYPE = ["funding", "raises", "valuation", "lawsuit", "sues", "drama", "fired", "rumor", "opinion"]
 
 
 def keyword_score(it: Item, cfg: dict) -> dict:
