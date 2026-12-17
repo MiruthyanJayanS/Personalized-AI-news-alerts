@@ -268,6 +268,7 @@ footer a:hover{color:var(--primary)}
       <div class="tag mono">MJ&#39;s personalized AI, ML, Cloud &amp; Security · Signal over noise</div>
     </div>
     <nav aria-label="Sections">
+      <button class="navlink on" data-view="front">Front page</button>
       <button class="navlink" data-view="archive">Archive</button>
       <button class="navlink" data-view="saved">Saved</button>
       <button class="btn press" id="alerts" title="Desktop notification for 8/10+ stories while this page is open">Turn on alerts</button>
@@ -608,13 +609,13 @@ document.addEventListener('click', async e => {
     render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
     if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({block:'start'}); return; }
   const v = e.target.closest('[data-view]'); if (v){
-    e.preventDefault(); wirePage = 0; view = v.dataset.view === 'saved' && view === 'saved' ? 'front' : v.dataset.view;
+    e.preventDefault(); wirePage = 0; view = v.dataset.view;
     if (view === 'archive') view = 'front';   // Archive is a jump, not a separate view
     render();
     const target = v.dataset.view === 'archive' ? '#archive' : view === 'saved' ? '#wire' : null;
     (target ? $(target) : document.body).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
     if (target){ const el = $(target); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1900); }   // show where you landed
-    if (v.dataset.view === 'saved') toast(view === 'saved' ? 'Showing saved stories. Click Saved again to go back.' : 'Back to today\'s stories');
+    if (v.dataset.view === 'saved') toast('Showing saved stories. Click Front page to go back.');
     return; }
   const story = e.target.closest('.story'); if (!story) return;
   const id = story.dataset.id;
