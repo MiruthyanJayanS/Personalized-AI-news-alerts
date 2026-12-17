@@ -352,7 +352,7 @@
    "source": "vLLM releases",
    "summary": "v0.34.0 1,061 commits from 412 contributors (120 new). Thank you! TL;DR 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) Extensible KV cache is on by default: vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now remove gpu_memory_utilization from your configs. Model Runner V1 is gone. Model Runner V2 is now the only GPU runner. Big speedups on Blackwell and MI355X: up to 1.95\u00d7 decode (Step5 on GB200), 1.6\u00d7 throughput (GLM-5.3-Flash), 1.24\u20131.40\u00d7 faster long-prom",
    "tier": "fast",
-   "title": "v0.34.0",
+   "title": "vLLM v0.34.0",
    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
    "why_it_matters": "vLLM 0.34.0 removes Model Runner V1, enables extensible KV cache by default (revisit gpu_memory_utilization configs), adds 10 new models and Blackwell/MI355 speedups, so serving deployments need review."
   }
@@ -712,7 +712,7 @@
    "source": "vLLM releases",
    "summary": "v0.34.0 1,061 commits from 412 contributors (120 new). Thank you! TL;DR 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) Extensible KV cache is on by default: vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now remove gpu_memory_utilization from your configs. Model Runner V1 is gone. Model Runner V2 is now the only GPU runner. Big speedups on Blackwell and MI355X: up to 1.95\u00d7 decode (Step5 on GB200), 1.6\u00d7 throughput (GLM-5.3-Flash), 1.24\u20131.40\u00d7 faster long-prom",
    "tier": "fast",
-   "title": "v0.34.0",
+   "title": "vLLM v0.34.0",
    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
    "why_it_matters": "vLLM 0.34.0 removes Model Runner V1, enables extensible KV cache by default (revisit gpu_memory_utilization configs), adds 10 new models and Blackwell/MI355 speedups, so serving deployments need review."
   }

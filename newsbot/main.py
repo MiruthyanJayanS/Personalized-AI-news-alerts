@@ -88,7 +88,7 @@ def deliver(subject: str, html_body: str, text_body: str, dry: bool) -> None:
     print(f"sent: {subject}")
 
 
-SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra")
+SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra", "summary")
 
 
 def drop_untrusted(entries: list[dict], cfg: dict) -> list[dict]:
@@ -103,7 +103,7 @@ def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
     site = ROOT / "docs"
     site.mkdir(exist_ok=True)
     st["archive"] = unique_stories(drop_untrusted(st["archive"], cfg) if cfg else st["archive"])
-    items = [{k: i.get(k) for k in SITE_FIELDS} for i in st["archive"]]
+    items = [{k: (i.get(k) or "")[:320] if k == "summary" else i.get(k) for k in SITE_FIELDS} for i in st["archive"]]
     (site / "items.json").write_text(json.dumps(items, separators=(",", ":")))
     (site / "status.json").write_text(json.dumps({
         "last_run": state.now().isoformat(),

@@ -1,10 +1,17 @@
 {
-  "name": "AI Radar",
-  "short_name": "AI Radar",
-  "description": "Filtered AI, ML and security news that needs your attention",
+  "name": "The Daily Gradient",
+  "short_name": "Gradient",
+  "description": "Your personal AI, ML and security broadsheet",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b0f17",
-  "theme_color": "#0b0f17",
-  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+  "background_color": "#141219",
+  "theme_color": "#141219",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

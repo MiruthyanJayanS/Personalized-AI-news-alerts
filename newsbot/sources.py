@@ -75,8 +75,13 @@ def fetch_rss(src: dict) -> list[Item]:
         link = e.get("link") or ""
         if not link:
             continue
+        title = clean(e.get("title", ""), 300)
+        if "/releases.atom" in src["url"]:  # GitHub release titles are often just "v1.2.3"
+            product = src["name"].replace(" releases", "")
+            if product.lower() not in title.lower():
+                title = f"{product} {title}"
         out.append(Item(
-            source=src["name"], tier=src["tier"], title=clean(e.get("title", ""), 300),
+            source=src["name"], tier=src["tier"], title=title,
             url=link, summary=clean(e.get("summary", "")),
             published=_iso(e.get("published_parsed") or e.get("updated_parsed")),
         ))
