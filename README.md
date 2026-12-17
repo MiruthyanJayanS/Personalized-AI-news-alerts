@@ -1,7 +1,7 @@
 # AI News Alerts
 
 A personal filter for AI, ML, deep learning, data science and security news.
-It checks ~20 sources every 10 minutes, asks Claude to score each new item against
+It checks ~20 sources 3 times a day (8 AM, 2 PM, 8 PM IST), asks Claude to score each new item against
 your profile (hype and drama get scored down), and:
 
 - **emails you instantly** when something scores 8+/10 (major release, exploited CVE in
@@ -89,7 +89,7 @@ python -m newsbot.main digest --dry-run
 
 ## Known limits
 
-- GitHub's scheduler can delay runs by several minutes when busy, so "instant" means
-  roughly 10-20 minutes after the source publishes.
+- Checks run 3 times a day, so an "alert" arrives at the next check after the news breaks.
+  For faster alerts, change the cron in `.github/workflows/alerts.yml`.
 - Some labs (e.g. Anthropic, Meta AI) publish no RSS feed; Hacker News usually catches their
   big announcements.

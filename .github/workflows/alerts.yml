@@ -1,7 +1,7 @@
 name: news-alerts
 on:
   schedule:
-    - cron: "*/10 * * * *"     # every 10 min (GitHub may delay runs by a few minutes at busy times)
+    - cron: "30 2,8,14 * * *"  # 3x a day: 8:00 AM, 2:00 PM, 8:00 PM IST (UTC+5:30). GitHub may start a few minutes late
   workflow_dispatch: {}
 permissions:
   contents: write

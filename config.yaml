@@ -48,7 +48,7 @@ scoring:
   subscription_model: sonnet    # used with a Claude subscription token (CLAUDE_CODE_OAUTH_TOKEN): sonnet | opus | haiku
   alert_threshold: 8            # score >= this sends an instant email (0-10). GUESS
   digest_threshold: 6           # score >= this goes into the daily digest. GUESS
-  max_items_per_run: 60         # safety cap on how many new items get scored per run
+  max_items_per_run: 150        # safety cap on how many new items get scored per run
   arxiv_daily_cap: 120          # max arXiv papers scored per day after keyword filter
 
 email:
