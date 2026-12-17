@@ -22,7 +22,7 @@ Runs free on GitHub Actions + GitHub Pages. No server to manage.
 | Claude scoring (falls back to keywords if no key) | `newsbot/scoring.py` |
 | De-duplication + seen-items state | `newsbot/state.py`, `state/state.json` |
 | Email (Gmail SMTP) | `newsbot/mailer.py` |
-| Every-10-min alert run / daily digest run | `.github/workflows/*.yml` |
+| 3x-a-day alert run / daily digest run | `.github/workflows/*.yml` |
 | Web app (reads `items.json` / `status.json`) | `docs/` |
 
 ## Setup (about 10 minutes)

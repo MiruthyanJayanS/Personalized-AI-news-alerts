@@ -75,7 +75,7 @@ footer a{color:var(--muted)}
   <div class="banner" id="banner"></div>
   <main id="list"></main>
   <footer>
-    Updated every ~10 minutes by GitHub Actions ·
+    Updated 3 times a day (8 AM, 2 PM, 8 PM IST) by GitHub Actions ·
     <a id="prefs" href="#">Edit interests &amp; sources</a> ·
     <a href="#" id="markall">Mark all read</a>
   </footer>
@@ -149,7 +149,7 @@ function render(){
     $('#list').innerHTML = html;
   }
   const last = status.last_run;
-  const stale = last && (Date.now() - new Date(last)) > 45 * 6e4;
+  const stale = last && (Date.now() - new Date(last)) > 7 * 36e5;  // runs are ~6 h apart; flag if a run looks missed
   $('#status').innerHTML = last
     ? `<span class="dot ${stale?'stale':''}"></span>checked ${ago(last)}<br>scoring: ${esc(status.backend || '?')}`
     : 'waiting for first run';
