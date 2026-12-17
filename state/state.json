@@ -339,6 +339,22 @@
    "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
    "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
    "why_it_matters": "Ransomware gangs are exploiting a VMware Tools authentication bypass. Patch VMware Tools on virtualized infrastructure, since hypervisor and guest tooling are common footholds."
+  },
+  {
+   "alerted": true,
+   "category": "Tools & Releases",
+   "extra": {},
+   "found": "2026-12-17T07:05:57.198533+00:00",
+   "hype": false,
+   "id": "6d3739127e37d025",
+   "published": "2026-11-18T21:02:33+00:00",
+   "score": 8,
+   "source": "vLLM releases",
+   "summary": "v0.34.0 1,061 commits from 412 contributors (120 new). Thank you! TL;DR 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) Extensible KV cache is on by default: vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now remove gpu_memory_utilization from your configs. Model Runner V1 is gone. Model Runner V2 is now the only GPU runner. Big speedups on Blackwell and MI355X: up to 1.95\u00d7 decode (Step5 on GB200), 1.6\u00d7 throughput (GLM-5.3-Flash), 1.24\u20131.40\u00d7 faster long-prom",
+   "tier": "fast",
+   "title": "v0.34.0",
+   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+   "why_it_matters": "vLLM 0.34.0 removes Model Runner V1, enables extensible KV cache by default (revisit gpu_memory_utilization configs), adds 10 new models and Blackwell/MI355 speedups, so serving deployments need review."
   }
  ],
  "arxiv_scored": {},
@@ -683,6 +699,22 @@
    "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
    "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
    "why_it_matters": "Ransomware gangs are exploiting a VMware Tools authentication bypass. Patch VMware Tools on virtualized infrastructure, since hypervisor and guest tooling are common footholds."
+  },
+  {
+   "alerted": true,
+   "category": "Tools & Releases",
+   "extra": {},
+   "found": "2026-12-17T07:05:57.198533+00:00",
+   "hype": false,
+   "id": "6d3739127e37d025",
+   "published": "2026-11-18T21:02:33+00:00",
+   "score": 8,
+   "source": "vLLM releases",
+   "summary": "v0.34.0 1,061 commits from 412 contributors (120 new). Thank you! TL;DR 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) Extensible KV cache is on by default: vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now remove gpu_memory_utilization from your configs. Model Runner V1 is gone. Model Runner V2 is now the only GPU runner. Big speedups on Blackwell and MI355X: up to 1.95\u00d7 decode (Step5 on GB200), 1.6\u00d7 throughput (GLM-5.3-Flash), 1.24\u20131.40\u00d7 faster long-prom",
+   "tier": "fast",
+   "title": "v0.34.0",
+   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+   "why_it_matters": "vLLM 0.34.0 removes Model Runner V1, enables extensible KV cache by default (revisit gpu_memory_utilization configs), adds 10 new models and Blackwell/MI355 speedups, so serving deployments need review."
   }
  ],
  "seen": {
@@ -1000,6 +1032,7 @@
   "6ce9fe52db65d87a": "2026-12-17T07:02:25.150330+00:00",
   "6d181fbae6884077": "2026-12-17T07:03:04.595038+00:00",
   "6d1aade10c4ed9f3": "2026-12-17T07:03:04.595038+00:00",
+  "6d3739127e37d025": "2026-12-17T07:05:57.198593+00:00",
   "6d4819b4d7e63a3a": "2026-12-17T07:03:04.595038+00:00",
   "6d4f974c87b6ee49": "2026-12-17T07:02:25.150330+00:00",
   "6ece7d97166e5779": "2026-12-17T07:02:25.150330+00:00",
@@ -1402,6 +1435,706 @@
   "fec0e46ceba430b8": "2026-12-17T07:02:25.150330+00:00",
   "ff9f8581ffa8dc44": "2026-12-17T07:02:25.150330+00:00"
  },
+ "stories": [
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-142383"
+    ],
+    "full": [
+     "9.8",
+     "active",
+     "admin",
+     "allow",
+     "backdoor",
+     "come",
+     "component",
+     "cve-2026-142383",
+     "cvss",
+     "exploitation",
+     "fortinet",
+     "fortiweb",
+     "gui",
+     "impacting",
+     "newly",
+     "patching",
+     "path",
+     "plant",
+     "refer",
+     "remote",
+     "score",
+     "survive",
+     "tracked",
+     "traversal",
+     "unauthenticated",
+     "wild"
+    ],
+    "title": [
+     "admin",
+     "backdoor",
+     "fortiweb",
+     "patching",
+     "plant",
+     "survive"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agus.red",
+     "dirtywrap",
+     "escalation",
+     "every",
+     "http",
+     "kernel",
+     "linux",
+     "privilege",
+     "v4.20"
+    ],
+    "title": [
+     "escalation",
+     "every",
+     "kernel",
+     "linux",
+     "privilege",
+     "v4.20"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "access",
+     "account",
+     "admin",
+     "administrator",
+     "application",
+     "authentication",
+     "backdoor",
+     "bypass",
+     "configuration",
+     "create",
+     "device",
+     "fortinet",
+     "fortiweb",
+     "gain",
+     "internal",
+     "rogue",
+     "steal"
+    ],
+    "title": [
+     "account",
+     "admin",
+     "create",
+     "fortiweb",
+     "rogue"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "duplex",
+     "gemini",
+     "live"
+    ],
+    "title": [
+     "duplex",
+     "gemini",
+     "live"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "php",
+     "upcoming"
+    ],
+    "title": [
+     "php",
+     "upcoming"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-145930"
+    ],
+    "full": [
+     "across",
+     "affected",
+     "called",
+     "certain",
+     "condition",
+     "container",
+     "cve-2026-145930",
+     "dirty",
+     "disclosed",
+     "distribution",
+     "docker",
+     "escape",
+     "gain",
+     "host",
+     "kernel",
+     "ktls",
+     "linux",
+     "local",
+     "major",
+     "newly",
+     "reported",
+     "researcher",
+     "root",
+     "sits",
+     "system",
+     "tracked",
+     "unprivileged",
+     "wrap"
+    ],
+    "title": [
+     "across",
+     "dirty",
+     "distribution",
+     "gain",
+     "linux",
+     "major",
+     "root",
+     "unprivileged",
+     "wrap"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "affected",
+     "allow",
+     "asa",
+     "being",
+     "cisco",
+     "code",
+     "complete",
+     "control",
+     "device",
+     "execution",
+     "firewall",
+     "ftd",
+     "max",
+     "maximum-severity",
+     "remote",
+     "secure",
+     "software",
+     "take"
+    ],
+    "title": [
+     "asa",
+     "cisco",
+     "firewall",
+     "ftd",
+     "max"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-131524"
+    ],
+    "full": [
+     "10.0",
+     "access",
+     "allow",
+     "asa",
+     "cisco",
+     "code",
+     "crash",
+     "cve-2026-131524",
+     "cvss",
+     "device",
+     "disclose",
+     "firewall",
+     "ftd",
+     "login",
+     "rce",
+     "remote",
+     "root",
+     "run",
+     "score",
+     "secure",
+     "server",
+     "sits",
+     "software",
+     "tracked",
+     "vpn",
+     "warned",
+     "web",
+     "whic",
+     "wild",
+     "yesterday"
+    ],
+    "title": [
+     "10.0",
+     "asa",
+     "cisco",
+     "cvss",
+     "disclose",
+     "firewall",
+     "ftd",
+     "rce",
+     "vpn"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "8.4",
+     "backup",
+     "breach",
+     "confirm",
+     "customer",
+     "database",
+     "redi",
+     "taken"
+    ],
+    "title": [
+     "8.4",
+     "backup",
+     "breach",
+     "confirm",
+     "customer",
+     "database",
+     "redi",
+     "taken"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "24-year-old",
+     "allow",
+     "code",
+     "command",
+     "configuration",
+     "database",
+     "default",
+     "execute",
+     "execution",
+     "hidden",
+     "oracle",
+     "oracle24shell",
+     "pre-authentication",
+     "privilege",
+     "rce",
+     "remote",
+     "run",
+     "system",
+     "year"
+    ],
+    "title": [
+     "24-year-old",
+     "command",
+     "database",
+     "oracle24shell",
+     "remote",
+     "run"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "agentic",
+     "approve",
+     "artifact",
+     "change",
+     "coding",
+     "distribution",
+     "every",
+     "executable",
+     "include",
+     "install",
+     "making",
+     "need",
+     "oci-packaged",
+     "one",
+     "plugin",
+     "read",
+     "runs",
+     "script",
+     "secure",
+     "skill",
+     "team",
+     "verifiable"
+    ],
+    "title": [
+     "agentic",
+     "artifact",
+     "distribution",
+     "making",
+     "oci-packaged",
+     "secure",
+     "skill",
+     "verifiable"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "access",
+     "aws",
+     "belie",
+     "breach",
+     "build",
+     "continuou",
+     "disclosed",
+     "including",
+     "integration",
+     "issue",
+     "julia",
+     "keys",
+     "language",
+     "live",
+     "maintainer",
+     "mitigated",
+     "programming",
+     "project",
+     "publishing",
+     "pypi",
+     "secret",
+     "ship",
+     "steal",
+     "stole",
+     "system",
+     "token",
+     "week"
+    ],
+    "title": [
+     "aws",
+     "breach",
+     "julia",
+     "keys",
+     "language",
+     "programming",
+     "pypi",
+     "steal",
+     "system",
+     "token"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "gemini",
+     "titanium"
+    ],
+    "title": [
+     "gemini",
+     "titanium"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "advancing",
+     "cyber",
+     "defense",
+     "frontier",
+     "gemini",
+     "titanium"
+    ],
+    "title": [
+     "advancing",
+     "cyber",
+     "defense",
+     "frontier",
+     "gemini",
+     "titanium"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "access",
+     "arbitrary",
+     "command",
+     "execute",
+     "gain",
+     "onlyoffice",
+     "server",
+     "two",
+     "unauthenticated",
+     "vcenter",
+     "vmware",
+     "workspace"
+    ],
+    "title": [
+     "server",
+     "vcenter",
+     "vmware"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "according",
+     "account",
+     "build",
+     "code",
+     "confirmed",
+     "december",
+     "engineer",
+     "firm",
+     "github",
+     "hijacked",
+     "hold",
+     "key",
+     "linux",
+     "monday",
+     "nine",
+     "package-signing",
+     "part",
+     "push",
+     "reached",
+     "redi",
+     "repositorie",
+     "secret-dumping",
+     "system",
+     "targeting",
+     "two",
+     "used",
+     "workflow"
+    ],
+    "title": [
+     "account",
+     "engineer",
+     "github",
+     "hijacked",
+     "key",
+     "linux",
+     "package-signing",
+     "redi",
+     "targeting",
+     "two"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2022-0342",
+     "CVE-2022-26771",
+     "CVE-2022-32793",
+     "CVE-2023-45648",
+     "CVE-2024-25608",
+     "CVE-2024-3157",
+     "CVE-2024-37152"
+    ],
+    "full": [
+     "active",
+     "added",
+     "adds",
+     "apple",
+     "authentication",
+     "based",
+     "catalog",
+     "cve-2022-0342",
+     "cve-2022-26771",
+     "cve-2022-32793",
+     "evidence",
+     "exploitation",
+     "firewall",
+     "improper",
+     "kev",
+     "known",
+     "multiple",
+     "out-of-bound",
+     "product",
+     "write",
+     "zyxel"
+    ],
+    "title": [
+     "adds",
+     "catalog",
+     "known"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-151084"
+    ],
+    "full": [
+     "13.20",
+     "address",
+     "affect",
+     "arbitrary",
+     "bef",
+     "code",
+     "community",
+     "crafted",
+     "cve-2026-151084",
+     "edition",
+     "enable",
+     "enterprise",
+     "execute",
+     "execution",
+     "exiftool",
+     "gitlab",
+     "image",
+     "library",
+     "perl",
+     "tracked",
+     "version"
+    ],
+    "title": [
+     "code",
+     "crafted",
+     "enable",
+     "execution",
+     "exiftool",
+     "gitlab",
+     "image"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-120017"
+    ],
+    "full": [
+     "10.0",
+     "abap",
+     "according",
+     "account",
+     "authentication",
+     "case",
+     "cve-2026-120017",
+     "cvss",
+     "impacting",
+     "maximum-severity",
+     "missing",
+     "netweaver",
+     "now-patched",
+     "onapsi",
+     "platform",
+     "privileged",
+     "question",
+     "relate",
+     "sap",
+     "score",
+     "target",
+     "which"
+    ],
+    "title": [
+     "10.0",
+     "account",
+     "cvss",
+     "netweaver",
+     "privileged",
+     "sap",
+     "target"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "auth",
+     "authentication",
+     "bypass",
+     "tool",
+     "tuesday",
+     "vmware",
+     "warned"
+    ],
+    "title": [
+     "auth",
+     "bypass",
+     "vmware"
+    ]
+   },
+   "ts": "2026-12-17T07:03:04.594356+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "061",
+     "120",
+     "412",
+     "actually",
+     "bigger",
+     "cache",
+     "commit",
+     "contributor",
+     "default",
+     "extensible",
+     "free",
+     "get",
+     "large",
+     "memory",
+     "minimax-m3.1-flash",
+     "mistral",
+     "model",
+     "nemotron-3.5-transcribe",
+     "size",
+     "thank",
+     "v0.34.0",
+     "vllm",
+     "warmup"
+    ],
+    "title": [
+     "v0.34.0"
+    ]
+   },
+   "ts": "2026-12-17T07:05:57.198593+00:00"
+  }
+ ],
  "titles": {
   "0rc0": "2026-12-17T07:02:25.150330+00:00",
   "0rc1": "2026-12-17T07:02:25.150330+00:00",
