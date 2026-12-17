@@ -128,6 +128,15 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .card .links a:hover{text-decoration:underline}
 .errs{color:var(--tertiary);font-size:13px;line-height:18px;margin-top:10px}
 .empty{color:var(--dim);padding:28px 0}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:2px solid var(--green)}
+.pager .mono{color:var(--dim)}
+.pager .btn{padding:7px 14px;font-size:14px;white-space:nowrap}
+.pager .mono{text-align:center}
+.s-acts{flex-wrap:wrap;row-gap:4px}
+.s-acts > *{white-space:nowrap}
+.back .s-top{flex-wrap:wrap;row-gap:2px}
+.pager .btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
+.back-pager{grid-column:1/-1;border-top-color:var(--line)}
 
 /* ---------- Section B ---------- */
 .sec-b{padding:36px 0 40px;border-bottom:2px dashed var(--line)}
@@ -238,7 +247,7 @@ footer a:hover{color:var(--primary)}
   <section class="sec-b" id="archive">
     <div class="sec-head">
       <div><span class="mono">Back issues · Section B</span><h2 id="b-title">More from the archive</h2></div>
-      <button class="link-btn" id="more" style="color:var(--primary)">Browse all →</button>
+      <span class="mono" id="more" style="color:var(--dim)"></span>
     </div>
     <div class="back" id="back"></div>
   </section>
@@ -257,7 +266,7 @@ const $ = s => document.querySelector(s);
 const store = { get(k,d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k,v){ localStorage.setItem(k, JSON.stringify(v)) } };
 const FIRST_ISSUE = Date.UTC(2026, 11, 17);              // Vol. 01, Issue #001
 const RUN_HOURS_IST = [8, 14, 20];                        // keep in sync with .github/workflows/alerts.yml
-let items = [], status = {}, cat = '', view = 'front', onlyUnread = false, showAllBack = false, showAllWire = false;
+let items = [], status = {}, cat = '', view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
 let read = new Set(store.get('read', [])), saved = new Set(store.get('saved', [])), notifySeen = new Set(store.get('notifySeen', []));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -327,18 +336,22 @@ function render(){
     .concat(Object.keys(counts).sort((a,b) => counts[b]-counts[a]).map(c => `<button class="chip ${cat===c?'on':''}" data-cat="${esc(c)}">${esc(c)}<span class="n">${counts[c]}</span></button>`)).join('');
   const wire = rest.filter(i => !cat || i.category === cat);
   $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : "Today's wire";
-  const wireShown = showAllWire || view !== 'front' ? wire : wire.slice(0, 6);
+  const per = perPage(), pages = Math.max(1, Math.ceil(wire.length / per));
+  wirePage = Math.min(wirePage, pages - 1);
+  const wireShown = wire.slice(wirePage * per, wirePage * per + per);
   $('#wire-list').innerHTML = (wire.length ? wireShown.map(i => storyHTML(i)).join('')
     : `<div class="empty">${view === 'saved' ? 'Nothing saved yet. Tap ☆ Save on any story.' : 'No other stories in this range.'}</div>`)
-    + (wire.length > wireShown.length ? `<button class="btn alt press" id="wire-more" style="width:100%;margin-top:12px">More on the wire (${wire.length - wireShown.length}) →</button>` : '');
+    + pager('wire', wirePage, pages, wire.length);
 
   // Section B: earlier editions (older than 24 h), best first
   const older = items.filter(i => new Date(i.found) < todayCut && i.score >= +$('#min').value)
     .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score);
-  const back = showAllBack ? older : older.slice(0, 8);
-  $('#back').innerHTML = back.length ? back.map(i => storyHTML(i, {issue:true})).join('') : `<div class="empty">Back issues appear here from tomorrow.</div>`;
-  $('#more').style.display = older.length > 8 ? '' : 'none';
-  $('#more').textContent = showAllBack ? 'Show fewer ←' : `Browse all ${older.length} →`;
+  const bper = innerWidth <= 680 ? 3 : 4, bpages = Math.max(1, Math.ceil(older.length / bper));
+  backPage = Math.min(backPage, bpages - 1);
+  const back = older.slice(backPage * bper, backPage * bper + bper);
+  $('#back').innerHTML = back.length ? back.map(i => storyHTML(i, {issue:true})).join('') + pager('back', backPage, bpages, older.length, 'back-pager')
+    : `<div class="empty">Back issues appear here from tomorrow.</div>`;
+  $('#more').textContent = older.length ? `${older.length} stories on file` : '';
 
   // Edition card
   const last = status.last_run, stale = last && (Date.now() - new Date(last)) > 7 * 36e5;
@@ -353,6 +366,14 @@ function render(){
   document.querySelectorAll('.navlink').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   const on = store.get('notify', false);
   ['#alerts', '#alerts2'].forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
+}
+
+function perPage(){ return innerWidth <= 680 ? 4 : innerWidth <= 980 ? 4 : 3; }
+function pager(kind, page, pages, total, extra = ''){
+  if (pages <= 1) return '';
+  return `<div class="pager ${extra}"><button class="btn alt press" data-page="${kind}" data-dir="-1" ${page === 0 ? 'disabled' : ''}>← Prev</button>
+    <span class="mono">Page ${page + 1} of ${pages} · ${total} stories</span>
+    <button class="btn press" data-page="${kind}" data-dir="1" ${page >= pages - 1 ? 'disabled' : ''}>Next →</button></div>`;
 }
 
 function nextRun(){
@@ -431,10 +452,13 @@ document.addEventListener('click', async e => {
   const nat = e.target.closest('[data-native]'); if (nat){ const it = items.find(i => i.id === nat.dataset.native); closeShare(); try { await navigator.share({title: it.title, text: it.title, url: it.url}); } catch {} return; }
   if (e.target.closest('#menu a')){ setTimeout(closeShare, 50); return; }
   if (!e.target.closest('#menu')) closeShare();
-  const chip = e.target.closest('[data-cat]'); if (chip){ cat = chip.dataset.cat; render(); return; }
-  if (e.target.closest('#wire-more')){ showAllWire = true; render(); return; }
+  const chip = e.target.closest('[data-cat]'); if (chip){ cat = chip.dataset.cat; wirePage = 0; render(); return; }
+  const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
+    if (pg.dataset.page === 'wire') wirePage += +pg.dataset.dir; else backPage += +pg.dataset.dir;
+    render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
+    if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({block:'start'}); return; }
   const v = e.target.closest('[data-view]'); if (v){
-    e.preventDefault(); view = v.dataset.view === 'saved' && view === 'saved' ? 'front' : v.dataset.view;
+    e.preventDefault(); wirePage = 0; view = v.dataset.view === 'saved' && view === 'saved' ? 'front' : v.dataset.view;
     render(); const target = {wire:'#wire', archive:'#archive', saved:'#wire'}[view];
     (target ? $(target) : document.body).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); return; }
   const story = e.target.closest('.story'); if (!story) return;
@@ -444,9 +468,9 @@ document.addEventListener('click', async e => {
   else if (e.target.closest('[data-open]')){ read.add(id); store.set('read', [...read]); setTimeout(render, 300); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ const b = menuFor; closeShare(); b.focus(); } });
-['#q','#range','#min'].forEach(s => $(s).addEventListener('input', render));
-$('#unread').onclick = () => { onlyUnread = !onlyUnread; $('#unread').classList.toggle('on', onlyUnread); render(); };
-$('#more').onclick = () => { showAllBack = !showAllBack; render(); };
+['#q','#range','#min'].forEach(s => $(s).addEventListener('input', () => { wirePage = 0; backPage = 0; render(); }));
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+$('#unread').onclick = () => { wirePage = 0; onlyUnread = !onlyUnread; $('#unread').classList.toggle('on', onlyUnread); render(); };
 $('#markall').onclick = e => { e.preventDefault(); pool().forEach(i => read.add(i.id)); store.set('read', [...read]); render(); };
 $('#alerts').onclick = toggleAlerts; $('#alerts2').onclick = toggleAlerts;
 function applyTheme(t){ document.documentElement.classList.toggle('dark', t !== 'light'); $('#theme').textContent = t === 'light' ? 'Dark' : 'Light';
