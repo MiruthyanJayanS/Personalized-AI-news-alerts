@@ -3,10 +3,17 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "A critical path traversal flaw in the FortiWeb GUI, CVE-2026-142383 (CVSS 9.8), is being exploited. It lets a remote unauthenticated attacker bypass authentication and act as an administrator. Lava Security saw first exploitation on December 15, 2026, with backdoor admin accounts created. CISA added it to its KEV catalog, with a federal deadline of December 19, 2026.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "bd106659f970e724",
+   "points": [
+    "Patches were released last week; updating does not remove backdoor accounts already planted.",
+    "In one case the attacker stole the device configuration and passwords within two hours of logging in.",
+    "Take the management interface off the internet and rotate secrets if indicators of compromise are found."
+   ],
+   "points_tried": true,
    "published": "2026-12-17T05:16:22+00:00",
    "score": 9,
    "source": "The Hacker News",
@@ -19,10 +26,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "Cisco has warned of CVE-2026-131524, a maximum-severity (CVSS 10.0) flaw in Secure Firewall ASA and FTD software that is being exploited. It stems from improper handling of an internal buffer in the VPN web server. A remote unauthenticated attacker sending crafted HTTP requests could crash the device or run code as root.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "cbc030a4d45ad567",
+   "points": [
+    "Affects devices with IKEv2 Remote Access VPN with client services, or SSL VPN, enabled.",
+    "Check with 'show running-config' for 'crypto ikev2 enable ... client-services' or 'webvpn enable'.",
+    "Firewall Management Center is not affected.",
+    "Cisco says September 2026 releases fix it, but advises the releases in the separate SSL VPN advisory."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T19:04:36+00:00",
    "score": 9,
    "source": "BleepingComputer",
@@ -35,10 +50,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "CISA says attackers are exploiting two critical flaws, in VMware vCenter Server and ONLYOFFICE Workspace, and added both to its KEV catalog. The vCenter bug, CVE-2026-123903 (CVSS 9.8), is an authentication bypass in the vmdir service. Broadcom's advisory was published November 24 and there is no workaround. Hive Pro reports exploitation from November 29 in Japan.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "61e25b7f6eaa2229",
+   "points": [
+    "Fixed vCenter versions: 8.0 U3m, 9.0.2.0300, 9.1.2 and 5.2.5.",
+    "Federal agencies must patch vCenter by December 18 under BOD 26-04.",
+    "ONLYOFFICE CVE-2026-142119 affects 12.8.0 and earlier; fixed in 12.9.0.",
+    "Barricadecyber says ONLYOFFICE exploitation dates to at least early October."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T15:28:51+00:00",
    "score": 9,
    "source": "BleepingComputer",
@@ -51,10 +74,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "A Linux kernel flaw named Dirty Wrap, CVE-2026-145930, lets an unprivileged local user gain root. It sits in kTLS, and the vulnerable code dates to December 2018. Fixes have reached all supported stable kernels and a public exploit exists. The researcher reported root on six major distribution families and a Docker escape where the kTLS module was already loaded.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "69f115acb15eaa53",
+   "points": [
+    "Needs local code execution; it is not a remote attack.",
+    "No attacks reported in public sources as of publication.",
+    "Changes only the in-memory page cache, so disk integrity checks will not see it; a reboot restores it.",
+    "Matters most on shared servers, build runners and container hosts; apply kernel updates."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T19:26:51+00:00",
    "score": 8,
    "source": "The Hacker News",
@@ -67,10 +98,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "CVE-2026-127507, called Oracle24Shell (CVSS 9.8), is a pre-authentication remote code execution flaw in Oracle XML DB. Malformed HTTP Authorization headers trigger an integer underflow and an out-of-bounds memory write. It was introduced in Oracle Database 9.2.0.1 in 2002. Oracle fixed it yesterday, and Xint published its analysis.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "c48bd5621c87703b",
+   "points": [
+    "Reported via ZDI on October 28; exploitable without database credentials.",
+    "Reachable in default configurations over TCP ports 8080 or 1521.",
+    "Commands run as the 'oracle' OS account; Oracle Database Free uses a predictable XDB service name.",
+    "No working public PoC is currently circulating."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T18:15:05+00:00",
    "score": 8,
    "source": "BleepingComputer",
@@ -83,10 +122,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "An attacker used two Redis engineers' GitHub accounts to push secret-dumping workflows to nine repositories. Two workflows targeted the build environment that holds the key used to sign Redis's Linux packages. Redis confirmed the attack on December 16. It says credentials were exposed and the attacker retrieved backup data from 26 customer databases. It has found no confirmed tampering of packages or images.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "d0b6930b6246aa5a",
+   "points": [
+    "27 commits in about 15 minutes: one probe and 26 secret-dumping workflows.",
+    "Redis traces the intrusion to December 13, via a test-results service and a compromised access key.",
+    "The 'Build' environment did not limit branches or require approval.",
+    "Secrets at risk included AWS keys and two GitHub App private keys."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T12:54:08+00:00",
    "score": 8,
    "source": "The Hacker News",
@@ -99,10 +146,17 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "CISA says ransomware gangs are exploiting CVE-2023-20867, a VMware Tools authentication bypass in the vgauth module. It can be exploited only by attackers with ESXi root access. VMware patched it in June 2023, and CISA added it to KEV that month. CISA gave no details on the ransomware attacks. SOCRadar links Contracon affiliates to the abuse.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "2ec195861d314385",
+   "points": [
+    "Flaw was earlier used by China-linked UNC3886 in zero-day attacks.",
+    "CISA has flagged 37 VMware flaws as exploited since November 2021, 12 used by ransomware gangs.",
+    "Make sure VMware Tools and ESXi are patched."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T08:29:14+00:00",
    "score": 8,
    "source": "BleepingComputer",
@@ -115,10 +169,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "Attackers stole live secrets from the Julia language's CI systems, including 4 AWS access keys and 2 PyPI publishing tokens. Maintainers say the access is mitigated, no user action is needed, and checks found no tampered artifacts. It is the second CI compromise this year. A sealing key exposed in the May incident was reused for ecosystem-wide secrets and leaked.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "6d181fbae6884077",
+   "points": [
+    "The stolen secrets have been revoked.",
+    "No malicious releases of the two Python packages were found.",
+    "Theft of package server access logs cannot be ruled out because of logging gaps.",
+    "The team wrongly believed the sealing keys were separate."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T16:56:17+00:00",
    "score": 7,
    "source": "The Hacker News",
@@ -131,10 +193,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "GitLab released security updates for CE and EE to fix CVE-2026-151084, a critical flaw in Image::ExifTool. In versions 13.20 up to but not including 13.68, a crafted JSON object in image metadata can cause Perl code to be evaluated when copying tags. In GitLab this could have led to code execution.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "bcce8936e7bfc936",
+   "points": [
+    "Fixed in GitLab CE/EE 19.6.4, 19.5.11 and 19.4.13; GitLab.com is already fixed.",
+    "Official Linux packages and container images already include the patched ExifTool.",
+    "Self-compiled installs need GitLab upgraded and ExifTool 13.68 or later.",
+    "GitLab suggests watching Workhorse logs for ExifTool Perl runtime errors on JPEG or TIFF uploads."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T11:24:34+00:00",
    "score": 7,
    "source": "The Hacker News",
@@ -147,10 +217,18 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "Onapsis reports active exploitation of CVE-2026-120017 (CVSS 10.0), a missing-authentication flaw in SAP NetWeaver AS ABAP and ABAP Platform. SAP patched it in November. Attackers can forge a SAML authentication response because assertion signatures are not verified, and then log on as any ABAP user. Onapsis saw exploitation in the second week of December 2026.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "33b1db43646da4ac",
+   "points": [
+    "Needs access to the ACS or an ICF service with SAML 2.0 logon, plus an existing username.",
+    "No public exploit; attackers used purpose-built tooling.",
+    "Check for bursts of SAML POSTs with SAMLResponse and logons by DDIC and SAP*.",
+    "Look for new users, role changes and unexpected RFC calls."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T10:24:02+00:00",
    "score": 7,
    "source": "The Hacker News",
@@ -164,6 +242,7 @@
    "alerted": false,
    "category": "AI/LLM",
    "desc_tried": true,
+   "details": "Google announced Gemini Live 1 and Gemini Live Duplex 1, models for real-time audio and video conversation. Live Duplex 1 is a full-duplex model that can see, listen and speak at once. Live 1 upgrades the production engine for global scale. Both can be tried in Google AI Studio.",
    "extra": {
     "comments": 111,
     "discussion": "https://news.ycombinator.com/item?id=50925298",
@@ -172,6 +251,12 @@
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "46a107ca0988dae4",
+   "points": [
+    "Both models are available to try in Google AI Studio.",
+    "Gemini Live 1 is also available on mobile in the Gemini app.",
+    "Live Duplex 1 handles listening, speaking and camera input at the same time."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T20:07:25Z",
    "score": 6,
    "source": "Hacker News",
@@ -184,10 +269,18 @@
   {
    "alerted": false,
    "category": "AI Security",
+   "details": "NVIDIA describes how to distribute agent skills and plugins more safely. It publishes signed, evaluated plugins such as DOCA and FLARE on GitHub. Selected skills are also published as signed OCI packages in the NGC Catalog. A walkthrough retrieves the cuOpt skill, verifies the package and skill signatures, and installs it in a coding agent. NVIDIA has open-sourced the Agent Package Specification.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "4cbfc223236424ac",
+   "points": [
+    "Each verified plugin ships a bundle signature, plugin card and signed benchmark report.",
+    "Versioned OCI packages let teams approve releases and use internal registries.",
+    "The Agent Package Specification is open source for other registries and harnesses.",
+    "Try the cuOpt skill in NGC via Get Skill."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T17:00:00+00:00",
    "score": 6,
    "source": "NVIDIA Technical Blog",
@@ -201,6 +294,7 @@
    "alerted": false,
    "category": "AI/LLM",
    "desc_tried": true,
+   "details": "Google introduced Gemini Titanium, a frontier cybersecurity model for cyber defense, covering vulnerability discovery, patching and red teaming. It is not generally available. It is offered to approved partners through the new Fairwind Beacon tier of the Fairwind Program, which requires extra vetting and the strongest security controls.",
    "extra": {
     "comments": 312,
     "discussion": "https://news.ycombinator.com/item?id=50921547",
@@ -209,6 +303,12 @@
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "6d1aade10c4ed9f3",
+   "points": [
+    "Access is limited to approved partners through the Fairwind Beacon tier.",
+    "Aimed at vulnerability discovery, patching and red teaming.",
+    "No API or pricing details are given in the material."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T16:03:28Z",
    "score": 6,
    "source": "Hacker News",
@@ -221,10 +321,17 @@
   {
    "alerted": false,
    "category": "Cyber Security",
+   "details": "CISA added 22 vulnerabilities to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation. The visible entries include flaws in Zyxel firewalls, Apple products, Apache Tomcat, Google Chromium, Liferay Portal and DXP, and Argo CD. The full article text was not available.",
    "extra": {},
    "found": "2026-12-17T07:03:04.594356+00:00",
    "hype": false,
    "id": "5699739de2726f27",
+   "points": [
+    "Visible entries include CVE-2022-0342 (Zyxel), CVE-2023-45648 (Apache Tomcat) and CVE-2024-3157 (Chromium).",
+    "Also listed: Apple CVE-2022-26771 and CVE-2022-32793, Liferay CVE-2024-25608.",
+    "Compare the full KEV list against your inventory and patch what you run."
+   ],
+   "points_tried": true,
    "published": "2026-12-16T12:00:00+00:00",
    "score": 6,
    "source": "CISA Advisories",
@@ -237,10 +344,18 @@
   {
    "alerted": true,
    "category": "Tools & Releases",
+   "details": "vLLM v0.34.0 includes 1,061 commits from 412 contributors, 120 of them new. It adds 10 new models and turns on extensible KV cache by default, which sizes the cache from memory actually free after warmup. Model Runner V1 is removed, so Model Runner V2 is now the only GPU runner. The release also reports speedups on Blackwell and MI355X.",
    "extra": {},
    "found": "2026-12-17T07:05:57.198533+00:00",
    "hype": false,
    "id": "6d3739127e37d025",
+   "points": [
+    "Extensible KV cache is on by default; in most cases remove gpu_memory_utilization from your configs.",
+    "Model Runner V1 is removed; V2 is the only GPU runner.",
+    "Up to 1.95\u00d7 decode (Step5 on GB200) and 1.6\u00d7 throughput (GLM-5.3-Flash).",
+    "Review the full changelog for breaking changes, deprecations and new defaults."
+   ],
+   "points_tried": true,
    "published": "2026-11-18T21:02:33+00:00",
    "score": 8,
    "source": "vLLM releases",
@@ -346,10 +461,18 @@
   {
    "alerted": false,
    "category": "Tools & Releases",
+   "details": "LangChain has released version 1.7.0 of its core langchain package, following 1.6.0. The release deprecates the agent's v3 event streaming hooks, fixes PIIMiddleware so its output is redacted before it is streamed or saved, and skips scrubbing of omitted middleware inputs as a performance improvement.",
    "extra": {},
    "found": "2026-12-17T09:09:33.757553+00:00",
    "hype": false,
    "id": "f5209b3a304cde8b",
+   "points": [
+    "Deprecates the agent's v3 event streaming hooks (#42405).",
+    "PIIMiddleware output is now redacted before streaming or persisting (#41580).",
+    "Performance: omitted middleware inputs are no longer scrubbed (#42462).",
+    "Check agent code that uses v3 event streaming hooks."
+   ],
+   "points_tried": true,
    "published": "2026-12-15T00:01:27+00:00",
    "score": 6,
    "source": "LangChain releases",
@@ -362,10 +485,18 @@
   {
    "alerted": false,
    "category": "Tools & Releases",
+   "details": "Google has put managed Harbor sandbox evaluation into Public Preview in the Gemini platform's evaluation service. It runs open-source Harbor tasks in gVisor sandboxes inside your Google Cloud project. It checks the final state an agent leaves behind with test scripts, and also scores the trajectory. The post shows how to package tasks and run a skill ablation across dataset revisions.",
    "extra": {},
    "found": "2026-12-17T09:09:33.757553+00:00",
    "hype": false,
    "id": "c25210c46c99a388",
+   "points": [
+    "Public Preview; runs in gVisor sandboxes in your Google Cloud project.",
+    "Harbor is open source (Apache-2.0); a task is a folder with instruction.md, Dockerfile, task.toml and tests/test.sh.",
+    "Combines deterministic test scripts with trajectory metrics, versioned datasets and leaderboards.",
+    "Results can be inspected in the console and over the REST API."
+   ],
+   "points_tried": true,
    "published": "",
    "score": 6,
    "source": "Google Developers Blog",
@@ -378,10 +509,18 @@
   {
    "alerted": false,
    "category": "Tools & Releases",
+   "details": "Google has released Agent Development Kit (ADK) for Java 2.0. It brings graph-based workflows to Java 17+ agents, matching the model in ADK Python and Kotlin. It adds a fluent builder DSL, typed function and tool nodes, ClassifierNode routing, declarative retries and human-in-the-loop pause and resume. It also builds on Spring AI and Spring Boot integration, Gemini context caching and MCP and A2A improvements.",
    "extra": {},
    "found": "2026-12-17T09:09:33.757553+00:00",
    "hype": false,
    "id": "7a7688b6aa78b7f6",
+   "points": [
+    "Requires Java 17+; workflow samples are in the examples/workflows directory.",
+    "ClassifierNode supports multi-way choice and thresholded binary decisions, for example a 0.7 threshold.",
+    "Spring integration works both ways: Spring AI inside ADK, and ADK agents inside Spring Boot.",
+    "Dev UI adds workflow graph visualization."
+   ],
+   "points_tried": true,
    "published": "",
    "score": 6,
    "source": "Google Developers Blog",
@@ -394,10 +533,18 @@
   {
    "alerted": false,
    "category": "Cloud",
+   "details": "Google Cloud published part 2 of its Ironwood (TPU7x) benchmark of DeepSeek-V3 671B pretraining. It measured 4,997, 4,790 and 3,689 tokens/sec/chip on 2,048, 4,096 and 8,192 chips. The post explains batch-split scheduling, which hides communication under compute, plus changes to HBM use, HBM bandwidth and custom kernels.",
    "extra": {},
    "found": "2026-12-17T09:09:33.757553+00:00",
    "hype": false,
    "id": "60ed6a8567b514c6",
+   "points": [
+    "Effective model FLOPs utilization: 57%, 55% and 45% at 2k, 4k and 8k chips.",
+    "At 8,192 chips the per-device batch is one sequence per step.",
+    "Batch-split scheduling hides both token and weight communication under compute.",
+    "Kernel fusion of data movement and quantization into grouped matmul and attention kernels."
+   ],
+   "points_tried": true,
    "published": "",
    "score": 6,
    "source": "Google Developers Blog",
@@ -410,10 +557,18 @@
   {
    "alerted": false,
    "category": "Cloud",
+   "details": "Agent Retrieval in Vertex AI (formerly Vector Search 2.0) now has managed ingestion and SearchDocuments in Public Preview. You point a data store at files in Cloud Storage. The service parses, segments and embeds them with Gemini Embedding 2. One API call then returns passages with page numbers or timestamps, which removes the need for custom chunking and embedding pipelines.",
    "extra": {},
    "found": "2026-12-17T09:09:33.757553+00:00",
    "hype": false,
    "id": "912bb3a5c1c5182a",
+   "points": [
+    "Public Preview; APIs are served over REST at v1beta.",
+    "Google's test: 18 investor PDFs searchable with page citations in about 9 minutes.",
+    "19 minutes of video searchable by visuals and audio, at 0.3 to 0.5 seconds per query.",
+    "Supports hybrid retrieval, metadata filtering and reranking."
+   ],
+   "points_tried": true,
    "published": "",
    "score": 6,
    "source": "Google Developers Blog",
@@ -426,10 +581,18 @@
   {
    "alerted": false,
    "category": "AI Security",
+   "details": "Google describes Semantic governance policies, which check each tool call an agent proposes before it runs. The check compares the call against the user's request and natural-language policies. Agent Gateway sends calls to the policy engine and replaces disallowed ones with a denial. On the AgentDojo benchmark with a Gemini 2.5 Flash agent, attack success fell sharply.",
    "extra": {},
    "found": "2026-12-17T09:09:33.757553+00:00",
    "hype": false,
    "id": "6343ee64afaf91d6",
+   "points": [
+    "Attack success rate fell from 48.7% to 0.9% on AgentDojo.",
+    "Cost: 2.6 percentage points of utility on benign tasks.",
+    "The user intent check is on by default, with no custom policies needed.",
+    "Available in preview in the Gemini platform via Agent Gateway."
+   ],
+   "points_tried": true,
    "published": "",
    "score": 6,
    "source": "Google Developers Blog",
@@ -3047,6 +3210,7 @@
   "f14f4d27624b0f85": "2026-12-17T09:08:48.879987+00:00",
   "f15986585cb49ebb": "2026-12-18T04:45:13.912608+00:00",
   "f17cd330eb807852": "2026-12-18T04:45:13.912608+00:00",
+  "f1b1ba8337daa156": "2026-12-18T06:33:30.552861+00:00",
   "f213d469e56914e6": "2026-12-17T07:02:25.150330+00:00",
   "f21ee4ef23ad2b69": "2026-12-17T07:02:25.150330+00:00",
   "f258e33b5eb5e3ad": "2026-12-17T07:02:25.150330+00:00",
@@ -23720,6 +23884,44 @@
     ]
    },
    "ts": "2026-12-18T06:23:51.611746+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "aces",
+     "air",
+     "astronaut",
+     "closer",
+     "force",
+     "gaganyaan",
+     "india",
+     "indian",
+     "move",
+     "parachute",
+     "return",
+     "safe",
+     "step",
+     "test"
+    ],
+    "title": [
+     "aces",
+     "air",
+     "astronaut",
+     "closer",
+     "force",
+     "gaganyaan",
+     "india",
+     "indian",
+     "move",
+     "parachute",
+     "return",
+     "safe",
+     "step",
+     "test"
+    ]
+   },
+   "ts": "2026-12-18T06:33:30.552861+00:00"
   }
  ],
  "titles": {
@@ -24268,6 +24470,7 @@
   "india must secure critical infrastructure against cyberattacks says zscaler foun": "2026-12-18T05:25:14.099151+00:00",
   "india orders whatsapp telegram and signal bind accounts sims from january 2027": "2026-12-17T07:02:25.150330+00:00",
   "india propose raising fii limit psbs through bill winter session": "2026-12-18T06:07:29.551526+00:00",
+  "indian air force aces gaganyaan parachute test india moves step closer safe astr": "2026-12-18T06:33:30.552861+00:00",
   "indian scientists develop self cleaning smart glass with potential reduce depend": "2026-12-18T06:07:05.442414+00:00",
   "indian scientists invent smart window that can reduce bills save power": "2026-12-18T06:07:29.551526+00:00",
   "indian shares likely open higher elevated crude prices weigh": "2026-12-18T06:07:29.551526+00:00",

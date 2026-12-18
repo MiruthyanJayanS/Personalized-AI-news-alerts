@@ -1,10 +1,6 @@
 {
- "last_run": "2026-12-18T06:32:16.323687+00:00",
+ "last_run": "2026-12-18T06:34:14.243473+00:00",
  "backend": "claude-subscription",
- "feed_errors": [
-  "Tech leaders in the news: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Sundar%20Pichai%22%20OR%20%22Satya%20Nadella%22%20OR%20%22Jensen%20Huang%22",
-  "India Special: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28IIT%20OR%20IISc%20OR%20CSIR%20OR%20%22Indian%20scientists%22%20OR%20%22Indian%20researche",
-  "Markets: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28Nasdaq%20OR%20%22tech%20stocks%22%20OR%20%22chip%20stocks%22%20OR%20%22AI%20stocks%22%20OR%20Nv"
- ],
+ "feed_errors": [],
  "repo": "MiruthyanJayanS/Personalized-AI-news-alerts"
 }
