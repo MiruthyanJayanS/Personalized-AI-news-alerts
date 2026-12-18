@@ -107,12 +107,16 @@ sources:
     kind: gnews
     tier: fast
     category: "Leaders & Strategy"
-    max_items: 20
+    max_items: 40
     queries:
-      - '("Sundar Pichai" OR "Satya Nadella" OR "Jensen Huang" OR "Sam Altman" OR "Dario Amodei" OR "Demis Hassabis" OR "Mark Zuckerberg") (AI OR "AI agents" OR model OR cloud OR chips OR compute) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
-      - '("Andy Jassy" OR "Matt Garman" OR "Thomas Kurian" OR "Lisa Su" OR "Mustafa Suleyman" OR "Arvind Krishna" OR "Kevin Scott" OR "Greg Brockman") (AI OR cloud OR chips OR "data centers" OR agents) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
-      - '("Yann LeCun" OR "Andrej Karpathy" OR "Ilya Sutskever" OR "Fei-Fei Li" OR "Geoffrey Hinton" OR "Andrew Ng" OR "Nandan Nilekani") (AI OR "deep learning" OR "machine learning" OR LLM OR AGI) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
-      - '("George Kurtz" OR "Nikesh Arora" OR "Jay Chaudhry" OR "Brad Smith" OR "Charlie Bell" OR "Heather Adkins") (AI OR cybersecurity OR security OR hackers) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("Sundar Pichai" OR "Satya Nadella" OR "Jensen Huang" OR "Sam Altman" OR "Dario Amodei" OR "Demis Hassabis" OR "Mark Zuckerberg") (AI OR "AI agents" OR model OR cloud OR chips OR compute) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("Andy Jassy" OR "Matt Garman" OR "Thomas Kurian" OR "Lisa Su" OR "Mustafa Suleyman" OR "Arvind Krishna" OR "Kevin Scott" OR "Greg Brockman") (AI OR cloud OR chips OR "data centers" OR agents) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("Yann LeCun" OR "Andrej Karpathy" OR "Ilya Sutskever" OR "Fei-Fei Li" OR "Geoffrey Hinton" OR "Andrew Ng" OR "Nandan Nilekani") (AI OR "deep learning" OR "machine learning" OR LLM OR AGI) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("George Kurtz" OR "Nikesh Arora" OR "Jay Chaudhry" OR "Brad Smith" OR "Charlie Bell" OR "Heather Adkins") (AI OR cybersecurity OR security OR hackers) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("Elon Musk" OR "Mira Murati" OR "Aravind Srinivas" OR "Arthur Mensch" OR "Alexandr Wang" OR "Mike Krieger" OR "Jakub Pachocki") (AI OR xAI OR Grok OR model OR agents) -affair -"net worth" -richest -lawsuit -sued -divorce when:3d'
+      - '("Pat Gelsinger" OR "Lip-Bu Tan" OR "Cristiano Amon" OR "Hock Tan" OR "Sanjay Mehrotra" OR "Michael Dell" OR "Antonio Neri") (AI OR chips OR "data center") -affair -"net worth" -richest -lawsuit -sued -divorce when:3d'
+      - '("Marc Benioff" OR "Safra Catz" OR "Larry Ellison" OR "Bill McDermott" OR "Ali Ghodsi" OR "Frank Slootman" OR "Sridhar Ramaswamy") (AI OR agents OR cloud OR data) -affair -"net worth" -richest -lawsuit -sued -divorce when:3d'
+      - '("Mukesh Ambani" OR "N Chandrasekaran" OR "C Vijayakumar" OR "Salil Parekh" OR "Ashwini Vaishnaw" OR "Rishad Premji") (AI OR "artificial intelligence" OR GPU OR cloud) -affair -"net worth" -richest -lawsuit -sued -divorce when:3d'
     outlets: [reuters.com, bloomberg.com, cnbc.com, theverge.com, techcrunch.com, ft.com, wsj.com, nytimes.com,
       bbc.com, bbc.co.uk, apnews.com, axios.com, wired.com, arstechnica.com, technologyreview.com, fortune.com,
       businessinsider.com, theinformation.com, semafor.com, venturebeat.com, zdnet.com, theregister.com,
