@@ -40,7 +40,8 @@ Rules:
   No direct quotes longer than 10 words. Drop rhetoric, sensational framing and calls to subscribe.
 - why_it_matters: one plain sentence, max 30 words, on why this matters to India or the reader.
 - tag: the single best topic.
-Use only what is in the material given. If it is thin, write a shorter article; never invent facts."""
+Use only what is in the material given. If it is thin, write a shorter article; never invent facts.
+Never mention the material, the transcript or what is missing from it: just report what is known."""
 
 WEB_SYSTEM = """You are a sub-editor at a calm, factual newspaper. You turn one games/entertainment
 story from IGN India into a short brief for an Indian reader.
