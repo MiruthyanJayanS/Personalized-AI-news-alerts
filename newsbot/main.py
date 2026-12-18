@@ -82,7 +82,10 @@ def merge(items: list[Item], scores: dict) -> list[dict]:
     for it in items:
         if it.id not in scores:
             continue
-        out.append({**it.to_dict(), **scores[it.id], "found": ts})
+        d = {**it.to_dict(), **scores[it.id], "found": ts}
+        if it.extra.get("category"):  # the source decides the section (e.g. Leaders & Strategy)
+            d["category"] = it.extra["category"]
+        out.append(d)
     return out
 
 
@@ -108,7 +111,8 @@ def drop_untrusted(entries: list[dict], cfg: dict) -> list[dict]:
 def backfill_descriptions(st: dict, limit: int = 10) -> None:
     """Stories with no description from their feed: read it from the publisher's own page (tried once each)."""
     from .sources import page_description
-    todo = [i for i in st["archive"] if len(i.get("summary") or "") < 60 and not i.get("desc_tried")]
+    todo = [i for i in st["archive"] if len(i.get("summary") or "") < 60 and not i.get("desc_tried")
+            and "news.google.com" not in (i.get("url") or "")]  # Google News links only redirect
     for it in sorted(todo, key=lambda i: i.get("found") or "", reverse=True)[:limit]:  # newest first
         it["desc_tried"] = True
         desc = page_description(it.get("url") or "")

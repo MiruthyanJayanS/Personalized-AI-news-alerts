@@ -224,7 +224,39 @@ def fetch_youtube(src: dict) -> list[Item]:
     return out
 
 
-FETCHERS = {"rss": fetch_rss, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "cisa_kev": fetch_cisa_kev,
+def fetch_gnews(src: dict) -> list[Item]:
+    """Google News search (e.g. what named tech leaders said), kept only from trusted outlets.
+
+    Each query becomes one Google News RSS search; the outlet is read from the entry's <source>.
+    Stories are filed under src["category"] whatever the scorer calls them.
+    """
+    from urllib.parse import quote
+    allow = src.get("outlets") or []
+    out, seen = [], set()
+    for q in src["queries"]:
+        url = f"https://news.google.com/rss/search?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+        feed = feedparser.parse(_get(url).content)
+        for e in feed.entries[:40]:
+            outlet = e.get("source") or {}
+            home, name = outlet.get("href", ""), outlet.get("title", "")
+            if allow and not trusted(home, allow):
+                continue
+            title = clean(e.get("title", ""), 300)
+            if name and title.endswith(" - " + name):
+                title = title[: -len(name) - 3]
+            if not e.get("link") or title.lower() in seen:
+                continue
+            seen.add(title.lower())
+            out.append(Item(
+                source=name or src["name"], tier=src["tier"], title=title, url=e["link"],
+                summary="", published=_iso(e.get("published_parsed") or e.get("updated_parsed")),
+                extra={"category": src.get("category"), "outlet": _domain(home), "via": "Google News"},
+            ))
+    out.sort(key=lambda i: i.published, reverse=True)
+    return out[: src.get("max_items", 20)]
+
+
+FETCHERS = {"gnews": fetch_gnews, "rss": fetch_rss, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "cisa_kev": fetch_cisa_kev,
             "youtube": fetch_youtube}
 
 

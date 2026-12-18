@@ -102,6 +102,23 @@ sources:
   - {name: Official Microsoft Blog, kind: rss, tier: fast, url: "https://blogs.microsoft.com/feed/"}
   - {name: NVIDIA Newsroom,        kind: rss, tier: fast,  url: "https://nvidianews.nvidia.com/rss.xml"}
   - {name: Meta Newsroom,          kind: rss, tier: fast,  url: "https://about.fb.com/feed/"}
+  # What well-known tech leaders said this week about AI, ML, cloud and security (trusted outlets only)
+  - name: Tech leaders in the news
+    kind: gnews
+    tier: fast
+    category: "Leaders & Strategy"
+    max_items: 20
+    queries:
+      - '("Sundar Pichai" OR "Satya Nadella" OR "Jensen Huang" OR "Sam Altman" OR "Dario Amodei" OR "Demis Hassabis" OR "Mark Zuckerberg") (AI OR cloud OR chips OR security) when:3d'
+      - '("Andy Jassy" OR "Matt Garman" OR "Thomas Kurian" OR "Lisa Su" OR "Mustafa Suleyman" OR "Arvind Krishna" OR "Tim Cook" OR "Elon Musk") (AI OR cloud OR chips) when:3d'
+      - '("Yann LeCun" OR "Andrej Karpathy" OR "Ilya Sutskever" OR "Fei-Fei Li" OR "Geoffrey Hinton" OR "Mira Murati" OR "Nandan Nilekani") AI when:3d'
+      - '("George Kurtz" OR "Nikesh Arora" OR "Jay Chaudhry" OR "Brad Smith") (AI OR security OR cyber) when:3d'
+    outlets: [reuters.com, bloomberg.com, cnbc.com, theverge.com, techcrunch.com, ft.com, wsj.com, nytimes.com,
+      bbc.com, bbc.co.uk, apnews.com, axios.com, wired.com, arstechnica.com, technologyreview.com, fortune.com,
+      businessinsider.com, theinformation.com, semafor.com, venturebeat.com, zdnet.com, theregister.com,
+      geekwire.com, siliconangle.com, economictimes.indiatimes.com, livemint.com, thehindu.com,
+      business-standard.com, moneycontrol.com, indianexpress.com, hindustantimes.com, cnn.com, forbes.com,
+      theguardian.com, washingtonpost.com, yourstory.com, inc42.com]
   # --- Columns: news videos written up as short articles (own words, credited, linked) ---
   - {name: India Global Review, kind: youtube, tier: fast, handle: "@IndiaGlobalReview", category: "IGR India", column: true, max_per_run: 3}
   # --- Community signal ---

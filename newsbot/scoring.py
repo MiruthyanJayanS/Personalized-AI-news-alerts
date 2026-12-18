@@ -21,9 +21,11 @@ rest: give security items 8+ only when a flaw is actively exploited or critical 
 developer, cloud, AI/ML or Python infrastructure; routine breaches, ransomware, scams and patch
 round-ups score 5 or lower.
 Use category "Cloud" for cloud platform news (AWS, Google Cloud, Azure, Kubernetes) and
-"Leaders & Strategy" for announcements by tech leaders or company heads. A leader item scores
-well only if it states something concrete (product direction, platform or API strategy,
-model or open-source plans); interviews, personal views and corporate PR are hype.
+"Leaders & Strategy" for what tech leaders and company heads say. A leader item scores 6-7
+when a well-known tech leader says something substantive about AI, ML, deep learning, cloud or
+cyber security: product or model direction, platform or API strategy, open-source plans, compute
+and infrastructure bets, safety or security positions, or a clear view on where the field is going.
+It is hype only if it is about personalities, feuds, pay, stock moves or empty slogans.
 Mark hype=true for drama, funding, lawsuits, personalities, predictions,
 marketing with no technical content, or clickbait; hype items must score 3 or lower.
 Write why_it_matters as one plain sentence aimed at a practising engineer (max 30 words).
