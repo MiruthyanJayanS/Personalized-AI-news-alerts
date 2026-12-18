@@ -66,6 +66,26 @@ nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hard)}
 .press:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--hard)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.ms{position:relative}
+.ms-btn{list-style:none;cursor:pointer;font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;padding:5px 12px;border-radius:9999px;border:1.5px solid var(--line);color:var(--ink);white-space:nowrap;user-select:none}
+.ms-btn::-webkit-details-marker{display:none}
+.ms-btn::after{content:" ▾";color:var(--dim)}
+.ms[open] .ms-btn{border-color:var(--violet);background:var(--violet);color:var(--on-violet)}
+.ms[open] .ms-btn::after{content:" ▴";color:inherit}
+.ms-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:220px;max-height:320px;overflow:auto;background:var(--s-low);border:2px solid var(--line);border-radius:8px;box-shadow:4px 4px 0 var(--hard);padding:6px}
+.ms-opt{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;cursor:pointer;font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--ink)}
+.ms-opt:hover{background:var(--line)}
+.ms-opt input{accent-color:var(--violet);width:15px;height:15px;margin:0}
+.ms-opt span:nth-child(2){flex:1}
+.ms-opt .n{color:var(--dim)}
+.ms-opt:first-child{border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:4px}
+.leaders .ld{flex:none}
+.ld-why{font:400 13px/18px var(--f-body)!important;color:var(--muted);margin:6px 0 8px!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ld-nav{flex:none;display:flex;align-items:center;gap:12px;white-space:nowrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.2px;text-transform:uppercase;color:var(--dim)}
+.ld-nav a{color:var(--secondary);text-decoration:none;font-weight:600}
+.ld-nav a:hover{text-decoration:underline}
+.ld-nav a:last-child{margin-left:auto}
+.ld-nav a:active,.ld-nav a.pressed{background:linear-gradient(90deg,var(--secondary),var(--primary),var(--tertiary));-webkit-background-clip:text;background-clip:text;color:transparent}
 .chip{font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;padding:5px 11px;border-radius:9999px;border:1.5px solid var(--line);
   background:transparent;color:var(--ink);cursor:pointer;transition:transform 120ms var(--ease)}
 .chip:hover{transform:translate(-1px,-1px)}
@@ -130,10 +150,10 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 16px;align-items:baseline}
 .facts dt{font:600 11px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim);margin:0}
 .facts dd{margin:0;font:600 14px/18px var(--f-body);color:var(--ink);text-align:right}
-.leaders{display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.leaders .ld a{font:700 15px/20px var(--f-display);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.leaders{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.leaders .ld a{font:700 16px/21px var(--f-display);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .leaders .ld a:hover{text-decoration:underline}
-.leaders .ld .mono{color:var(--dim);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leaders .ld-meta{color:var(--dim);font-size:11px;line-height:16px}
 .leaders .empty-ld{color:var(--muted);font-size:14px;line-height:20px;margin:0}
 .card h3{font:700 22px/28px var(--f-display);letter-spacing:-.2px;margin:8px 0}
 .card p{font:400 14px/20px var(--f-body);color:var(--muted);margin:0 0 12px}
@@ -154,8 +174,20 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .pager .mono{color:var(--dim)}
 .pager .btn{padding:7px 14px;font-size:14px;white-space:nowrap}
 .pager .mono{text-align:center}
-.s-acts{flex-wrap:wrap;row-gap:4px}
-.s-acts > *{white-space:nowrap}
+.s-acts{flex-wrap:nowrap;align-items:center;min-width:0}
+.s-acts > *{white-space:nowrap;flex:none}
+.s-acts > .src{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+.s-top > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-when{display:inline-flex;align-items:center;gap:10px;color:var(--dim);white-space:nowrap}
+.att{display:inline-flex;align-items:center;gap:6px;font:500 11px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim)}
+.att::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.att-hi{color:var(--tertiary)}
+.att-mid{color:var(--secondary)}
+.att-lo{color:var(--dim)}
+.leaders .ld-meta{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.leaders .ld-meta .src{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.leaders .ld-meta span:last-child{flex:none}
+.leaders .ld + .ld{border-top:1px solid var(--line);padding-top:8px}
 .back .s-top{flex-wrap:wrap;row-gap:2px}
 .pager .btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
 .back-pager{grid-column:1/-1;border-top-color:var(--line)}
@@ -242,7 +274,8 @@ footer a:hover{color:var(--primary)}
   .lead h2{font-size:clamp(26px,4.4vh,40px);line-height:1.15;margin:12px 0 8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:none}
   .lead .byline{margin-bottom:10px;flex:none}
   .lead .deck{flex:1 1 0;min-height:3em;margin:0 0 14px!important;overflow:hidden;font-size:clamp(15px,2.1vh,18px);line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical}
-  .lead .quote{flex:none;margin:auto 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .lead .quote{flex:none;margin:auto 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35}
+  .lead .quote > span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}   /* clamp inside the padding so no 5th line peeks out */
   .lead .lead-foot{flex:none;margin-top:auto}
   .lead-meta,.wire-head,.chips{flex:none}
   .chips{margin-bottom:2px}
@@ -267,7 +300,7 @@ footer a:hover{color:var(--primary)}
   aside .card + .card{margin-top:0}
   aside .card{flex:none}
   aside .card.rose{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
-  aside .card.rose .links{margin-top:auto;padding-top:10px}
+  aside .card.rose .leaders{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
   aside .card.rose p{flex:none;margin-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -286,7 +319,7 @@ footer a:hover{color:var(--primary)}
       <button class="navlink on" data-view="front">Front page</button>
       <button class="navlink" data-view="archive">Archive</button>
       <button class="navlink" data-view="saved">Saved</button>
-      <button class="btn press" id="alerts" title="Desktop notification for 8/10+ stories while this page is open">Turn on alerts</button>
+      <button class="btn press" id="alerts" title="Desktop notification for must-read stories while this page is open">Turn on alerts</button>
     </nav>
   </header>
   <div class="rule"></div>
@@ -294,7 +327,6 @@ footer a:hover{color:var(--primary)}
     <label class="field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <span class="sr">Search</span><input type="search" id="q" placeholder="Search headlines, sources, notes"></label>
     <select id="range" aria-label="Time range"><option value="issue" selected>This issue</option><option value="24">Last 24 h</option><option value="72">Last 3 days</option><option value="168">Last 7 days</option><option value="0">Everything</option></select>
-    <select id="min" aria-label="Minimum score"><option value="6">Score 6+</option><option value="7">Score 7+</option><option value="8">Alerts only · 8+</option></select>
     <button class="toggle" id="unread">Unread only</button>
     <button class="toggle" id="theme" aria-label="Switch light or dark">Light</button>
   </div>
@@ -302,8 +334,7 @@ footer a:hover{color:var(--primary)}
   <section class="front" id="front">
     <article class="col lead" id="lead"></article>
     <section class="col" id="wire" aria-label="Today's wire">
-      <div class="wire-head"><span class="pill green" id="wire-label">Today's wire</span><span class="mono">Filter by track</span></div>
-      <div class="chips" id="chips"></div>
+      <div class="wire-head"><span class="pill green" id="wire-label">Today's wire</span><details class="ms" id="tracks"><summary class="ms-btn mono" id="tracks-label">All tracks</summary><div class="ms-panel" id="tracks-panel" role="group" aria-label="Filter by track"></div></details></div>
       <div class="wire-list" id="wire-list"></div>
       <div id="wire-pager"></div>
     </section>
@@ -323,7 +354,6 @@ footer a:hover{color:var(--primary)}
         <span class="mono" style="color:var(--tertiary)">Leaders' desk</span>
         <h3>From the tech leaders</h3>
         <div class="leaders" id="leaders"></div>
-        <div class="links"><a id="repo" href="#">GitHub repo →</a><a id="prefs" href="#">Edit interests →</a></div>
       </div>
     </aside>
   </section>
@@ -339,7 +369,7 @@ footer a:hover{color:var(--primary)}
 
   <footer>
     <div><b>The Daily Gradient</b><div style="font-size:14px">Claude reads trusted sources three times a day and keeps only what engineers need. No hype, no repeats. Hosted on GitHub Pages, zero trackers.</div></div>
-    <div class="links mono"><a href="#front" data-view="front">Back to top</a><a href="#archive" data-view="archive">Archive</a><a href="#" id="markall">Mark all read</a></div>
+    <div class="links mono"><a href="#front" data-view="front">Back to top</a><a href="#archive" data-view="archive">Archive</a><a id="repo" href="#" target="_blank" rel="noopener">GitHub repo</a><a id="prefs" href="#" target="_blank" rel="noopener">Edit interests</a><a href="#" id="markall">Mark all read</a></div>
   </footer>
 </div>
 
@@ -352,7 +382,7 @@ const $ = s => document.querySelector(s);
 const store = { get(k,d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k,v){ localStorage.setItem(k, JSON.stringify(v)) } };
 const FIRST_ISSUE = Date.UTC(2026, 11, 17);              // Vol. 01, Issue #001
 const RUN_HOURS_IST = [8, 14, 20];                        // keep in sync with .github/workflows/alerts.yml
-let items = [], status = {}, cat = '', view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
+let items = [], status = {}, cats = new Set(store.get('tracks', [])), ldIdx = 0, view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
 let read = new Set(store.get('read', [])), saved = new Set(store.get('saved', [])), notifySeen = new Set(store.get('notifySeen', []));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -369,6 +399,9 @@ const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-
 const isColumn = i => !!(i.article);
 const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data', 'IGR India':'IGR'};
 const isSec = i => /secur/i.test(i.category || '');
+// Scores stay in the backend; readers see a quiet attention tag instead
+const attn = i => i.score >= 8 ? ['hi','Must read'] : i.score >= 6 ? ['mid','Worth a look'] : ['lo','Light read'];
+const attnTag = i => { const [k, t] = attn(i); return `<span class="att att-${k}">${t}</span>`; };
 const isLeader = i => /leader/i.test(i.category || '');
 // Front-page order: most important first, but security may take at most one slot in three,
 // so AI, ML, tools and cloud news lead the paper. Held-back security stories follow after.
@@ -395,11 +428,11 @@ async function load(){
 }
 
 function pool(){
-  const q = $('#q').value.trim().toLowerCase(), min = +$('#min').value;
+  const q = $('#q').value.trim().toLowerCase();
   // "This issue" (default) keeps each day's paper separate: only stories from that IST day
   const only = ISSUE || ($('#range').value === 'issue' ? issueNo(new Date().toISOString()) : 0);
   const hrs = only ? 0 : +$('#range').value, cutoff = hrs ? Date.now() - hrs * 36e5 : 0;
-  return items.filter(i => i.score >= min && (!cutoff || new Date(i.found) >= cutoff) && (!only || issueNo(i.found) === only) &&
+  return items.filter(i => (!cutoff || new Date(i.found) >= cutoff) && (!only || issueNo(i.found) === only) &&
     (!q || `${i.title} ${i.why_it_matters} ${i.source} ${i.category}`.toLowerCase().includes(q)) &&
     (!onlyUnread || !read.has(i.id)) && (view !== 'saved' || saved.has(i.id)))
     .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score);
@@ -408,11 +441,11 @@ function pool(){
 /* ---------- Rendering ---------- */
 function storyHTML(i, opts = {}){
   return `<article class="story ${read.has(i.id)?'read':''}" data-id="${esc(i.id)}">
-    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${esc(i.category)}${i.extra && i.extra.tag ? ` · ${esc(i.extra.tag)}` : ''}</span><span style="color:var(--dim)">${i.score}/10 · ${opts.issue ? day(i.found) : ago(i.found)}</span></div>
+    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${i.extra && i.extra.tag ? esc(i.extra.tag) : esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${opts.issue ? day(i.found) : ago(i.found)}</span></span></div>
     <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-open>${esc(i.title)}</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></div>
     <p class="s-why" title="${esc(i.why_it_matters)}">${esc(i.why_it_matters)}</p>
-    <div class="s-acts"><span class="mono" style="color:var(--dim)">${esc(i.source)}</span>
+    <div class="s-acts"><span class="mono src" title="${esc(i.source)}">${esc(i.source)}</span>
       ${i.article ? `<button class="link-btn" data-article>Read article</button>` : ''}
       <button class="link-btn" data-save>${saved.has(i.id)?'★ Saved':'☆ Save'}</button>
       <button class="link-btn" data-read>${read.has(i.id)?'Mark unread':'Mark read'}</button></div>
@@ -425,10 +458,12 @@ function fitText(){
   const note = document.querySelector('aside .card.rose'), h = note && note.querySelector('h3');
   if (h){
     h.style.display = '';
-    const lds = [...note.querySelectorAll('.ld')]; lds.forEach(d => d.style.display = '');
-    if (foldMode()){
-      while (lds.length > 1 && note.scrollHeight > note.clientHeight + 1) lds.pop().style.display = 'none';
-      if (note.scrollHeight > note.clientHeight + 1) h.style.display = 'none';
+    const list = note.querySelector('#leaders'), why = note.querySelector('.ld-why');
+    if (why) why.style.display = '';
+    const over = () => list.scrollHeight > list.clientHeight + 1 || note.scrollHeight > note.clientHeight + 1;
+    if (foldMode()){   // keep Prev / Next / Shuffle visible: drop the summary line, then the heading
+      if (why && over()) why.style.display = 'none';
+      if (over()){ h.style.display = 'none'; if (why){ why.style.display = ''; if (over()) why.style.display = 'none'; } }
     }
   }
   document.querySelectorAll('.lead .deck').forEach(el => {
@@ -473,7 +508,7 @@ function emptyLead(){
     return head(`${issueLabel(cur)} is still being printed.`) +
       `<p class="deck" style="color:var(--muted)">Stories for today appear after the next run at ${nextRun()}. ${prev ? `Until then, <a href="${issueSlug(prev)}/" style="color:var(--primary)">read ${issueLabel(prev)}</a>, or pick a longer time range above.` : 'Pick a longer time range above to see earlier stories.'}</p>`;
   }
-  return head('Nothing matches these filters.') + '<p class="deck" style="color:var(--muted)">Try a wider time range or a lower score.</p>';
+  return head('Nothing matches these filters.') + '<p class="deck" style="color:var(--muted)">Try a wider time range or another track.</p>';
 }
 function render(){
   const all = pool();
@@ -486,11 +521,11 @@ function render(){
   const lead = top && isSec(top) && alt && alt.score >= top.score - 1 ? alt : top;
 
   $('#lead').innerHTML = lead ? `
-    <div class="lead-meta"><span class="pill pink">Lead dispatch</span><span class="mono">${lead.score}/10 · ${ago(lead.found)}</span></div>
+    <div class="lead-meta"><span class="pill pink">Lead dispatch</span><span class="mono s-when">${attnTag(lead)}<span>${ago(lead.found)}</span></span></div>
     <h2><a href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>${esc(lead.title)}</a></h2>
     <div class="byline mono">From ${esc(lead.source)} · <span class="${catClass(lead.category)}">${esc(lead.category)}</span></div>
     ${lead.summary && lead.summary.length >= 60 ? `<p class="deck">${esc(lead.summary)}</p>` : leadSignal(lead)}
-    <div class="quote">"${esc(lead.why_it_matters)}"</div>
+    <div class="quote"><span>"${esc(lead.why_it_matters)}"</span></div>
     <div class="lead-foot story" data-id="${esc(lead.id)}" style="border-bottom:0;padding-bottom:0">
       <span class="mono">Section A · Page 1</span>
       <span style="display:flex;gap:12px;align-items:center"><a class="mono" href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
@@ -499,11 +534,17 @@ function render(){
 
   // Wire: everything in range except the lead (or saved items in Saved view)
   const rest = all.filter(i => !lead || i.id !== lead.id || view === 'saved');
-  const counts = {}; rest.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
-  $('#chips').innerHTML = [`<button class="chip ${cat?'':'on'}" data-cat="">All<span class="n">${rest.length}</span></button>`]
-    .concat(Object.keys(counts).sort((a,b) => counts[b]-counts[a]).map(c => `<button class="chip ${cat===c?'on':''}" data-cat="${esc(c)}" title="${esc(c)}">${esc(SHORT[c] || c)}<span class="n">${counts[c]}</span></button>`)).join('');
-  const wire = view === 'saved' ? rest.filter(i => !cat || i.category === cat)
-    : balance(rest.filter(i => cat ? i.category === cat : !isLeader(i)));   // leaders live in their own desk
+  // Track filter: a multi-select dropdown whose options grow with the categories in the data.
+  // Leaders never appear in the wire; they live only in the Leaders' desk.
+  const wireAll = rest.filter(i => !isLeader(i));
+  const counts = {}; wireAll.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
+  const tracks = Object.keys(counts).sort((a,b) => counts[b]-counts[a] || a.localeCompare(b));
+  const picked = [...cats].filter(c => counts[c]);
+  $('#tracks-label').textContent = !picked.length ? `All tracks · ${wireAll.length}` : picked.length === 1 ? (SHORT[picked[0]] || picked[0]) : `${picked.length} tracks`;
+  $('#tracks-panel').innerHTML = `<label class="ms-opt"><input type="checkbox" data-track="" ${picked.length ? '' : 'checked'}><span>All tracks</span><span class="n">${wireAll.length}</span></label>`
+    + tracks.map(c => `<label class="ms-opt" title="${esc(c)}"><input type="checkbox" data-track="${esc(c)}" ${cats.has(c) ? 'checked' : ''}><span>${esc(SHORT[c] || c)}</span><span class="n">${counts[c]}</span></label>`).join('');
+  const inTrack = i => !picked.length || picked.includes(i.category);
+  const wire = view === 'saved' ? wireAll.filter(inTrack) : balance(wireAll.filter(inTrack));
   $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : ISSUE ? 'The wire' : "Today's wire";
   // On a desktop screen the front page is one screen tall: show as many stories as fit, then page.
   const fit = foldMode();
@@ -546,7 +587,7 @@ function render(){
   // Section B: one card per back issue, each with its own page at /issueNN/
   const current = ISSUE || issueNo(new Date().toISOString());
   const byIssue = {};
-  items.filter(i => i.score >= +$('#min').value).forEach(i => (byIssue[issueNo(i.found)] ||= []).push(i));
+  items.forEach(i => (byIssue[issueNo(i.found)] ||= []).push(i));
   const nums = Object.keys(byIssue).map(Number).filter(n => n !== current).sort((a,b) => b - a);
   const bper = innerWidth <= 680 ? 3 : 4, bpages = Math.max(1, Math.ceil(nums.length / bper));
   backPage = Math.min(backPage, bpages - 1);
@@ -564,7 +605,7 @@ function render(){
 
   // Tally card
   const day1 = items.filter(i => issueNo(i.found) === current);
-  $('#nums').innerHTML = `<div><b>${day1.length}</b><span>Stories</span></div><div><b>${day1.filter(i => i.score >= 8).length}</b><span>Alerts 8+</span></div><div><b>${new Set(day1.map(i => i.source)).size}</b><span>Sources</span></div>`;
+  $('#nums').innerHTML = `<div><b>${day1.length}</b><span>Stories</span></div><div><b>${day1.filter(i => i.score >= 8).length}</b><span>Must read</span></div><div><b>${new Set(day1.map(i => i.source)).size}</b><span>Sources</span></div>`;
 
   // Edition card
   const last = status.last_run, stale = last && (Date.now() - new Date(last)) > 7 * 36e5;
@@ -583,7 +624,7 @@ function render(){
     const n = byIssue[ISSUE] || [], prev = nums.filter(k => k < ISSUE)[0], next = nums.filter(k => k > ISSUE).pop();
     $('#edition').textContent = 'Back issue';
     $('#next').textContent = `${issueLabel(ISSUE)} · ${issueDate(ISSUE).toLocaleDateString(undefined, {month:'short', day:'numeric'})}`;
-    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length}</dd><dt>Alerts 8+</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
+    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length}</dd><dt>Must read</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
     if ($('#alerts2')) $('#alerts2').outerHTML = `<div class="issue-nav">${prev ? `<a class="btn alt press" href="${issueSlug(prev)}/">← ${issueLabel(prev)}</a>` : ''}${next ? `<a class="btn alt press" href="${issueSlug(next)}/">${issueLabel(next)} →</a>` : ''}<a class="btn press" href="./">Today's edition →</a></div>`;
     $('#live').classList.remove('stale'); $('#errs').textContent = '';
     document.title = `${issueLabel(ISSUE)} · The Daily Gradient`;
@@ -592,11 +633,20 @@ function render(){
   const on = store.get('notify', false);
   ['#alerts', '#alerts2'].filter(s => $(s)).forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
   // Leaders' desk: concrete updates from tech leaders and company heads (no hype; Claude filters those out)
-  const leaders = items.filter(i => isLeader(i))
-    .sort((a,b) => (b.published||b.found||'').localeCompare(a.published||a.found||'') || b.score - a.score).slice(0, 3);
-  $('#leaders').innerHTML = leaders.length ? leaders.map(i => `<div class="ld"><a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.why_it_matters)}">${esc(i.title)}</a><span class="mono">${esc(i.source)} · ${i.score}/10 · ${ago(i.found)}</span></div>`).join('')
-    : `<p class="empty-ld">Nothing from tech leaders worth your time yet. Only concrete product, platform or strategy updates show up here.</p>`;
+  drawLeaders();
   fitText();   // last, once every card has its final text and height
+}
+
+// Leaders' desk: one statement at a time, newest first, with Prev / Next / Shuffle text links
+function drawLeaders(){
+  const L = items.filter(isLeader).sort((a,b) => (b.published||b.found||'').localeCompare(a.published||a.found||''));
+  if (!L.length){ $('#leaders').innerHTML = `<p class="empty-ld">Nothing from tech leaders yet. What they say about AI, ML, cloud and security shows up here.</p>`; return; }
+  ldIdx = ((ldIdx % L.length) + L.length) % L.length;
+  const i = L[ldIdx], nav = L.length > 1;
+  $('#leaders').innerHTML = `<div class="ld"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+      <p class="ld-why">${esc(i.why_it_matters)}</p>
+      <span class="ld-meta mono"><span class="src">${esc(i.source)}</span><span>${ago(i.published || i.found)}</span></span></div>
+    <nav class="ld-nav mono" aria-label="Browse leaders' statements">${nav ? `<a href="#" data-ld="-1">← Prev</a><span>${ldIdx + 1}/${L.length}</span><a href="#" data-ld="1">Next →</a><a href="#" data-ld="shuffle">Shuffle</a>` : `<span>1 / 1</span>`}</nav>`;
 }
 
 function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 520px)').matches; }
@@ -631,7 +681,7 @@ async function toggleAlerts(){
   if (!('Notification' in window)) return toast('Notifications are not supported in this browser');
   const want = !store.get('notify', false);
   if (want && Notification.permission !== 'granted' && (await Notification.requestPermission()) !== 'granted') return toast('Notifications were blocked');
-  store.set('notify', want); render(); toast(want ? 'Alerts on for 8/10+ stories' : 'Alerts off');
+  store.set('notify', want); render(); toast(want ? 'Alerts on for must-read stories' : 'Alerts off');
 }
 
 /* ---------- Share menu ---------- */
@@ -684,7 +734,13 @@ document.addEventListener('click', async e => {
   const nat = e.target.closest('[data-native]'); if (nat){ const it = items.find(i => i.id === nat.dataset.native); closeShare(); try { await navigator.share({title: it.title, text: it.title, url: it.url}); } catch {} return; }
   if (e.target.closest('#menu a')){ setTimeout(closeShare, 50); return; }
   if (!e.target.closest('#menu')) closeShare();
-  const chip = e.target.closest('[data-cat]'); if (chip){ cat = chip.dataset.cat; wirePage = 0; render(); return; }
+  const ldl = e.target.closest('[data-ld]'); if (ldl){ /* fitText runs after drawLeaders below */ e.preventDefault();
+    const n = items.filter(isLeader).length, d = ldl.dataset.ld;
+    if (d === 'shuffle'){ if (n > 1){ let r; do { r = Math.floor(Math.random() * n); } while (r === ldIdx); ldIdx = r; } }
+    else ldIdx += +d;
+    drawLeaders(); fitText(); const a = $(`.ld-nav [data-ld="${d}"]`); if (a){ a.classList.add('pressed'); setTimeout(() => a.classList.remove('pressed'), 700); }
+    return; }
+  if (!e.target.closest('#tracks')) $('#tracks').open = false;
   const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
     if (pg.dataset.page === 'wire') wirePage += +pg.dataset.dir; else backPage += +pg.dataset.dir;
     render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
@@ -709,7 +765,12 @@ document.addEventListener('click', async e => {
   else if (e.target.closest('[data-open]')){ read.add(id); store.set('read', [...read]); setTimeout(render, 300); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ const b = menuFor; closeShare(); b.focus(); } });
-['#q','#range','#min'].forEach(s => $(s).addEventListener('input', () => { wirePage = 0; backPage = 0; render(); }));
+document.addEventListener('change', e => {
+  const t = e.target.closest('[data-track]'); if (!t) return;
+  if (!t.dataset.track) cats.clear(); else t.checked ? cats.add(t.dataset.track) : cats.delete(t.dataset.track);
+  store.set('tracks', [...cats]); wirePage = 0; render(); $('#tracks').open = true;
+});
+['#q','#range'].forEach(s => $(s).addEventListener('input', () => { wirePage = 0; backPage = 0; render(); }));
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
 $('#unread').onclick = () => { wirePage = 0; onlyUnread = !onlyUnread; $('#unread').classList.toggle('on', onlyUnread); render(); };
 $('#markall').onclick = e => {

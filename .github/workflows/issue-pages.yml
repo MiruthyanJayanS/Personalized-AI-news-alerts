@@ -1,0 +1,25 @@
+# Keep the back-issue pages (docs/issueNN/) in step with the front page: they are copies of
+# docs/index.html, so rebuild them whenever the front page changes.
+name: issue pages
+on:
+  push:
+    branches: [main]
+    paths: [docs/index.html]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: newsbot, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m newsbot.issues
+      - run: |
+          git config user.name "newsbot"
+          git config user.email "newsbot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || (git commit -m "newsbot: rebuild issue pages" && git pull --rebase && git push)

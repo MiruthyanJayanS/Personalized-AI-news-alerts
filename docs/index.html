@@ -272,7 +272,8 @@ footer a:hover{color:var(--primary)}
   .lead h2{font-size:clamp(26px,4.4vh,40px);line-height:1.15;margin:12px 0 8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:none}
   .lead .byline{margin-bottom:10px;flex:none}
   .lead .deck{flex:1 1 0;min-height:3em;margin:0 0 14px!important;overflow:hidden;font-size:clamp(15px,2.1vh,18px);line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical}
-  .lead .quote{flex:none;margin:auto 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .lead .quote{flex:none;margin:auto 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35}
+  .lead .quote > span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}   /* clamp inside the padding so no 5th line peeks out */
   .lead .lead-foot{flex:none;margin-top:auto}
   .lead-meta,.wire-head,.chips{flex:none}
   .chips{margin-bottom:2px}
@@ -455,10 +456,12 @@ function fitText(){
   const note = document.querySelector('aside .card.rose'), h = note && note.querySelector('h3');
   if (h){
     h.style.display = '';
-    const lds = [...note.querySelectorAll('.ld')]; lds.forEach(d => d.style.display = '');
-    if (foldMode()){
-      while (lds.length > 1 && note.scrollHeight > note.clientHeight + 1) lds.pop().style.display = 'none';
-      if (note.scrollHeight > note.clientHeight + 1) h.style.display = 'none';
+    const list = note.querySelector('#leaders'), why = note.querySelector('.ld-why');
+    if (why) why.style.display = '';
+    const over = () => list.scrollHeight > list.clientHeight + 1 || note.scrollHeight > note.clientHeight + 1;
+    if (foldMode()){   // keep Prev / Next / Shuffle visible: drop the summary line, then the heading
+      if (why && over()) why.style.display = 'none';
+      if (over()){ h.style.display = 'none'; if (why){ why.style.display = ''; if (over()) why.style.display = 'none'; } }
     }
   }
   document.querySelectorAll('.lead .deck').forEach(el => {
@@ -520,7 +523,7 @@ function render(){
     <h2><a href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>${esc(lead.title)}</a></h2>
     <div class="byline mono">From ${esc(lead.source)} · <span class="${catClass(lead.category)}">${esc(lead.category)}</span></div>
     ${lead.summary && lead.summary.length >= 60 ? `<p class="deck">${esc(lead.summary)}</p>` : leadSignal(lead)}
-    <div class="quote">"${esc(lead.why_it_matters)}"</div>
+    <div class="quote"><span>"${esc(lead.why_it_matters)}"</span></div>
     <div class="lead-foot story" data-id="${esc(lead.id)}" style="border-bottom:0;padding-bottom:0">
       <span class="mono">Section A · Page 1</span>
       <span style="display:flex;gap:12px;align-items:center"><a class="mono" href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
@@ -619,7 +622,7 @@ function render(){
     const n = byIssue[ISSUE] || [], prev = nums.filter(k => k < ISSUE)[0], next = nums.filter(k => k > ISSUE).pop();
     $('#edition').textContent = 'Back issue';
     $('#next').textContent = `${issueLabel(ISSUE)} · ${issueDate(ISSUE).toLocaleDateString(undefined, {month:'short', day:'numeric'})}`;
-    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length}</dd><dt>Must reads</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
+    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length}</dd><dt>Must read</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
     if ($('#alerts2')) $('#alerts2').outerHTML = `<div class="issue-nav">${prev ? `<a class="btn alt press" href="${issueSlug(prev)}/">← ${issueLabel(prev)}</a>` : ''}${next ? `<a class="btn alt press" href="${issueSlug(next)}/">${issueLabel(next)} →</a>` : ''}<a class="btn press" href="./">Today's edition →</a></div>`;
     $('#live').classList.remove('stale'); $('#errs').textContent = '';
     document.title = `${issueLabel(ISSUE)} · The Daily Gradient`;
@@ -729,11 +732,11 @@ document.addEventListener('click', async e => {
   const nat = e.target.closest('[data-native]'); if (nat){ const it = items.find(i => i.id === nat.dataset.native); closeShare(); try { await navigator.share({title: it.title, text: it.title, url: it.url}); } catch {} return; }
   if (e.target.closest('#menu a')){ setTimeout(closeShare, 50); return; }
   if (!e.target.closest('#menu')) closeShare();
-  const ldl = e.target.closest('[data-ld]'); if (ldl){ e.preventDefault();
+  const ldl = e.target.closest('[data-ld]'); if (ldl){ /* fitText runs after drawLeaders below */ e.preventDefault();
     const n = items.filter(isLeader).length, d = ldl.dataset.ld;
     if (d === 'shuffle'){ if (n > 1){ let r; do { r = Math.floor(Math.random() * n); } while (r === ldIdx); ldIdx = r; } }
     else ldIdx += +d;
-    drawLeaders(); const a = $(`.ld-nav [data-ld="${d}"]`); if (a){ a.classList.add('pressed'); setTimeout(() => a.classList.remove('pressed'), 700); }
+    drawLeaders(); fitText(); const a = $(`.ld-nav [data-ld="${d}"]`); if (a){ a.classList.add('pressed'); setTimeout(() => a.classList.remove('pressed'), 700); }
     return; }
   if (!e.target.closest('#tracks')) $('#tracks').open = false;
   const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
