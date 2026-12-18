@@ -2138,6 +2138,7 @@
   "49219df8c61c1a75": "2026-12-17T09:08:48.879987+00:00",
   "4922ef808ef74cd9": "2026-12-18T06:07:29.551526+00:00",
   "49283106f7276613": "2026-12-17T09:09:33.758764+00:00",
+  "492df1b9512ebe44": "2026-12-18T06:23:49.003027+00:00",
   "4939c6a75753af66": "2026-12-17T15:17:45.199169+00:00",
   "4955ff14f06ffd5a": "2026-12-17T07:02:25.150330+00:00",
   "4966dd55d8f35398": "2026-12-17T07:02:25.150330+00:00",
@@ -2490,6 +2491,7 @@
   "8b6ac2940fdc0d0e": "2026-12-17T07:02:25.150330+00:00",
   "8bfef0228e669d31": "2026-12-18T06:07:29.551526+00:00",
   "8c03f549815849c9": "2026-12-18T04:45:13.912608+00:00",
+  "8c4695e7d08657de": "2026-12-18T06:23:51.611746+00:00",
   "8c999d6885d24711": "2026-12-17T07:02:25.150330+00:00",
   "8cf416be3e8ff06a": "2026-12-18T04:45:13.912608+00:00",
   "8d1d48ee03e46f29": "2026-12-17T07:02:25.150330+00:00",
@@ -2596,6 +2598,7 @@
   "a10399d12c891ef2": "2026-12-17T07:02:25.150330+00:00",
   "a1765f446c5b64b5": "2026-12-17T07:02:25.150330+00:00",
   "a18e97945e0f0f1e": "2026-12-17T07:02:25.150330+00:00",
+  "a19e11d8a29ba400": "2026-12-18T06:23:51.611746+00:00",
   "a1bae5baed158a01": "2026-12-17T07:02:25.150330+00:00",
   "a2265e885a707b4f": "2026-12-17T07:02:25.150330+00:00",
   "a23d0fd29f3078f1": "2026-12-17T09:08:48.879987+00:00",
@@ -23560,6 +23563,87 @@
     ]
    },
    "ts": "2026-12-18T06:07:29.551526+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "6-day",
+     "accenture",
+     "impact",
+     "losing",
+     "mahindra",
+     "nifty",
+     "persistent",
+     "result",
+     "rise",
+     "snap",
+     "streak",
+     "tech"
+    ],
+    "title": [
+     "6-day",
+     "accenture",
+     "impact",
+     "losing",
+     "mahindra",
+     "nifty",
+     "persistent",
+     "result",
+     "rise",
+     "snap",
+     "streak",
+     "tech"
+    ]
+   },
+   "ts": "2026-12-18T06:23:49.003027+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "350",
+     "600",
+     "below",
+     "early",
+     "nifty",
+     "pts",
+     "sensex",
+     "slip",
+     "trade"
+    ],
+    "title": [
+     "350",
+     "600",
+     "below",
+     "early",
+     "nifty",
+     "pts",
+     "sensex",
+     "slip",
+     "trade"
+    ]
+   },
+   "ts": "2026-12-18T06:23:51.611746+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "20648",
+     "b13448",
+     "bump",
+     "llama.cpp",
+     "ollama",
+     "v0.40.24-rc2",
+     "version"
+    ],
+    "title": [
+     "ollama",
+     "v0.40.24-rc2"
+    ]
+   },
+   "ts": "2026-12-18T06:23:51.611746+00:00"
   }
  ],
  "titles": {
@@ -23584,6 +23668,7 @@
   "accelerating the frontiers scientific discovery google 40m commitment the genesi": "2026-12-17T07:02:25.150330+00:00",
   "accelerating the search for antimicrobial peptides with google antigravity": "2026-12-17T07:02:25.150330+00:00",
   "accenture results impact how infosys tcs hcl tech and other stocks reacted here ": "2026-12-18T06:07:29.551526+00:00",
+  "accenture results impact nifty snaps day losing streak rises tech mahindra persi": "2026-12-18T06:23:49.003027+00:00",
   "accurate robust transcription for real world audio": "2026-12-17T07:02:25.150330+00:00",
   "accurate scientific data curation and citation verification with google antigrav": "2026-12-17T07:02:25.150330+00:00",
   "achieve productive capacity faster and more predictably with nvidia dsx pod": "2026-12-17T07:02:25.150330+00:00",
@@ -24353,6 +24438,7 @@
   "ollama rc0": "2026-12-17T09:08:48.879987+00:00",
   "ollama rc0 model renderers support molmoweb2 browser actions 20604": "2026-12-18T04:45:13.912608+00:00",
   "ollama rc1 server abort interrupted cloud responses after gin recovery 20566": "2026-12-18T04:45:13.912608+00:00",
+  "ollama rc2": "2026-12-18T06:23:51.611746+00:00",
   "ollive keeps agents check with the decisions api and codex": "2026-12-17T07:02:25.150330+00:00",
   "open and emergent problems agentic privacy and security contextual angle": "2026-12-17T07:02:25.150330+00:00",
   "open source maintainership the age": "2026-12-17T09:08:48.879987+00:00",
@@ -24541,6 +24627,7 @@
   "see your serverless introducing the headlamp plugin for knative": "2026-12-17T09:08:48.879987+00:00",
   "seeing beyond bmi estimating cardiometabolic risk with smartphone imagery": "2026-12-17T07:02:25.150330+00:00",
   "self spreading worm exploits critical asp net rce flaw infect microsoft iis serv": "2026-12-17T07:02:25.150330+00:00",
+  "sensex slips over 350 pts early trade nifty below 600": "2026-12-18T06:23:51.611746+00:00",
   "sensorfm towards general intelligence and interface for wearable health data": "2026-12-17T07:02:25.150330+00:00",
   "sentinel nuclear missile which space now cost 185 billion": "2026-12-18T06:07:29.551526+00:00",
   "sequential attention making models leaner and faster without sacrificing accurac": "2026-12-17T07:02:25.150330+00:00",
