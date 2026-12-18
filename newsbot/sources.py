@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import html
 import re
 import time
 from dataclasses import dataclass, field, asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import feedparser
 import requests
@@ -232,9 +233,54 @@ def _channel_id(src: dict) -> str:
     return m.group(1)
 
 
+_AGO = re.compile(r"(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago")
+_AGO_SECS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800, "month": 2592000, "year": 31536000}
+
+
+def _ago_iso(text: str) -> str:
+    m = _AGO.search(text or "")
+    if not m:
+        return ""
+    t = datetime.now(timezone.utc) - timedelta(seconds=int(m.group(1)) * _AGO_SECS[m.group(2)])
+    return t.replace(microsecond=0).isoformat()
+
+
+def _youtube_videos_page(src: dict) -> list[Item]:
+    """Fallback when YouTube's RSS feed is down (it often answers 503): read the channel's
+    Videos tab. Only full-length uploads are listed there (Shorts have their own tab)."""
+    page = _get(f"https://www.youtube.com/{src['handle']}/videos").text
+    out, seen = [], set()
+    for m in re.finditer(r'"videoRenderer":\{"videoId":"([0-9A-Za-z_-]{11})"', page):
+        vid = m.group(1)
+        if vid in seen:
+            continue
+        seen.add(vid)
+        chunk = page[m.end(): m.end() + 6000]
+        t = re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', chunk)
+        d = re.search(r'"descriptionSnippet":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', chunk)
+        w = re.search(r'"publishedTimeText":\{"simpleText":"([^"]+)"', chunk)
+        if not t or not w:
+            continue  # live streams and premieres without a publish time
+        dec = lambda x: json.loads(f'"{x}"')
+        out.append(Item(
+            source=src["name"], tier=src["tier"], title=clean(dec(t.group(1)), 200),
+            url=f"https://www.youtube.com/watch?v={vid}", summary=clean(dec(d.group(1)), 600) if d else "",
+            published=_ago_iso(w.group(1)), extra={"video_id": vid, "column": src.get("column", "video")},
+        ))
+        if len(out) >= 15:
+            break
+    if not out:
+        raise RuntimeError("no videos found on the channel's Videos tab")
+    return out
+
+
 def fetch_youtube(src: dict) -> list[Item]:
     """Latest full-length videos of a YouTube channel (its public RSS feed). Shorts are skipped."""
-    feed = feedparser.parse(_get(f"https://www.youtube.com/feeds/videos.xml?channel_id={_channel_id(src)}").content)
+    try:
+        feed = feedparser.parse(_get(f"https://www.youtube.com/feeds/videos.xml?channel_id={_channel_id(src)}").content)
+    except Exception as exc:
+        print(f"YouTube feed failed for {src['name']} ({exc.__class__.__name__}); reading the Videos tab instead")
+        return _youtube_videos_page(src)
     out = []
     for e in feed.entries[:15]:
         link = e.get("link") or ""
