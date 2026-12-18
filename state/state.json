@@ -1464,6 +1464,255 @@
    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
    "url": "https://arxiv.org/abs/2612.28817",
    "why_it_matters": "A new open 3D physics benchmark with code tests agents on abstract-goal task execution, rule discovery, planning and memory, which is useful for evaluating embodied agents."
+  },
+  {
+   "alerted": true,
+   "category": "AI/LLM",
+   "details": "OpenAI released GPT-Live-1.2, a voice model that can listen, speak and see at the same time through full-duplex video. It is the default voice model for Plus, Pro, Business and Enterprise users in ChatGPT, with live video and screen sharing on iOS and Android. Developers can use it in the OpenAI API, which also gets 10 new voices.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "3aeade938fbaf241",
+   "points": [
+    "Default for Plus, Pro, Business and Enterprise; Free and Go users get GPT-Live-1.2 Quip.",
+    "API gains full-duplex video and 10 new voices, for 40 API voices in total.",
+    "ChatGPT adds 15 new voices, for 41 voices across 11 languages.",
+    "Camera is active only when the user turns on live video."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T08:00:00+00:00",
+   "score": 8,
+   "source": "OpenAI News",
+   "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+   "tier": "fast",
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2",
+   "why_it_matters": "GPT-Live-1.2 adds full-duplex video to the OpenAI API, so you can build real-time multimodal assistants that see and respond while listening."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "Google introduced Gemini Helium, a new model built for speed, efficiency and high-volume tasks. Google says it gives stronger performance at lower latency and cost for coding, multi-step workflows and everyday questions. It is available now to developers and consumers.",
+   "extra": {
+    "comments": 291,
+    "discussion": "https://news.ycombinator.com/item?id=50953587",
+    "points": 335
+   },
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "fb9ba942e81c1ff6",
+   "points": [
+    "Available in the Gemini API and Google AI Studio.",
+    "Also available in the Gemini app and Google Search.",
+    "Aimed at coding, multi-step workflows and high-volume tasks.",
+    "The material gives no benchmark numbers or prices."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T16:33:12Z",
+   "score": 7,
+   "source": "Hacker News",
+   "summary": "Google introduces Gemini Helium to power high-volume workflows and coding tasks with lower latency and costs. See what's new.",
+   "tier": "fast",
+   "title": "Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "why_it_matters": "Google's new Gemini Helium model targets high-volume and coding workloads at lower latency and cost, so it is worth benchmarking against your current model choices."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "Google Cloud and Ai2 co-designed and trained the next Olmo model from scratch on Cloud TPUs. It is a 72.6B-parameter hybrid Mixture-of-Experts model with 4.1B active parameters, pretrained on 14 trillion tokens. Google says it uses about 70% less pretraining compute than dense Olmo 3 32B. Reinforcement learning is still underway.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "f397a16b6d772b2d",
+   "points": [
+    "OlmoBaseEval before mid-training: 69.1, against 61.4 for Olmo 3 32B.",
+    "Trained with open-source MaxText, including SFT; RL is in progress.",
+    "Non-commercial research preview open for applications now.",
+    "Full open release is planned for early 2027."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T16:30:00+00:00",
+   "score": 7,
+   "source": "Google Cloud Blog",
+   "summary": "Google Cloud and the Seattle-based Ai2 ( Allen Institute for AI ) co-designed and trained the next version of Olmo from scratch on Cloud TPUs. Starting before step zero, we ran architecture co-design, custom kernels, 14-trillion-token pretraining with Cloud Pathways, long-context and multimodal mid-training, and supervised fine-tuning (SFT) in open-source MaxText , with reinforcement learning now underway across the open-source TPU stack. This U.S.-based 72.6B-parameter (4.1B active) hybrid Mixture-of-Experts (MoE) model uses roughly 70% less pretraining compute than dense Olmo 3 32B while sco",
+   "tier": "fast",
+   "title": "How we co-designed and trained the next fully open Olmo on Google Cloud TPUs",
+   "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
+   "why_it_matters": "Ai2's fully open 72.6B (4.1B active) hybrid MoE Olmo was trained on TPUs with MaxText, so the open recipe and stack can inform your own training and fine-tuning."
+  },
+  {
+   "alerted": false,
+   "category": "Machine Learning",
+   "details": "Google's BigQuery and Tunix teams used reinforcement learning with GRPO to fine-tune Gemma 4 31B for Conversational Analytics, which turns questions into SQL. The aim was to cut verbose reasoning, latency and serving cost without losing accuracy. Training ran on Cloud TPU v6e (Trillium) through three GKE JobSets. They share an open proxy workload.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "f36ac60bb0992999",
+   "points": [
+    "Mean thinking tokens fell 44.4%; multi-turn latency fell 26.4%.",
+    "Execution accuracy improved over untuned Gemma 4 31B.",
+    "A two-pool GRPO reward was used because naive length penalties cost accuracy.",
+    "Open proxy workload fine-tunes google/gemma-4-31B-it with Tunix."
+   ],
+   "points_tried": true,
+   "published": "",
+   "score": 7,
+   "source": "Google Developers Blog",
+   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage this reusable architecture blueprint and reward design strategy to optimize their own multi-turn tool-using agents.",
+   "tier": "fast",
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "why_it_matters": "A GRPO recipe on Tunix and TPU v6e cut thinking tokens 44% and latency 26% for Gemma 4 31B, and the reward design can be reused for tool-using agents."
+  },
+  {
+   "alerted": false,
+   "category": "Cloud",
+   "details": "Amazon SageMaker AI inference recommendations now accept numeric performance targets. You no longer have to pick a direction such as lowest cost or lowest latency. You can set the exact latency, throughput or cost your application needs. The service returns ranked, deployment-ready recommendations, each marked MET or NOT_MET against your target.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "f297deb1ca68aec8",
+   "points": [
+    "Targets can be set for latency, throughput or cost.",
+    "Recommendations are ranked and marked MET or NOT_MET.",
+    "The full article was not available, so regions and pricing are unconfirmed."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T18:44:55+00:00",
+   "score": 6,
+   "source": "AWS ML Blog",
+   "summary": "Amazon SageMaker AI inference recommendations now support numeric performance targets. Instead of optimizing toward a direction such as lowest cost or lowest latency, you set the exact latency, throughput, or cost number your application needs, and get ranked, deployment-ready recommendations marked MET or NOT_MET against it.",
+   "tier": "fast",
+   "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+   "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+   "why_it_matters": "SageMaker inference recommendations now accept exact latency, throughput or cost targets and return ranked configs marked MET/NOT_MET, simplifying endpoint sizing for ML deployments."
+  },
+  {
+   "alerted": false,
+   "category": "Tools & Releases",
+   "details": "NVIDIA Dynamo 1.8.0 adds a sidecar deployment option. The inference engine (vLLM, SGLang or TensorRT-LLM) runs unmodified in its own Kubernetes container. A Rust sidecar registers it with Dynamo and forwards requests over a versioned gRPC API. It sits alongside the existing in-process backend.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "d956c71f85e932c7",
+   "points": [
+    "Dynamo 1.8.0 is available now.",
+    "On GB200 NVL72 in an AgentX benchmark, it gave 20% more tokens at high concurrency.",
+    "It adds about 2 ms of unique latency per request.",
+    "NVIDIA provides a transition guide and sample deployments for each engine."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T17:00:00+00:00",
+   "score": 6,
+   "source": "NVIDIA Technical Blog",
+   "summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+   "tier": "fast",
+   "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+   "why_it_matters": "NVIDIA Dynamo can now run vLLM, SGLang or TensorRT-LLM each in its own container, which eases engine upgrades and dependency isolation in LLM serving."
+  },
+  {
+   "alerted": false,
+   "category": "Tools & Releases",
+   "details": "Anthropic published Rattle on GitHub. It is a Rust-like, dependently typed language for high-performance programs with strong correctness guarantees and a small trusted codebase. Functions carry requires and ensures contracts, so callers prove conditions such as index bounds. Anthropic says formal verification matters as LLMs write more code.",
+   "extra": {
+    "comments": 225,
+    "discussion": "https://news.ycombinator.com/item?id=50953345",
+    "points": 304
+   },
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "5a77f8cdd42ca010",
+   "points": [
+    "Rattle has not been security audited.",
+    "Do not use it to deploy or verify untrusted or malicious code.",
+    "Contracts are written in AnTT."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T16:15:01Z",
+   "score": 6,
+   "source": "Hacker News",
+   "summary": "Contribute to anthropics/rattle development by creating an account on GitHub.",
+   "tier": "fast",
+   "title": "Anthropic's Rattle Language",
+   "url": "https://github.com/anthropics/rattle",
+   "why_it_matters": "Anthropic has open-sourced a language called Rattle, and its design may affect how agents or tooling are built, so it is worth a quick look."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "OpenAI describes how it built Intelligent UI, which lets ChatGPT answer with an interface designed for each answer instead of plain Markdown. The system has a new response format, a server-side compiler that builds a program per response, a client runtime for state and interaction, and platform-native renderers. OpenAI calls it among the largest updates to the response system since launch.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "d7e1ba763c15f50e",
+   "points": [
+    "Components: response format, server-side compiler, client runtime, native renderers.",
+    "Format is designed so answers can be useful while incomplete.",
+    "HTML is available as an escape hatch for the model.",
+    "Published December 18, 2026."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T08:00:00+00:00",
+   "score": 6,
+   "source": "OpenAI News",
+   "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+   "tier": "fast",
+   "title": "How we built Intelligent UI in ChatGPT",
+   "url": "https://openai.com/index/how-we-built-intelligent-ui",
+   "why_it_matters": "Describes an architecture (response format, server-side compiler, client runtime, native renderers) for model-generated UI, useful as a design reference for building agent interfaces."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "Apple researchers studied how speech-only language models scale with compute. They used an IsoFLOP approach over more than 50 model configurations trained from scratch on a 7M-hour speech corpus. They found validation loss tracks linguistic, vocal and acoustic quality. Spoken models follow different scaling trajectories from text models and need far more compute for comparable linguistic accuracy.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "d0dae09765d6dea1",
+   "points": [
+    "Scaling fits: N* \u221d C^0.70 and D* \u221d C^0.34.",
+    "Compute-optimal models up to 7B parameters predicted loss within 0.25% error.",
+    "Spoken LMs matched or beat text-initialised spoken LMs.",
+    "Spoken LMs need orders of magnitude more compute than text LMs."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T00:00:00+00:00",
+   "score": 6,
+   "source": "Apple ML Research",
+   "summary": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remains unclear how spoken LMs scale with compute or compare with text LMs. Following an IsoFLOP approach across over 50 model configurations trained from scratch on speech drawn from a 7M-hour corpus, we\u2026",
+   "tier": "fast",
+   "title": "Scaling Laws for Speech-Only Language Models",
+   "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
+   "why_it_matters": "IsoFLOP scaling-law analysis of speech-only LMs shows how they scale with compute compared with text LMs, which informs compute budgeting for spoken LMs."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "details": "The Indian Express reports that about 100 Nvidia chips were stolen from Taiwan's Foxconn and smuggled to China and Hong Kong. The material available gives no further details on how, when or by whom. The report points to weak spots in AI-chip supply chains and export controls.",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "indianexpress.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "98f0cf338d98fe51",
+   "points": [
+    "About 100 Nvidia chips were involved.",
+    "Destinations named: China and Hong Kong.",
+    "The full article was not available, so details are unconfirmed."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T13:23:51+00:00",
+   "score": 4,
+   "source": "The Indian Express",
+   "summary": "",
+   "tier": "fast",
+   "title": "100 Nvidia chips stolen from Taiwan\u2019s Foxconn, smuggled to China, Hong Kong",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaV9CUjMxT3JWb1FBN1FqYnZiTEVBdF9HdmNleGtDQmt3cmJXSXNiemFpdkhhWUlzTk15akJGWkxzRm1BdTEyWkZzbDlSdmM4X1ZiV0k3ajhOdVRGQXhMc24yVjZuVEhKQi1GLVZZWTdLNGJ2b2hnTUp4TDJHNFBJLUFQRFZ3TzE4NmZETWVQSk1UQndUVjdjR1ZqVGVZcTNCSm9kdzJ4U3V1a0EtVGVjLWRuSUVyNGk2U1BLaHZ5eWFpSF9OTzNSZkUtYTAxLWlRdWVF0gHaAUFVX3lxTFBTejJMTkdpcmdGTkRMNGo0Q19IeUwweWo1WFBxUU8zbDF2cklWaGl6b1JTeEh2QWtxeEduaUpnUGV5aXY4UTRzVTBCZlhBbF9YaTVTUGZ1aDJJNnpCemd5S00zcTVCWkxHZEwteVBocUNSbVlFZDR5UnB5dElOSWVvX2Y5a3pNUFlrR0YxZHdGeTBfZkIyamJIR0R5UF9jWDR3cEp6WmdOUWhKR0pndEhKVjNpUDZTOG90Q3ktMzN5R0pwei1UMm5GVkp5REVXaVJCRXZDUHNIU1FR?oc=5",
+   "why_it_matters": "About 100 Nvidia chips stolen from Foxconn and smuggled to China show the weak points in the AI-chip supply chain and export controls, but they change nothing in what you build."
   }
  ],
  "arxiv_scored": {
@@ -1715,6 +1964,255 @@
    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
    "url": "https://arxiv.org/abs/2612.28817",
    "why_it_matters": "A new open 3D physics benchmark with code tests agents on abstract-goal task execution, rule discovery, planning and memory, which is useful for evaluating embodied agents."
+  },
+  {
+   "alerted": false,
+   "category": "Cloud",
+   "details": "Amazon SageMaker AI inference recommendations now accept numeric performance targets. You no longer have to pick a direction such as lowest cost or lowest latency. You can set the exact latency, throughput or cost your application needs. The service returns ranked, deployment-ready recommendations, each marked MET or NOT_MET against your target.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "f297deb1ca68aec8",
+   "points": [
+    "Targets can be set for latency, throughput or cost.",
+    "Recommendations are ranked and marked MET or NOT_MET.",
+    "The full article was not available, so regions and pricing are unconfirmed."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T18:44:55+00:00",
+   "score": 6,
+   "source": "AWS ML Blog",
+   "summary": "Amazon SageMaker AI inference recommendations now support numeric performance targets. Instead of optimizing toward a direction such as lowest cost or lowest latency, you set the exact latency, throughput, or cost number your application needs, and get ranked, deployment-ready recommendations marked MET or NOT_MET against it.",
+   "tier": "fast",
+   "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+   "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+   "why_it_matters": "SageMaker inference recommendations now accept exact latency, throughput or cost targets and return ranked configs marked MET/NOT_MET, simplifying endpoint sizing for ML deployments."
+  },
+  {
+   "alerted": false,
+   "category": "Tools & Releases",
+   "details": "NVIDIA Dynamo 1.8.0 adds a sidecar deployment option. The inference engine (vLLM, SGLang or TensorRT-LLM) runs unmodified in its own Kubernetes container. A Rust sidecar registers it with Dynamo and forwards requests over a versioned gRPC API. It sits alongside the existing in-process backend.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "d956c71f85e932c7",
+   "points": [
+    "Dynamo 1.8.0 is available now.",
+    "On GB200 NVL72 in an AgentX benchmark, it gave 20% more tokens at high concurrency.",
+    "It adds about 2 ms of unique latency per request.",
+    "NVIDIA provides a transition guide and sample deployments for each engine."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T17:00:00+00:00",
+   "score": 6,
+   "source": "NVIDIA Technical Blog",
+   "summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+   "tier": "fast",
+   "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+   "why_it_matters": "NVIDIA Dynamo can now run vLLM, SGLang or TensorRT-LLM each in its own container, which eases engine upgrades and dependency isolation in LLM serving."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "Google introduced Gemini Helium, a new model built for speed, efficiency and high-volume tasks. Google says it gives stronger performance at lower latency and cost for coding, multi-step workflows and everyday questions. It is available now to developers and consumers.",
+   "extra": {
+    "comments": 291,
+    "discussion": "https://news.ycombinator.com/item?id=50953587",
+    "points": 335
+   },
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "fb9ba942e81c1ff6",
+   "points": [
+    "Available in the Gemini API and Google AI Studio.",
+    "Also available in the Gemini app and Google Search.",
+    "Aimed at coding, multi-step workflows and high-volume tasks.",
+    "The material gives no benchmark numbers or prices."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T16:33:12Z",
+   "score": 7,
+   "source": "Hacker News",
+   "summary": "Google introduces Gemini Helium to power high-volume workflows and coding tasks with lower latency and costs. See what's new.",
+   "tier": "fast",
+   "title": "Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "why_it_matters": "Google's new Gemini Helium model targets high-volume and coding workloads at lower latency and cost, so it is worth benchmarking against your current model choices."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "Google Cloud and Ai2 co-designed and trained the next Olmo model from scratch on Cloud TPUs. It is a 72.6B-parameter hybrid Mixture-of-Experts model with 4.1B active parameters, pretrained on 14 trillion tokens. Google says it uses about 70% less pretraining compute than dense Olmo 3 32B. Reinforcement learning is still underway.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "f397a16b6d772b2d",
+   "points": [
+    "OlmoBaseEval before mid-training: 69.1, against 61.4 for Olmo 3 32B.",
+    "Trained with open-source MaxText, including SFT; RL is in progress.",
+    "Non-commercial research preview open for applications now.",
+    "Full open release is planned for early 2027."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T16:30:00+00:00",
+   "score": 7,
+   "source": "Google Cloud Blog",
+   "summary": "Google Cloud and the Seattle-based Ai2 ( Allen Institute for AI ) co-designed and trained the next version of Olmo from scratch on Cloud TPUs. Starting before step zero, we ran architecture co-design, custom kernels, 14-trillion-token pretraining with Cloud Pathways, long-context and multimodal mid-training, and supervised fine-tuning (SFT) in open-source MaxText , with reinforcement learning now underway across the open-source TPU stack. This U.S.-based 72.6B-parameter (4.1B active) hybrid Mixture-of-Experts (MoE) model uses roughly 70% less pretraining compute than dense Olmo 3 32B while sco",
+   "tier": "fast",
+   "title": "How we co-designed and trained the next fully open Olmo on Google Cloud TPUs",
+   "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
+   "why_it_matters": "Ai2's fully open 72.6B (4.1B active) hybrid MoE Olmo was trained on TPUs with MaxText, so the open recipe and stack can inform your own training and fine-tuning."
+  },
+  {
+   "alerted": false,
+   "category": "Tools & Releases",
+   "details": "Anthropic published Rattle on GitHub. It is a Rust-like, dependently typed language for high-performance programs with strong correctness guarantees and a small trusted codebase. Functions carry requires and ensures contracts, so callers prove conditions such as index bounds. Anthropic says formal verification matters as LLMs write more code.",
+   "extra": {
+    "comments": 225,
+    "discussion": "https://news.ycombinator.com/item?id=50953345",
+    "points": 304
+   },
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "5a77f8cdd42ca010",
+   "points": [
+    "Rattle has not been security audited.",
+    "Do not use it to deploy or verify untrusted or malicious code.",
+    "Contracts are written in AnTT."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T16:15:01Z",
+   "score": 6,
+   "source": "Hacker News",
+   "summary": "Contribute to anthropics/rattle development by creating an account on GitHub.",
+   "tier": "fast",
+   "title": "Anthropic's Rattle Language",
+   "url": "https://github.com/anthropics/rattle",
+   "why_it_matters": "Anthropic has open-sourced a language called Rattle, and its design may affect how agents or tooling are built, so it is worth a quick look."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "OpenAI describes how it built Intelligent UI, which lets ChatGPT answer with an interface designed for each answer instead of plain Markdown. The system has a new response format, a server-side compiler that builds a program per response, a client runtime for state and interaction, and platform-native renderers. OpenAI calls it among the largest updates to the response system since launch.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "d7e1ba763c15f50e",
+   "points": [
+    "Components: response format, server-side compiler, client runtime, native renderers.",
+    "Format is designed so answers can be useful while incomplete.",
+    "HTML is available as an escape hatch for the model.",
+    "Published December 18, 2026."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T08:00:00+00:00",
+   "score": 6,
+   "source": "OpenAI News",
+   "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+   "tier": "fast",
+   "title": "How we built Intelligent UI in ChatGPT",
+   "url": "https://openai.com/index/how-we-built-intelligent-ui",
+   "why_it_matters": "Describes an architecture (response format, server-side compiler, client runtime, native renderers) for model-generated UI, useful as a design reference for building agent interfaces."
+  },
+  {
+   "alerted": true,
+   "category": "AI/LLM",
+   "details": "OpenAI released GPT-Live-1.2, a voice model that can listen, speak and see at the same time through full-duplex video. It is the default voice model for Plus, Pro, Business and Enterprise users in ChatGPT, with live video and screen sharing on iOS and Android. Developers can use it in the OpenAI API, which also gets 10 new voices.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "3aeade938fbaf241",
+   "points": [
+    "Default for Plus, Pro, Business and Enterprise; Free and Go users get GPT-Live-1.2 Quip.",
+    "API gains full-duplex video and 10 new voices, for 40 API voices in total.",
+    "ChatGPT adds 15 new voices, for 41 voices across 11 languages.",
+    "Camera is active only when the user turns on live video."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T08:00:00+00:00",
+   "score": 8,
+   "source": "OpenAI News",
+   "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+   "tier": "fast",
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2",
+   "why_it_matters": "GPT-Live-1.2 adds full-duplex video to the OpenAI API, so you can build real-time multimodal assistants that see and respond while listening."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "Apple researchers studied how speech-only language models scale with compute. They used an IsoFLOP approach over more than 50 model configurations trained from scratch on a 7M-hour speech corpus. They found validation loss tracks linguistic, vocal and acoustic quality. Spoken models follow different scaling trajectories from text models and need far more compute for comparable linguistic accuracy.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "d0dae09765d6dea1",
+   "points": [
+    "Scaling fits: N* \u221d C^0.70 and D* \u221d C^0.34.",
+    "Compute-optimal models up to 7B parameters predicted loss within 0.25% error.",
+    "Spoken LMs matched or beat text-initialised spoken LMs.",
+    "Spoken LMs need orders of magnitude more compute than text LMs."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T00:00:00+00:00",
+   "score": 6,
+   "source": "Apple ML Research",
+   "summary": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remains unclear how spoken LMs scale with compute or compare with text LMs. Following an IsoFLOP approach across over 50 model configurations trained from scratch on speech drawn from a 7M-hour corpus, we\u2026",
+   "tier": "fast",
+   "title": "Scaling Laws for Speech-Only Language Models",
+   "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
+   "why_it_matters": "IsoFLOP scaling-law analysis of speech-only LMs shows how they scale with compute compared with text LMs, which informs compute budgeting for spoken LMs."
+  },
+  {
+   "alerted": false,
+   "category": "Machine Learning",
+   "details": "Google's BigQuery and Tunix teams used reinforcement learning with GRPO to fine-tune Gemma 4 31B for Conversational Analytics, which turns questions into SQL. The aim was to cut verbose reasoning, latency and serving cost without losing accuracy. Training ran on Cloud TPU v6e (Trillium) through three GKE JobSets. They share an open proxy workload.",
+   "extra": {},
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "f36ac60bb0992999",
+   "points": [
+    "Mean thinking tokens fell 44.4%; multi-turn latency fell 26.4%.",
+    "Execution accuracy improved over untuned Gemma 4 31B.",
+    "A two-pool GRPO reward was used because naive length penalties cost accuracy.",
+    "Open proxy workload fine-tunes google/gemma-4-31B-it with Tunix."
+   ],
+   "points_tried": true,
+   "published": "",
+   "score": 7,
+   "source": "Google Developers Blog",
+   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage this reusable architecture blueprint and reward design strategy to optimize their own multi-turn tool-using agents.",
+   "tier": "fast",
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "why_it_matters": "A GRPO recipe on Tunix and TPU v6e cut thinking tokens 44% and latency 26% for Gemma 4 31B, and the reward design can be reused for tool-using agents."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "details": "The Indian Express reports that about 100 Nvidia chips were stolen from Taiwan's Foxconn and smuggled to China and Hong Kong. The material available gives no further details on how, when or by whom. The report points to weak spots in AI-chip supply chains and export controls.",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "indianexpress.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-18T19:10:54.598235+00:00",
+   "hype": false,
+   "id": "98f0cf338d98fe51",
+   "points": [
+    "About 100 Nvidia chips were involved.",
+    "Destinations named: China and Hong Kong.",
+    "The full article was not available, so details are unconfirmed."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T13:23:51+00:00",
+   "score": 4,
+   "source": "The Indian Express",
+   "summary": "",
+   "tier": "fast",
+   "title": "100 Nvidia chips stolen from Taiwan\u2019s Foxconn, smuggled to China, Hong Kong",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaV9CUjMxT3JWb1FBN1FqYnZiTEVBdF9HdmNleGtDQmt3cmJXSXNiemFpdkhhWUlzTk15akJGWkxzRm1BdTEyWkZzbDlSdmM4X1ZiV0k3ajhOdVRGQXhMc24yVjZuVEhKQi1GLVZZWTdLNGJ2b2hnTUp4TDJHNFBJLUFQRFZ3TzE4NmZETWVQSk1UQndUVjdjR1ZqVGVZcTNCSm9kdzJ4U3V1a0EtVGVjLWRuSUVyNGk2U1BLaHZ5eWFpSF9OTzNSZkUtYTAxLWlRdWVF0gHaAUFVX3lxTFBTejJMTkdpcmdGTkRMNGo0Q19IeUwweWo1WFBxUU8zbDF2cklWaGl6b1JTeEh2QWtxeEduaUpnUGV5aXY4UTRzVTBCZlhBbF9YaTVTUGZ1aDJJNnpCemd5S00zcTVCWkxHZEwteVBocUNSbVlFZDR5UnB5dElOSWVvX2Y5a3pNUFlrR0YxZHdGeTBfZkIyamJIR0R5UF9jWDR3cEp6WmdOUWhKR0pndEhKVjNpUDZTOG90Q3ktMzN5R0pwei1UMm5GVkp5REVXaVJCRXZDUHNIU1FR?oc=5",
+   "why_it_matters": "About 100 Nvidia chips stolen from Foxconn and smuggled to China show the weak points in the AI-chip supply chain and export controls, but they change nothing in what you build."
   }
  ],
  "picks": {
@@ -1757,53 +2255,94 @@
      "what": "NVIDIA's first open decision model, now runnable in Ollama v0.40.23. It takes text and questions, and returns choices, yes/no probabilities and scores. A 7.2 GB download.",
      "why": "Get probability-scored yes/no routing and triage locally in minutes, without prompting a chat model for free-form text."
     }
+   },
+   "3": {
+    "paper": {
+     "code": "https://github.com/lab260ai/AASIST4",
+     "hf": "https://huggingface.co/papers/2612.23279",
+     "lines": [
+      "Speech deepfake detectors fail on new generators, languages and channels; AASIST4 pairs a W2V-BERT 2.0 front-end with a deeper AASIST back-end, trained on 26,000 hours.",
+      "Pooled EER is 4.05% across 15 benchmarks, versus 16.3% for the best released detector, and it is best on 16 of 20 test sets.",
+      "Front-end and training data matter most, not architecture. Anyone building or evaluating anti-spoofing systems gets an open model, new benchmarks and a 76-system leaderboard."
+     ],
+     "paper": "https://arxiv.org/abs/2612.23279",
+     "project": "https://bitmanagerai-speech-lab.github.io/aasist4_release/",
+     "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+     "upvotes": 321
+    },
+    "tldr": [
+     {
+      "id": "f36ac60bb0992999",
+      "text": "GRPO on Tunix and TPU v6e cut Gemma 4 31B thinking tokens 44% and latency 26%."
+     },
+     {
+      "id": "d956c71f85e932c7",
+      "text": "NVIDIA Dynamo now runs vLLM, SGLang or TensorRT-LLM each in its own container, easing upgrades."
+     },
+     {
+      "id": "f297deb1ca68aec8",
+      "text": "SageMaker inference recommendations accept exact latency, throughput or cost targets and return configs ranked MET or NOT_MET."
+     }
+    ],
+    "tool": {
+     "id": "6d3739127e37d025",
+     "link": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+     "name": "vLLM v0.34.0",
+     "source": "vLLM releases",
+     "story_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+     "try_it": "Upgrade with pip install -U vllm, then remove gpu_memory_utilization from your configs so the new KV cache sizing applies.",
+     "what": "Major vLLM release: 10 new models, extensible KV cache on by default, Model Runner V2 as the only GPU runner, and faster Blackwell and MI355X decoding.",
+     "why": "Dropping gpu_memory_utilization can give a bigger KV cache and more throughput with no other changes, so it's worth a quick benchmark."
+    }
    }
   },
-  "issue": 2,
+  "issue": 3,
   "paper": {
-   "code": "https://github.com/OpenEnvision/WorldAtlas",
-   "hf": "https://huggingface.co/papers/2612.29238",
+   "code": "https://github.com/lab260ai/AASIST4",
+   "hf": "https://huggingface.co/papers/2612.23279",
    "lines": [
-    "World generation models (video, camera-controlled, 3D/4D, interactive) are judged inconsistently; WorldAtlas offers one benchmark that scores all as videos on quality, consistency, physics, control.",
-    "Across 44 models, strong visual quality often comes with weak camera control or implausible dynamics; from 30 to 60 seconds, strict action accuracy drops in 18 of 19 models.",
-    "Anyone building or comparing world models or interactive generators should read it, since visual polish alone doesn't show consistent, controllable, persistent worlds."
+    "Speech deepfake detectors fail on new generators, languages and channels; AASIST4 pairs a W2V-BERT 2.0 front-end with a deeper AASIST back-end, trained on 26,000 hours.",
+    "Pooled EER is 4.05% across 15 benchmarks, versus 16.3% for the best released detector, and it is best on 16 of 20 test sets.",
+    "Front-end and training data matter most, not architecture. Anyone building or evaluating anti-spoofing systems gets an open model, new benchmarks and a 76-system leaderboard."
    ],
-   "paper": "https://arxiv.org/abs/2612.29238",
-   "project": "https://openenvision.org/WorldAtlas",
-   "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
-   "upvotes": 34
+   "paper": "https://arxiv.org/abs/2612.23279",
+   "project": "https://bitmanagerai-speech-lab.github.io/aasist4_release/",
+   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+   "upvotes": 321
   },
   "papers_done": [
    "2612.27404",
-   "2612.29238"
+   "2612.29238",
+   "2612.23279"
   ],
   "tldr": [
    {
-    "id": "3ae866dfddc080fb",
-    "text": "LiteLLM proxy flaws let any valid key holder steal provider API keys; patch and rotate keys."
+    "id": "f36ac60bb0992999",
+    "text": "GRPO on Tunix and TPU v6e cut Gemma 4 31B thinking tokens 44% and latency 26%."
    },
    {
-    "id": "329aa057841bfb64",
-    "text": "Mistral 5 Nano and Flash are out; test them against your current stack for cost and latency."
+    "id": "d956c71f85e932c7",
+    "text": "NVIDIA Dynamo now runs vLLM, SGLang or TensorRT-LLM each in its own container, easing upgrades."
    },
    {
-    "id": "dfd8b8a6f0d9928b",
-    "text": "Placement-aware multi-node training on EKS and SageMaker HyperPod can recover nearly half the throughput lost to bad network layout."
+    "id": "f297deb1ca68aec8",
+    "text": "SageMaker inference recommendations accept exact latency, throughput or cost targets and return configs ranked MET or NOT_MET."
    }
   ],
-  "tldr_key": "2955448204d96171,329aa057841bfb64,3ae866dfddc080fb,4fdb5b2f86503eab,7ad7d1ad5b679869,abc6c2fe5d52cfc4,b2038f33b6766e39,dfd8b8a6f0d9928b",
+  "tldr_key": "3aeade938fbaf241,5a77f8cdd42ca010,d7e1ba763c15f50e,d956c71f85e932c7,f297deb1ca68aec8,f36ac60bb0992999,f397a16b6d772b2d,fb9ba942e81c1ff6",
   "tool": {
-   "id": "41ac156a3a67f40f",
-   "link": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-   "name": "Ollama Nemotron 3.5 Decision",
-   "source": "Ollama releases",
-   "story_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-   "try_it": "ollama run nemotron-3.5-decision \"Our checkout is down.\" --ask \"Is this urgent?\"",
-   "what": "NVIDIA's first open decision model, now runnable in Ollama v0.40.23. It takes text and questions, and returns choices, yes/no probabilities and scores. A 7.2 GB download.",
-   "why": "Get probability-scored yes/no routing and triage locally in minutes, without prompting a chat model for free-form text."
+   "id": "6d3739127e37d025",
+   "link": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+   "name": "vLLM v0.34.0",
+   "source": "vLLM releases",
+   "story_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+   "try_it": "Upgrade with pip install -U vllm, then remove gpu_memory_utilization from your configs so the new KV cache sizing applies.",
+   "what": "Major vLLM release: 10 new models, extensible KV cache on by default, Model Runner V2 as the only GPU runner, and faster Blackwell and MI355X decoding.",
+   "why": "Dropping gpu_memory_utilization can give a bigger KV cache and more throughput with no other changes, so it's worth a quick benchmark."
   },
   "tools_done": [
-   "41ac156a3a67f40f"
+   "41ac156a3a67f40f",
+   "6d3739127e37d025"
   ]
  },
  "podcast": {
@@ -1850,6 +2389,7 @@
   "07b0d8924b6457cb": "2026-12-18T15:22:31.128828+00:00",
   "07d9ece68d6061e0": "2026-12-17T07:02:25.150330+00:00",
   "07fc61cf5d9f9304": "2026-12-17T07:03:04.595038+00:00",
+  "0810bf2905256e65": "2026-12-18T19:10:54.598758+00:00",
   "081a8c34a65824f1": "2026-12-17T07:02:25.150330+00:00",
   "08330f5d354bda9e": "2026-12-18T08:37:22.519869+00:00",
   "089844061e017c99": "2026-12-17T09:08:48.879987+00:00",
@@ -1874,11 +2414,13 @@
   "0c538b7a1eb4b148": "2026-12-18T04:45:13.912608+00:00",
   "0c76e263238ace1d": "2026-12-18T04:45:13.912608+00:00",
   "0c7b863ad0bd3b04": "2026-12-18T05:25:20.953732+00:00",
+  "0c84efa01cb53419": "2026-12-18T19:10:54.598758+00:00",
   "0c98957ebc689d49": "2026-12-17T09:08:48.879987+00:00",
   "0cdf7eb146c122e0": "2026-12-17T07:03:04.595038+00:00",
   "0d053c9ee31026e8": "2026-12-17T09:09:33.758764+00:00",
   "0d49af51a75b112b": "2026-12-18T15:22:46.840466+00:00",
   "0d76c1a20eb3842a": "2026-12-17T07:02:25.150330+00:00",
+  "0da15ed4ff717372": "2026-12-18T19:10:54.598758+00:00",
   "0df89514adf160c4": "2026-12-17T09:09:33.758764+00:00",
   "0e376728d2835680": "2026-12-17T07:02:25.150330+00:00",
   "0ec7b7a90b0186e7": "2026-12-17T07:03:04.595038+00:00",
@@ -2150,6 +2692,7 @@
   "3ad739e51bb4bdbb": "2026-12-17T07:02:25.150330+00:00",
   "3ad8ec5b42b0a8a3": "2026-12-18T08:37:22.519869+00:00",
   "3ae866dfddc080fb": "2026-12-18T15:22:46.840466+00:00",
+  "3aeade938fbaf241": "2026-12-18T19:10:38.645928+00:00",
   "3afba27d1479dc32": "2026-12-18T08:37:22.519869+00:00",
   "3b0fc092303087ba": "2026-12-17T07:02:25.150330+00:00",
   "3b130aa3c39f4b35": "2026-12-18T08:37:22.519869+00:00",
@@ -2171,6 +2714,7 @@
   "3ed873f8e55a192c": "2026-12-18T08:37:22.519869+00:00",
   "3f6fc0ce8e639471": "2026-12-17T09:08:48.879987+00:00",
   "3f70e2191e2eedca": "2026-12-17T07:03:04.595038+00:00",
+  "3f7cfb7c7d371236": "2026-12-18T19:10:54.598758+00:00",
   "3fb704e1c445e0e3": "2026-12-17T07:02:25.150330+00:00",
   "4069a3dc00dab751": "2026-12-17T07:02:25.150330+00:00",
   "4076e2515894a8f5": "2026-12-17T09:08:48.785341+00:00",
@@ -2185,6 +2729,7 @@
   "4192ebce5b9e4117": "2026-12-18T08:37:22.519869+00:00",
   "41ac156a3a67f40f": "2026-12-17T09:09:33.758764+00:00",
   "41dc972095bf5b59": "2026-12-17T07:02:25.150330+00:00",
+  "41f31e0d3185650d": "2026-12-18T19:10:38.628176+00:00",
   "42b77c184ced4166": "2026-12-17T07:02:25.150330+00:00",
   "42c9ac6e168d1465": "2026-12-17T07:02:25.150330+00:00",
   "42e75c4eeacc3a39": "2026-12-17T07:02:25.150330+00:00",
@@ -2355,6 +2900,7 @@
   "59ea06c82b03e46b": "2026-12-17T07:03:04.595038+00:00",
   "59f1bf3e6f68d026": "2026-12-18T04:45:13.912608+00:00",
   "5a277f4c60f04580": "2026-12-18T05:25:14.099151+00:00",
+  "5a77f8cdd42ca010": "2026-12-18T19:10:54.598758+00:00",
   "5a9dd192c567ae79": "2026-12-17T09:08:48.879987+00:00",
   "5aa5b77ebb1e4ce7": "2026-12-17T09:08:48.879987+00:00",
   "5aaac97d85d09699": "2026-12-17T07:02:25.150330+00:00",
@@ -2376,6 +2922,7 @@
   "5cd848dde97189ab": "2026-12-18T15:22:31.015805+00:00",
   "5ce8103476b1f3ac": "2026-12-17T07:02:25.150330+00:00",
   "5cf88629509e3eaf": "2026-12-17T07:02:25.150330+00:00",
+  "5d0a3a0027472680": "2026-12-18T19:10:54.598758+00:00",
   "5d44067f2d19c9de": "2026-12-17T07:02:25.150330+00:00",
   "5d939c8414b6bc3c": "2026-12-17T07:02:25.150330+00:00",
   "5d98f51fd5afd420": "2026-12-17T07:02:25.150330+00:00",
@@ -2387,6 +2934,7 @@
   "5ecb76be37d8b7a7": "2026-12-17T09:09:33.758764+00:00",
   "5ef94984dce414f6": "2026-12-17T07:02:25.150330+00:00",
   "5f9eac6d621aeefb": "2026-12-18T04:44:44.544759+00:00",
+  "5fcd222e15122e9d": "2026-12-18T19:10:38.581652+00:00",
   "5fd2dc11d715b527": "2026-12-18T15:22:31.128828+00:00",
   "5ff6b261ca31256d": "2026-12-17T09:09:33.758764+00:00",
   "6038bf24f14a4bd6": "2026-12-17T07:02:25.150330+00:00",
@@ -2484,6 +3032,7 @@
   "6d44b7fa5cc231d6": "2026-12-18T08:37:22.519869+00:00",
   "6d4819b4d7e63a3a": "2026-12-17T07:03:04.595038+00:00",
   "6d4f974c87b6ee49": "2026-12-17T07:02:25.150330+00:00",
+  "6d7526357c232246": "2026-12-18T19:10:54.598758+00:00",
   "6d9e85c503824a1e": "2026-12-17T09:08:48.725398+00:00",
   "6da6043496496371": "2026-12-18T08:37:22.519869+00:00",
   "6db195c482e863b7": "2026-12-18T06:07:29.551526+00:00",
@@ -2514,6 +3063,7 @@
   "7379159793efdd5e": "2026-12-18T04:45:13.912608+00:00",
   "73c23ddeead23614": "2026-12-17T07:02:25.150330+00:00",
   "73d77e45cf9bd7fb": "2026-12-18T09:35:36.895657+00:00",
+  "73dd2a7b8870ab58": "2026-12-18T19:10:54.598758+00:00",
   "74043a2c13e42e05": "2026-12-17T07:02:25.150330+00:00",
   "741ff29441c5a100": "2026-12-18T15:22:46.840466+00:00",
   "74508508946e8788": "2026-12-18T10:08:02.334704+00:00",
@@ -2525,7 +3075,9 @@
   "75cdef5e58da9703": "2026-12-17T09:08:48.879987+00:00",
   "75dcf071e3ca634a": "2026-12-18T15:22:46.840466+00:00",
   "763f7b94f11864e5": "2026-12-17T07:02:25.150330+00:00",
+  "76687b0fff96a887": "2026-12-18T19:10:54.598758+00:00",
   "768d5f00e8c0ce21": "2026-12-18T06:07:05.447416+00:00",
+  "7714e7d0c7d7793c": "2026-12-18T19:10:38.570870+00:00",
   "774d78458bc0ee79": "2026-12-18T04:45:13.912608+00:00",
   "774e15234cf9fea4": "2026-12-18T08:37:22.519869+00:00",
   "774f7412d1a369d1": "2026-12-18T05:08:29.112937+00:00",
@@ -2578,6 +3130,7 @@
   "7da3b9434a82ad09": "2026-12-17T07:02:25.150330+00:00",
   "7dc972cddad8363d": "2026-12-17T07:02:25.150330+00:00",
   "7df030751b5ec488": "2026-12-17T15:17:45.199169+00:00",
+  "7df39fc3e3d4530b": "2026-12-18T19:10:38.623449+00:00",
   "7e031119252ec2f6": "2026-12-18T06:07:29.551526+00:00",
   "7e369abf00d9d609": "2026-12-17T09:08:48.879987+00:00",
   "7ee359f67cdcaaf3": "2026-12-18T08:37:22.519869+00:00",
@@ -2660,6 +3213,7 @@
   "890108e47e40cdfa": "2026-12-18T08:37:22.519869+00:00",
   "890cda0046bce597": "2026-12-17T07:02:25.150330+00:00",
   "89209ab642b10e25": "2026-12-17T07:02:25.150330+00:00",
+  "892b550766625b01": "2026-12-18T19:10:54.598758+00:00",
   "893a5a6519c39ee7": "2026-12-17T07:02:25.150330+00:00",
   "89764eae00994ca8": "2026-12-17T07:02:25.150330+00:00",
   "8978ce4c169a8360": "2026-12-18T08:37:22.519869+00:00",
@@ -2683,6 +3237,7 @@
   "8bfef0228e669d31": "2026-12-18T06:07:29.551526+00:00",
   "8c03f549815849c9": "2026-12-18T04:45:13.912608+00:00",
   "8c4695e7d08657de": "2026-12-18T06:23:51.611746+00:00",
+  "8c7e82f6ea129e83": "2026-12-18T19:10:38.587948+00:00",
   "8c999d6885d24711": "2026-12-17T07:02:25.150330+00:00",
   "8cf416be3e8ff06a": "2026-12-18T04:45:13.912608+00:00",
   "8d087124be655d8c": "2026-12-18T08:37:22.519869+00:00",
@@ -2700,6 +3255,7 @@
   "8f2694af9d9c29a5": "2026-12-18T09:35:43.973325+00:00",
   "8f2daa11c5051ada": "2026-12-17T07:02:25.150330+00:00",
   "8f4ff338c9dae08e": "2026-12-17T07:03:04.595038+00:00",
+  "8f6c1dc47e7fdc26": "2026-12-18T19:10:54.598758+00:00",
   "8f766304d0e31d79": "2026-12-17T07:02:25.150330+00:00",
   "8f8989a21c49ddc2": "2026-12-17T09:09:33.758764+00:00",
   "8f8e5ac8ddc625a9": "2026-12-17T09:08:48.879987+00:00",
@@ -2725,6 +3281,7 @@
   "9337dfc19b37a79e": "2026-12-18T05:25:14.099151+00:00",
   "9353aaa767c3f0e8": "2026-12-18T06:07:29.551526+00:00",
   "9381a719dcc65228": "2026-12-17T07:02:25.150330+00:00",
+  "938662d258e93549": "2026-12-18T19:10:54.598758+00:00",
   "93abe183ad3bd653": "2026-12-17T07:02:25.150330+00:00",
   "93c26dc23014d8e8": "2026-12-17T07:02:25.150330+00:00",
   "94006e77970772e7": "2026-12-17T09:08:48.744617+00:00",
@@ -2755,8 +3312,10 @@
   "98acfe91fd30b730": "2026-12-17T07:02:25.150330+00:00",
   "98d43823eaf41def": "2026-12-17T07:02:25.150330+00:00",
   "98efa7fa75310a4f": "2026-12-17T07:02:25.150330+00:00",
+  "98f0cf338d98fe51": "2026-12-18T19:10:54.598758+00:00",
   "993bf72a48714466": "2026-12-17T07:02:25.150330+00:00",
   "9968a5d17583ac5d": "2026-12-17T09:08:48.879987+00:00",
+  "9980d11b0a8888a2": "2026-12-18T19:10:54.598758+00:00",
   "99a6213b21928bfd": "2026-12-17T07:02:25.150330+00:00",
   "99b17cfa7554db6b": "2026-12-18T06:07:29.551526+00:00",
   "99b93f3e10984935": "2026-12-17T07:02:25.150330+00:00",
@@ -2806,6 +3365,7 @@
   "a00fc073326bfb33": "2026-12-18T08:37:22.519869+00:00",
   "a045ec708b22e25e": "2026-12-17T07:02:25.150330+00:00",
   "a0beaac744c1327e": "2026-12-17T07:02:25.150330+00:00",
+  "a0e69dbaec099417": "2026-12-18T19:10:38.618549+00:00",
   "a0ea7df2853a7439": "2026-12-18T08:37:22.519869+00:00",
   "a10399d12c891ef2": "2026-12-17T07:02:25.150330+00:00",
   "a1765f446c5b64b5": "2026-12-17T07:02:25.150330+00:00",
@@ -2845,6 +3405,7 @@
   "a62d6f0e830e4ad0": "2026-12-17T07:02:25.150330+00:00",
   "a634a8b87791fc6e": "2026-12-17T07:03:04.595038+00:00",
   "a647222026309ecf": "2026-12-17T07:02:25.150330+00:00",
+  "a65e0b623a1449a0": "2026-12-18T19:10:38.569644+00:00",
   "a662887afb92b227": "2026-12-18T15:22:46.840466+00:00",
   "a666044cfe05df2d": "2026-12-18T05:25:14.099151+00:00",
   "a6dff007c9efe4e6": "2026-12-17T07:02:25.150330+00:00",
@@ -2920,6 +3481,7 @@
   "b31336a0b80f216b": "2026-12-18T04:45:13.912608+00:00",
   "b361d2655869deac": "2026-12-18T04:44:44.557723+00:00",
   "b365342473574312": "2026-12-17T07:02:25.150330+00:00",
+  "b3805fee8e2aa60c": "2026-12-18T19:10:38.607848+00:00",
   "b382a6d08a5fad47": "2026-12-17T07:02:25.150330+00:00",
   "b383867a65177d6c": "2026-12-17T07:02:25.150330+00:00",
   "b3ddc07874c36089": "2026-12-17T07:02:25.150330+00:00",
@@ -2963,6 +3525,7 @@
   "bb4f55c437f45f8e": "2026-12-17T07:02:25.150330+00:00",
   "bb6f3f5d47770d45": "2026-12-18T04:44:44.478396+00:00",
   "bb877131d17d087f": "2026-12-18T04:45:13.912608+00:00",
+  "bbdb2cefd835fed4": "2026-12-18T19:10:54.598758+00:00",
   "bc03e88ddc9c60d5": "2026-12-17T07:02:25.150330+00:00",
   "bc2af7fbda42337f": "2026-12-18T04:44:44.509623+00:00",
   "bc3ee482692a5d7e": "2026-12-17T09:08:48.879987+00:00",
@@ -3049,6 +3612,7 @@
   "cdeca10fc3da3bfa": "2026-12-18T06:07:29.551526+00:00",
   "cdf0db5887e38837": "2026-12-17T07:02:25.150330+00:00",
   "ce0fbc02420aab4d": "2026-12-17T07:02:25.150330+00:00",
+  "ce0ffadaa6aeab05": "2026-12-18T19:10:38.653415+00:00",
   "ce3046f563c57046": "2026-12-17T09:08:48.795989+00:00",
   "ce5a5399d02a7f83": "2026-12-17T09:08:48.879987+00:00",
   "ce9837d36aed5697": "2026-12-18T07:25:10.996527+00:00",
@@ -3061,6 +3625,7 @@
   "d0233605c78a4ce5": "2026-12-17T07:02:25.150330+00:00",
   "d0a3e94ae3f57210": "2026-12-18T10:30:13.896251+00:00",
   "d0b6930b6246aa5a": "2026-12-17T07:03:04.595038+00:00",
+  "d0dae09765d6dea1": "2026-12-18T19:10:54.598758+00:00",
   "d1318183fe172893": "2026-12-17T07:02:25.150330+00:00",
   "d1430a2ee2f7ff45": "2026-12-18T08:37:22.519869+00:00",
   "d152aadd903fe60f": "2026-12-17T07:03:04.595038+00:00",
@@ -3086,10 +3651,12 @@
   "d3ead8a0043909a6": "2026-12-18T08:37:22.519869+00:00",
   "d3ee9129ce770d50": "2026-12-18T05:25:14.099151+00:00",
   "d4124553ab7690c4": "2026-12-17T07:02:25.150330+00:00",
+  "d45fb2306d7b8de8": "2026-12-18T19:10:54.598758+00:00",
   "d46bf1f101ad4943": "2026-12-17T07:03:04.595038+00:00",
   "d477ee79a8a9d96e": "2026-12-17T07:02:25.150330+00:00",
   "d4855f4b064e6090": "2026-12-17T07:02:25.150330+00:00",
   "d4b2dd73a420a2cd": "2026-12-18T05:25:14.099151+00:00",
+  "d4c47885a812af05": "2026-12-18T19:10:38.595444+00:00",
   "d4e55a9164f4783e": "2026-12-17T07:02:25.150330+00:00",
   "d4fd9bc49ff0ae8e": "2026-12-17T09:09:33.758764+00:00",
   "d502b63cac824b98": "2026-12-18T08:37:22.519869+00:00",
@@ -3108,6 +3675,7 @@
   "d7812f0ce4864c25": "2026-12-18T09:35:36.871546+00:00",
   "d7a371224cc51aa9": "2026-12-17T07:02:25.150330+00:00",
   "d7ca280d46347854": "2026-12-18T15:58:34.526556+00:00",
+  "d7e1ba763c15f50e": "2026-12-18T19:10:54.598758+00:00",
   "d7f78a692717f0f6": "2026-12-18T08:37:22.519869+00:00",
   "d819af4ebaa04a75": "2026-12-18T08:37:22.519869+00:00",
   "d823f0eb647dbd65": "2026-12-18T08:35:59.163432+00:00",
@@ -3116,6 +3684,7 @@
   "d8fa341b96c36837": "2026-12-17T07:02:25.150330+00:00",
   "d940332c486d45e4": "2026-12-18T06:07:05.488553+00:00",
   "d9468afbb83b7ee7": "2026-12-17T09:08:48.879987+00:00",
+  "d956c71f85e932c7": "2026-12-18T19:10:54.598758+00:00",
   "d984aad34d941265": "2026-12-18T08:37:22.519869+00:00",
   "d9d01bde1a56ac0a": "2026-12-17T09:08:48.770151+00:00",
   "d9f9f4aaa4b76924": "2026-12-17T09:08:48.879987+00:00",
@@ -3135,6 +3704,8 @@
   "dc6a3a1ee7f90d6f": "2026-12-18T06:07:29.551526+00:00",
   "dc6b6a949d4d50b2": "2026-12-17T07:02:25.150330+00:00",
   "dc804eb1f524e344": "2026-12-18T04:45:13.912608+00:00",
+  "dc9784f896b2ed97": "2026-12-18T19:10:38.615647+00:00",
+  "dcbc9b5218878c91": "2026-12-18T19:10:54.598758+00:00",
   "dcc27e5ec751b187": "2026-12-17T09:08:48.726729+00:00",
   "dce4d87ac6099ff6": "2026-12-18T05:25:20.953732+00:00",
   "dd5ffeb6b8e0b5f4": "2026-12-17T07:02:25.150330+00:00",
@@ -3193,6 +3764,7 @@
   "e520424e436f5da3": "2026-12-17T07:02:25.150330+00:00",
   "e52c80f9a5dd8622": "2026-12-18T08:37:22.519869+00:00",
   "e533d4668b4bec02": "2026-12-17T09:08:48.879987+00:00",
+  "e545f5accf3d238e": "2026-12-18T19:10:54.598758+00:00",
   "e54c7d5138b813b3": "2026-12-18T04:44:44.497330+00:00",
   "e55d702397234696": "2026-12-17T07:02:25.150330+00:00",
   "e57d348d971a7ba0": "2026-12-18T09:35:36.895934+00:00",
@@ -3286,12 +3858,16 @@
   "f26f2a4dfd6b9b95": "2026-12-17T07:02:25.150330+00:00",
   "f28f90d2895a812c": "2026-12-17T07:02:25.150330+00:00",
   "f2921a4160401be4": "2026-12-17T07:02:25.150330+00:00",
+  "f297deb1ca68aec8": "2026-12-18T19:10:54.598758+00:00",
   "f2dbd68ba5e6a508": "2026-12-17T07:02:25.150330+00:00",
   "f329be929edba589": "2026-12-17T09:08:48.879987+00:00",
+  "f33a122529515f7b": "2026-12-18T19:10:54.598758+00:00",
   "f3538b6fb36f4f58": "2026-12-17T07:02:25.150330+00:00",
   "f35ca8e5f259915d": "2026-12-18T08:37:22.519869+00:00",
   "f366d13d21f92fbb": "2026-12-17T09:08:48.879987+00:00",
+  "f36ac60bb0992999": "2026-12-18T19:10:54.598758+00:00",
   "f36e2492b6228b4e": "2026-12-17T07:02:25.150330+00:00",
+  "f397a16b6d772b2d": "2026-12-18T19:10:54.598758+00:00",
   "f3aa9260f1094b37": "2026-12-17T07:02:25.150330+00:00",
   "f4110be563fa6a85": "2026-12-18T04:45:13.912608+00:00",
   "f444edec838cebc3": "2026-12-17T07:02:25.150330+00:00",
@@ -3329,6 +3905,7 @@
   "f90892f6ca72dc49": "2026-12-17T07:02:25.150330+00:00",
   "f929f1e3bcd8c767": "2026-12-18T06:07:29.551526+00:00",
   "f96ab4f36dedfa75": "2026-12-17T09:09:33.758764+00:00",
+  "f97a3eb3dbc4d3be": "2026-12-18T19:10:38.653415+00:00",
   "f98d52ba889ea3ab": "2026-12-17T09:09:33.758764+00:00",
   "f999c1ba40bf221c": "2026-12-17T09:40:33.071385+00:00",
   "f9a290abddb3b75d": "2026-12-17T07:02:25.150330+00:00",
@@ -3345,6 +3922,7 @@
   "fb25bcca443dcf75": "2026-12-18T05:08:38.744371+00:00",
   "fb4b6e85afe4e153": "2026-12-17T09:08:48.879987+00:00",
   "fb8ad85c459c0cb6": "2026-12-17T07:02:25.150330+00:00",
+  "fb9ba942e81c1ff6": "2026-12-18T19:10:54.598758+00:00",
   "fbf9cb8d3dc8a3f9": "2026-12-17T09:08:48.879987+00:00",
   "fc06d851928020f7": "2026-12-17T07:02:25.150330+00:00",
   "fc1e3e0a311a4030": "2026-12-17T07:02:25.150330+00:00",
@@ -37705,6 +38283,1393 @@
     ]
    },
    "ts": "2026-12-18T15:58:34.526556+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "13.4",
+     "209869",
+     "4-gpu",
+     "6081d7800aa068966ebe92ea40b84513a7f0ad6f",
+     "aarch64",
+     "add",
+     "adds",
+     "backend",
+     "config",
+     "cuda",
+     "cutlass",
+     "default",
+     "distributed",
+     "distributed-rdma.yml",
+     "existing",
+     "gb300",
+     "job",
+     "label",
+     "nv-l-arm64grace-64-850-gb300-4",
+     "pytorch",
+     "runner",
+     "running",
+     "same",
+     "shard",
+     "sm100",
+     "smoke",
+     "start",
+     "test",
+     "test-gb300.yml",
+     "trunk",
+     "uses"
+    ],
+    "title": [
+     "209869",
+     "6081d7800aa068966ebe92ea40b84513a7f0ad6f",
+     "add",
+     "distributed",
+     "gb300",
+     "pytorch",
+     "shard",
+     "test",
+     "test-gb300.yml",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.569644+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2017",
+     "2024",
+     "access",
+     "app",
+     "apps",
+     "became",
+     "billion",
+     "capable",
+     "dedicated",
+     "developer",
+     "device",
+     "faster",
+     "give",
+     "gpu",
+     "helped",
+     "inference",
+     "lite",
+     "litert",
+     "modern",
+     "neural",
+     "npus",
+     "on-device",
+     "pipeline",
+     "posted",
+     "processing",
+     "running",
+     "ship",
+     "since",
+     "smaller",
+     "team",
+     "tensorflow",
+     "unit",
+     "upgrading"
+    ],
+    "title": [
+     "apps",
+     "capable",
+     "faster",
+     "lite",
+     "litert",
+     "smaller",
+     "tensorflow",
+     "upgrading"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.570870+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agentic",
+     "appeared",
+     "available",
+     "blog",
+     "call",
+     "coding",
+     "copilot",
+     "first",
+     "gemini",
+     "generally",
+     "github",
+     "google",
+     "helium",
+     "include",
+     "intended",
+     "multist",
+     "post",
+     "sequence",
+     "task",
+     "through",
+     "tool",
+     "tool-assisted",
+     "try",
+     "working"
+    ],
+    "title": [
+     "copilot",
+     "gemini",
+     "github",
+     "helium"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.581652+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "air",
+     "antigravity",
+     "behind",
+     "cloud",
+     "code",
+     "devx",
+     "distributed",
+     "gap",
+     "google",
+     "high-side",
+     "ship",
+     "speed"
+    ],
+    "title": [
+     "air",
+     "antigravity",
+     "behind",
+     "cloud",
+     "code",
+     "devx",
+     "distributed",
+     "gap",
+     "google",
+     "high-side",
+     "ship",
+     "speed"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.587948+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "ask",
+     "because",
+     "bring",
+     "build",
+     "business",
+     "chart",
+     "chatgpt",
+     "connect",
+     "dashboard",
+     "data",
+     "directly",
+     "enterprise",
+     "governed",
+     "interactive",
+     "language",
+     "layer",
+     "looker",
+     "metric",
+     "plain",
+     "plugin",
+     "question",
+     "semantic",
+     "team",
+     "today",
+     "work"
+    ],
+    "title": [
+     "agent",
+     "bring",
+     "business",
+     "chatgpt",
+     "data",
+     "governed",
+     "looker",
+     "metric",
+     "work"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.595444+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "300",
+     "billion",
+     "congress",
+     "day",
+     "give",
+     "headache",
+     "howard",
+     "huang",
+     "jensen",
+     "lutnick",
+     "trump"
+    ],
+    "title": [
+     "300",
+     "billion",
+     "congress",
+     "day",
+     "give",
+     "headache",
+     "howard",
+     "huang",
+     "jensen",
+     "lutnick",
+     "trump"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.607848+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "first",
+     "gaganyaan",
+     "india",
+     "isro",
+     "mission",
+     "parachute",
+     "reefing",
+     "successfully",
+     "system",
+     "test",
+     "two-stage"
+    ],
+    "title": [
+     "first",
+     "gaganyaan",
+     "india",
+     "isro",
+     "mission",
+     "parachute",
+     "reefing",
+     "successfully",
+     "system",
+     "test",
+     "two-stage"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.615647+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "air",
+     "below",
+     "clear",
+     "delivery",
+     "fall",
+     "force",
+     "hal",
+     "india",
+     "induction",
+     "mark",
+     "squadron",
+     "teja",
+     "today"
+    ],
+    "title": [
+     "air",
+     "below",
+     "clear",
+     "delivery",
+     "fall",
+     "force",
+     "hal",
+     "india",
+     "induction",
+     "mark",
+     "squadron",
+     "teja",
+     "today"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.618549+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "desperation",
+     "like",
+     "look",
+     "lutnick",
+     "nvidia",
+     "rally",
+     "stock"
+    ],
+    "title": [
+     "desperation",
+     "like",
+     "look",
+     "lutnick",
+     "nvidia",
+     "rally",
+     "stock"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.623449+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "000",
+     "buy",
+     "december",
+     "expert",
+     "lupin",
+     "monday",
+     "nifty",
+     "prediction",
+     "pullback",
+     "see",
+     "stock",
+     "top",
+     "toward"
+    ],
+    "title": [
+     "000",
+     "buy",
+     "december",
+     "expert",
+     "lupin",
+     "monday",
+     "nifty",
+     "prediction",
+     "pullback",
+     "see",
+     "stock",
+     "top",
+     "toward"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.628176+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1.2",
+     "api",
+     "bring",
+     "chatgpt",
+     "full-duplex",
+     "gpt",
+     "gpt-live-1.2",
+     "listening",
+     "live",
+     "openai",
+     "real",
+     "responding",
+     "see",
+     "share",
+     "time",
+     "video",
+     "while"
+    ],
+    "title": [
+     "1.2",
+     "full-duplex",
+     "gpt",
+     "live",
+     "video"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.645928+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "billion",
+     "bots",
+     "human",
+     "make",
+     "smarter",
+     "spent"
+    ],
+    "title": [
+     "billion",
+     "bots",
+     "human",
+     "make",
+     "smarter",
+     "spent"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.653415+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "gemini",
+     "helium"
+    ],
+    "title": [
+     "gemini",
+     "helium"
+    ]
+   },
+   "ts": "2026-12-18T19:10:38.653415+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amazon",
+     "application",
+     "cost",
+     "deployment-ready",
+     "direction",
+     "exact",
+     "get",
+     "inference",
+     "instead",
+     "latency",
+     "lowest",
+     "marked",
+     "need",
+     "number",
+     "numeric",
+     "optimizing",
+     "performance",
+     "ranked",
+     "recommendation",
+     "sagemaker",
+     "set",
+     "such",
+     "support",
+     "target",
+     "throughput",
+     "toward"
+    ],
+    "title": [
+     "amazon",
+     "inference",
+     "numeric",
+     "recommendation",
+     "sagemaker",
+     "set",
+     "target"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "agent-level",
+     "agentcore",
+     "alarm",
+     "amazon",
+     "attribute",
+     "bedrock",
+     "choose",
+     "cloudwatch",
+     "cost",
+     "estimated",
+     "execution",
+     "explore",
+     "first",
+     "hard",
+     "make",
+     "observability",
+     "path",
+     "post",
+     "predict",
+     "runtime",
+     "serie",
+     "session",
+     "set",
+     "span",
+     "trace",
+     "understanding",
+     "visibility",
+     "which"
+    ],
+    "title": [
+     "agent",
+     "agent-level",
+     "agentcore",
+     "amazon",
+     "bedrock",
+     "cost",
+     "understanding",
+     "visibility"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "backdoor",
+     "being",
+     "called",
+     "capabilitie",
+     "clickfix",
+     "compromised",
+     "decompresse",
+     "decrypt",
+     "delivered",
+     "deploy",
+     "deployed",
+     "distribution",
+     "dll",
+     "engineering",
+     "kongtuke",
+     "loader",
+     "lure",
+     "maliciou",
+     "manually",
+     "maps",
+     "rust-based",
+     "served",
+     "site",
+     "social",
+     "suomirat",
+     "system",
+     "tds",
+     "traffic",
+     "used",
+     "wordpress",
+     "worming"
+    ],
+    "title": [
+     "backdoor",
+     "capabilitie",
+     "clickfix",
+     "deployed",
+     "rust-based",
+     "suomirat",
+     "worming"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-146888"
+    ],
+    "full": [
+     "below",
+     "business",
+     "confirmed",
+     "customer",
+     "days",
+     "eight",
+     "exposure",
+     "hardening",
+     "help",
+     "including",
+     "instance",
+     "list",
+     "micollab",
+     "mitel",
+     "mitigate",
+     "mivb",
+     "mivoice",
+     "rce",
+     "script",
+     "solution",
+     "svi",
+     "thursday",
+     "updated",
+     "virtual"
+    ],
+    "title": [
+     "eight",
+     "including",
+     "micollab",
+     "mitel",
+     "mivoice",
+     "rce"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "72644a96f7f264d8aaaf7ed07b7a610f0d8a0561",
+     "attribute",
+     "attributeerror",
+     "del",
+     "dynamo",
+     "inst",
+     "pytorch",
+     "raise",
+     "repeated",
+     "trunk"
+    ],
+    "title": [
+     "72644a96f7f264d8aaaf7ed07b7a610f0d8a0561",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "container",
+     "depend",
+     "dynamo",
+     "engine",
+     "gain",
+     "generate",
+     "gpus",
+     "help",
+     "inference",
+     "modular",
+     "much",
+     "nvidia",
+     "optimization",
+     "own",
+     "per",
+     "reache",
+     "run",
+     "same",
+     "second",
+     "sglang",
+     "tensorrt-llm",
+     "token",
+     "vllm"
+    ],
+    "title": [
+     "container",
+     "dynamo",
+     "engine",
+     "inference",
+     "modular",
+     "own",
+     "run"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "alone",
+     "alongside",
+     "back",
+     "catch",
+     "cloud",
+     "customer",
+     "deep",
+     "dive",
+     "each",
+     "easy",
+     "fast",
+     "forget",
+     "google",
+     "help",
+     "january",
+     "last",
+     "leadership",
+     "month",
+     "moved",
+     "product",
+     "quarter",
+     "reader",
+     "recapping",
+     "resonated",
+     "shipped",
+     "storie",
+     "technical",
+     "thought",
+     "top",
+     "year"
+    ],
+    "title": [
+     "2026",
+     "cloud",
+     "google",
+     "year"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "best",
+     "building",
+     "collection",
+     "compiled",
+     "complex",
+     "curated",
+     "deploy",
+     "easy",
+     "end",
+     "enterprise",
+     "favorite",
+     "feel",
+     "finding",
+     "gen",
+     "guide",
+     "how-to",
+     "learn",
+     "living",
+     "model",
+     "multi-agentic",
+     "open",
+     "out",
+     "overwhelmed",
+     "quick",
+     "resource",
+     "sheer",
+     "system",
+     "there",
+     "top",
+     "volume",
+     "way",
+     "ways"
+    ],
+    "title": [
+     "enterprise",
+     "gen",
+     "guide",
+     "how-to",
+     "top"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agencie",
+     "agentic",
+     "bound",
+     "bring",
+     "bundle",
+     "challenge",
+     "choice",
+     "complex",
+     "cost",
+     "cycle",
+     "deeply",
+     "education",
+     "embedded",
+     "era",
+     "face",
+     "familiar",
+     "federal",
+     "feeling",
+     "inflexible",
+     "interoperability",
+     "leader",
+     "leg",
+     "licensing",
+     "local",
+     "locked",
+     "looming",
+     "massive",
+     "pitfall",
+     "procurement",
+     "public",
+     "renewal",
+     "rigid",
+     "rising",
+     "sector",
+     "software",
+     "state",
+     "untangling"
+    ],
+    "title": [
+     "agentic",
+     "choice",
+     "era",
+     "interoperability"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "announcement",
+     "back",
+     "blog",
+     "check",
+     "cloud",
+     "event",
+     "find",
+     "google",
+     "handy",
+     "here",
+     "know",
+     "latest",
+     "learning",
+     "location",
+     "looking",
+     "newest",
+     "one",
+     "opportunitie",
+     "regularly",
+     "resource",
+     "start",
+     "sure",
+     "tip",
+     "want",
+     "where"
+    ],
+    "title": [
+     "cloud",
+     "google"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "beyond",
+     "bioscience",
+     "bottleneck",
+     "health",
+     "model",
+     "prototyping",
+     "rapid",
+     "specializer"
+    ],
+    "title": [
+     "beyond",
+     "bottleneck",
+     "model",
+     "prototyping",
+     "rapid",
+     "specializer"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "anthropic",
+     "here",
+     "inclusion",
+     "nasdaq",
+     "rally",
+     "spark",
+     "won"
+    ],
+    "title": [
+     "anthropic",
+     "here",
+     "inclusion",
+     "nasdaq",
+     "rally",
+     "spark",
+     "won"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "coding",
+     "cost",
+     "gemini",
+     "google",
+     "helium",
+     "high-volume",
+     "latency",
+     "lower",
+     "power",
+     "see",
+     "task",
+     "workflow"
+    ],
+    "title": [
+     "gemini",
+     "helium"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "14-trillion-token",
+     "ai2",
+     "allen",
+     "architecture",
+     "cloud",
+     "co-design",
+     "co-designed",
+     "custom",
+     "fully",
+     "google",
+     "institute",
+     "kernel",
+     "long-context",
+     "mid",
+     "multimodal",
+     "next",
+     "olmo",
+     "open",
+     "pathway",
+     "pretraining",
+     "ran",
+     "scratch",
+     "seattle-based",
+     "starting",
+     "step",
+     "tpus",
+     "trained",
+     "version",
+     "zero"
+    ],
+    "title": [
+     "cloud",
+     "co-designed",
+     "fully",
+     "google",
+     "next",
+     "olmo",
+     "open",
+     "tpus",
+     "trained"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "dollar",
+     "exchange",
+     "indian",
+     "inr",
+     "rate",
+     "rupee",
+     "state",
+     "united",
+     "usd"
+    ],
+    "title": [
+     "dollar",
+     "exchange",
+     "indian",
+     "inr",
+     "rate",
+     "rupee",
+     "state",
+     "united",
+     "usd"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "account",
+     "anthropic",
+     "contribute",
+     "creating",
+     "development",
+     "github",
+     "language",
+     "rattle"
+    ],
+    "title": [
+     "anthropic",
+     "language",
+     "rattle"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "126",
+     "151",
+     "biggest",
+     "buy",
+     "crore",
+     "december",
+     "diis",
+     "fiis",
+     "inflow",
+     "offload",
+     "since"
+    ],
+    "title": [
+     "126",
+     "151",
+     "biggest",
+     "buy",
+     "crore",
+     "december",
+     "diis",
+     "fiis",
+     "inflow",
+     "offload",
+     "since"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agree",
+     "concession",
+     "fighter",
+     "iaf",
+     "induct",
+     "jets",
+     "mark",
+     "ready",
+     "teja"
+    ],
+    "title": [
+     "agree",
+     "concession",
+     "fighter",
+     "iaf",
+     "induct",
+     "jets",
+     "mark",
+     "ready",
+     "teja"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "100",
+     "china",
+     "chip",
+     "foxconn",
+     "hong",
+     "kong",
+     "nvidia",
+     "smuggled",
+     "stolen",
+     "taiwan"
+    ],
+    "title": [
+     "100",
+     "china",
+     "chip",
+     "foxconn",
+     "hong",
+     "kong",
+     "nvidia",
+     "smuggled",
+     "stolen",
+     "taiwan"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "92.27",
+     "caution",
+     "dollar",
+     "gain",
+     "hold",
+     "indian",
+     "near",
+     "oil",
+     "per",
+     "rupee",
+     "weigh",
+     "year-end"
+    ],
+    "title": [
+     "92.27",
+     "caution",
+     "dollar",
+     "gain",
+     "hold",
+     "indian",
+     "near",
+     "oil",
+     "per",
+     "rupee",
+     "weigh",
+     "year-end"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "built",
+     "chatgpt",
+     "client",
+     "compiler",
+     "format",
+     "intelligent",
+     "learn",
+     "openai",
+     "platform-native",
+     "renderer",
+     "response",
+     "runtime",
+     "server-side"
+    ],
+    "title": [
+     "built",
+     "chatgpt",
+     "intelligent"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ads",
+     "beyond",
+     "brief",
+     "campaign",
+     "chatgpt",
+     "customer",
+     "email",
+     "market",
+     "marketing",
+     "mean",
+     "on-brand",
+     "plugin",
+     "research",
+     "turn",
+     "video"
+    ],
+    "title": [
+     "beyond",
+     "market",
+     "mean"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "acoustic",
+     "allowing",
+     "alongside",
+     "capture",
+     "content",
+     "cues",
+     "designed",
+     "jointly",
+     "language",
+     "laws",
+     "linguistic",
+     "lms",
+     "model",
+     "must",
+     "next-token",
+     "objective",
+     "one",
+     "only",
+     "paralinguistic",
+     "recent",
+     "scaling",
+     "speech",
+     "speech-only",
+     "spoken",
+     "supervision",
+     "text",
+     "tokeniser",
+     "unified",
+     "without",
+     "yet"
+    ],
+    "title": [
+     "language",
+     "laws",
+     "model",
+     "scaling",
+     "speech-only"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "31b",
+     "44.4",
+     "achieved",
+     "analytic",
+     "answering",
+     "bigquery",
+     "cloud",
+     "conversational",
+     "detail",
+     "end-to-end",
+     "faster",
+     "fine-tune",
+     "fine-tuning",
+     "gemma",
+     "google",
+     "group",
+     "grpo",
+     "learning",
+     "less",
+     "mean",
+     "optimization",
+     "policy",
+     "post",
+     "reduction",
+     "reinforcement",
+     "relative",
+     "team",
+     "thinking",
+     "token",
+     "tpu",
+     "tpus",
+     "trillium",
+     "tunix",
+     "used",
+     "v6e"
+    ],
+    "title": [
+     "analytic",
+     "answering",
+     "bigquery",
+     "conversational",
+     "faster",
+     "fine-tuning",
+     "gemma",
+     "less",
+     "thinking",
+     "tpus",
+     "tunix"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "across",
+     "agentic",
+     "antigravity",
+     "build",
+     "control",
+     "design",
+     "developer",
+     "domain",
+     "expand",
+     "faster",
+     "gemini",
+     "google",
+     "hardware",
+     "helium",
+     "help",
+     "human-robot",
+     "interaction",
+     "planning",
+     "robotic",
+     "simulation",
+     "support"
+    ],
+    "title": [
+     "across",
+     "agentic",
+     "antigravity",
+     "domain",
+     "gemini",
+     "google",
+     "helium",
+     "robotic"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "air",
+     "behind",
+     "build",
+     "cloud",
+     "cloud-speed",
+     "devx",
+     "gap",
+     "gdc",
+     "sandbox",
+     "ship"
+    ],
+    "title": [
+     "air",
+     "behind",
+     "build",
+     "cloud",
+     "cloud-speed",
+     "devx",
+     "gap",
+     "gdc",
+     "sandbox",
+     "ship"
+    ]
+   },
+   "ts": "2026-12-18T19:10:54.598758+00:00"
   }
  ],
  "titles": {
@@ -37713,6 +39678,7 @@
   "0rc2 xpu fix bmg qwen3 30b connector path issue 71451": "2026-12-17T07:02:25.150330+00:00",
   "0rc3": "2026-12-17T07:02:25.150330+00:00",
   "0rc4": "2026-12-17T07:02:25.150330+00:00",
+  "100 nvidia chips stolen from taiwan foxconn smuggled china hong kong": "2026-12-18T19:10:54.598758+00:00",
   "180b parameters 32gb ram pushing moe inference the limit with transformers": "2026-12-17T07:02:25.150330+00:00",
   "1password hack began with fake job interview and led customer account data theft": "2026-12-18T07:25:10.996527+00:00",
   "1password links november security breach fake job interview": "2026-12-18T08:35:58.931070+00:00",
@@ -37791,12 +39757,14 @@
   "agent driven mlops caltex with amazon sagemaker part": "2026-12-18T04:45:13.912608+00:00",
   "agent substrate advancing kubernetes for agents scale": "2026-12-17T07:02:25.150330+00:00",
   "agenthands generating interactive hand gestures for spatially grounded agent con": "2026-12-17T07:02:25.150330+00:00",
+  "agentic across robotics domains with gemini helium and google antigravity": "2026-12-18T19:10:54.598758+00:00",
   "agentic behavioral perception with subtlelens evolving harnesses for nonverbal s": "2026-12-18T15:22:46.840466+00:00",
   "agentic cheminformatics with google antigravity": "2026-12-17T07:02:25.150330+00:00",
   "agentpen prediction explanation network for sequential stock movement via llms a": "2026-12-18T08:37:22.519869+00:00",
   "agents fortune 500 firms download researcher planted packages supply chain exper": "2026-12-17T15:17:45.199169+00:00",
   "agents need persistent awareness not just external memory": "2026-12-17T09:08:48.879987+00:00",
   "agile deliberation how helps humans define the gray areas": "2026-12-17T07:02:25.150330+00:00",
+  "air force clears hal for tejas mark induction delivery squadrons fall below indi": "2026-12-18T19:10:38.618549+00:00",
   "air force clears hal for tejas mk1a deliveries first squadron march 2027": "2026-12-18T15:58:31.339993+00:00",
   "algorithmic stability ltl safety specification mining for llm agent runtime moni": "2026-12-18T08:35:59.025466+00:00",
   "all about the angle your photos composed": "2026-12-17T07:02:25.150330+00:00",
@@ -37826,6 +39794,7 @@
   "announcing the workload conformance working group": "2026-12-17T09:08:48.770151+00:00",
   "anthropic ceo amodei says technology unpredictable and industry leaders need dee": "2026-12-18T05:25:14.099151+00:00",
   "anthropic ceo dario amodei says thinks claude golden retriever": "2026-12-18T10:17:54.398003+00:00",
+  "anthropic rattle language": "2026-12-18T19:10:54.598758+00:00",
   "anylanguagemodel one year local models apple platforms": "2026-12-17T07:02:25.150330+00:00",
   "apache traffic server patches vulnerabilities including two cvss flaws scoring": "2026-12-18T15:22:31.128548+00:00",
   "apertus release notes": "2026-12-17T07:02:25.150330+00:00",
@@ -37889,11 +39858,13 @@
   "beyond cross validation adaptive parameter selection for kernel based gradient d": "2026-12-18T08:37:22.519869+00:00",
   "beyond object centric explanations mechanistic view spatial reasoning vision lan": "2026-12-18T08:37:22.519869+00:00",
   "beyond one one authoring simulating and testing dynamic human group conversation": "2026-12-17T07:02:25.150330+00:00",
+  "beyond the bottleneck rapid prototyping with model specializer": "2026-12-18T19:10:54.598758+00:00",
   "beyond the chat window calling gemini enterprise agents with a2a": "2026-12-18T04:45:13.912608+00:00",
   "beyond tree cover mapping the world forest types": "2026-12-17T07:02:25.150330+00:00",
   "beyond trial and error paradigm shift toward reliable omni modal video generatio": "2026-12-17T07:02:25.150330+00:00",
   "bharat forge taps hal drdo experts build india fifth generation fighter jet": "2026-12-18T07:25:10.996527+00:00",
   "bias correction decentralized stochastic gradient algorithm with momentum accele": "2026-12-18T08:37:22.519869+00:00",
+  "billions spent make bots smarter but not humans": "2026-12-18T19:10:38.653415+00:00",
   "booking com warns third party breach exposing verification data": "2026-12-18T08:37:22.519869+00:00",
   "boost protein expression and predict variant effects with codonfm": "2026-12-17T07:02:25.150330+00:00",
   "botpsy device personal assistant with sub billion parameter agentic language mod": "2026-12-17T07:02:25.150330+00:00",
@@ -37912,6 +39883,7 @@
   "build human the loop multi agent workflows with amazon bedrock agentcore": "2026-12-17T07:02:25.150330+00:00",
   "build specialized agents stack you control with nvidia nemoclaw": "2026-12-17T07:02:25.150330+00:00",
   "build specialized multimodal models with lfm3": "2026-12-17T07:02:25.150330+00:00",
+  "build the cloud ship behind the air gap cloud speed devx with gdc sandbox": "2026-12-18T19:10:54.598758+00:00",
   "build tool calling parsers rust with agents": "2026-12-17T07:02:25.150330+00:00",
   "build training ready physical datasets with two prompts nvidia cosmos": "2026-12-17T07:02:25.150330+00:00",
   "build validated kubernetes runtime for nvidia dynamo": "2026-12-17T07:02:25.150330+00:00",
@@ -37966,6 +39938,7 @@
   "closer look phonon tts launching high quality device speech that tops the benchm": "2026-12-17T07:02:25.150330+00:00",
   "closing the guidance gap education": "2026-12-17T07:02:25.150330+00:00",
   "closing the loop from insights action with one semantic model": "2026-12-17T09:09:33.758764+00:00",
+  "code behind the air gap ship cloud speed high side devx with google antigravity ": "2026-12-18T19:10:38.587948+00:00",
   "code test and deploy one machine with nvidia rtx spark": "2026-12-17T07:02:25.150330+00:00",
   "coderabbit designer turns ideas into software with codex": "2026-12-17T07:02:25.150330+00:00",
   "cogent and openai build cyber defense factories for enterprises": "2026-12-17T07:02:25.150330+00:00",
@@ -38130,6 +40103,7 @@
   "federated learning point clouds for geometric qualification gears": "2026-12-18T08:37:22.519869+00:00",
   "feedback enhanced online multiple testing with applications conformal selection": "2026-12-18T08:37:22.519869+00:00",
   "fei fei settling into amd and helping lisa turn the chipmaker into platform comp": "2026-12-18T05:25:14.099151+00:00",
+  "fiis buy 126 crore biggest inflow since december diis offload 151 crore": "2026-12-18T19:10:54.598758+00:00",
   "fiis extend buying streak net buy 472 dec diis infuse 350": "2026-12-18T06:07:29.551526+00:00",
   "fiis turn overweight financials increase underweight stocks clsa": "2026-12-18T06:07:29.551526+00:00",
   "finding faster quantum algorithms with agents and formal verification": "2026-12-17T07:02:25.150330+00:00",
@@ -38186,6 +40160,7 @@
   "funding for covid projects": "2026-12-17T09:08:48.879987+00:00",
   "further theorems beyond the dropped alp anon claude": "2026-12-17T07:03:04.595038+00:00",
   "gaganyaan mission iaf successfully tests parachute system bring astronauts back ": "2026-12-18T06:07:05.448726+00:00",
+  "gaganyaan mission isro successfully tests india first two stage reefing parachut": "2026-12-18T19:10:38.615647+00:00",
   "game you cannot win unless you have quantum computer": "2026-12-17T07:02:25.150330+00:00",
   "gated multi view prototype learning with implicit graph representation for seizu": "2026-12-18T08:37:22.519869+00:00",
   "gateway api tcproute and udproute graduate standard": "2026-12-17T09:08:48.879987+00:00",
@@ -38199,6 +40174,8 @@
   "gemini flash tts the next generation expressive speech": "2026-12-17T07:02:25.150330+00:00",
   "gemini for science experiments and tools for new era discovery": "2026-12-17T07:02:25.150330+00:00",
   "gemini frontier intelligence with action": "2026-12-17T07:02:25.150330+00:00",
+  "gemini helium": "2026-12-18T19:10:54.598758+00:00",
+  "gemini helium github copilot": "2026-12-18T19:10:38.581652+00:00",
   "gemini live and gemini live duplex": "2026-12-17T07:03:04.595038+00:00",
   "gemini omni flash fast and cost effective with longer clips": "2026-12-17T07:02:25.150330+00:00",
   "gemini omni flash lets you build with more control": "2026-12-17T07:02:25.150330+00:00",
@@ -38252,6 +40229,7 @@
   "gpt": "2026-12-17T09:08:48.879987+00:00",
   "gpt astra": "2026-12-17T09:08:48.879987+00:00",
   "gpt astra beast video creation and modeling": "2026-12-17T09:08:48.879987+00:00",
+  "gpt live with full duplex video": "2026-12-18T19:10:38.645928+00:00",
   "gpt models demonstrate intrinsic protein design capabilities": "2026-12-17T07:02:25.150330+00:00",
   "gpu cybersecurity intelligent transportation systems and beyond overlooked criti": "2026-12-18T08:37:22.519869+00:00",
   "gradient estimation for mixture variational inference": "2026-12-18T08:37:22.519869+00:00",
@@ -38275,6 +40253,7 @@
   "hackers exploit critical fortiweb flaw plant admin backdoors that survive patchi": "2026-12-17T07:03:04.595038+00:00",
   "hackers exploit critical vite flaw deploy havoc via shellcode hidden battery che": "2026-12-17T07:02:25.150330+00:00",
   "hackers exploit cvss sap netweaver flaw target privileged accounts": "2026-12-17T07:03:04.595038+00:00",
+  "hackers exploit eight mitel micollab and mivoice flaws including critical rce bu": "2026-12-18T19:10:54.598758+00:00",
   "hackers exploit two more acronis backup flaws cpanel privilege escalation attack": "2026-12-18T07:25:10.996527+00:00",
   "hackers now exploit max severity sap netweaver flaw attacks": "2026-12-18T08:35:58.939945+00:00",
   "hackers use malicious chrome extension hijack bank transfers and hide payment fr": "2026-12-17T07:02:25.150330+00:00",
@@ -38306,9 +40285,11 @@
   "how amplitude ships product improvements days with openai": "2026-12-17T07:02:25.150330+00:00",
   "how brex testing daybreak speed security reviews": "2026-12-17T07:02:25.150330+00:00",
   "how build and maintain agentic evaluation": "2026-12-17T07:02:25.150330+00:00",
+  "how built intelligent chatgpt": "2026-12-18T19:10:54.598758+00:00",
   "how check and configure nvidia gpudirect storage for your platform": "2026-12-17T07:02:25.150330+00:00",
   "how churchill downs prepared paddock pro for derby scale amazon bedrock": "2026-12-17T07:02:25.150330+00:00",
   "how databox built personalization into genie with amazon bedrock agentcore memor": "2026-12-17T07:02:25.150330+00:00",
+  "how designed and trained the next fully open olmo google cloud tpus": "2026-12-18T19:10:54.598758+00:00",
   "how deutsche telekom turns conversation into connection": "2026-12-17T07:02:25.150330+00:00",
   "how diffusion controller unifies and simplifies image generation": "2026-12-17T07:02:25.150330+00:00",
   "how evaluate autonomous vehicle behavior and safety performance with nvidia halo": "2026-12-17T07:02:25.150330+00:00",
@@ -38364,6 +40345,7 @@
   "how trained birds surfacing underwater mysteries": "2026-12-17T07:02:25.150330+00:00",
   "how validate factory software stack ahead hardware delivery": "2026-12-17T07:02:25.150330+00:00",
   "how weathernext helped the national hurricane center better predict hurricane me": "2026-12-17T07:02:25.150330+00:00",
+  "howard lutnick gives jensen huang 300 billion day and trump more headaches congr": "2026-12-18T19:10:38.607848+00:00",
   "hugging face and openrouter join forces make open weight models easy run": "2026-12-17T07:02:25.150330+00:00",
   "hugging face memo series": "2026-12-17T07:03:04.595038+00:00",
   "hugging face torchtpu tpus natively": "2026-12-17T07:02:25.150330+00:00",
@@ -38394,6 +40376,8 @@
   "india propose raising fii limit psbs through bill winter session": "2026-12-18T06:07:29.551526+00:00",
   "india rupee oil surge trade rally cloud rupee outlook": "2026-12-18T07:25:06.183289+00:00",
   "indian air force aces gaganyaan parachute test india moves step closer safe astr": "2026-12-18T06:33:30.552861+00:00",
+  "indian rupee holds near per dollar oil gains and year end caution weigh": "2026-12-18T19:10:54.598758+00:00",
+  "indian rupee united states dollar inr usd exchange rate": "2026-12-18T19:10:54.598758+00:00",
   "indian scientists develop self cleaning smart glass with potential reduce depend": "2026-12-18T06:07:05.442414+00:00",
   "indian scientists invent smart window that can reduce bills save power": "2026-12-18T06:07:29.551526+00:00",
   "indian shares likely open higher elevated crude prices weigh": "2026-12-18T06:07:29.551526+00:00",
@@ -38411,6 +40395,7 @@
   "integral probability metrics submanifolds interpolation inequalities and optimal": "2026-12-18T08:37:22.519869+00:00",
   "integrating qpus into supercomputing centers using slurm hres plugins": "2026-12-17T07:02:25.150330+00:00",
   "intelligent transcription with gemini transcribe": "2026-12-17T07:02:25.150330+00:00",
+  "interoperability and choice the agentic era": "2026-12-18T19:10:54.598758+00:00",
   "introducing agentic video understanding with gemini": "2026-12-17T07:02:25.150330+00:00",
   "introducing alphaproof code breakthrough verifying complex software depth": "2026-12-17T07:02:25.150330+00:00",
   "introducing amazon ecs gateway fully managed ingress solution for ecs services": "2026-12-17T09:08:48.879987+00:00",
@@ -38428,6 +40413,7 @@
   "introducing gemini flash and flash cyber": "2026-12-17T07:02:25.150330+00:00",
   "introducing gemini flash cyber": "2026-12-17T07:02:25.150330+00:00",
   "introducing gemini flash flash lite and flash cyber": "2026-12-17T07:02:25.150330+00:00",
+  "introducing gemini helium": "2026-12-18T19:10:38.653415+00:00",
   "introducing gemini hydrogen": "2026-12-17T07:02:25.150330+00:00",
   "introducing gemini live and live extended thinking": "2026-12-17T07:02:25.150330+00:00",
   "introducing gemini live gemini live translate": "2026-12-17T07:02:25.150330+00:00",
@@ -38552,6 +40538,7 @@
   "llmon llm native markup language now granite and": "2026-12-17T07:02:25.150330+00:00",
   "locally private estimation with public features": "2026-12-18T08:37:22.519869+00:00",
   "longitudinal simulations for evaluating health agents": "2026-12-17T09:09:33.758764+00:00",
+  "looker brings governed business metrics the data agent chatgpt work": "2026-12-18T19:10:38.595444+00:00",
   "low carbon computing platform from your retired phones": "2026-12-17T07:02:25.150330+00:00",
   "lpd max lpd 503": "2026-12-18T04:44:44.561702+00:00",
   "luxury watchmaker omega discloses data breach impacting customers": "2026-12-17T07:03:04.595038+00:00",
@@ -38574,6 +40561,7 @@
   "mapping the modern world how s2vec learns the language our cities": "2026-12-17T07:02:25.150330+00:00",
   "mark zuckerberg passes larry page become the world third richest person worth 23": "2026-12-18T05:25:20.953732+00:00",
   "markdiffusion open source toolkit for generative watermarking latent diffusion m": "2026-12-18T08:37:22.519869+00:00",
+  "market beyond your means": "2026-12-18T19:10:54.598758+00:00",
   "markets end higher buying psu banks healthcare stocks fii inflows": "2026-12-18T15:22:31.092733+00:00",
   "mathbf corex rdnn unified framework for stable balanced and structured shallow e": "2026-12-18T08:35:58.973145+00:00",
   "mcp apps the github copilot app": "2026-12-17T09:08:48.719434+00:00",
@@ -38649,6 +40637,7 @@
   "nano banana brings precise creative control your images": "2026-12-17T07:02:25.150330+00:00",
   "nasa astronaut shows camera flipping repeatedly space warns viewers not watch af": "2026-12-18T06:07:29.551526+00:00",
   "nasdaq 100 futures slide dragged lower micron post earnings slump": "2026-12-18T15:22:46.840466+00:00",
+  "nasdaq inclusion won spark anthropic rally here why": "2026-12-18T19:10:54.598758+00:00",
   "nasdaq rises linked shares rally euro after ecb hike": "2026-12-18T09:35:43.973325+00:00",
   "negative control outcome perspective the synthetic control method": "2026-12-18T08:37:22.519869+00:00",
   "nemesiis exploitation from reconnaissance ransomware": "2026-12-18T08:37:22.519869+00:00",
@@ -38667,8 +40656,10 @@
   "new pendlock rust backdoor runs only attacker approved computers evade detection": "2026-12-17T07:03:04.595038+00:00",
   "new randreaper uefi wiper targets israeli defense linked firm destroy disk data": "2026-12-17T07:03:04.595038+00:00",
   "new ranges for github enterprise importer": "2026-12-17T09:09:33.758764+00:00",
+  "new rust based suomirat backdoor with worming capabilities deployed via clickfix": "2026-12-18T19:10:54.598758+00:00",
   "new york times sues elon musk company for copyright infringement spacex": "2026-12-18T05:25:14.088968+00:00",
   "nifty outlook for december index move hinges stocks reaction 500 remains key sup": "2026-12-18T06:07:29.551526+00:00",
+  "nifty prediction for monday december experts see pullback towards 000 lupin top ": "2026-12-18T19:10:38.628176+00:00",
   "nifty prediction for tomorrow december experts eye recovery above 800 check supp": "2026-12-18T06:07:29.551526+00:00",
   "nomodem lte esp32 modem chip sim card": "2026-12-18T09:35:43.973325+00:00",
   "nonlinear causal discovery through sequential edge orientation approach": "2026-12-18T08:37:22.519869+00:00",
@@ -38694,6 +40685,7 @@
   "nvidia run now open source part nvidia dsx factory platform": "2026-12-17T07:02:25.150330+00:00",
   "nvidia sam stanwyck super intelligence simulation and error correction breakthro": "2026-12-17T09:08:48.879987+00:00",
   "nvidia space computing platform expands computing orbit and accelerates geospati": "2026-12-17T07:02:25.150330+00:00",
+  "nvidia stock lutnick rally looks like desperation": "2026-12-18T19:10:38.623449+00:00",
   "nvidia tensorrt llm delivers fastest mlperf training nvidia vera rubin": "2026-12-17T07:02:25.150330+00:00",
   "nvidia vera rubin nvl72 achieves blackwell ultra performance mlperf training": "2026-12-17T07:02:25.150330+00:00",
   "nvidia vera rubin nvl72 leads agentic inference performance mlperf endpoints": "2026-12-17T07:02:25.150330+00:00",
@@ -38810,10 +40802,12 @@
   "pytorch trunk 3068a991d07c696b4daeeef221a7314d7e8dfe17": "2026-12-18T05:08:29.106681+00:00",
   "pytorch trunk 3309e780d696446615644ed02d32dcbda654aeab replace cudaipctypes with": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 594bbb75759ceb2778fd5f660d803c5e2cc8f41e": "2026-12-18T04:45:13.912608+00:00",
+  "pytorch trunk 6081d7800aa068966ebe92ea40b84513a7f0ad6f add gb300 distributed tes": "2026-12-18T19:10:38.569644+00:00",
   "pytorch trunk 61eae8a1a4ec7b4b7784f3911227ef6f7a004b99": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 6212803074e1854554741e316dcc9fe7838a151a": "2026-12-17T15:17:45.199169+00:00",
   "pytorch trunk 62e4116e38bbe484ad921bea927fb492d68e9089": "2026-12-18T05:08:38.744371+00:00",
   "pytorch trunk 6493d77f8ffd6ae518a07ea210a41ecf53585ed3": "2026-12-18T05:08:38.744371+00:00",
+  "pytorch trunk 72644a96f7f264d8aaaf7ed07b7a610f0d8a0561": "2026-12-18T19:10:54.598758+00:00",
   "pytorch trunk 7fff217b6cda86a1daaaa50e69e08c3c3343119d": "2026-12-18T04:44:44.500408+00:00",
   "pytorch trunk 8a82e3fc85a38e8cbf4b967f287acc7d31ec49db update dynamic cpu amp fr": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 8e1542dbf592635f3d8e559d5db599c0073cd11e enable tensor ipc support": "2026-12-18T04:44:44.498173+00:00",
@@ -38887,6 +40881,7 @@
   "robustness evaluation llms unlearning empirical study forgotten knowledge recove": "2026-12-18T08:37:22.519869+00:00",
   "rubrics privileged information for open ended generation": "2026-12-17T09:08:48.879987+00:00",
   "rumble flash open speech model for languages": "2026-12-17T07:02:25.150330+00:00",
+  "run any inference engine its own container with more modular dynamo": "2026-12-18T19:10:54.598758+00:00",
   "run fast private agents device with lfm2 24b a2b": "2026-12-17T07:02:25.150330+00:00",
   "run gemma faster desktop with new litert accelerators": "2026-12-18T04:45:13.912608+00:00",
   "run global kilometer scale weather simulations with 50x more energy efficiency": "2026-12-17T07:02:25.150330+00:00",
@@ -38921,6 +40916,7 @@
   "scaling data processing for agentic workloads with nvidia reference architecture": "2026-12-17T07:02:25.150330+00:00",
   "scaling kubernetes workloads with node swap": "2026-12-17T09:08:48.879987+00:00",
   "scaling laws for rosetta neurons universality superposition and specialization": "2026-12-17T09:08:48.879987+00:00",
+  "scaling laws for speech only language models": "2026-12-18T19:10:54.598758+00:00",
   "scaling nvidia tensorrt performance optimization beyond single build route with ": "2026-12-17T07:02:25.150330+00:00",
   "scaling value without losing control lessons from frontier firms": "2026-12-17T09:08:48.879987+00:00",
   "scan adds alerts for weak and classical cryptography": "2026-12-18T15:22:31.015805+00:00",
@@ -38961,6 +40957,7 @@
   "sequential attention making models leaner and faster without sacrificing accurac": "2026-12-17T07:02:25.150330+00:00",
   "serve more shoppers once scale your retail assistant with nvidia nemotron": "2026-12-17T07:02:25.150330+00:00",
   "servicenow ceo bill mcdermott the path trillion and the future agents": "2026-12-18T05:25:14.099151+00:00",
+  "set numeric targets amazon sagemaker inference recommendations": "2026-12-18T19:10:54.598758+00:00",
   "sharepoint day exploited months pre patch netscaler hit with firmware resistant ": "2026-12-17T07:02:25.150330+00:00",
   "sharp generalization for nonparametric regression interpolation space over param": "2026-12-18T08:37:22.519869+00:00",
   "shield helps technicians hand off legacy portal work with openai": "2026-12-17T07:02:25.150330+00:00",
@@ -39058,6 +41055,7 @@
   "tech stocks set slide after one day surge": "2026-12-18T09:35:43.973325+00:00",
   "tech stocks surge and oil gains markets for dec": "2026-12-18T06:07:29.551526+00:00",
   "tech stocks surge optimism returns and nvidia shares soar": "2026-12-18T06:07:29.551526+00:00",
+  "tejas jets ready iaf agrees induct mark fighters with concessions": "2026-12-18T19:10:54.598758+00:00",
   "tejas mk1a cleared for induction first squadron expected march 2027": "2026-12-18T15:58:31.342756+00:00",
   "tell canada just passed privacy destroying bill companies are leaving": "2026-12-17T07:03:04.595038+00:00",
   "tell your story with new muse image and video features": "2026-12-17T09:09:33.758764+00:00",
@@ -39100,8 +41098,10 @@
   "the strength being misunderstood": "2026-12-17T09:08:48.879987+00:00",
   "the tensorflow lite plugin for flutter officially available": "2026-12-17T09:08:48.705395+00:00",
   "the virus": "2026-12-17T09:08:48.879987+00:00",
+  "the year google cloud 2026": "2026-12-18T19:10:54.598758+00:00",
   "theoretical framework for masked pretraining mpt": "2026-12-18T08:37:22.519869+00:00",
   "things learned from million interactions": "2026-12-17T09:09:33.758764+00:00",
+  "thinking less answering faster fine tuning gemma for bigquery conversational ana": "2026-12-18T19:10:54.598758+00:00",
   "thinking recall how reasoning unlocks parametric knowledge llms": "2026-12-17T07:02:25.150330+00:00",
   "this day space dec 1962 nasa launches explorer spacecraft hunt micrometeoroids n": "2026-12-18T06:07:05.447416+00:00",
   "this day space dec 2012 nasa twin grail spacecraft crash into the moon after run": "2026-12-18T06:07:29.551526+00:00",
@@ -39118,6 +41118,7 @@
   "tool for prioritizing candidate biomarkers from wearable sensor data": "2026-12-17T07:02:25.150330+00:00",
   "tool use and reasoning are key weight space programming with open weight llms": "2026-12-18T08:37:22.519869+00:00",
   "toolgrad efficient tool use dataset generation with textual gradients": "2026-12-17T07:02:25.150330+00:00",
+  "top gen how guides for enterprise": "2026-12-18T19:10:54.598758+00:00",
   "torchneuron running models aws trainium easier than ever": "2026-12-17T07:02:25.150330+00:00",
   "torchsom the reference pytorch library for self organizing maps": "2026-12-18T08:37:22.519869+00:00",
   "torvic passive dof tracking novel objects under fast motion with rgb and events": "2026-12-18T08:37:22.519869+00:00",
@@ -39161,6 +41162,7 @@
   "uncovering the agentic cost low rank compression": "2026-12-18T08:37:22.519869+00:00",
   "under the hood dataflow streaming rebuilding shuffle delivery and state commits": "2026-12-17T09:09:33.758764+00:00",
   "undermines decades research effective problem solving": "2026-12-17T07:03:04.595038+00:00",
+  "understanding agent costs agent level cost visibility with amazon bedrock agentc": "2026-12-18T19:10:54.598758+00:00",
   "understudy training free protection for text image generation reference based ea": "2026-12-18T08:37:22.519869+00:00",
   "unified framework for probability estimation data dependent events": "2026-12-17T09:08:48.879987+00:00",
   "uniting biological toolkits for new approach als": "2026-12-17T07:02:25.150330+00:00",
@@ -39171,6 +41173,7 @@
   "unpatched critical vulnerabilities orjson": "2026-12-17T09:08:48.879987+00:00",
   "unveiling the statistical foundations chain thought prompting methods": "2026-12-18T08:37:22.519869+00:00",
   "upcoming critical php security release": "2026-12-17T07:03:04.595038+00:00",
+  "upgrading from tensorflow lite litert for faster smaller more capable apps": "2026-12-18T19:10:38.570870+00:00",
   "usb lidar": "2026-12-18T05:08:38.744371+00:00",
   "use accelerating the gap between companies": "2026-12-17T07:02:25.150330+00:00",
   "use nvidia nemo turn agent failures into tests and harness fixes": "2026-12-17T07:02:25.150330+00:00",
@@ -39217,6 +41220,7 @@
   "what new postgresql now available cloud sql": "2026-12-18T04:45:13.912608+00:00",
   "what new tensorflow": "2026-12-17T09:08:48.879987+00:00",
   "what new tensorflow and keras": "2026-12-17T09:08:48.879987+00:00",
+  "what new with google cloud": "2026-12-18T19:10:54.598758+00:00",
   "what new with google data cloud": "2026-12-18T04:45:13.912608+00:00",
   "what should companies invest when models keep getting better": "2026-12-17T09:09:33.758764+00:00",
   "what using all system data ios": "2026-12-17T07:03:04.595038+00:00",
