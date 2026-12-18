@@ -14,8 +14,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import subprocess
-import tempfile
 from pathlib import Path
 
 from . import issues
@@ -135,16 +133,12 @@ def synth(ep: dict) -> Path | None:
         chunks.append(audio.astype(np.float32)); t += len(audio) / sr
         prev = s
     ep["duration"] = round(t, 1)
-    with tempfile.TemporaryDirectory() as tmp:
-        wav = Path(tmp) / "ep.wav"
-        sf.write(wav, np.concatenate(chunks), sr)
-        digest = hashlib.sha1(json.dumps(ep["segments"]).encode()).hexdigest()[:8]
-        AUDIO.mkdir(parents=True, exist_ok=True)
-        mp3 = AUDIO / f"{issues.slug(ep['issue'])}-{digest}.mp3"
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-ac", "1", "-ar", "24000",
-                        "-codec:a", "libmp3lame", "-b:a", "56k",
-                        "-metadata", f"title=The Daily Gradient · Issue #{ep['issue']:03d}",
-                        "-metadata", "artist=The Daily Gradient", str(mp3)], check=True)
+    digest = hashlib.sha1(json.dumps(ep["segments"]).encode()).hexdigest()[:8]
+    AUDIO.mkdir(parents=True, exist_ok=True)
+    mp3 = AUDIO / f"{issues.slug(ep['issue'])}-{digest}.mp3"
+    # libsndfile (bundled with soundfile) encodes MP3 itself: no ffmpeg needed on the runner; ~80 kbps mono
+    sf.write(mp3, np.concatenate(chunks), sr, format="MP3", subtype="MPEG_LAYER_III",
+             bitrate_mode="CONSTANT", compression_level=0.5)
     return mp3
 
 
@@ -156,6 +150,11 @@ def update(st: dict, cfg: dict) -> None:
     except Exception as exc:
         print(f"podcast script skipped: {exc}")
         return
+    saved = AUDIO / f"{issues.slug(today)}.json"
+    if not ep and saved.exists() and _model():     # same script, but no audio made last time: voice it now
+        old = json.loads(saved.read_text())
+        if old.get("issue") == today and not old.get("audio"):
+            ep = old
     if not ep:
         return
     try:
