@@ -777,6 +777,26 @@
    "title": "US Congress votes on overriding Trump's veto of Epstein files bill",
    "url": "https://www.youtube.com/watch?v=74iPWQpHFEw",
    "why_it_matters": "It shows how far the US legislature can push back against the president, which shapes how stable and predictable Washington's policymaking is for India and its partners."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "bbc.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-18T05:21:53.565802+00:00",
+   "hype": false,
+   "id": "cee72a01b8e94de9",
+   "published": "2026-12-17T03:28:01+00:00",
+   "score": 5,
+   "source": "BBC",
+   "summary": "",
+   "tier": "fast",
+   "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE03OTRNYnBzLV9Db0dZejR6YlhJRzB5b0hHb2dsUlNFZlFSVjBfdHhFdU1kRlJuU2RUampHUmNtdllLV1Y1ZzBWdmlnWHppc3Nad2pVWTZNOHdlUkk?oc=5",
+   "why_it_matters": "Microsoft and Amazon joining a government AI pact, with a warning about rising cyber-attacks, may shape future compliance and security expectations, but the headline gives no concrete technical details."
   }
  ],
  "arxiv_scored": {},
@@ -1537,10 +1557,31 @@
    "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
    "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
    "why_it_matters": "LiteRT adds Gemma 4 desktop acceleration via TensorRT RTX, Core AI and OpenVINO, which improves local inference performance."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "bbc.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-18T05:21:53.565802+00:00",
+   "hype": false,
+   "id": "cee72a01b8e94de9",
+   "published": "2026-12-17T03:28:01+00:00",
+   "score": 5,
+   "source": "BBC",
+   "summary": "",
+   "tier": "fast",
+   "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE03OTRNYnBzLV9Db0dZejR6YlhJRzB5b0hHb2dsUlNFZlFSVjBfdHhFdU1kRlJuU2RUampHUmNtdllLV1Y1ZzBWdmlnWHppc3Nad2pVWTZNOHdlUkk?oc=5",
+   "why_it_matters": "Microsoft and Amazon joining a government AI pact, with a warning about rising cyber-attacks, may shape future compliance and security expectations, but the headline gives no concrete technical details."
   }
  ],
  "seen": {
   "003a6dd08e360129": "2026-12-17T07:02:25.150330+00:00",
+  "005c848e63412817": "2026-12-18T05:21:47.901039+00:00",
   "006edd3580860493": "2026-12-18T04:44:44.515993+00:00",
   "00974c847642968e": "2026-12-17T07:02:25.150330+00:00",
   "00e6f8ce9d578423": "2026-12-18T04:45:13.912608+00:00",
@@ -1555,6 +1596,7 @@
   "04a7cf3ac94ce53e": "2026-12-17T07:02:25.150330+00:00",
   "04c60f92fe440b35": "2026-12-17T09:08:48.879987+00:00",
   "04c699abf5af4c67": "2026-12-17T09:09:33.758764+00:00",
+  "054df9b5ea1ea19b": "2026-12-18T05:21:47.916871+00:00",
   "057414f2b5dcbfa7": "2026-12-17T07:03:04.595038+00:00",
   "057a86be6882ac7b": "2026-12-17T07:02:25.150330+00:00",
   "0604bc2b50fc0c3b": "2026-12-17T07:02:25.150330+00:00",
@@ -1627,6 +1669,7 @@
   "175c6ba53705d9e3": "2026-12-17T07:02:25.150330+00:00",
   "1768695a9eb51506": "2026-12-17T07:03:04.595038+00:00",
   "17808eda7307df18": "2026-12-17T07:02:25.150330+00:00",
+  "179ed6cbc07af8eb": "2026-12-18T05:21:47.923900+00:00",
   "17a555419ce7357f": "2026-12-18T04:45:13.912608+00:00",
   "18321dc95cc5a2f1": "2026-12-17T07:02:25.150330+00:00",
   "1892b127ca8ef8d1": "2026-12-17T07:02:25.150330+00:00",
@@ -1637,6 +1680,7 @@
   "19fa8288d377f157": "2026-12-17T09:08:48.797518+00:00",
   "1a27416c75a13408": "2026-12-17T09:08:48.879987+00:00",
   "1a7155e62889a2db": "2026-12-17T09:08:48.879987+00:00",
+  "1a7fbab3248b29ab": "2026-12-18T05:21:53.565943+00:00",
   "1a84fda568160878": "2026-12-17T07:02:25.150330+00:00",
   "1acced75487b5ba9": "2026-12-17T07:02:25.150330+00:00",
   "1ae9b4efe7bd57a7": "2026-12-17T09:08:48.879987+00:00",
@@ -1746,6 +1790,7 @@
   "3141be786030722e": "2026-12-17T09:09:33.758764+00:00",
   "316153953adff70c": "2026-12-17T07:02:25.150330+00:00",
   "31618e0c886ff009": "2026-12-17T07:02:25.150330+00:00",
+  "319aa9fcfb037876": "2026-12-18T05:21:47.918175+00:00",
   "31e7723102c3b79e": "2026-12-17T09:08:48.879987+00:00",
   "3229de0d919212c3": "2026-12-17T07:02:25.150330+00:00",
   "3234257a61f6ade9": "2026-12-17T07:02:25.150330+00:00",
@@ -1771,6 +1816,7 @@
   "363cbff0a487dab9": "2026-12-17T07:03:04.595038+00:00",
   "36595dfa1ae5354c": "2026-12-18T04:45:13.912608+00:00",
   "367ca70b57b816d9": "2026-12-17T07:02:25.150330+00:00",
+  "36ee870f3fc8a964": "2026-12-18T05:21:53.565943+00:00",
   "36fe20458ab3346e": "2026-12-17T07:02:25.150330+00:00",
   "3733c75a28bf26df": "2026-12-17T07:02:25.150330+00:00",
   "37677f219d8a8b3d": "2026-12-17T07:02:25.150330+00:00",
@@ -1799,6 +1845,7 @@
   "3e56e12bb5cf3228": "2026-12-17T07:02:25.150330+00:00",
   "3ea993db7e3c60d1": "2026-12-17T07:02:25.150330+00:00",
   "3eb18e5ff7f2a0ef": "2026-12-17T07:02:25.150330+00:00",
+  "3ec86ad593580ee7": "2026-12-18T05:21:47.913112+00:00",
   "3f6fc0ce8e639471": "2026-12-17T09:08:48.879987+00:00",
   "3f70e2191e2eedca": "2026-12-17T07:03:04.595038+00:00",
   "3fb704e1c445e0e3": "2026-12-17T07:02:25.150330+00:00",
@@ -1886,6 +1933,7 @@
   "5176fac2155586b6": "2026-12-17T09:09:33.758764+00:00",
   "51f2b3cffcab07e4": "2026-12-17T07:02:25.150330+00:00",
   "520c88bbbf9d2089": "2026-12-17T07:02:25.150330+00:00",
+  "52284b6890359a93": "2026-12-18T05:21:47.923900+00:00",
   "5276f906dc4f2ced": "2026-12-17T07:02:25.150330+00:00",
   "527a810ad3e03a3b": "2026-12-17T09:09:33.758764+00:00",
   "52ca01fdc2172dc9": "2026-12-17T09:08:48.879987+00:00",
@@ -1900,6 +1948,7 @@
   "54849bd4a7308b62": "2026-12-17T07:02:25.150330+00:00",
   "549a77347d5e1e5f": "2026-12-17T07:02:25.150330+00:00",
   "549ea2e5d4c9fd71": "2026-12-18T04:45:13.912608+00:00",
+  "54b9f9986d86cce1": "2026-12-18T05:21:47.904259+00:00",
   "54cf4cc6580ffaf2": "2026-12-18T04:45:13.912608+00:00",
   "54f4c34892cac39c": "2026-12-17T07:02:25.150330+00:00",
   "550c4c02e9ff21a9": "2026-12-17T07:02:25.150330+00:00",
@@ -2009,6 +2058,7 @@
   "6995aaace51a2159": "2026-12-18T04:45:13.912608+00:00",
   "69a698b4515f9445": "2026-12-17T09:09:33.758764+00:00",
   "69aa693c4a92cd92": "2026-12-17T07:02:25.150330+00:00",
+  "69bfc9f1ee31336d": "2026-12-18T05:21:47.923900+00:00",
   "69f115acb15eaa53": "2026-12-17T07:03:04.595038+00:00",
   "69f29d7fea047f0b": "2026-12-17T07:02:25.150330+00:00",
   "6a299b07c7101452": "2026-12-17T07:02:25.150330+00:00",
@@ -2199,6 +2249,7 @@
   "93c26dc23014d8e8": "2026-12-17T07:02:25.150330+00:00",
   "94006e77970772e7": "2026-12-17T09:08:48.744617+00:00",
   "945658d8b671c301": "2026-12-17T09:08:48.727590+00:00",
+  "948fee5d7a3b08c3": "2026-12-18T05:21:47.920717+00:00",
   "94c6ece20b88a5a5": "2026-12-17T09:09:33.758764+00:00",
   "94e1925493f4c6d4": "2026-12-17T07:02:25.150330+00:00",
   "9552195c964ddb7b": "2026-12-17T07:02:25.150330+00:00",
@@ -2273,6 +2324,7 @@
   "a30a6af008def6d3": "2026-12-17T07:02:25.150330+00:00",
   "a35bf4da1730a0d6": "2026-12-17T07:02:25.150330+00:00",
   "a38bdb93a1758027": "2026-12-17T07:02:25.150330+00:00",
+  "a3b91c8b69bb56fa": "2026-12-18T05:21:47.923900+00:00",
   "a3d134d1bc0435d8": "2026-12-17T07:02:25.150330+00:00",
   "a3e286ad638c5e53": "2026-12-17T15:17:45.199169+00:00",
   "a404a587fbca1875": "2026-12-17T09:09:33.758764+00:00",
@@ -2289,6 +2341,7 @@
   "a62d6f0e830e4ad0": "2026-12-17T07:02:25.150330+00:00",
   "a634a8b87791fc6e": "2026-12-17T07:03:04.595038+00:00",
   "a647222026309ecf": "2026-12-17T07:02:25.150330+00:00",
+  "a666044cfe05df2d": "2026-12-18T05:21:47.923900+00:00",
   "a6dff007c9efe4e6": "2026-12-17T07:02:25.150330+00:00",
   "a71bd5054116df99": "2026-12-17T07:03:04.595038+00:00",
   "a71e34be1e81ace6": "2026-12-17T07:02:25.150330+00:00",
@@ -2398,10 +2451,13 @@
   "bda5de5f5ee664c9": "2026-12-17T07:02:25.150330+00:00",
   "be013e536936bd10": "2026-12-17T07:02:25.150330+00:00",
   "be0f8a79232d6c01": "2026-12-18T04:45:13.912608+00:00",
+  "be24c9a54422d64b": "2026-12-18T05:21:47.923900+00:00",
   "be81354d8a302a35": "2026-12-17T07:02:25.150330+00:00",
   "be901542c0f01a55": "2026-12-17T07:03:04.595038+00:00",
   "beb6613493e0a01c": "2026-12-18T04:45:13.912608+00:00",
   "bee7e85c6e587f83": "2026-12-17T09:09:33.758764+00:00",
+  "bf221aa906c9bcf9": "2026-12-18T05:21:47.923900+00:00",
+  "bf5d5ddf03601214": "2026-12-18T05:21:47.919450+00:00",
   "bf86a32461a7dad1": "2026-12-17T07:02:25.150330+00:00",
   "bf89f9b022ea4e10": "2026-12-17T09:08:48.710515+00:00",
   "bfe2a64145b0db35": "2026-12-17T07:02:25.150330+00:00",
@@ -2451,6 +2507,7 @@
   "ce3046f563c57046": "2026-12-17T09:08:48.795989+00:00",
   "ce5a5399d02a7f83": "2026-12-17T09:08:48.879987+00:00",
   "ceac9a66b19dbf06": "2026-12-17T09:08:48.879987+00:00",
+  "cee72a01b8e94de9": "2026-12-18T05:21:53.565943+00:00",
   "cf0ab3901613e285": "2026-12-17T09:08:48.879987+00:00",
   "cf110853a2fa5f53": "2026-12-17T07:02:25.150330+00:00",
   "cf4c73d79350a6db": "2026-12-17T07:02:25.150330+00:00",
@@ -2477,6 +2534,7 @@
   "d46bf1f101ad4943": "2026-12-17T07:03:04.595038+00:00",
   "d477ee79a8a9d96e": "2026-12-17T07:02:25.150330+00:00",
   "d4855f4b064e6090": "2026-12-17T07:02:25.150330+00:00",
+  "d4b2dd73a420a2cd": "2026-12-18T05:21:47.923900+00:00",
   "d4e55a9164f4783e": "2026-12-17T07:02:25.150330+00:00",
   "d4fd9bc49ff0ae8e": "2026-12-17T09:09:33.758764+00:00",
   "d5942b39bff049f3": "2026-12-17T15:17:45.199169+00:00",
@@ -2535,6 +2593,7 @@
   "e36f0f7013ab99be": "2026-12-18T04:45:13.912608+00:00",
   "e3915f7e4cf071c4": "2026-12-17T07:02:25.150330+00:00",
   "e3c36d4422c6129b": "2026-12-17T07:02:25.150330+00:00",
+  "e428c02b390835a1": "2026-12-18T05:21:47.923900+00:00",
   "e42b7af4138c252f": "2026-12-17T07:02:25.150330+00:00",
   "e45621e6344b945b": "2026-12-17T09:08:48.879987+00:00",
   "e4d3ae5851ae57fd": "2026-12-17T07:02:25.150330+00:00",
@@ -2562,6 +2621,7 @@
   "e875584a2c413c3b": "2026-12-18T04:44:44.489261+00:00",
   "e879c6fc35d4933f": "2026-12-17T07:02:25.150330+00:00",
   "e8fe24fe37bf5532": "2026-12-18T04:45:13.912608+00:00",
+  "e98f4a41b1c40bc8": "2026-12-18T05:21:53.565943+00:00",
   "e9e709dd7903baff": "2026-12-17T07:02:25.150330+00:00",
   "ea5b4978a794cbec": "2026-12-18T04:45:13.912608+00:00",
   "ea66f5a34808c903": "2026-12-17T07:02:25.150330+00:00",
@@ -20254,6 +20314,580 @@
     ]
    },
    "ts": "2026-12-18T05:08:38.744371+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ceo",
+     "embattled",
+     "huang",
+     "jensen",
+     "lutnick",
+     "nvidia",
+     "stand"
+    ],
+    "title": [
+     "ceo",
+     "embattled",
+     "huang",
+     "jensen",
+     "lutnick",
+     "nvidia",
+     "stand"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.901039+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "against",
+     "allegation",
+     "ceo",
+     "huang",
+     "jensen",
+     "nvidia",
+     "spoke",
+     "trump"
+    ],
+    "title": [
+     "against",
+     "allegation",
+     "ceo",
+     "huang",
+     "jensen",
+     "nvidia",
+     "spoke",
+     "trump"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.904259+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "astra",
+     "flagship",
+     "gpt-6.3",
+     "model",
+     "openai"
+    ],
+    "title": [
+     "astra",
+     "flagship",
+     "gpt-6.3",
+     "model",
+     "openai"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.913112+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "chip",
+     "cloud",
+     "combat",
+     "huang",
+     "jensen",
+     "nvidia",
+     "ownership",
+     "retain",
+     "smuggling",
+     "system"
+    ],
+    "title": [
+     "chip",
+     "cloud",
+     "combat",
+     "huang",
+     "jensen",
+     "nvidia",
+     "ownership",
+     "retain",
+     "smuggling",
+     "system"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.916871+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "accident",
+     "borrowed",
+     "brad",
+     "days",
+     "hit",
+     "living",
+     "microsoft",
+     "president",
+     "smith",
+     "time",
+     "within"
+    ],
+    "title": [
+     "accident",
+     "borrowed",
+     "brad",
+     "days",
+     "hit",
+     "living",
+     "microsoft",
+     "president",
+     "smith",
+     "time",
+     "within"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.918175+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "brad",
+     "microsoft",
+     "out",
+     "president",
+     "running",
+     "safety",
+     "smith",
+     "time",
+     "world"
+    ],
+    "title": [
+     "brad",
+     "microsoft",
+     "out",
+     "president",
+     "running",
+     "safety",
+     "smith",
+     "time",
+     "world"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.919450+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "accident",
+     "axio",
+     "brad",
+     "head",
+     "interview",
+     "microsoft",
+     "off",
+     "plan",
+     "smith",
+     "unveil"
+    ],
+    "title": [
+     "accident",
+     "axio",
+     "brad",
+     "head",
+     "interview",
+     "microsoft",
+     "off",
+     "plan",
+     "smith",
+     "unveil"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.920717+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amodei",
+     "asks",
+     "chief",
+     "dario",
+     "huang",
+     "humility",
+     "microsoft",
+     "mustafa",
+     "remark",
+     "suleyman",
+     "zuckerberg"
+    ],
+    "title": [
+     "amodei",
+     "asks",
+     "chief",
+     "dario",
+     "huang",
+     "humility",
+     "microsoft",
+     "mustafa",
+     "remark",
+     "suleyman",
+     "zuckerberg"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amodei",
+     "ceo",
+     "dario",
+     "doesn",
+     "keep",
+     "know",
+     "only",
+     "really",
+     "saying",
+     "work"
+    ],
+    "title": [
+     "amodei",
+     "ceo",
+     "dario",
+     "doesn",
+     "keep",
+     "know",
+     "only",
+     "really",
+     "saying",
+     "work"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "biggest",
+     "here",
+     "human",
+     "microsoft",
+     "near-term",
+     "perfect",
+     "president",
+     "storm"
+    ],
+    "title": [
+     "biggest",
+     "here",
+     "human",
+     "microsoft",
+     "near-term",
+     "perfect",
+     "president",
+     "storm"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "back",
+     "hold",
+     "innovation",
+     "lack",
+     "microsoft",
+     "president",
+     "public",
+     "trust"
+    ],
+    "title": [
+     "back",
+     "hold",
+     "innovation",
+     "lack",
+     "microsoft",
+     "president",
+     "public",
+     "trust"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amodei",
+     "anthropic",
+     "ceo",
+     "concerned",
+     "deeply",
+     "industry",
+     "leader",
+     "need",
+     "technology",
+     "unpredictable"
+    ],
+    "title": [
+     "amodei",
+     "anthropic",
+     "ceo",
+     "concerned",
+     "deeply",
+     "industry",
+     "leader",
+     "need",
+     "technology",
+     "unpredictable"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "brockman",
+     "cyber",
+     "force",
+     "greg",
+     "hoffman",
+     "hurricane",
+     "internet",
+     "reid",
+     "rewrite",
+     "think"
+    ],
+    "title": [
+     "2027",
+     "brockman",
+     "cyber",
+     "force",
+     "greg",
+     "hoffman",
+     "hurricane",
+     "internet",
+     "reid",
+     "rewrite",
+     "think"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "90m",
+     "iconiq",
+     "mustafa",
+     "nabs",
+     "nadella",
+     "runlayer",
+     "satya",
+     "suleyman"
+    ],
+    "title": [
+     "90m",
+     "iconiq",
+     "mustafa",
+     "nabs",
+     "nadella",
+     "runlayer",
+     "satya",
+     "suleyman"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "billion",
+     "bots",
+     "brought",
+     "chatbot",
+     "human",
+     "learning",
+     "make",
+     "masse",
+     "men",
+     "one",
+     "sees",
+     "smarter",
+     "spent",
+     "terrible"
+    ],
+    "title": [
+     "billion",
+     "bots",
+     "brought",
+     "chatbot",
+     "human",
+     "learning",
+     "make",
+     "masse",
+     "men",
+     "one",
+     "sees",
+     "smarter",
+     "spent",
+     "terrible"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "brad",
+     "cannot",
+     "communicating",
+     "human",
+     "language",
+     "microsoft",
+     "neuralese",
+     "smith"
+    ],
+    "title": [
+     "agent",
+     "brad",
+     "cannot",
+     "communicating",
+     "human",
+     "language",
+     "microsoft",
+     "neuralese",
+     "smith"
+    ]
+   },
+   "ts": "2026-12-18T05:21:47.923900+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amazon",
+     "boss",
+     "cyber-attack",
+     "join",
+     "microsoft",
+     "mounting",
+     "pact",
+     "tech",
+     "trump"
+    ],
+    "title": [
+     "amazon",
+     "boss",
+     "cyber-attack",
+     "join",
+     "microsoft",
+     "mounting",
+     "pact",
+     "tech",
+     "trump"
+    ]
+   },
+   "ts": "2026-12-18T05:21:53.565943+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "back",
+     "chip",
+     "defend",
+     "g20",
+     "him",
+     "huang",
+     "jensen",
+     "making",
+     "nvidia",
+     "summit",
+     "trump"
+    ],
+    "title": [
+     "back",
+     "chip",
+     "defend",
+     "g20",
+     "him",
+     "huang",
+     "jensen",
+     "making",
+     "nvidia",
+     "summit",
+     "trump"
+    ]
+   },
+   "ts": "2026-12-18T05:21:53.565943+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "advice",
+     "amodei",
+     "arwa",
+     "dario",
+     "don",
+     "horse",
+     "mahdawi",
+     "pet",
+     "taking",
+     "worried"
+    ],
+    "title": [
+     "advice",
+     "amodei",
+     "arwa",
+     "dario",
+     "don",
+     "horse",
+     "mahdawi",
+     "pet",
+     "taking",
+     "worried"
+    ]
+   },
+   "ts": "2026-12-18T05:21:53.565943+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "accident",
+     "brad",
+     "days",
+     "microsoft",
+     "president",
+     "smith",
+     "trigger",
+     "within"
+    ],
+    "title": [
+     "accident",
+     "brad",
+     "days",
+     "microsoft",
+     "president",
+     "smith",
+     "trigger",
+     "within"
+    ]
+   },
+   "ts": "2026-12-18T05:21:53.565943+00:00"
   }
  ],
  "titles": {
@@ -20355,6 +20989,7 @@
   "announcing project protostar making publicly funded science ready": "2026-12-17T07:02:25.150330+00:00",
   "announcing the first research projects selected for repliqa": "2026-12-17T09:09:33.758764+00:00",
   "announcing the workload conformance working group": "2026-12-17T09:08:48.770151+00:00",
+  "anthropic ceo amodei says technology unpredictable and industry leaders need dee": "2026-12-18T05:21:47.923900+00:00",
   "anylanguagemodel one year local models apple platforms": "2026-12-17T07:02:25.150330+00:00",
   "apertus release notes": "2026-12-17T07:02:25.150330+00:00",
   "apple ios brings back icloud private relay bug exposing real addresses": "2026-12-17T07:02:25.150330+00:00",
@@ -20387,6 +21022,7 @@
   "aws weekly roundup gpt terra bedrock step functions agent tools and more novembe": "2026-12-17T09:08:48.742417+00:00",
   "aws weekly roundup local zone bogot minute lambda timeout and more november 2026": "2026-12-17T09:08:48.879987+00:00",
   "aws weekly roundup prime day 2026 the numbers claude haiku amazon nova sonic and": "2026-12-17T09:08:48.745731+00:00",
+  "axios interview microsoft brad smith unveils plan head off accident": "2026-12-18T05:21:47.920717+00:00",
   "azure cobalt 200 vms now available proven real workloads and built for the agent": "2026-12-17T09:08:48.762879+00:00",
   "azure storage innovations built evolve for cloud native and mission critical app": "2026-12-17T09:08:48.879987+00:00",
   "bair cdc 2026": "2026-12-17T09:08:48.879987+00:00",
@@ -20437,6 +21073,7 @@
   "catalyzing scientific impact through global partnerships and open resources": "2026-12-17T07:02:25.150330+00:00",
   "catch token misuse with agent anomaly detection": "2026-12-17T09:09:33.758764+00:00",
   "cellgemma predicting cell responses help accelerate cancer research": "2026-12-17T07:02:25.150330+00:00",
+  "chatbots are terrible for learning one the men who brought the masses sees billi": "2026-12-18T05:21:47.923900+00:00",
   "chatgpt ads increases its market presence countries": "2026-12-17T07:02:25.150330+00:00",
   "chatgpt enterprise now available aws marketplace": "2026-12-17T07:02:25.150330+00:00",
   "chatgpt plus for veterans and servicemembers": "2026-12-17T07:02:25.150330+00:00",
@@ -20488,9 +21125,11 @@
   "cve 2026 128988 php shell escaping bypass legacy charsets command injection": "2026-12-18T04:45:13.912608+00:00",
   "cwe bench more coverage quality and transparency": "2026-12-17T07:02:25.150330+00:00",
   "cyberpower systems powerpanel business edition ppbe": "2026-12-17T07:02:25.150330+00:00",
+  "cybersecurity perfect storm here and microsoft president says the biggest near t": "2026-12-18T05:21:47.923900+00:00",
   "cybersecurity working group statement strengthening small and medium sized enter": "2026-12-17T07:02:25.150330+00:00",
   "daisyrose 27b pushing the frontier post training efficiency": "2026-12-17T07:02:25.150330+00:00",
   "dall": "2026-12-17T09:08:48.879987+00:00",
+  "dario amodei keeps saying doesn know how really works not the only ceo saying": "2026-12-18T05:21:47.923900+00:00",
   "datasette 0a48": "2026-12-17T09:08:48.879987+00:00",
   "datasette 0a49": "2026-12-17T09:09:33.758764+00:00",
   "datasette agent sandbox 1a0": "2026-12-17T09:08:48.724221+00:00",
@@ -20831,6 +21470,7 @@
   "investing san francisco": "2026-12-17T07:02:25.150330+00:00",
   "jakub and szymon": "2026-12-17T09:08:48.879987+00:00",
   "jensen huang joins agent safety panel gtc washington": "2026-12-17T09:08:48.879987+00:00",
+  "jensen huang says nvidia will retain ownership cloud systems combat chip smuggli": "2026-12-18T05:21:47.916871+00:00",
   "jiostar chief architect discovery 500m user scale": "2026-12-17T07:02:25.150330+00:00",
   "join the third women symposium": "2026-12-17T09:08:48.879987+00:00",
   "joint statement from openai and anthropic recent advances cryptography": "2026-12-17T07:02:25.150330+00:00",
@@ -20880,14 +21520,17 @@
   "learn the rules the hacker mindset": "2026-12-17T07:02:25.150330+00:00",
   "ledger urges affected users move funds signing flaw risks private keys crypto ap": "2026-12-17T07:02:25.150330+00:00",
   "less busywork more room grow muse for small business launches australia": "2026-12-17T09:08:48.879987+00:00",
+  "let him back making his chips trump defends nvidia jensen huang after g20 summit": "2026-12-18T05:21:53.565943+00:00",
   "light switch dimmer nvidia vladimir troy and warren barkley data centers that wo": "2026-12-17T09:08:48.879987+00:00",
   "linux privilege escalation every kernel from": "2026-12-17T07:03:04.595038+00:00",
   "list github code quality findings with the github mcp server": "2026-12-18T04:44:44.509623+00:00",
   "live howard lutnick faces senate grilling over trump administration nvidia ties ": "2026-12-18T05:08:29.112937+00:00",
+  "living borrowed time microsoft president brad smith says accident could hit crit": "2026-12-18T05:21:47.918175+00:00",
   "llmon llm native markup language now granite and": "2026-12-17T07:02:25.150330+00:00",
   "longitudinal simulations for evaluating health agents": "2026-12-17T09:09:33.758764+00:00",
   "low carbon computing platform from your retired phones": "2026-12-17T07:02:25.150330+00:00",
   "lpd max lpd 503": "2026-12-18T04:44:44.561702+00:00",
+  "lutnick stands embattled nvidia ceo jensen huang": "2026-12-18T05:21:47.901039+00:00",
   "luxury watchmaker omega discloses data breach impacting customers": "2026-12-17T07:03:04.595038+00:00",
   "lvmh media division announces strategic partnership with openai": "2026-12-17T07:02:25.150330+00:00",
   "lyria evolving music generation into production": "2026-12-17T07:02:25.150330+00:00",
@@ -20916,7 +21559,9 @@
   "meta scam bacho goes musical adnan sami takes adnan scammy": "2026-12-17T09:09:33.758764+00:00",
   "micron and apple expand partnership with american made memory": "2026-12-17T07:03:04.595038+00:00",
   "microsoft 365 flaw let attackers spoof over 100 brands and bypass email authenti": "2026-12-17T07:02:25.150330+00:00",
+  "microsoft and amazon join trump pact tech boss warns mounting cyber attacks": "2026-12-18T05:21:53.565943+00:00",
   "microsoft and oracle bring agentic into flow enterprise work": "2026-12-17T09:08:48.879987+00:00",
+  "microsoft chief mustafa suleyman asks dario amodei for humility over remarks zuc": "2026-12-18T05:21:47.923900+00:00",
   "microsoft details shadowwraith windows backdoor that compiles and runs memory": "2026-12-17T07:02:25.150330+00:00",
   "microsoft expand azure maia system multi gigawatt deployments": "2026-12-17T09:08:48.879987+00:00",
   "microsoft fixes nearly 100 security vulnerabilities": "2026-12-17T07:02:25.150330+00:00",
@@ -20924,6 +21569,9 @@
   "microsoft ignite 2026 what new azure the platform purpose built for": "2026-12-17T09:08:48.762188+00:00",
   "microsoft issues emergency patch for another actively exploited iis rce vulnerab": "2026-12-17T07:02:25.150330+00:00",
   "microsoft patches 300 flaws warns exchange zero day": "2026-12-17T07:02:25.150330+00:00",
+  "microsoft president brad smith warns could trigger critical infrastructure accid": "2026-12-18T05:21:53.565943+00:00",
+  "microsoft president brad smith warns world running out time safety": "2026-12-18T05:21:47.919450+00:00",
+  "microsoft president warns lack public trust could hold back innovation": "2026-12-18T05:21:47.923900+00:00",
   "microsoft research focus edition": "2026-12-17T07:02:25.150330+00:00",
   "millemiglia realistic instance generator for middle mile logistics": "2026-12-17T07:02:25.150330+00:00",
   "millennium expands access openai models and expertise": "2026-12-17T07:02:25.150330+00:00",
@@ -20992,6 +21640,7 @@
   "openai and moonshot partner introduce earlier interventions help prevent violenc": "2026-12-17T07:02:25.150330+00:00",
   "openai and norad bring more holiday magic norad tracks santa": "2026-12-17T07:02:25.150330+00:00",
   "openai and salesforce expand partnership bring salesforce workflows chatgpt and ": "2026-12-17T07:02:25.150330+00:00",
+  "openai launches new flagship model gpt astra": "2026-12-18T05:21:47.913112+00:00",
   "opening new paths aging research": "2026-12-17T07:02:25.150330+00:00",
   "opening the datasets behind our weather models": "2026-12-17T07:02:25.150330+00:00",
   "opensky open source alternative openai skydive": "2026-12-17T07:03:04.595038+00:00",
@@ -21123,6 +21772,7 @@
   "run models for edge application development with just few commands": "2026-12-17T07:02:25.150330+00:00",
   "run native dla inference python nvidia jetson agx orin using cudla": "2026-12-17T07:02:25.150330+00:00",
   "run swarm and orchestrator google antigravity team": "2026-12-17T09:09:33.758764+00:00",
+  "runlayer nabs 90m from iconiq satya nadella and mustafa suleyman": "2026-12-18T05:21:47.923900+00:00",
   "running frontier class models across nvidia dgx spark nodes": "2026-12-17T07:02:25.150330+00:00",
   "running langgraph claude agent sdk and custom hooks with agents cli": "2026-12-17T09:09:33.758764+00:00",
   "running local llms like qwen inside datasette analyze data and build custom apps": "2026-12-17T09:08:48.731436+00:00",
@@ -21289,6 +21939,7 @@
   "transformers now runs llama cpp quants": "2026-12-17T07:02:25.150330+00:00",
   "transformers patch release": "2026-12-17T09:08:48.879987+00:00",
   "transformers release": "2026-12-17T09:08:48.879987+00:00",
+  "trump says spoke about allegations against nvidia ceo jensen huang": "2026-12-18T05:21:47.904259+00:00",
   "trunk 3255e707b882e5f7cb83545875f56a7b40d8e2af": "2026-12-17T07:03:04.595038+00:00",
   "trunk 74dee8be1b394d2799ca178e08976c70504c1774 bump torchtitan pin pick tokenize": "2026-12-17T07:03:04.595038+00:00",
   "trunk 77ffd2c7deafc2d3f158e7c39fd9aa98fbc7887a": "2026-12-17T07:03:04.595038+00:00",
@@ -21344,6 +21995,7 @@
   "what artists taught about creative tools 2026": "2026-12-17T15:17:45.199169+00:00",
   "what matters doing department energy dar gil and nvidia ian buck genesis mission": "2026-12-17T09:08:48.879987+00:00",
   "what matters right now unpacking attention misalignment multi turn human interac": "2026-12-17T07:02:25.150330+00:00",
+  "what neuralese microsoft brad smith warns agents communicating language humans c": "2026-12-18T05:21:47.923900+00:00",
   "what new for game developers animation and rtx tools": "2026-12-17T07:02:25.150330+00:00",
   "what new for game developers directx shader model and rtx mega geometry": "2026-12-17T07:02:25.150330+00:00",
   "what new postgresql now available cloud sql": "2026-12-18T04:45:13.912608+00:00",
@@ -21364,10 +22016,12 @@
   "which adk runtime control choose and when": "2026-12-17T09:09:33.758764+00:00",
   "who runs the ransomware group qilin": "2026-12-17T07:02:25.150330+00:00",
   "why kubernetes job still pending tracing kueue admission with headlamp": "2026-12-17T09:08:48.879987+00:00",
+  "why reid hoffman and greg brockman think could force rewrite the internet before": "2026-12-18T05:21:47.923900+00:00",
   "why your fine tuning job takes longer than the flops say": "2026-12-17T07:02:25.150330+00:00",
   "windscribe leaving canada": "2026-12-17T07:03:04.595038+00:00",
   "wire run deploy workflows gradio": "2026-12-17T07:02:25.150330+00:00",
   "work the frontier effect freelance work": "2026-12-17T07:02:25.150330+00:00",
+  "worried about don dario amodei taking advice from his pet horse arwa mahdawi": "2026-12-18T05:21:53.565943+00:00",
   "xkcd 3338 internet friends": "2026-12-17T09:09:33.758764+00:00",
   "xorg server": "2026-12-17T07:03:04.595038+00:00",
   "year old oracle24shell database flaw lets attackers run server commands without ": "2026-12-17T07:02:25.150330+00:00",

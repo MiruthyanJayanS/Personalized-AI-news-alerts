@@ -592,7 +592,7 @@ function render(){
   const on = store.get('notify', false);
   ['#alerts', '#alerts2'].filter(s => $(s)).forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
   // Leaders' desk: concrete updates from tech leaders and company heads (no hype; Claude filters those out)
-  const leaders = items.filter(i => isLeader(i) && i.score >= Math.min(6, +$('#min').value))
+  const leaders = items.filter(i => isLeader(i) && i.score >= Math.min(5, +$('#min').value))
     .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score).slice(0, 3);
   $('#leaders').innerHTML = leaders.length ? leaders.map(i => `<div class="ld"><a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.why_it_matters)}">${esc(i.title)}</a><span class="mono">${esc(i.source)} · ${i.score}/10 · ${ago(i.found)}</span></div>`).join('')
     : `<p class="empty-ld">Nothing from tech leaders worth your time yet. Only concrete product, platform or strategy updates show up here.</p>`;
