@@ -1575,6 +1575,7 @@
   "2871dee3b19355ff": "2026-12-17T07:02:25.150330+00:00",
   "28889080a825c0e6": "2026-12-17T09:08:48.879987+00:00",
   "28ce14179a6abc5b": "2026-12-18T06:07:05.446141+00:00",
+  "293ef8d853e3c192": "2026-12-18T10:08:05.589342+00:00",
   "2941a2debbe57c9e": "2026-12-17T09:08:48.879987+00:00",
   "2942d6bc266e562a": "2026-12-17T09:08:48.879987+00:00",
   "2953cf3dbc3396bf": "2026-12-18T04:45:13.912608+00:00",
@@ -1713,6 +1714,7 @@
   "40bcf391c440e771": "2026-12-17T07:02:25.150330+00:00",
   "40c794d129c76d7c": "2026-12-17T09:08:48.879987+00:00",
   "40fef03a112b3345": "2026-12-17T07:02:25.150330+00:00",
+  "411d65f4fcaf6f8a": "2026-12-18T10:08:05.589342+00:00",
   "416b0e09baceca40": "2026-12-17T09:08:48.879987+00:00",
   "4192ebce5b9e4117": "2026-12-18T08:37:22.519869+00:00",
   "41ac156a3a67f40f": "2026-12-17T09:09:33.758764+00:00",
@@ -1762,6 +1764,7 @@
   "4939c6a75753af66": "2026-12-17T15:17:45.199169+00:00",
   "4955ff14f06ffd5a": "2026-12-17T07:02:25.150330+00:00",
   "4966dd55d8f35398": "2026-12-17T07:02:25.150330+00:00",
+  "496fd2263571ae2a": "2026-12-18T10:08:05.589342+00:00",
   "4990250770242d9e": "2026-12-17T07:02:25.150330+00:00",
   "49db83e253edbf07": "2026-12-17T07:03:04.595038+00:00",
   "4a017e88336f540c": "2026-12-18T06:07:29.551526+00:00",
@@ -2031,6 +2034,7 @@
   "73c23ddeead23614": "2026-12-17T07:02:25.150330+00:00",
   "73d77e45cf9bd7fb": "2026-12-18T09:35:36.895657+00:00",
   "74043a2c13e42e05": "2026-12-17T07:02:25.150330+00:00",
+  "74508508946e8788": "2026-12-18T10:08:02.334704+00:00",
   "745a96bce666dec7": "2026-12-17T07:02:25.150330+00:00",
   "749001325bc35533": "2026-12-18T09:35:36.869434+00:00",
   "74ce1881f8945030": "2026-12-17T07:02:25.150330+00:00",
@@ -2638,6 +2642,7 @@
   "dd771960aa9cfc89": "2026-12-17T07:02:25.150330+00:00",
   "dd861a801564b653": "2026-12-17T07:02:25.150330+00:00",
   "ddbca65feefd35e9": "2026-12-17T09:09:33.758764+00:00",
+  "de31bed9cf0077cc": "2026-12-18T10:08:02.334704+00:00",
   "de4a7eab036dbcf0": "2026-12-17T09:08:48.879987+00:00",
   "de5cd1a6d51dc917": "2026-12-17T07:02:25.150330+00:00",
   "def54c97ba9e3192": "2026-12-17T07:02:25.150330+00:00",
@@ -35117,6 +35122,188 @@
     ]
    },
    "ts": "2026-12-18T09:35:43.973325+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2.0",
+     "aasist",
+     "aasist4",
+     "across",
+     "audio",
+     "back",
+     "benchmark",
+     "break",
+     "channel",
+     "data",
+     "deeper",
+     "deepfake",
+     "detection",
+     "detector",
+     "down",
+     "exactly",
+     "foundation",
+     "front-end",
+     "generalise",
+     "generator",
+     "graph",
+     "language",
+     "large-scale",
+     "look",
+     "model",
+     "needed",
+     "own",
+     "present",
+     "scaled",
+     "solved",
+     "speech",
+     "study",
+     "w2v-bert",
+     "where",
+     "which"
+    ],
+    "title": [
+     "aasist4",
+     "across",
+     "benchmark",
+     "data",
+     "deepfake",
+     "detection",
+     "foundation",
+     "large-scale",
+     "model",
+     "speech",
+     "study"
+    ]
+   },
+   "ts": "2026-12-18T10:08:02.334704+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "andrej",
+     "anthropic",
+     "civilisation-style",
+     "coding",
+     "coined",
+     "karpathy",
+     "made",
+     "map",
+     "meet",
+     "researcher",
+     "vibe"
+    ],
+    "title": [
+     "andrej",
+     "anthropic",
+     "civilisation-style",
+     "coding",
+     "coined",
+     "karpathy",
+     "made",
+     "map",
+     "meet",
+     "researcher",
+     "vibe"
+    ]
+   },
+   "ts": "2026-12-18T10:08:02.334704+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "build",
+     "career",
+     "chandana",
+     "engineer",
+     "former",
+     "india",
+     "isro",
+     "kumar",
+     "left",
+     "meet",
+     "pawan",
+     "private",
+     "roc",
+     "secure"
+    ],
+    "title": [
+     "build",
+     "career",
+     "chandana",
+     "engineer",
+     "former",
+     "india",
+     "isro",
+     "kumar",
+     "left",
+     "meet",
+     "pawan",
+     "private",
+     "roc",
+     "secure"
+    ]
+   },
+   "ts": "2026-12-18T10:08:05.589342+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "earning",
+     "future",
+     "lower",
+     "micron",
+     "nasdaq",
+     "pull",
+     "slip",
+     "stock"
+    ],
+    "title": [
+     "earning",
+     "future",
+     "lower",
+     "micron",
+     "nasdaq",
+     "pull",
+     "slip",
+     "stock"
+    ]
+   },
+   "ts": "2026-12-18T10:08:05.589342+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "asian",
+     "benchmark",
+     "higher",
+     "mostly",
+     "rally",
+     "rise",
+     "sent",
+     "stock",
+     "street",
+     "wall"
+    ],
+    "title": [
+     "asian",
+     "benchmark",
+     "higher",
+     "mostly",
+     "rally",
+     "rise",
+     "sent",
+     "stock",
+     "street",
+     "wall"
+    ]
+   },
+   "ts": "2026-12-18T10:08:05.589342+00:00"
   }
  ],
  "titles": {
@@ -35130,6 +35317,7 @@
   "1password links november security breach fake job interview": "2026-12-18T08:35:58.931070+00:00",
   "1rc0 perf qwen4exp add sm100 and skinny gemm plans 69529": "2026-12-17T07:02:25.150330+00:00",
   "2026 cyber threat trends soc can afford ignore 2027": "2026-12-17T07:02:25.150330+00:00",
+  "aasist4 large scale study speech deepfake detection across foundation models dat": "2026-12-18T10:08:02.334704+00:00",
   "abundant intelligence": "2026-12-17T09:08:48.879987+00:00",
   "accelerate data preparation with the amazon sagemaker optimizer": "2026-12-17T07:02:25.150330+00:00",
   "accelerate molecular dynamics simulations with accurate flexible primitives usin": "2026-12-17T07:02:25.150330+00:00",
@@ -35240,6 +35428,7 @@
   "approximate posterior calibration": "2026-12-18T08:37:22.519869+00:00",
   "arabic asr with nvidia nemotron transcribe why the prompt language matters": "2026-12-18T05:08:38.744371+00:00",
   "ash drives real robot arm from jetson with skills learned simulation": "2026-12-17T07:02:25.150330+00:00",
+  "asian benchmarks mostly rise after stock rally sent wall street higher": "2026-12-18T10:08:05.589342+00:00",
   "ask how stop getting dumber": "2026-12-17T09:09:33.758764+00:00",
   "assign code scanning alerts agentic autofix via rest api": "2026-12-17T09:09:33.758764+00:00",
   "astra bench evaluating tool use agent reasoning and action planning with persona": "2026-12-17T09:08:48.879987+00:00",
@@ -35955,6 +36144,7 @@
   "measuring progress toward agi cognitive framework": "2026-12-17T07:02:25.150330+00:00",
   "measuring the impact learning with sierra leone and beyond": "2026-12-17T07:02:25.150330+00:00",
   "mech compact multimodal wearable representations for participant independent act": "2026-12-18T08:37:22.519869+00:00",
+  "meet pawan kumar chandana the former isro engineer who left secure career build ": "2026-12-18T10:08:05.589342+00:00",
   "meet skydive": "2026-12-17T07:02:25.150330+00:00",
   "meet the new gemini agent built stay steps ahead": "2026-12-17T09:09:33.758764+00:00",
   "memory enforced gpu sharing kubernetes with nvidia cuda": "2026-12-17T07:02:25.150330+00:00",
@@ -36370,6 +36560,7 @@
   "stem fission source separation using pre learned embeddings": "2026-12-18T08:37:22.519869+00:00",
   "step toward defining the standard model lattice": "2026-12-17T07:02:25.150330+00:00",
   "stochastic bilevel optimization with heavy tailed noise": "2026-12-18T08:37:22.519869+00:00",
+  "stock futures slip micron earnings pull nasdaq lower": "2026-12-18T10:08:05.589342+00:00",
   "stock market highlights sensex ends flat nifty 660 trent itc gain infosys wipro ": "2026-12-18T06:07:29.551526+00:00",
   "stocks surge nasdaq leaps more than tech powers rally": "2026-12-18T06:07:29.551526+00:00",
   "stop sparse task orthogonal projections for controlled sharing multi task recomm": "2026-12-18T08:37:22.519869+00:00",
@@ -36581,6 +36772,7 @@
   "where taste meets intent relevance gated personalization for apple music search": "2026-12-18T04:45:13.912608+00:00",
   "where wild things roam identifying wildlife with speciesnet": "2026-12-17T07:02:25.150330+00:00",
   "which adk runtime control choose and when": "2026-12-17T09:09:33.758764+00:00",
+  "who andrej karpathy meet researcher anthropic who made civilisation style map co": "2026-12-18T10:08:02.334704+00:00",
   "who runs the ransomware group qilin": "2026-12-17T07:02:25.150330+00:00",
   "who satheesh reddy former drdo chief behind mission shakti elected aiaa fellow o": "2026-12-18T06:07:29.551526+00:00",
   "why kubernetes job still pending tracing kueue admission with headlamp": "2026-12-17T09:08:48.879987+00:00",
