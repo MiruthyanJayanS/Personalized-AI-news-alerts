@@ -333,8 +333,8 @@ await test('one episode a day: before 8 PM Listen plays the latest; archived epi
     podPage = 0; drawPods();
   }, ISSUE_NOW);
   const cards = await p.$$eval('#pods .pod-card', e => e.map(c => c.textContent));
-  ok(cards.length === 2 && /Archived/.test(cards[1]) && !/Download MP3|Play/.test(cards[1]), 'archived card wrong');
-  ok(/All 13 chapters/.test(cards[0]), 'long chapter list not folded');
+  ok(cards.length === 2 && /Archived/.test(cards[0]) && !/Download MP3|Play/.test(cards[0]), 'archived card wrong or not first (oldest first)');
+  ok(/All 13 chapters/.test(cards[1]), 'long chapter list not folded');
   await p.click('#listen'); await p.waitForTimeout(900);
   ok(/8 PM/.test(await p.textContent('#toast')), 'no "recorded after 8 PM" note');
   ok(/fixture-episode/.test(await p.$eval('#pod', a => a.getAttribute('src') || '')), 'latest episode not playing');

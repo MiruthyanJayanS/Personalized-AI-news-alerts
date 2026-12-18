@@ -1151,13 +1151,14 @@ function chList(e, li){
   const ch = e.chapters || [], ol = a => `<ol class="pod-ch">${a.map(c => `<li>${li(c)}</li>`).join('')}</ol>`;
   return ch.length <= 7 ? ol(ch) : ol(ch.slice(0, 6)) + `<details class="pod-more"><summary class="mono">All ${ch.length} chapters</summary>${ol(ch.slice(6))}</details>`;
 }
-// Section C: every episode, newest first, with its recording time and timestamped chapters
+// Section C: every episode, oldest first, with its recording time and timestamped chapters
 function drawPods(){
   const box = $('#pods'); if (!box) return;
   const per = innerWidth <= 980 ? 2 : 3, pages = Math.max(1, Math.ceil(episodes.length / per));
   podPage = Math.min(podPage, pages - 1);
   $('#pod-count').textContent = episodes.length ? `${episodes.length} episode${episodes.length > 1 ? 's' : ''}` : '';
-  box.innerHTML = episodes.length ? episodes.slice(podPage * per, podPage * per + per).map(e => {
+  const inOrder = [...episodes].sort((x, y) => x.issue - y.issue);   // Issue #001 first (MJ's choice)
+  box.innerHTML = episodes.length ? inOrder.slice(podPage * per, podPage * per + per).map(e => {
     const playing = cur && cur.issue === e.issue && !pod.paused && !clip;
     if (!e.audio) return `<article class="story pod-card off"><div class="s-top mono"><span class="c-res">${issueLabel(e.issue)} · ${esc(issueDate(e.issue).toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'}))}</span><span style="color:var(--dim)">${Math.max(1, Math.round((e.duration || 0) / 60))} min</span></div>
       <div class="s-title">Archived · The Daily Gradient, ${issueLabel(e.issue)}</div>
