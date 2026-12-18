@@ -166,6 +166,12 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .back{display:grid;grid-template-columns:repeat(4,1fr)}
 .back .story{padding:18px 20px;border-bottom:0;border-right:1px solid var(--line)}
 .back .story:nth-child(4n){border-right:0}
+.issue-card .s-title a{font-size:17px;line-height:22px}
+.issue-more{margin:6px 0 0;padding-left:16px;color:var(--muted);font-size:14px;line-height:20px}
+.issue-more li{margin:2px 0}
+.issue-card .s-acts a{color:var(--primary);text-decoration:none}
+.issue-nav{display:flex;flex-wrap:wrap;gap:8px}
+.issue-nav .btn{flex:1 1 auto;text-align:center;text-decoration:none}
 .back .story:nth-child(4n+1){padding-left:0}
 .back .s-title a{font-size:17px}
 footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 48px;color:var(--dim)}
@@ -316,7 +322,7 @@ footer a:hover{color:var(--primary)}
 
   <section class="sec-b" id="archive">
     <div class="sec-head">
-      <div><span class="mono">Back issues · Section B</span><h2 id="b-title">More from the archive</h2></div>
+      <div><span class="mono">Back issues · Section B</span><h2 id="b-title">Back issues</h2></div>
       <span class="mono" id="more" style="color:var(--dim)"></span>
     </div>
     <div class="back" id="back"></div>
@@ -343,7 +349,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ago = iso => { const m = (Date.now() - new Date(iso)) / 6e4;
   return m < 1 ? 'just now' : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${Math.round(m/60)} h ago` : `${Math.round(m/1440)} d ago`; };
 const day = iso => new Date(iso).toLocaleDateString(undefined, {month:'short', day:'numeric'}).toUpperCase();
-const issueNo = iso => Math.max(1, Math.floor((new Date(iso) - FIRST_ISSUE) / 864e5) + 1);
+// One issue per day in India time (IST, UTC+5:30): Issue #001 is 17 Dec 2026
+const issueNo = iso => Math.max(1, Math.floor((new Date(iso) - FIRST_ISSUE + 330 * 6e4) / 864e5) + 1);
+const ISSUE = window.ISSUE || 0;                               // set on /issueNN/ pages: show that day's paper
+const issueSlug = n => 'issue' + String(n).padStart(2, '0');   // /issue01/, /issue02/ ...
+const issueDate = n => new Date(FIRST_ISSUE + (n - 1) * 864e5 + 12 * 36e5);   // noon UTC on that IST day
+const issueLabel = n => `Issue #${String(n).padStart(3,'0')}`;
 const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : /cloud/i.test(c) ? 'c-cloud' : /leader/i.test(c) ? 'c-lead' : 'c-ai';
 const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data'};
 const isSec = i => /secur/i.test(i.category || '');
@@ -374,8 +385,8 @@ async function load(){
 
 function pool(){
   const q = $('#q').value.trim().toLowerCase(), hrs = +$('#range').value, min = +$('#min').value;
-  const cutoff = hrs ? Date.now() - hrs * 36e5 : 0;
-  return items.filter(i => i.score >= min && (!cutoff || new Date(i.found) >= cutoff) &&
+  const cutoff = hrs && !ISSUE ? Date.now() - hrs * 36e5 : 0;
+  return items.filter(i => i.score >= min && (!cutoff || new Date(i.found) >= cutoff) && (!ISSUE || issueNo(i.found) === ISSUE) &&
     (!q || `${i.title} ${i.why_it_matters} ${i.source} ${i.category}`.toLowerCase().includes(q)) &&
     (!onlyUnread || !read.has(i.id)) && (view !== 'saved' || saved.has(i.id)))
     .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score);
@@ -416,7 +427,7 @@ function fitText(){
 }
 function render(){
   const all = pool();
-  const todayCut = Date.now() - 24 * 36e5;
+  const todayCut = ISSUE ? 0 : Date.now() - 24 * 36e5;
   // Lead: top-scored story of the last 24 h (falls back to the newest top story in range)
   const leadPool = all.filter(i => new Date(i.found) >= todayCut);
   const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i)).sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
@@ -442,7 +453,7 @@ function render(){
     .concat(Object.keys(counts).sort((a,b) => counts[b]-counts[a]).map(c => `<button class="chip ${cat===c?'on':''}" data-cat="${esc(c)}" title="${esc(c)}">${esc(SHORT[c] || c)}<span class="n">${counts[c]}</span></button>`)).join('');
   const wire = view === 'saved' ? rest.filter(i => !cat || i.category === cat)
     : balance(rest.filter(i => cat ? i.category === cat : !isLeader(i)));   // leaders live in their own desk
-  $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : "Today's wire";
+  $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : ISSUE ? 'The wire' : "Today's wire";
   // On a desktop screen the front page is one screen tall: show as many stories as fit, then page.
   const fit = foldMode();
   let per = fit ? 7 : perPage();
@@ -481,15 +492,24 @@ function render(){
     }
   }
 
-  // Section B: earlier editions (older than 24 h), best first
-  const older = items.filter(i => new Date(i.found) < todayCut && i.score >= +$('#min').value)
-    .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score);
-  const bper = innerWidth <= 680 ? 3 : 4, bpages = Math.max(1, Math.ceil(older.length / bper));
+  // Section B: one card per back issue, each with its own page at /issueNN/
+  const current = ISSUE || issueNo(new Date().toISOString());
+  const byIssue = {};
+  items.filter(i => i.score >= +$('#min').value).forEach(i => (byIssue[issueNo(i.found)] ||= []).push(i));
+  const nums = Object.keys(byIssue).map(Number).filter(n => n !== current).sort((a,b) => b - a);
+  const bper = innerWidth <= 680 ? 3 : 4, bpages = Math.max(1, Math.ceil(nums.length / bper));
   backPage = Math.min(backPage, bpages - 1);
-  const back = older.slice(backPage * bper, backPage * bper + bper);
-  $('#back').innerHTML = back.length ? back.map(i => storyHTML(i, {issue:true})).join('') + pager('back', backPage, bpages, older.length, 'back-pager')
-    : `<div class="empty">Back issues appear here from tomorrow.</div>`;
-  $('#more').textContent = older.length ? `${older.length} stories on file` : '';
+  const shownIssues = nums.slice(backPage * bper, backPage * bper + bper);
+  $('#back').innerHTML = shownIssues.length ? shownIssues.map(n => {
+      const list = byIssue[n].filter(i => !isLeader(i)).sort((a,b) => b.score - a.score);
+      const top = list.slice(0, 3), when = issueDate(n).toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+      return `<article class="story issue-card"><div class="s-top mono"><span class="c-ai">${issueLabel(n)}</span><span style="color:var(--dim)">${esc(when)} · ${byIssue[n].length} stories</span></div>
+        <div class="s-title"><a href="${issueSlug(n)}/">${top[0] ? esc(top[0].title) : 'Read this issue'}</a></div>
+        <ul class="issue-more">${top.slice(1).map(i => `<li>${esc(i.title)}</li>`).join('')}</ul>
+        <div class="s-acts"><a class="mono" href="${issueSlug(n)}/">Read ${issueLabel(n)} →</a></div></article>`;
+    }).join('') + pager('back', backPage, bpages, nums.length, 'back-pager')
+    : `<div class="empty">${ISSUE ? 'No other issues yet.' : 'Yesterday\'s paper shows up here once today\'s first edition prints.'}</div>`;
+  $('#more').textContent = nums.length ? `${nums.length} back issue${nums.length > 1 ? 's' : ''}` : '';
 
   // Tally card
   const day1 = items.filter(i => new Date(i.found) >= todayCut);
@@ -505,11 +525,21 @@ function render(){
     : '<dt>Status</dt><dd>Waiting for the first run</dd>';
   const errs = status.feed_errors || [];
   $('#errs').textContent = errs.length ? `${errs.length} source(s) failed last run: ` + errs.map(e => e.split(':')[0]).join(', ') : '';
-  $('#issue').textContent = `Vol. 01 · Issue #${String(issueNo(new Date().toISOString())).padStart(3,'0')}`;
-  $('#today').textContent = new Date().toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  $('#issue').textContent = `Vol. 01 · ${issueLabel(current)}`;
+  $('#today').textContent = (ISSUE ? issueDate(ISSUE) : new Date()).toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  if (ISSUE){
+    $('#range').style.display = 'none';   // a back issue is one fixed day
+    const n = byIssue[ISSUE] || [], prev = nums.filter(k => k < ISSUE)[0], next = nums.filter(k => k > ISSUE).pop();
+    $('#edition').textContent = 'Back issue';
+    $('#next').textContent = `${issueLabel(ISSUE)} · ${issueDate(ISSUE).toLocaleDateString(undefined, {month:'short', day:'numeric'})}`;
+    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length}</dd><dt>Alerts 8+</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
+    if ($('#alerts2')) $('#alerts2').outerHTML = `<div class="issue-nav">${prev ? `<a class="btn alt press" href="${issueSlug(prev)}/">← ${issueLabel(prev)}</a>` : ''}${next ? `<a class="btn alt press" href="${issueSlug(next)}/">${issueLabel(next)} →</a>` : ''}<a class="btn press" href="./">Today's edition →</a></div>`;
+    $('#live').classList.remove('stale'); $('#errs').textContent = '';
+    document.title = `${issueLabel(ISSUE)} · The Daily Gradient`;
+  }
   document.querySelectorAll('.navlink').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   const on = store.get('notify', false);
-  ['#alerts', '#alerts2'].forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
+  ['#alerts', '#alerts2'].filter(s => $(s)).forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
   // Leaders' desk: concrete updates from tech leaders and company heads (no hype; Claude filters those out)
   const leaders = items.filter(i => isLeader(i) && i.score >= +$('#min').value)
     .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score).slice(0, 3);
@@ -609,7 +639,9 @@ document.addEventListener('click', async e => {
     render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
     if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({block:'start'}); return; }
   const v = e.target.closest('[data-view]'); if (v){
-    e.preventDefault(); wirePage = 0; view = v.dataset.view;
+    e.preventDefault();
+    if (ISSUE && v.dataset.view === 'front'){ location.href = './'; return; }
+    wirePage = 0; view = v.dataset.view;
     if (view === 'archive') view = 'front';   // Archive is a jump, not a separate view
     render();
     const target = v.dataset.view === 'archive' ? '#archive' : view === 'saved' ? '#wire' : null;

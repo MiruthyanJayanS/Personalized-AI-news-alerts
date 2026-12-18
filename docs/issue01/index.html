@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<base href="../">
+<script>window.ISSUE = 1;</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue #001 · The Daily Gradient</title>
+<meta name="description" content="MJ&#39;s personalized AI, ML, cloud and security news, filtered by Claude. Signal over noise.">
+<meta name="theme-color" content="#141219">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;700&family=Instrument+Sans:wght@400;600&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens (dark default, light via html:not(.dark)) ---------- */
+:root{
+  --violet:#9D4EDD; --on-violet:#FFFFFF; --green:#22C55E; --on-green:#002109;
+  --pink:#FAD2E1; --on-pink:#3B0D1E; --rose:#E0A899; --on-rose:#2D120C;
+  --hard:#0B0A0E;
+  --f-display:"Afacad Flux",system-ui,sans-serif; --f-body:"Instrument Sans",system-ui,sans-serif; --f-mono:"Source Code Pro",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+html.dark{
+  --bg:#141219; --ink:#E6E0EB; --muted:#D0C2D5; --dim:#998D9E; --line:#4D4353;
+  --s-low:#1D1A22; --s:#211E26; --s-high:#2B2930; --s-highest:#36333B;
+  --primary:#E0B6FF; --on-primary:#2E004E; --secondary:#4AE176; --tertiary:#F3B9AA;
+  --res:#FAD2E1; --cloud:#7DD3FC;
+}
+html:not(.dark){
+  /* Warm newsprint paper instead of stark white; every text colour is at least 5:1 on it */
+  --bg:#EFE8DC; --ink:#1A1720; --muted:#3F3747; --dim:#625868; --line:#C9BFAF;
+  --s-low:#F6F1E8; --s:#F6F1E8; --s-high:#E6DECF; --s-highest:#DDD4C3;
+  --primary:#6A1FA8; --on-primary:#FFFFFF; --secondary:#0B6B2E; --tertiary:#8A3B26; --hard:#1B1C1A;
+  --rose:#B9705C; --res:#9D1C4F; --cloud:#0B5F8A;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-weight:600;font-size:12px;line-height:16px;letter-spacing:.4px;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Masthead ---------- */
+.dateline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;color:var(--dim);border-bottom:1px solid var(--line)}
+.dateline span:nth-child(2){text-align:center}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:28px 0 18px;flex-wrap:wrap}
+.brand h1{font:700 56px/62px var(--f-display);letter-spacing:-1.2px;margin:0}
+.brand h1 em{font-style:normal;color:var(--primary)}
+.brand .tag{color:var(--primary);margin-top:6px}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.navlink{font:600 13px/18px var(--f-mono);letter-spacing:.3px;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:9999px;cursor:pointer}
+.navlink:hover,.navlink.on{background:var(--s-high)}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent)}100%{box-shadow:0 0 0 3px transparent;background:transparent}}
+.flash{animation:flash 1.8s var(--ease);border-radius:6px}
+@media (prefers-reduced-motion: reduce){.flash{animation:none;box-shadow:0 0 0 3px var(--primary)}}
+.rule{height:6px;border-top:2px solid var(--primary);border-bottom:1px solid var(--primary);opacity:.8}
+
+/* ---------- Buttons, chips, inputs ---------- */
+.btn{font:700 15px/20px var(--f-display);letter-spacing:.2px;border-radius:9999px;padding:9px 18px;border:2px solid var(--hard);
+  background:var(--violet);color:var(--on-violet);cursor:pointer;box-shadow:4px 4px 0 var(--hard);transition:transform 120ms var(--ease),box-shadow 120ms var(--ease)}
+.btn.alt{background:var(--s-high);color:var(--ink);border-color:var(--line)}
+.btn.on{background:var(--green);color:var(--on-green)}
+.press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hard)}
+.press:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--hard)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;padding:5px 11px;border-radius:9999px;border:1.5px solid var(--line);
+  background:transparent;color:var(--ink);cursor:pointer;transition:transform 120ms var(--ease)}
+.chip:hover{transform:translate(-1px,-1px)}
+.chip.on{background:var(--violet);border-color:var(--violet);color:var(--on-violet)}
+.chip .n{opacity:.7;margin-left:4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.field{display:flex;align-items:center;gap:8px;flex:1 1 240px;background:var(--s-low);border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
+.field input{flex:1;border:0;background:transparent;color:var(--ink);font:400 14px/20px var(--f-body);padding:9px 0;outline:none}
+.field:focus-within{border-color:var(--primary)}
+select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low);border:1.5px solid var(--line);border-radius:9999px;padding:7px 12px;cursor:pointer}
+.toggle{font:600 13px/18px var(--f-mono);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:9999px;padding:7px 12px;cursor:pointer}
+.toggle.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ---------- Pills ---------- */
+.pill{display:inline-block;font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.pill.pink{background:var(--pink);color:var(--on-pink)}
+.pill.green{background:var(--green);color:var(--on-green)}
+.pill.rose{background:var(--rose);color:var(--on-rose)}
+.pill.violet{background:var(--violet);color:var(--on-violet)}
+
+/* ---------- Front page grid ---------- */
+.front{display:grid;grid-template-columns:5fr 4fr 3fr;gap:0;border-bottom:2px dashed var(--line)}
+.col{padding:28px 28px 32px}
+.col:first-child{padding-left:0;border-right:1px solid var(--line)}
+.col:nth-child(2){border-right:1px solid var(--line)}
+.col:last-child{padding-right:0}
+.lead-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--tertiary)}
+.lead h2{font:700 40px/46px var(--f-display);letter-spacing:-.8px;margin:16px 0 10px}
+.lead h2 a{text-decoration:none}
+.lead h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.byline{color:var(--muted);margin-bottom:14px}
+.lead .deck{font:400 18px/28px var(--f-body);margin:0 0 14px}
+.quote{border-top:1px solid var(--rose);border-bottom:1px solid var(--rose);padding:16px 0;margin:20px 0;font:700 20px/28px var(--f-display);color:var(--tertiary)}
+.lead-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.lead-foot a{color:var(--primary);text-decoration:none}
+.lead-foot a:hover{text-decoration:underline}
+.wire-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--green);padding-bottom:8px;margin-bottom:14px}
+.wire-head .mono{color:var(--dim)}
+.wire-list{margin-top:6px}
+.story{padding:16px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+.story:last-child{border-bottom:0}
+.story.read{opacity:.72}
+.story.read:hover{opacity:1}
+.s-top{display:flex;justify-content:space-between;gap:10px}
+.s-title{display:flex;align-items:flex-start;gap:10px;margin:4px 0}
+.s-title a{flex:1;font:700 18px/24px var(--f-display);text-decoration:none}
+.s-title a:hover{text-decoration:underline;text-underline-offset:3px}
+.s-why{font:400 14px/20px var(--f-body);color:var(--muted);margin:0}
+.s-acts{display:flex;gap:12px;margin-top:8px}
+.link-btn{font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;background:none;border:0;color:var(--dim);padding:0;cursor:pointer}
+.link-btn:hover{color:var(--primary)}
+.share-btn{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9999px;border:1.5px solid var(--line);background:var(--s-low);color:var(--ink);cursor:pointer;
+  transition:transform 120ms var(--ease),border-color 120ms var(--ease)}
+.share-btn:hover{border-color:var(--primary);color:var(--primary);transform:translate(-1px,-1px)}
+.share-btn svg{width:16px;height:16px}
+.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--res)} .c-cloud{color:var(--cloud)} .c-lead{color:var(--ink)}
+.card{background:var(--s-low);border:2px solid var(--line);border-radius:8px;padding:20px;box-shadow:4px 4px 0 var(--hard)}
+.card + .card{margin-top:20px}
+.card.violet{border-color:var(--violet)}
+.card.rose{border-color:var(--rose)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 16px;align-items:baseline}
+.facts dt{font:600 11px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim);margin:0}
+.facts dd{margin:0;font:600 14px/18px var(--f-body);color:var(--ink);text-align:right}
+.leaders{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.leaders .ld a{font:700 15px/20px var(--f-display);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.leaders .ld a:hover{text-decoration:underline}
+.leaders .ld .mono{color:var(--dim);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leaders .empty-ld{color:var(--muted);font-size:14px;line-height:20px;margin:0}
+.card h3{font:700 22px/28px var(--f-display);letter-spacing:-.2px;margin:8px 0}
+.card p{font:400 14px/20px var(--f-body);color:var(--muted);margin:0 0 12px}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.live{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.live.stale{background:#E5A50A;box-shadow:none}
+.card .links{display:flex;gap:18px;flex-wrap:wrap}
+.card .links a{font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--secondary);text-decoration:none}
+.card .links a:hover{text-decoration:underline}
+.card.tally{border-color:var(--green);display:none}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.nums b{display:block;font:700 28px/32px var(--f-display);color:var(--ink)}
+.nums span{font:600 11px/14px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim)}
+@media (min-width:981px) and (min-height:900px){.card.tally{display:block}}
+.errs{color:var(--tertiary);font-size:13px;line-height:18px;margin-top:10px}
+.empty{color:var(--dim);padding:28px 0}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:2px solid var(--green)}
+.pager .mono{color:var(--dim)}
+.pager .btn{padding:7px 14px;font-size:14px;white-space:nowrap}
+.pager .mono{text-align:center}
+.s-acts{flex-wrap:wrap;row-gap:4px}
+.s-acts > *{white-space:nowrap}
+.back .s-top{flex-wrap:wrap;row-gap:2px}
+.pager .btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
+.back-pager{grid-column:1/-1;border-top-color:var(--line)}
+
+/* ---------- Section B ---------- */
+.sec-b{padding:36px 0 40px;border-bottom:2px dashed var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.sec-head h2{font:700 28px/34px var(--f-display);letter-spacing:-.4px;margin:4px 0 0}
+.sec-head .mono{color:var(--tertiary)}
+.back{display:grid;grid-template-columns:repeat(4,1fr)}
+.back .story{padding:18px 20px;border-bottom:0;border-right:1px solid var(--line)}
+.back .story:nth-child(4n){border-right:0}
+.issue-card .s-title a{font-size:17px;line-height:22px}
+.issue-more{margin:6px 0 0;padding-left:16px;color:var(--muted);font-size:14px;line-height:20px}
+.issue-more li{margin:2px 0}
+.issue-card .s-acts a{color:var(--primary);text-decoration:none}
+.issue-nav{display:flex;flex-wrap:wrap;gap:8px}
+.issue-nav .btn{flex:1 1 auto;text-align:center;text-decoration:none}
+.back .story:nth-child(4n+1){padding-left:0}
+.back .s-title a{font-size:17px}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 48px;color:var(--dim)}
+footer b{font:700 18px/24px var(--f-display);color:var(--ink)}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--primary)}
+
+/* ---------- Share menu ---------- */
+.menu{position:absolute;z-index:50;min-width:236px;background:var(--s);border:2px solid var(--violet);border-radius:12px;box-shadow:4px 4px 0 var(--hard);padding:8px;
+  opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity 150ms var(--ease),transform 150ms var(--ease)}
+.menu.open{opacity:1;transform:none;pointer-events:auto;transition-duration:240ms}
+.menu .mono{color:var(--dim);padding:6px 8px 8px;display:block}
+.menu a,.menu button{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border-radius:8px;border:0;background:none;color:var(--ink);
+  font:600 14px/20px var(--f-body);text-decoration:none;cursor:pointer;text-align:left}
+.menu a:hover,.menu button:hover{background:var(--s-high)}
+.ico{width:28px;height:28px;border-radius:9999px;display:grid;place-items:center;flex:none;color:#fff}
+.ico svg{width:15px;height:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--green);color:var(--on-green);font:700 15px/20px var(--f-display);
+  padding:10px 18px;border-radius:9999px;opacity:0;transition:all 240ms var(--ease);pointer-events:none;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .front{grid-template-columns:1fr 1fr}
+  .col:nth-child(2){border-right:0;padding-right:0}
+  .col:last-child{grid-column:1/-1;padding-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .col:last-child .card + .card{margin-top:0}
+  .back{grid-template-columns:1fr 1fr}
+  .back .story:nth-child(2n){border-right:0}
+  .back .story:nth-child(2n+1){padding-left:0}
+}
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  .dateline span:nth-child(3){display:none}
+  .dateline{font-size:11px;white-space:nowrap}
+  .brand h1{font-size:32px;line-height:38px;letter-spacing:-.6px}
+  .lead h2{font-size:28px;line-height:34px;letter-spacing:-.4px}
+  .front{grid-template-columns:1fr}
+  .col{padding:22px 0!important;border-right:0!important}
+  .col + .col{border-top:1px solid var(--line)}
+  .col:last-child{grid-template-columns:1fr}
+  .back{grid-template-columns:1fr}
+  .back .story{border-right:0;padding:16px 0;border-bottom:1px solid var(--line)}
+}
+/* ---------- Desktop: front page fits exactly one screen ---------- */
+@media (min-width:981px) and (min-height:520px){
+  .fold{height:100vh;display:flex;flex-direction:column}
+  .dateline{padding:8px 0}
+  .mast{padding:clamp(8px,1.6vh,16px) 0 clamp(6px,1.2vh,12px)}
+  .brand h1{font-size:clamp(36px,5.6vh,56px);line-height:1.1}
+  .tools{padding:clamp(6px,1.1vh,10px) 0}
+  .tools .field input{padding:7px 0}
+  .col{padding-top:clamp(12px,2vh,20px)!important}
+  .wire-list.tight .s-why{-webkit-line-clamp:1}
+  .wire-list.tight .s-acts{display:none}
+  .front{flex:1;min-height:0;align-items:stretch}
+  .col{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:20px 24px 20px}
+  .lead h2{font-size:clamp(26px,4.4vh,40px);line-height:1.15;margin:12px 0 8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+  .lead .byline{margin-bottom:10px;flex:none}
+  .lead .deck{flex:1 1 0;min-height:3em;margin:0 0 14px!important;overflow:hidden;font-size:clamp(15px,2.1vh,18px);line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical}
+  .lead .quote{flex:none;margin:auto 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .lead .lead-foot{flex:none;margin-top:auto}
+  .lead-meta,.wire-head,.chips{flex:none}
+  .chips{margin-bottom:2px}
+  .wire-list{flex:1 1 0;min-height:0;overflow:hidden;margin-top:4px;display:flex;flex-direction:column}
+  .wire-list>.story{flex:none}
+  .wire-list.fill>.story{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .wire-list.fill>.story>*{flex:none}
+  .wire-list.fill>.story .s-acts{margin-top:auto;padding-top:6px}
+  .wire-list>.story:last-child{border-bottom:0}
+  .wire-list .s-why{display:-webkit-box;-webkit-line-clamp:var(--why,2);-webkit-box-orient:vertical;overflow:hidden}
+  .wire-list .story{padding:10px 0}
+  .wire-list .s-title{margin:2px 0}
+  .wire-list .s-title a{font-size:17px;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .wire-list .share-btn{width:30px;height:30px;margin:-4px 0;flex:none}
+  .wire-list .s-acts{margin-top:4px}
+  .chips{gap:5px}
+  .chip{padding:4px 10px}
+  #wire-pager{flex:none}
+  #wire-pager .pager{margin-top:0}
+  aside.col{gap:16px}
+  aside.col:last-child{padding-right:6px;padding-bottom:24px}
+  aside .card + .card{margin-top:0}
+  aside .card{flex:none}
+  aside .card.rose{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  aside .card.rose .links{margin-top:auto;padding-top:10px}
+  aside .card.rose p{flex:none;margin-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="fold">
+  <div class="dateline mono"><span id="issue">Vol. 01 · Issue #001</span><span id="today"></span><span>GitHub Pages edition · Curated by Claude</span></div>
+  <header class="mast">
+    <div class="brand">
+      <h1>The Daily <em>Gradient</em></h1>
+      <div class="tag mono">MJ&#39;s personalized AI, ML, Cloud &amp; Security · Signal over noise</div>
+    </div>
+    <nav aria-label="Sections">
+      <button class="navlink on" data-view="front">Front page</button>
+      <button class="navlink" data-view="archive">Archive</button>
+      <button class="navlink" data-view="saved">Saved</button>
+      <button class="btn press" id="alerts" title="Desktop notification for 8/10+ stories while this page is open">Turn on alerts</button>
+    </nav>
+  </header>
+  <div class="rule"></div>
+  <div class="tools">
+    <label class="field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr">Search</span><input type="search" id="q" placeholder="Search headlines, sources, notes"></label>
+    <select id="range" aria-label="Time range"><option value="24">Last 24 h</option><option value="72">Last 3 days</option><option value="168" selected>Last 7 days</option><option value="0">Everything</option></select>
+    <select id="min" aria-label="Minimum score"><option value="6">Score 6+</option><option value="7">Score 7+</option><option value="8">Alerts only · 8+</option></select>
+    <button class="toggle" id="unread">Unread only</button>
+    <button class="toggle" id="theme" aria-label="Switch light or dark">Light</button>
+  </div>
+
+  <section class="front" id="front">
+    <article class="col lead" id="lead"></article>
+    <section class="col" id="wire" aria-label="Today's wire">
+      <div class="wire-head"><span class="pill green" id="wire-label">Today's wire</span><span class="mono">Filter by track</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="wire-list" id="wire-list"></div>
+      <div id="wire-pager"></div>
+    </section>
+    <aside class="col">
+      <div class="card violet">
+        <div class="row"><span class="mono" style="color:var(--primary)" id="edition">Edition status</span><span class="live" id="live"></span></div>
+        <h3 id="next">Next edition soon</h3>
+        <dl class="facts" id="checked"><dt>Status</dt><dd>Waiting for the first run</dd></dl>
+        <button class="btn press" id="alerts2" style="width:100%">Turn on alerts</button>
+        <div class="errs" id="errs"></div>
+      </div>
+      <div class="card tally">
+        <span class="mono" style="color:var(--secondary)">Today in numbers</span>
+        <div class="nums" id="nums"></div>
+      </div>
+      <div class="card rose">
+        <span class="mono" style="color:var(--tertiary)">Leaders' desk</span>
+        <h3>From the tech leaders</h3>
+        <div class="leaders" id="leaders"></div>
+        <div class="links"><a id="repo" href="#">GitHub repo →</a><a id="prefs" href="#">Edit interests →</a></div>
+      </div>
+    </aside>
+  </section>
+</div>
+
+  <section class="sec-b" id="archive">
+    <div class="sec-head">
+      <div><span class="mono">Back issues · Section B</span><h2 id="b-title">Back issues</h2></div>
+      <span class="mono" id="more" style="color:var(--dim)"></span>
+    </div>
+    <div class="back" id="back"></div>
+  </section>
+
+  <footer>
+    <div><b>The Daily Gradient</b><div style="font-size:14px">Claude reads trusted sources three times a day and keeps only what engineers need. No hype, no repeats. Hosted on GitHub Pages, zero trackers.</div></div>
+    <div class="links mono"><a href="#front" data-view="front">Back to top</a><a href="#archive" data-view="archive">Archive</a><a href="#" id="markall">Mark all read</a></div>
+  </footer>
+</div>
+
+<div class="menu" id="menu" role="menu" aria-label="Share this story"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k,v){ localStorage.setItem(k, JSON.stringify(v)) } };
+const FIRST_ISSUE = Date.UTC(2026, 11, 17);              // Vol. 01, Issue #001
+const RUN_HOURS_IST = [8, 14, 20];                        // keep in sync with .github/workflows/alerts.yml
+let items = [], status = {}, cat = '', view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
+let read = new Set(store.get('read', [])), saved = new Set(store.get('saved', [])), notifySeen = new Set(store.get('notifySeen', []));
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ago = iso => { const m = (Date.now() - new Date(iso)) / 6e4;
+  return m < 1 ? 'just now' : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${Math.round(m/60)} h ago` : `${Math.round(m/1440)} d ago`; };
+const day = iso => new Date(iso).toLocaleDateString(undefined, {month:'short', day:'numeric'}).toUpperCase();
+// One issue per day in India time (IST, UTC+5:30): Issue #001 is 17 Dec 2026
+const issueNo = iso => Math.max(1, Math.floor((new Date(iso) - FIRST_ISSUE + 330 * 6e4) / 864e5) + 1);
+const ISSUE = window.ISSUE || 0;                               // set on /issueNN/ pages: show that day's paper
+const issueSlug = n => 'issue' + String(n).padStart(2, '0');   // /issue01/, /issue02/ ...
+const issueDate = n => new Date(FIRST_ISSUE + (n - 1) * 864e5 + 12 * 36e5);   // noon UTC on that IST day
+const issueLabel = n => `Issue #${String(n).padStart(3,'0')}`;
+const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : /cloud/i.test(c) ? 'c-cloud' : /leader/i.test(c) ? 'c-lead' : 'c-ai';
+const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data'};
+const isSec = i => /secur/i.test(i.category || '');
+const isLeader = i => /leader/i.test(i.category || '');
+// Front-page order: most important first, but security may take at most one slot in three,
+// so AI, ML, tools and cloud news lead the paper. Held-back security stories follow after.
+function balance(list){
+  const ranked = [...list].sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
+  const out = [], held = [];
+  for (const i of ranked){
+    const sec = out.filter(isSec).length;
+    if (isSec(i) && (sec + 1) * 3 > out.length + 1) held.push(i); else out.push(i);
+  }
+  return out.concat(held);
+}
+const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+
+/* ---------- Data ---------- */
+async function load(){
+  try {
+    const t = '?t=' + Date.now();
+    const [a, b] = await Promise.all([fetch('items.json' + t), fetch('status.json' + t)]);
+    items = a.ok ? await a.json() : []; status = b.ok ? await b.json() : {};
+  } catch (e) { console.log('load failed', e); }
+  if (status.repo){ $('#repo').href = `https://github.com/${status.repo}`; $('#prefs').href = `https://github.com/${status.repo}/edit/main/config.yaml`; }
+  maybeNotify(); render();
+}
+
+function pool(){
+  const q = $('#q').value.trim().toLowerCase(), hrs = +$('#range').value, min = +$('#min').value;
+  const cutoff = hrs && !ISSUE ? Date.now() - hrs * 36e5 : 0;
+  return items.filter(i => i.score >= min && (!cutoff || new Date(i.found) >= cutoff) && (!ISSUE || issueNo(i.found) === ISSUE) &&
+    (!q || `${i.title} ${i.why_it_matters} ${i.source} ${i.category}`.toLowerCase().includes(q)) &&
+    (!onlyUnread || !read.has(i.id)) && (view !== 'saved' || saved.has(i.id)))
+    .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score);
+}
+
+/* ---------- Rendering ---------- */
+function storyHTML(i, opts = {}){
+  return `<article class="story ${read.has(i.id)?'read':''}" data-id="${esc(i.id)}">
+    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${esc(i.category)}</span><span style="color:var(--dim)">${i.score}/10 · ${opts.issue ? day(i.found) : ago(i.found)}</span></div>
+    <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-open>${esc(i.title)}</a>
+      <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></div>
+    <p class="s-why" title="${esc(i.why_it_matters)}">${esc(i.why_it_matters)}</p>
+    <div class="s-acts"><span class="mono" style="color:var(--dim)">${esc(i.source)}</span>
+      <button class="link-btn" data-save>${saved.has(i.id)?'★ Saved':'☆ Save'}</button>
+      <button class="link-btn" data-read>${read.has(i.id)?'Mark unread':'Mark read'}</button></div>
+  </article>`;
+}
+
+// Clamp long text to the whole lines that fit its box (no faded half-lines)
+function fitText(){
+  // Editor's note: on very short screens drop its heading rather than cut the note
+  const note = document.querySelector('aside .card.rose'), h = note && note.querySelector('h3');
+  if (h){
+    h.style.display = '';
+    const lds = [...note.querySelectorAll('.ld')]; lds.forEach(d => d.style.display = '');
+    if (foldMode()){
+      while (lds.length > 1 && note.scrollHeight > note.clientHeight + 1) lds.pop().style.display = 'none';
+      if (note.scrollHeight > note.clientHeight + 1) h.style.display = 'none';
+    }
+  }
+  document.querySelectorAll('.lead .deck').forEach(el => {
+    el.style.webkitLineClamp = ''; el.style.flex = '';
+    if (!foldMode()) return;
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || 24;
+    el.style.webkitLineClamp = String(Math.max(1, Math.floor((el.clientHeight + 1) / lh)));
+    el.style.flex = 'none';   // shrink the box to the whole lines kept, so no half-line peeks out
+  });
+}
+function render(){
+  const all = pool();
+  const todayCut = ISSUE ? 0 : Date.now() - 24 * 36e5;
+  // Lead: top-scored story of the last 24 h (falls back to the newest top story in range)
+  const leadPool = all.filter(i => new Date(i.found) >= todayCut);
+  const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i)).sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
+  const top = ranked[0], alt = ranked.find(i => !isSec(i));
+  const lead = top && isSec(top) && alt && alt.score >= top.score - 1 ? alt : top;
+
+  $('#lead').innerHTML = lead ? `
+    <div class="lead-meta"><span class="pill pink">Lead dispatch</span><span class="mono">${lead.score}/10 · ${ago(lead.found)}</span></div>
+    <h2><a href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>${esc(lead.title)}</a></h2>
+    <div class="byline mono">From ${esc(lead.source)} · <span class="${catClass(lead.category)}">${esc(lead.category)}</span></div>
+    ${lead.summary ? `<p class="deck">${esc(lead.summary)}</p>` : ''}
+    <div class="quote">"${esc(lead.why_it_matters)}"</div>
+    <div class="lead-foot story" data-id="${esc(lead.id)}" style="border-bottom:0;padding-bottom:0">
+      <span class="mono">Section A · Page 1</span>
+      <span style="display:flex;gap:12px;align-items:center"><a class="mono" href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
+      <button class="share-btn" data-share="${esc(lead.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></span>
+    </div>` : `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${items.length ? (onlyUnread ? 'You are all caught up.' : 'Nothing matches these filters.') : 'The presses are warming up.'}</h2><p class="deck" style="color:var(--muted)">${items.length ? (onlyUnread ? 'Every story here is read. Turn off "Unread only" to see them again.' : 'Try a wider time range or a lower score.') : 'The first edition prints after the next run.'}</p>`;
+
+  // Wire: everything in range except the lead (or saved items in Saved view)
+  const rest = all.filter(i => !lead || i.id !== lead.id || view === 'saved');
+  const counts = {}; rest.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
+  $('#chips').innerHTML = [`<button class="chip ${cat?'':'on'}" data-cat="">All<span class="n">${rest.length}</span></button>`]
+    .concat(Object.keys(counts).sort((a,b) => counts[b]-counts[a]).map(c => `<button class="chip ${cat===c?'on':''}" data-cat="${esc(c)}" title="${esc(c)}">${esc(SHORT[c] || c)}<span class="n">${counts[c]}</span></button>`)).join('');
+  const wire = view === 'saved' ? rest.filter(i => !cat || i.category === cat)
+    : balance(rest.filter(i => cat ? i.category === cat : !isLeader(i)));   // leaders live in their own desk
+  $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : ISSUE ? 'The wire' : "Today's wire";
+  // On a desktop screen the front page is one screen tall: show as many stories as fit, then page.
+  const fit = foldMode();
+  let per = fit ? 7 : perPage();
+  const drawWire = () => {
+    const pages = Math.max(1, Math.ceil(wire.length / per));
+    wirePage = Math.min(wirePage, pages - 1);
+    const shown = wire.slice(wirePage * per, wirePage * per + per);
+    $('#wire-list').innerHTML = wire.length ? shown.map(i => storyHTML(i)).join('')
+      : `<div class="empty">${view === 'saved' ? 'Nothing saved yet. Tap ☆ Save on any story.' : 'No other stories in this range.'}</div>`;
+    $('#wire-pager').innerHTML = pager('wire', wirePage, pages, wire.length);
+  };
+  const keep = wirePage;
+  if (fit) wirePage = 0;   // size the page on the first (fullest) page, then show the reader's page
+  drawWire();
+  const list = $('#wire-list');
+  list.classList.remove('tight','fill');
+  list.style.setProperty('--why', 2);
+  if (fit){
+    while (per > 2 && list.scrollHeight > list.clientHeight + 2){ per--; drawWire(); }
+    wirePage = keep; drawWire();
+    // A full page splits the column into equal slots (same top, same bottom for every story);
+    // a short last page stays stacked at the top
+    if (list.children.length === per) list.classList.add('fill');
+    const over = () => list.classList.contains('fill')
+      ? [...list.children].some(c => c.scrollHeight > c.clientHeight + 1)
+      : list.scrollHeight > list.clientHeight + 2;
+    if (over()) list.classList.add('tight');   // short screens: one-line notes
+    // Use spare height to show more of each note, so slots hold text rather than gaps
+    let lines = 2;
+    if (!list.classList.contains('tight')){
+      while (lines < 8){
+        list.style.setProperty('--why', lines + 1);
+        if (over()){ list.style.setProperty('--why', lines); break; }
+        lines++;
+      }
+    }
+  }
+
+  // Section B: one card per back issue, each with its own page at /issueNN/
+  const current = ISSUE || issueNo(new Date().toISOString());
+  const byIssue = {};
+  items.filter(i => i.score >= +$('#min').value).forEach(i => (byIssue[issueNo(i.found)] ||= []).push(i));
+  const nums = Object.keys(byIssue).map(Number).filter(n => n !== current).sort((a,b) => b - a);
+  const bper = innerWidth <= 680 ? 3 : 4, bpages = Math.max(1, Math.ceil(nums.length / bper));
+  backPage = Math.min(backPage, bpages - 1);
+  const shownIssues = nums.slice(backPage * bper, backPage * bper + bper);
+  $('#back').innerHTML = shownIssues.length ? shownIssues.map(n => {
+      const list = byIssue[n].filter(i => !isLeader(i)).sort((a,b) => b.score - a.score);
+      const top = list.slice(0, 3), when = issueDate(n).toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+      return `<article class="story issue-card"><div class="s-top mono"><span class="c-ai">${issueLabel(n)}</span><span style="color:var(--dim)">${esc(when)} · ${byIssue[n].length} stories</span></div>
+        <div class="s-title"><a href="${issueSlug(n)}/">${top[0] ? esc(top[0].title) : 'Read this issue'}</a></div>
+        <ul class="issue-more">${top.slice(1).map(i => `<li>${esc(i.title)}</li>`).join('')}</ul>
+        <div class="s-acts"><a class="mono" href="${issueSlug(n)}/">Read ${issueLabel(n)} →</a></div></article>`;
+    }).join('') + pager('back', backPage, bpages, nums.length, 'back-pager')
+    : `<div class="empty">${ISSUE ? 'No other issues yet.' : 'Yesterday\'s paper shows up here once today\'s first edition prints.'}</div>`;
+  $('#more').textContent = nums.length ? `${nums.length} back issue${nums.length > 1 ? 's' : ''}` : '';
+
+  // Tally card
+  const day1 = items.filter(i => new Date(i.found) >= todayCut);
+  $('#nums').innerHTML = `<div><b>${day1.length}</b><span>Stories</span></div><div><b>${day1.filter(i => i.score >= 8).length}</b><span>Alerts 8+</span></div><div><b>${new Set(day1.map(i => i.source)).size}</b><span>Sources</span></div>`;
+
+  // Edition card
+  const last = status.last_run, stale = last && (Date.now() - new Date(last)) > 7 * 36e5;
+  $('#live').classList.toggle('stale', !!stale);
+  $('#edition').textContent = last ? (stale ? 'Edition delayed' : 'Live edition') : 'Edition status';
+  $('#next').textContent = `Next edition at ${nextRun()}`;
+  $('#checked').innerHTML = last
+    ? `<dt>Last checked</dt><dd>${ago(last)}</dd><dt>Stories on file</dt><dd>${items.length}</dd><dt>Scored by</dt><dd>${({'claude-subscription':'Claude plan','chatgpt-subscription':'ChatGPT plan','api':'Claude API','keywords':'Keywords only'})[status.backend] || esc(status.backend || 'Claude')}</dd>`
+    : '<dt>Status</dt><dd>Waiting for the first run</dd>';
+  const errs = status.feed_errors || [];
+  $('#errs').textContent = errs.length ? `${errs.length} source(s) failed last run: ` + errs.map(e => e.split(':')[0]).join(', ') : '';
+  $('#issue').textContent = `Vol. 01 · ${issueLabel(current)}`;
+  $('#today').textContent = (ISSUE ? issueDate(ISSUE) : new Date()).toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  if (ISSUE){
+    $('#range').style.display = 'none';   // a back issue is one fixed day
+    const n = byIssue[ISSUE] || [], prev = nums.filter(k => k < ISSUE)[0], next = nums.filter(k => k > ISSUE).pop();
+    $('#edition').textContent = 'Back issue';
+    $('#next').textContent = `${issueLabel(ISSUE)} · ${issueDate(ISSUE).toLocaleDateString(undefined, {month:'short', day:'numeric'})}`;
+    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length}</dd><dt>Alerts 8+</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
+    if ($('#alerts2')) $('#alerts2').outerHTML = `<div class="issue-nav">${prev ? `<a class="btn alt press" href="${issueSlug(prev)}/">← ${issueLabel(prev)}</a>` : ''}${next ? `<a class="btn alt press" href="${issueSlug(next)}/">${issueLabel(next)} →</a>` : ''}<a class="btn press" href="./">Today's edition →</a></div>`;
+    $('#live').classList.remove('stale'); $('#errs').textContent = '';
+    document.title = `${issueLabel(ISSUE)} · The Daily Gradient`;
+  }
+  document.querySelectorAll('.navlink').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  const on = store.get('notify', false);
+  ['#alerts', '#alerts2'].filter(s => $(s)).forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
+  // Leaders' desk: concrete updates from tech leaders and company heads (no hype; Claude filters those out)
+  const leaders = items.filter(i => isLeader(i) && i.score >= +$('#min').value)
+    .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score).slice(0, 3);
+  $('#leaders').innerHTML = leaders.length ? leaders.map(i => `<div class="ld"><a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.why_it_matters)}">${esc(i.title)}</a><span class="mono">${esc(i.source)} · ${i.score}/10 · ${ago(i.found)}</span></div>`).join('')
+    : `<p class="empty-ld">Nothing from tech leaders worth your time yet. Only concrete product, platform or strategy updates show up here.</p>`;
+  fitText();   // last, once every card has its final text and height
+}
+
+function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 520px)').matches; }
+function perPage(){ return innerWidth <= 680 ? 4 : innerWidth <= 980 ? 4 : 3; }
+function pager(kind, page, pages, total, extra = ''){
+  if (pages <= 1) return '';
+  return `<div class="pager ${extra}"><button class="btn alt press" data-page="${kind}" data-dir="-1" ${page === 0 ? 'disabled' : ''}>← Prev</button>
+    <span class="mono">Page ${page + 1} of ${pages} · ${total} stories</span>
+    <button class="btn press" data-page="${kind}" data-dir="1" ${page >= pages - 1 ? 'disabled' : ''}>Next →</button></div>`;
+}
+
+function nextRun(){
+  // Runs are at fixed IST hours; show the next one in the reader's own time zone.
+  const now = new Date();
+  for (let d = 0; d < 2; d++) for (const h of RUN_HOURS_IST){
+    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + d, h, 0) - 330 * 6e4);
+    if (t > now) return t.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+  }
+  return 'the next run';
+}
+
+/* ---------- Notifications ---------- */
+function maybeNotify(){
+  const fresh = items.filter(i => i.score >= 8 && !notifySeen.has(i.id));
+  if (store.get('notify', false) && 'Notification' in window && Notification.permission === 'granted' && notifySeen.size)
+    fresh.slice(0, 3).forEach(i => { const n = new Notification('The Daily Gradient · ' + i.category, {body: i.title, icon: 'icon.svg', tag: i.id}); n.onclick = () => window.open(i.url, '_blank'); });
+  fresh.forEach(i => notifySeen.add(i.id));
+  if (!notifySeen.size) items.forEach(i => notifySeen.add(i.id));
+  store.set('notifySeen', [...notifySeen].slice(-3000));
+}
+async function toggleAlerts(){
+  if (!('Notification' in window)) return toast('Notifications are not supported in this browser');
+  const want = !store.get('notify', false);
+  if (want && Notification.permission !== 'granted' && (await Notification.requestPermission()) !== 'granted') return toast('Notifications were blocked');
+  store.set('notify', want); render(); toast(want ? 'Alerts on for 8/10+ stories' : 'Alerts off');
+}
+
+/* ---------- Share menu ---------- */
+const ICONS = {
+  whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>',
+  telegram:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.2.2-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.7 13l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14Z"/></svg>',
+  reddit:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.7 10.7 0 0 0-5.7-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.2a10.8 10.8 0 0 0-5.8 1.8 2.2 2.2 0 1 0-2.4 3.6 4.3 4.3 0 0 0 0 .7c0 3.6 4.2 6.5 9.4 6.5s9.4-2.9 9.4-6.5a4.3 4.3 0 0 0 0-.7 2.2 2.2 0 0 0 1.7-2ZM7 13.7a1.6 1.6 0 1 1 1.6 1.6A1.6 1.6 0 0 1 7 13.7Zm8.9 4.2a5.9 5.9 0 0 1-3.9 1.2 5.9 5.9 0 0 1-3.9-1.2.4.4 0 0 1 .6-.6 5 5 0 0 0 3.3 1 5 5 0 0 0 3.3-1 .4.4 0 1 1 .6.6Zm-.4-2.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/></svg>',
+  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+};
+const TARGETS = [
+  ['WhatsApp', 'whatsapp', '#25D366', (u,t) => `https://wa.me/?text=${encodeURIComponent(t + ' ' + u)}`],
+  ['LinkedIn', 'linkedin', '#0A66C2', (u)   => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}`],
+  ['X',        'x',        '#000000', (u,t) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(t)}&url=${encodeURIComponent(u)}`],
+  ['Telegram', 'telegram', '#229ED9', (u,t) => `https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`],
+  ['Facebook', 'facebook', '#1877F2', (u)   => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`],
+  ['Reddit',   'reddit',   '#FF4500', (u,t) => `https://www.reddit.com/submit?url=${encodeURIComponent(u)}&title=${encodeURIComponent(t)}`],
+  ['Email',    'email',    '#9D4EDD', (u,t) => `mailto:?subject=${encodeURIComponent(t)}&body=${encodeURIComponent(t + '\n\n' + u + '\n\nShared from The Daily Gradient')}`],
+];
+let menuFor = null;
+function openShare(btn){
+  const it = items.find(i => i.id === btn.dataset.share); if (!it) return;
+  const menu = $('#menu');
+  if (menuFor === btn && menu.classList.contains('open')) return closeShare();
+  const text = it.title;
+  menu.innerHTML = `<span class="mono">Share this story</span>` +
+    TARGETS.map(([name, key, color, fn]) => `<a role="menuitem" href="${esc(fn(it.url, text))}" target="_blank" rel="noopener"><span class="ico" style="background:${color}">${ICONS[key]}</span>${name}</a>`).join('') +
+    `<button role="menuitem" data-copy="${esc(it.url)}"><span class="ico" style="background:var(--s-highest);color:var(--ink)">${ICONS.copy}</span>Copy link</button>` +
+    (navigator.share ? `<button role="menuitem" data-native="${esc(it.id)}"><span class="ico" style="background:var(--s-highest);color:var(--ink)">${ICONS.more}</span>More apps…</button>` : '');
+  const r = btn.getBoundingClientRect();
+  menu.style.visibility = 'hidden'; menu.classList.add('open');
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  const left = Math.min(document.documentElement.clientWidth - mw - 12, Math.max(12, r.right - mw));
+  let top = r.bottom + 8; if (top + mh > window.innerHeight - 12 && r.top - mh - 8 > 12) top = r.top - mh - 8;
+  menu.style.left = (left + scrollX) + 'px'; menu.style.top = (top + scrollY) + 'px'; menu.style.visibility = '';
+  btn.setAttribute('aria-expanded', 'true'); menuFor = btn;
+  menu.querySelector('a,button')?.focus({preventScroll:true});
+}
+function closeShare(){ $('#menu').classList.remove('open'); menuFor?.setAttribute('aria-expanded', 'false'); menuFor = null; }
+let toastT; function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ---------- Events ---------- */
+document.addEventListener('click', async e => {
+  const share = e.target.closest('[data-share]'); if (share){ e.preventDefault(); openShare(share); return; }
+  const copy = e.target.closest('[data-copy]'); if (copy){ try { await navigator.clipboard.writeText(copy.dataset.copy); toast('Link copied'); } catch { toast('Copy failed'); } closeShare(); return; }
+  const nat = e.target.closest('[data-native]'); if (nat){ const it = items.find(i => i.id === nat.dataset.native); closeShare(); try { await navigator.share({title: it.title, text: it.title, url: it.url}); } catch {} return; }
+  if (e.target.closest('#menu a')){ setTimeout(closeShare, 50); return; }
+  if (!e.target.closest('#menu')) closeShare();
+  const chip = e.target.closest('[data-cat]'); if (chip){ cat = chip.dataset.cat; wirePage = 0; render(); return; }
+  const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
+    if (pg.dataset.page === 'wire') wirePage += +pg.dataset.dir; else backPage += +pg.dataset.dir;
+    render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
+    if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({block:'start'}); return; }
+  const v = e.target.closest('[data-view]'); if (v){
+    e.preventDefault();
+    if (ISSUE && v.dataset.view === 'front'){ location.href = './'; return; }
+    wirePage = 0; view = v.dataset.view;
+    if (view === 'archive') view = 'front';   // Archive is a jump, not a separate view
+    render();
+    const target = v.dataset.view === 'archive' ? '#archive' : view === 'saved' ? '#wire' : null;
+    (target ? $(target) : document.body).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+    if (target){ const el = $(target); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1900); }   // show where you landed
+    if (v.dataset.view === 'saved') toast('Showing saved stories. Click Front page to go back.');
+    return; }
+  const story = e.target.closest('.story'); if (!story) return;
+  const id = story.dataset.id;
+  if (e.target.closest('[data-save]')){ saved.has(id) ? saved.delete(id) : saved.add(id); store.set('saved', [...saved]); toast(saved.has(id) ? 'Saved' : 'Removed from saved'); render(); }
+  else if (e.target.closest('[data-read]')){ read.has(id) ? read.delete(id) : read.add(id); store.set('read', [...read]); render(); }
+  else if (e.target.closest('[data-open]')){ read.add(id); store.set('read', [...read]); setTimeout(render, 300); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ const b = menuFor; closeShare(); b.focus(); } });
+['#q','#range','#min'].forEach(s => $(s).addEventListener('input', () => { wirePage = 0; backPage = 0; render(); }));
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+$('#unread').onclick = () => { wirePage = 0; onlyUnread = !onlyUnread; $('#unread').classList.toggle('on', onlyUnread); render(); };
+$('#markall').onclick = e => {
+  e.preventDefault(); pool().forEach(i => read.add(i.id)); store.set('read', [...read]);
+  // Keep every story on the page (just dimmed): switch off "Unread only" so nothing vanishes
+  onlyUnread = false; $('#unread').classList.remove('on'); render();
+  toast('All marked read. Stories stay on the page; tap "Unread only" to hide them.');
+};
+$('#alerts').onclick = toggleAlerts; $('#alerts2').onclick = toggleAlerts;
+function applyTheme(t){ document.documentElement.classList.toggle('dark', t !== 'light'); $('#theme').textContent = t === 'light' ? 'Dark' : 'Light';
+  document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#EFE8DC' : '#141219'; }
+applyTheme(store.get('theme', 'dark'));
+$('#theme').onclick = () => { const t = document.documentElement.classList.contains('dark') ? 'light' : 'dark'; store.set('theme', t); applyTheme(t); };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+load(); setInterval(load, 2 * 60 * 1000);
+document.fonts?.ready.then(() => render());   // re-fit once the web fonts have loaded
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

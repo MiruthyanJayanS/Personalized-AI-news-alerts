@@ -15,6 +15,7 @@ import yaml
 
 from . import mailer, render, state
 from .dedupe import fingerprint, same_story
+from . import issues
 from .scoring import backend, keyword_prefilter, score_items
 from .sources import Item, fetch_all
 
@@ -111,6 +112,7 @@ def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
         "feed_errors": errors,
         "repo": os.environ.get("GITHUB_REPOSITORY", ""),
     }, indent=1))
+    issues.build(site)  # back-issue pages: docs/issue01/, docs/issue02/ ...
 
 
 def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
