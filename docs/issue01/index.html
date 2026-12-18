@@ -286,7 +286,7 @@ footer a:hover{color:var(--primary)}
   <div class="tools">
     <label class="field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <span class="sr">Search</span><input type="search" id="q" placeholder="Search headlines, sources, notes"></label>
-    <select id="range" aria-label="Time range"><option value="24">Last 24 h</option><option value="72">Last 3 days</option><option value="168" selected>Last 7 days</option><option value="0">Everything</option></select>
+    <select id="range" aria-label="Time range"><option value="issue" selected>This issue</option><option value="24">Last 24 h</option><option value="72">Last 3 days</option><option value="168">Last 7 days</option><option value="0">Everything</option></select>
     <select id="min" aria-label="Minimum score"><option value="6">Score 6+</option><option value="7">Score 7+</option><option value="8">Alerts only · 8+</option></select>
     <button class="toggle" id="unread">Unread only</button>
     <button class="toggle" id="theme" aria-label="Switch light or dark">Light</button>
@@ -386,9 +386,11 @@ async function load(){
 }
 
 function pool(){
-  const q = $('#q').value.trim().toLowerCase(), hrs = +$('#range').value, min = +$('#min').value;
-  const cutoff = hrs && !ISSUE ? Date.now() - hrs * 36e5 : 0;
-  return items.filter(i => i.score >= min && (!cutoff || new Date(i.found) >= cutoff) && (!ISSUE || issueNo(i.found) === ISSUE) &&
+  const q = $('#q').value.trim().toLowerCase(), min = +$('#min').value;
+  // "This issue" (default) keeps each day's paper separate: only stories from that IST day
+  const only = ISSUE || ($('#range').value === 'issue' ? issueNo(new Date().toISOString()) : 0);
+  const hrs = only ? 0 : +$('#range').value, cutoff = hrs ? Date.now() - hrs * 36e5 : 0;
+  return items.filter(i => i.score >= min && (!cutoff || new Date(i.found) >= cutoff) && (!only || issueNo(i.found) === only) &&
     (!q || `${i.title} ${i.why_it_matters} ${i.source} ${i.category}`.toLowerCase().includes(q)) &&
     (!onlyUnread || !read.has(i.id)) && (view !== 'saved' || saved.has(i.id)))
     .sort((a,b) => (b.found||'').localeCompare(a.found||'') || b.score - a.score);
@@ -427,9 +429,23 @@ function fitText(){
     el.style.flex = 'none';   // shrink the box to the whole lines kept, so no half-line peeks out
   });
 }
+// Front page with nothing to show: say why, and on a fresh day point to the last issue
+function emptyLead(){
+  const head = h => `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${h}</h2>`;
+  if (!items.length) return head('The presses are warming up.') + '<p class="deck" style="color:var(--muted)">The first edition prints after the next run.</p>';
+  if (onlyUnread) return head('You are all caught up.') + '<p class="deck" style="color:var(--muted)">Every story here is read. Turn off "Unread only" to see them again.</p>';
+  if (!ISSUE && $('#range').value === 'issue' && !$('#q').value.trim()){
+    const cur = issueNo(new Date().toISOString());
+    const prev = [...new Set(items.map(i => issueNo(i.found)))].filter(n => n < cur).sort((a,b) => b - a)[0];
+    return head(`${issueLabel(cur)} is still being printed.`) +
+      `<p class="deck" style="color:var(--muted)">Stories for today appear after the next run at ${nextRun()}. ${prev ? `Until then, <a href="${issueSlug(prev)}/" style="color:var(--primary)">read ${issueLabel(prev)}</a>, or pick a longer time range above.` : 'Pick a longer time range above to see earlier stories.'}</p>`;
+  }
+  return head('Nothing matches these filters.') + '<p class="deck" style="color:var(--muted)">Try a wider time range or a lower score.</p>';
+}
 function render(){
   const all = pool();
-  const todayCut = ISSUE ? 0 : Date.now() - 24 * 36e5;
+  const oneIssue = ISSUE || $('#range').value === 'issue';
+  const todayCut = oneIssue ? 0 : Date.now() - 24 * 36e5;
   // Lead: top-scored story of the last 24 h (falls back to the newest top story in range)
   const leadPool = all.filter(i => new Date(i.found) >= todayCut);
   const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i)).sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
@@ -446,7 +462,7 @@ function render(){
       <span class="mono">Section A · Page 1</span>
       <span style="display:flex;gap:12px;align-items:center"><a class="mono" href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
       <button class="share-btn" data-share="${esc(lead.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></span>
-    </div>` : `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${items.length ? (onlyUnread ? 'You are all caught up.' : 'Nothing matches these filters.') : 'The presses are warming up.'}</h2><p class="deck" style="color:var(--muted)">${items.length ? (onlyUnread ? 'Every story here is read. Turn off "Unread only" to see them again.' : 'Try a wider time range or a lower score.') : 'The first edition prints after the next run.'}</p>`;
+    </div>` : emptyLead();
 
   // Wire: everything in range except the lead (or saved items in Saved view)
   const rest = all.filter(i => !lead || i.id !== lead.id || view === 'saved');
@@ -464,7 +480,7 @@ function render(){
     wirePage = Math.min(wirePage, pages - 1);
     const shown = wire.slice(wirePage * per, wirePage * per + per);
     $('#wire-list').innerHTML = wire.length ? shown.map(i => storyHTML(i)).join('')
-      : `<div class="empty">${view === 'saved' ? 'Nothing saved yet. Tap ☆ Save on any story.' : 'No other stories in this range.'}</div>`;
+      : `<div class="empty">${view === 'saved' ? 'Nothing saved yet. Tap ☆ Save on any story.' : ($('#range').value === 'issue' && !ISSUE ? 'No other stories in this issue yet.' : 'No other stories in this range.')}</div>`;
     $('#wire-pager').innerHTML = pager('wire', wirePage, pages, wire.length);
   };
   const keep = wirePage;
@@ -514,7 +530,7 @@ function render(){
   $('#more').textContent = nums.length ? `${nums.length} back issue${nums.length > 1 ? 's' : ''}` : '';
 
   // Tally card
-  const day1 = items.filter(i => new Date(i.found) >= todayCut);
+  const day1 = items.filter(i => issueNo(i.found) === current);
   $('#nums').innerHTML = `<div><b>${day1.length}</b><span>Stories</span></div><div><b>${day1.filter(i => i.score >= 8).length}</b><span>Alerts 8+</span></div><div><b>${new Set(day1.map(i => i.source)).size}</b><span>Sources</span></div>`;
 
   // Edition card
