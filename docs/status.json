@@ -1,8 +1,6 @@
 {
- "last_run": "2026-12-18T06:27:09.116795+00:00",
+ "last_run": "2026-12-18T06:29:35.023742+00:00",
  "backend": "claude-subscription",
- "feed_errors": [
-  "India Global Review: RuntimeError: no videos found on the channel's Videos tab"
- ],
+ "feed_errors": [],
  "repo": "MiruthyanJayanS/Personalized-AI-news-alerts"
 }
