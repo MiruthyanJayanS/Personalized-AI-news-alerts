@@ -209,6 +209,40 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .related li a:hover{text-decoration:underline;color:var(--primary)}
 .related li span{flex:none;color:var(--dim);font-size:11px}
 .card.tally{display:none}
+/* Picks: all four panels share one grid cell (card keeps one height), tabs cross-fade */
+.pk-stack{display:grid}
+.pk-panel{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s linear .25s}
+.pk-panel.on{opacity:1;visibility:visible;transition-delay:0s;animation:pk-in .32s var(--ease)}
+@keyframes pk-in{from{transform:translateY(5px)}to{transform:none}}
+.pk-brief li a{color:var(--ink);text-decoration:none;cursor:pointer}
+.pk-brief li a:hover{color:var(--primary);text-decoration:underline}
+.pk h4 a{cursor:pointer}
+.pop-nav{position:sticky;bottom:-28px;margin:18px -28px -28px;padding:12px 28px;background:var(--s);border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:12px;color:var(--dim);z-index:2}
+.pop-nav a{color:var(--secondary);text-decoration:none;font-weight:600}
+.pop-nav a:hover{text-decoration:underline}
+.pop-nav a.pressed{background:linear-gradient(90deg,var(--secondary),var(--primary),var(--tertiary));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pop-nav .k{margin-left:auto;font-size:11px}
+.reader .try{margin:0 0 14px}
+.reader .try code{font-size:14px}
+.reader ol.pk-lines{font:400 16px/25px var(--f-body);color:var(--ink);padding-left:22px;margin:0 0 14px}
+.reader ol.pk-lines li{margin:0 0 8px}
+.reader ol.pk-lines li::marker{color:var(--secondary);font-weight:600}
+/* Podcast player: a row under the toolbar while an episode plays */
+.player{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.player[hidden]{display:none}
+.pl-btn{flex:none;width:40px;height:40px;border-radius:9999px;border:2px solid var(--hard);background:var(--green);color:var(--on-green);font:700 15px/1 var(--f-display);cursor:pointer;box-shadow:3px 3px 0 var(--hard)}
+.pl-mid{flex:1;min-width:0}
+.pl-top{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:11px;line-height:14px}
+.pl-top span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-now{display:block;font:700 15px/20px var(--f-display);color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:1px 0 4px}
+.pl-now:hover{color:var(--primary)}
+.pl-bar{position:relative;height:6px;border-radius:9999px;background:var(--s-highest);cursor:pointer}
+.pl-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;background:linear-gradient(90deg,var(--secondary),var(--primary))}
+.pl-bar b{position:absolute;top:-2px;width:2px;height:10px;background:var(--dim);border-radius:1px}
+.pl-side{flex:none;display:flex;gap:14px;align-items:center;font-size:12px;white-space:nowrap}
+.pl-side a{color:var(--secondary);text-decoration:none;font-weight:600}
+.pl-side a:hover{text-decoration:underline}
+.pl-host{color:var(--tertiary)}
 .pk ul.pk-brief{list-style:none;padding:0;margin:8px 0 0}
 .pk-brief li{position:relative;padding:0 0 0 14px;margin:0 0 7px;font:400 13px/19px var(--f-body);color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pk-brief li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--secondary)}
@@ -356,7 +390,7 @@ footer a:hover{color:var(--primary)}
   .chips{margin-bottom:2px}
   .wire-list{flex:1 1 0;min-height:0;overflow:hidden;margin-top:4px;display:flex;flex-direction:column}
   .wire-list>.story{flex:none}
-  .wire-list.fill>.story{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .wire-list.fill>.story{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
   .wire-list.fill>.story>*{flex:none}
   .wire-list.fill>.story .s-acts{margin-top:auto;padding-top:6px}
   .wire-list>.story:last-child{border-bottom:0}
@@ -417,6 +451,14 @@ footer a:hover{color:var(--primary)}
     <button class="toggle" id="theme" aria-label="Switch light or dark">Light</button>
   </div>
 
+  <div class="player" id="player" hidden role="region" aria-label="Podcast player">
+    <button class="pl-btn" id="pl-play" aria-label="Pause">❚❚</button>
+    <div class="pl-mid"><div class="pl-top mono"><span id="pl-title">The Daily Gradient podcast</span><span id="pl-time">0:00</span></div>
+      <a href="#" class="pl-now" id="pl-now">Intro</a>
+      <div class="pl-bar" id="pl-bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i id="pl-fill"></i></div></div>
+    <div class="pl-side mono"><a href="#" id="pl-prev" title="Previous story">⏮ Prev</a><a href="#" id="pl-next" title="Next story">Next ⏭</a><a href="#" id="pl-rate" title="Speed">1×</a><a href="#" id="pl-close" title="Close the player">✕</a></div>
+  </div>
+  <audio id="pod" preload="none"></audio>
   <section class="front" id="front">
     <article class="col lead" id="lead"></article>
     <section class="col" id="wire" aria-label="Today's wire">
@@ -550,6 +592,7 @@ async function load(){
   } catch (e) { console.log('load failed', e); }
   if (status.repo){ $('#repo').href = `https://github.com/${status.repo}`; $('#prefs').href = `https://github.com/${status.repo}/edit/main/config.yaml`; }
   maybeNotify(); render();
+  if ((ISSUE || issueNo(new Date().toISOString())) !== epFor || (pod.paused && !listening)) loadEpisode();
 }
 
 function pool(){
@@ -589,7 +632,7 @@ function fitAside(){
   const aside = document.querySelector('aside.col'); if (!aside) return;
   aside.querySelectorAll('.fit-hide, .fit-1').forEach(e => e.classList.remove('fit-hide', 'fit-1'));
   if (!foldMode()) return;
-  const boxes = [...aside.querySelectorAll('.card, #leaders, #picks')];
+  const boxes = [...aside.querySelectorAll('.card, #leaders')];
   const over = () => aside.scrollHeight > aside.clientHeight + 1 || boxes.some(b => b.offsetParent && b.scrollHeight > b.clientHeight + 1);
   // each step returns an undo, so steps that turn out not to be needed are given back afterwards
   const mark = (sel, cls) => { const els = [...aside.querySelectorAll(sel)]; els.forEach(e => e.classList.add(cls)); return () => els.forEach(e => e.classList.remove(cls)); };
@@ -628,37 +671,74 @@ function leadSignal(i){
 // Column articles (IGR India): Claude's write-up of a news video, shown in a reader with a link to the video
 // Popup open (springs in) and close (click outside, Esc, or reading the story): the box
 // crumbles away like dust, drifting up and right as it fades, before the dialog closes.
-function openReader(){
-  const d = $('#reader');
-  d.classList.remove('dusting'); d.style.filter = ''; d.style.opacity = ''; d.style.transform = '';
-  if (!d.open) d.showModal();   // a related story opens in the same popup
-  d.scrollTop = 0; d.classList.remove('popping'); void d.offsetWidth; d.classList.add('popping');
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let anim = false, dusting = false, popList = [], popIdx = -1;
+// The Thanos snap, both ways: 'out' crumbles the box into drifting dust, 'in' pulls the dust back into the box
+function dust(d, dir, T){
+  return new Promise(res => {
+    const map = $('#dust-map'), noise = $('#dust-noise'), t0 = performance.now();
+    d.style.filter = 'url(#dust)';
+    const step = now => {
+      const k = Math.min(1, (now - t0) / T);
+      const e = dir === 'out' ? k * k : Math.pow(1 - k, 3);      // amount of dust: blows away slowly then fast / gathers fast then settles
+      map.setAttribute('scale', String(e < .002 ? 0 : 6 + 260 * e));
+      noise.setAttribute('seed', String(3 + Math.floor((dir === 'out' ? k : 1 - k) * 12)));
+      d.style.opacity = String(1 - Math.pow(e, 1.6));
+      d.style.transform = `translate(${40 * e}px, ${-30 * e}px) rotate(${2 * e}deg)`;
+      if (k < 1 && !(dir === 'in' && dusting)) return requestAnimationFrame(step);   // a close cuts the assembly short
+      if (dir === 'in'){ d.style.filter = ''; d.style.opacity = ''; d.style.transform = ''; map.setAttribute('scale', '0'); }
+      res();
+    };
+    requestAnimationFrame(step);
+  });
 }
-let dusting = false;
-function closeReader(){
+// Show content in the popup: opening assembles it from dust; a new story inside an open popup snaps the
+// old one away and assembles the next one in its place
+async function present(html){
+  const d = $('#reader');
+  if (anim || dusting) return;
+  if (reduced()){ d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; return; }
+  anim = true;
+  if (d.open){ await dust(d, 'out', 380); d.innerHTML = html; d.scrollTop = 0; await dust(d, 'in', 620); }
+  else { d.innerHTML = html; d.style.opacity = '0'; d.showModal(); d.scrollTop = 0; await dust(d, 'in', 720); }
+  anim = false;
+}
+async function closeReader(){
   const d = $('#reader');
   if (!d.open || dusting) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ d.close(); render(); return; }
-  dusting = true; d.classList.remove('popping'); d.classList.add('dusting');
-  const map = $('#dust-map'), noise = $('#dust-noise'), t0 = performance.now(), T = 950;
-  d.style.filter = 'url(#dust)';
-  const step = now => {
-    const k = Math.min(1, (now - t0) / T), e = k * k;           // ease-in: slow start, then it blows away
-    map.setAttribute('scale', String(6 + 260 * e));
-    noise.setAttribute('seed', String(3 + Math.floor(k * 12)));  // shimmer the grains
-    d.style.opacity = String(1 - Math.pow(k, 1.6));
-    d.style.transform = `translate(${40 * e}px, ${-30 * e}px) rotate(${2 * e}deg)`;
-    if (k < 1) requestAnimationFrame(step);
-    else { d.close(); d.classList.remove('dusting'); d.style.filter = ''; d.style.opacity = ''; d.style.transform = ''; map.setAttribute('scale', '0'); dusting = false; render(); }
-  };
-  requestAnimationFrame(step);
+  if (reduced()){ d.close(); render(); return; }
+  dusting = true; d.classList.add('dusting');
+  while (anim) await new Promise(r => setTimeout(r, 30));
+  await dust(d, 'out', 850);
+  d.close(); d.classList.remove('dusting'); d.style.filter = ''; d.style.opacity = ''; d.style.transform = ''; $('#dust-map').setAttribute('scale', '0');
+  dusting = false; render();
+}
+// Prev / Next inside the popup walk the list the story was opened from (front page, Leaders' desk, picks)
+function popNav(){
+  if (popList.length < 2 || popIdx < 0) return '';
+  return `<nav class="pop-nav mono" aria-label="More stories"><a href="#" data-popnav="-1">← Prev</a><span>${popIdx + 1} / ${popList.length}</span><a href="#" data-popnav="1">Next →</a><span class="k">← → keys</span></nav>`;
+}
+function stepPop(dir){
+  if (popList.length < 2 || anim || dusting) return;
+  popIdx = (popIdx + dir + popList.length) % popList.length;
+  const it = items.find(i => i.id === popList[popIdx]); if (it) openStory(it);
+  const a = $(`.pop-nav [data-popnav="${dir}"]`); if (a){ a.classList.add('pressed'); setTimeout(() => a.classList.remove('pressed'), 700); }
+}
+function listFor(el, id){
+  if (el.closest('#leaders')) return items.filter(isLeader).sort((a,b) => (b.published||b.found||'').localeCompare(a.published||a.found||'')).map(i => i.id);
+  if (el.closest('#picks')) return [...el.closest('.pk-panel').querySelectorAll('[data-pop][data-id]')].map(a => a.dataset.id).filter(x => x);
+  if (el.closest('#reader')){ const l = popList.slice(); if (!l.includes(id)) l.splice(popIdx + 1, 0, id); return l; }
+  if (el.closest('.player')) return popList.length ? popList : [id];
+  const lead = $('.lead-body') && $('.lead-body').dataset.id;
+  return [lead, ...wireOrder.map(i => i.id)].filter((x, k, a) => x && a.indexOf(x) === k);
 }
 // Story popup: full headline, the publisher's description, Claude's details and key points
 function openStory(i){
   if (!i) return;
+  if (popList[popIdx] !== i.id){ const k = popList.indexOf(i.id); popIdx = k; if (k < 0){ popList = [i.id]; popIdx = 0; } }
   if (i.article) return openArticle(i);
-  const d = $('#reader'), pts = Array.isArray(i.points) ? i.points : [];
-  d.innerHTML = `<article class="story pop" data-id="${esc(i.id)}">
+  const pts = Array.isArray(i.points) ? i.points : [];
+  present(`<article class="story pop" data-id="${esc(i.id)}">
     <div class="s-top mono"><span class="${catClass(i.category)}">${followed(i) ? '<span class="fol-mark">★</span>' : ''}${followUp(i) ? '<span class="tag-fu">Follow-up ·</span>' : ''}${esc(i.category)}${stackOf(i).length ? ` · <span class="tag-stack">Your stack: ${esc(stackOf(i).slice(0, 3).join(', '))}</span>` : ''}</span><span class="s-when">${attnTag(i)}<span>${readMin(i)} min read · ${ago(i.published || i.found)}</span></span></div>
     <h2>${esc(i.title)}</h2>
     ${i.summary && i.summary.length >= 40 ? `<p class="pop-desc">${esc(i.summary)}</p>` : ''}
@@ -667,25 +747,26 @@ function openStory(i){
     <div class="quote">"${esc(i.why_it_matters)}"</div>
     ${!i.details && !pts.length ? `<p class="mono" style="color:var(--dim);font-size:12px">More details are added on the next run.</p>` : ''}
     <div class="pop-foot"><span class="mono src">${esc(i.source)}</span>
-      <span class="pop-links">${synth ? `<a class="mono" href="#" data-listen-story="${esc(i.id)}">▶ Listen</a>` : ''}<a class="mono" href="${esc(i.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
+      <span class="pop-links">${synth || (ep && ep.audio) ? `<a class="mono" href="#" data-listen-story="${esc(i.id)}">▶ Listen</a>` : ''}<a class="mono" href="${esc(i.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></span></div>
     <div class="vote mono"><span>Useful?</span><a href="#" data-vote="1" class="${votes[i.id] === 1 ? 'on' : ''}">👍 Yes</a><a href="#" data-vote="-1" class="${votes[i.id] === -1 ? 'on' : ''}">👎 Not for me</a>${i.extra && i.extra.code ? `<a href="${esc(i.extra.code)}" target="_blank" rel="noopener" style="margin-left:auto">Code available →</a>` : ''}</div>
     ${(rel => rel.length ? `<div class="related"><span class="mono">Related stories</span><ul>${rel.map(j => `<li><a href="${esc(j.url)}" data-pop data-id="${esc(j.id)}">${esc(j.title)}</a><span class="mono">${ago(j.published || j.found)}</span></li>`).join('')}</ul></div>` : '')(related(i))}
-  </article>`;
-  openReader(); read.add(i.id); store.set('read', [...read]);
+    ${popNav()}
+  </article>`);
+  read.add(i.id); store.set('read', [...read]);
 }
 function openArticle(i){
   if (!i) return;
-  const d = $('#reader');
-  d.innerHTML = `<article>
+  present(`<article class="story pop" data-id="${esc(i.id)}">
     <div class="s-top mono"><span class="c-igr">${esc(i.category)}${i.extra && i.extra.tag ? ' · ' + esc(i.extra.tag) : ''}</span><span style="color:var(--dim)">${ago(i.found)}</span></div>
     <h2>${esc(i.title)}</h2>
     ${i.article.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}
     <div class="quote">"${esc(i.why_it_matters)}"</div>
     <p class="mono" style="color:var(--dim)">Written by Claude from ${i.extra && i.extra.from_transcript ? "the video's transcript" : "the video's title and description"}. Source: ${esc(i.source)}.</p>
     <div class="reader-acts"><a class="btn press" href="${esc(i.url)}" target="_blank" rel="noopener">${i.extra && i.extra.video_id ? 'Watch on YouTube' : 'Read the original'} →</a></div>
-  </article>`;
-  openReader(); read.add(i.id); store.set('read', [...read]);
+    ${popNav()}
+  </article>`);
+  read.add(i.id); store.set('read', [...read]);
 }
 function emptyLead(){
   const head = h => `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${h}</h2>`;
@@ -763,6 +844,8 @@ function render(){
   list.classList.remove('tight','fill');
   list.style.setProperty('--why', 2);
   if (fit){
+    // Every note is shown in full: fewer stories per page rather than cut sentences
+    list.style.setProperty('--why', 99);
     while (per > 2 && list.scrollHeight > list.clientHeight + 2){ per--; drawWire(); }
     wirePage = keep; drawWire();
     // A full page splits the column into equal slots (same top, same bottom for every story);
@@ -771,15 +854,10 @@ function render(){
     const over = () => list.classList.contains('fill')
       ? [...list.children].some(c => c.scrollHeight > c.clientHeight + 1)
       : list.scrollHeight > list.clientHeight + 2;
-    if (over()) list.classList.add('tight');   // short screens: one-line notes
-    // Use spare height to show more of each note, so slots hold text rather than gaps
-    let lines = 2;
-    if (!list.classList.contains('tight')){
-      while (lines < 8){
-        list.style.setProperty('--why', lines + 1);
-        if (over()){ list.style.setProperty('--why', lines); break; }
-        lines++;
-      }
+    if (over()){   // only on very short windows: clamp notes to the lines that fit, ending in "…"
+      let lines = 8;
+      while (lines > 1){ list.style.setProperty('--why', lines); if (!over()) break; lines--; }
+      if (over()) list.classList.add('tight');
     }
   }
 
@@ -859,7 +937,11 @@ function drawPicks(){
   const d = dayPicks(), t = d.tool, p = d.paper, n = ISSUE || issueNo(new Date().toISOString());
   const day = items.filter(i => issueNo(i.found) === n && !isLeader(i) && !i.article);
   // 30 seconds: Claude's three bullets (until they are written, the top three stories' one-liners)
-  const brief = (d.tldr && d.tldr.length ? d.tldr : [...day].sort((a, b) => b.score - a.score).slice(0, 3).map(i => i.why_it_matters)).slice(0, 3);
+  // a bullet without a story id is matched to the day's story it shares the most words with
+  const match = text => { const a = toks({title: text}); let best = null, top = 2;
+    day.forEach(i => { const n = [...toks(i)].filter(w => a.has(w)).length; if (n > top){ top = n; best = i; } }); return best ? best.id : ''; };
+  const brief = (d.tldr && d.tldr.length ? d.tldr.map(b => typeof b === 'string' ? {text: b, id: match(b)} : b.id ? b : {text: b.text, id: match(b.text)})
+    : [...day].sort((a, b) => b.score - a.score).slice(0, 3).map(i => ({text: i.why_it_matters, id: i.id}))).slice(0, 3);
   // Quick hits: the day's lighter stories in one line each
   const hits = [...day].sort((a, b) => a.score - b.score || (b.found || '').localeCompare(a.found || '')).slice(0, 5);
   const has = {brief: brief.length, tool: !!t, paper: !!p, hits: hits.length};
@@ -867,40 +949,142 @@ function drawPicks(){
   document.querySelectorAll('[data-pk]').forEach(a => a.classList.toggle('on', a.dataset.pk === pkTab));
   $('#pk-label').textContent = d.old ? 'Yesterday' : 'Picks';
   $('#pk-label').title = ISSUE ? `Picks of ${issueLabel(ISSUE)}` : d.old ? "Yesterday's picks (today's come with the first run)" : "Today's picks";
-  const a = (u, txt, cls = '') => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" ${cls}>${txt}</a>` : '';
-  $('#picks').innerHTML = pkTab === 'brief' && brief.length ? `<div class="pk"><ul class="pk-brief" aria-label="In 30 seconds">${brief.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>`
-    : pkTab === 'hits' && hits.length ? `<div class="pk"><ul class="pk-brief pk-hits" aria-label="Quick hits">${hits.map(i => `<li><a href="${esc(i.url)}" data-pop data-id="${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ul></div>`
-    : pkTab === 'tool' && t ? `<div class="pk">
-      <h4>${a(t.link, esc(t.name))}</h4>
+  const a = (u, txt) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>` : '';
+  const known = id => id && items.some(i => i.id === id);
+  const empty = `<p class="pk-empty">${ISSUE ? 'Nothing here for this issue.' : 'Picked on the first run of each day.'}</p>`;
+  const panels = {
+    brief: brief.length ? `<ul class="pk-brief" aria-label="In 30 seconds">${brief.map(b => `<li>${known(b.id) ? `<a href="#" data-pop data-id="${esc(b.id)}">${esc(b.text)}</a>` : esc(b.text)}</li>`).join('')}</ul>` : empty,
+    tool: t ? `<h4><a href="#" data-pick="tool">${esc(t.name)}</a></h4>
       <p class="pk-what">${esc(t.what)}</p>
       <div class="try"><code title="${esc(t.try_it)}">${esc(t.try_it)}</code><button type="button" data-copy="${esc(t.try_it)}" data-msg="Copied. Paste it in your terminal">Copy</button></div>
       <p class="pk-why">${esc(t.why)}</p>
-      <div class="pk-links mono">${a(t.link, 'Start here →')}${t.story_url && t.story_url !== t.link ? a(t.story_url, 'The story') : ''}</div></div>`
-    : pkTab === 'paper' && p ? `<div class="pk">
-      <h4>${a(p.hf || p.paper, esc(p.title))}</h4>
+      <div class="pk-links mono"><a href="#" data-pick="tool">More →</a>${a(t.link, 'Start here')}</div>` : empty,
+    paper: p ? `<h4><a href="#" data-pick="paper">${esc(p.title)}</a></h4>
       <ol class="pk-lines">${(p.lines || []).map(l => `<li>${esc(l)}</li>`).join('')}</ol>
-      <div class="pk-links mono">${a(p.paper, 'Paper')}${a(p.code, 'Code')}${a(p.project, 'Project')}${p.upvotes ? `<span>▲ ${esc(p.upvotes)}</span>` : ''}</div></div>`
-    : `<p class="pk-empty">${ISSUE ? 'No picks were made for this issue.' : 'The Tool of the Day and the Paper corner are picked on the first run of each day.'}</p>`;
+      <div class="pk-links mono"><a href="#" data-pick="paper">More →</a>${a(p.paper, 'Paper')}${a(p.code, 'Code')}${p.upvotes ? `<span>▲ ${esc(p.upvotes)}</span>` : ''}</div>` : empty,
+    hits: hits.length ? `<ul class="pk-brief pk-hits" aria-label="Quick hits">${hits.map(i => `<li><a href="${esc(i.url)}" data-pop data-id="${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ul>` : empty,
+  };
+  $('#picks').innerHTML = `<div class="pk-stack">${Object.entries(panels).map(([k, h]) => `<div class="pk pk-panel ${k === pkTab ? 'on' : ''}" data-panel="${k}" aria-hidden="${k !== pkTab}">${h}</div>`).join('')}</div>`;
 }
+function setPkTab(k){
+  pkTab = k; store.set('pkTab', k);
+  document.querySelectorAll('[data-pk]').forEach(a => a.classList.toggle('on', a.dataset.pk === k));
+  document.querySelectorAll('.pk-panel').forEach(el => { const on = el.dataset.panel === k; el.classList.toggle('on', on); el.setAttribute('aria-hidden', String(!on)); });
+}
+// Tool of the Day and the paper open in the same popup as stories
+function openPick(kind){
+  const d = dayPicks(), t = d.tool, p = d.paper;
+  const a = (u, txt) => u ? `<a class="mono" href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>` : '';
+  popList = []; popIdx = -1;
+  if (kind === 'tool' && t) present(`<article class="story pop">
+    <div class="s-top mono"><span class="c-tools">Tool of the day</span><span style="color:var(--dim)">${esc(t.source || '')}</span></div>
+    <h2>${esc(t.name)}</h2><p>${esc(t.what)}</p>
+    <div class="try"><code title="${esc(t.try_it)}">${esc(t.try_it)}</code><button type="button" data-copy="${esc(t.try_it)}" data-msg="Copied. Paste it in your terminal">Copy</button></div>
+    <div class="quote">"${esc(t.why)}"</div>
+    <div class="pop-foot"><span class="mono src">Try it in about 10 minutes</span><span class="pop-links">${t.id && items.some(i => i.id === t.id) ? `<a class="mono" href="#" data-pop data-id="${esc(t.id)}">The story</a>` : ''}${a(t.link, 'Start here →')}</span></div>
+  </article>`);
+  if (kind === 'paper' && p) present(`<article class="story pop">
+    <div class="s-top mono"><span class="c-res">Paper corner</span><span style="color:var(--dim)">${p.upvotes ? `▲ ${esc(p.upvotes)} on Hugging Face` : ''}</span></div>
+    <h2>${esc(p.title)}</h2>
+    <ol class="pk-lines">${(p.lines || []).map(l => `<li>${esc(l)}</li>`).join('')}</ol>
+    <div class="pop-foot"><span class="mono src">${p.code ? 'Code available' : 'Research paper'}</span><span class="pop-links">${a(p.hf, 'Discussion')}${a(p.code, 'Code')}${a(p.project, 'Project')}${a(p.paper, 'Read the paper →')}</span></div>
+  </article>`);
+}
+
+/* ---------- Podcast player (two-host episode made by the newsbot) ---------- */
+let ep = null, epFor = 0, chapters = [];
+const pod = $('#pod'), fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+async function loadEpisode(){
+  const n = ISSUE || issueNo(new Date().toISOString());
+  try { const r = await fetch(`audio/${issueSlug(n)}.json?t=` + Date.now()); ep = r.ok ? await r.json() : null; } catch { ep = null; }
+  if (ep && ep.issue !== n) ep = null;
+  epFor = n;
+  chapters = [];
+  if (ep) ep.segments.forEach((sg, k) => { if (!k || sg.id !== ep.segments[k - 1].id) chapters.push({t: sg.t || 0, id: sg.id, k}); });
+  const b = $('#listen');
+  if (b && !listening && pod.paused) b.textContent = ep && ep.audio && ep.duration ? `▶ Listen · ${Math.max(1, Math.round(ep.duration / 60))} min` : '▶ Listen';
+}
+const chapTitle = c => { const it = c && c.id && items.find(i => i.id === c.id); return it ? it.title : c && c.k === 0 ? 'Intro' : 'Tool, paper and sign-off'; };
+function curChapter(){ let c = chapters[0]; for (const x of chapters) if (pod.currentTime + .2 >= x.t) c = x; return c; }
+function showPlayer(on){
+  const pl = $('#player'); if (pl.hidden === !on) return;
+  pl.hidden = !on; render();
+}
+function playFrom(t){
+  if (!ep || !ep.audio) return false;
+  if (!pod.src.endsWith(ep.audio)) pod.src = ep.audio;
+  pod.playbackRate = store.get('rate', 1);
+  $('#pl-title').textContent = `The Daily Gradient · ${issueLabel(ep.issue)} · with ${Object.values(ep.hosts || {}).join(' & ')}`;
+  $('#pl-rate').textContent = pod.playbackRate + '×';
+  showPlayer(true);
+  const go = () => { pod.currentTime = t || 0; pod.play().catch(() => toast('Tap ▶ to start the episode')); };
+  if (pod.readyState >= 1) go(); else { pod.addEventListener('loadedmetadata', go, {once: true}); pod.load(); }
+  if ('mediaSession' in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({title: `${issueLabel(ep.issue)} · The Daily Gradient`, artist: 'The Daily Gradient', album: 'Signal over noise', artwork: [{src: 'icon.svg', sizes: 'any', type: 'image/svg+xml'}]});
+    navigator.mediaSession.setActionHandler('nexttrack', () => jump(1));
+    navigator.mediaSession.setActionHandler('previoustrack', () => jump(-1));
+  }
+  return true;
+}
+function jump(dir){
+  const c = curChapter(), k = chapters.indexOf(c);
+  const to = dir < 0 && pod.currentTime - c.t > 3 ? c : chapters[Math.min(chapters.length - 1, Math.max(0, k + dir))];
+  if (to) pod.currentTime = to.t;
+}
+function tick(){
+  if (!ep) return;
+  const d = pod.duration || ep.duration || 1, c = curChapter();
+  $('#pl-fill').style.width = (100 * pod.currentTime / d) + '%';
+  $('#pl-bar').setAttribute('aria-valuenow', String(Math.round(100 * pod.currentTime / d)));
+  $('#pl-time').textContent = `${fmt(pod.currentTime)} / ${fmt(d)}`;
+  const now = $('#pl-now'), seg = ep.segments.filter(sg => (sg.t || 0) <= pod.currentTime + .1).pop();
+  now.textContent = chapTitle(c); now.dataset.id = c && c.id || '';
+  now.title = seg ? `${(ep.hosts || {})[seg.speaker] || ''}: ${seg.text}` : '';
+  document.querySelectorAll('.story.speaking').forEach(e => { if (e.dataset.id !== (c && c.id)) e.classList.remove('speaking'); });
+  if (c && c.id) document.querySelectorAll(`.wire-list .story[data-id="${CSS.escape(c.id)}"]`).forEach(e => e.classList.add('speaking'));
+}
+function drawTicks(){
+  const d = pod.duration || (ep && ep.duration); if (!d) return;
+  $('#pl-bar').querySelectorAll('b').forEach(b => b.remove());
+  chapters.slice(1).forEach(c => { const b = document.createElement('b'); b.style.left = (100 * c.t / d) + '%'; $('#pl-bar').appendChild(b); });
+}
+pod.addEventListener('timeupdate', tick);
+pod.addEventListener('loadedmetadata', drawTicks);
+pod.addEventListener('play', () => { $('#pl-play').textContent = '❚❚'; $('#pl-play').setAttribute('aria-label', 'Pause'); setListen(true); });
+pod.addEventListener('pause', () => { $('#pl-play').textContent = '▶'; $('#pl-play').setAttribute('aria-label', 'Play'); setListen(false); });
+pod.addEventListener('ended', () => { showPlayer(false); setListen(false); });
+pod.addEventListener('error', () => { if (!pod.getAttribute('src')) return; pod.removeAttribute('src'); showPlayer(false);
+  if (ep){ ep.audio = ''; toast('The audio is not ready yet. Reading the episode script instead.', 3500); speakScript(); } });
+$('#pl-play').onclick = () => pod.paused ? pod.play() : pod.pause();
+$('#pl-prev').onclick = e => { e.preventDefault(); jump(-1); };
+$('#pl-next').onclick = e => { e.preventDefault(); jump(1); };
+$('#pl-rate').onclick = e => { e.preventDefault(); const r = {1: 1.25, 1.25: 1.5, 1.5: 0.9, 0.9: 1}[pod.playbackRate] || 1; pod.playbackRate = r; store.set('rate', r); e.target.textContent = r + '×'; };
+$('#pl-close').onclick = e => { e.preventDefault(); pod.pause(); showPlayer(false); };
+$('#pl-now').onclick = e => { e.preventDefault(); const it = items.find(i => i.id === e.currentTarget.dataset.id); if (it){ popList = chapters.map(c => c.id).filter(Boolean); popIdx = popList.indexOf(it.id); openStory(it); } };
+const seek = x => { const r = $('#pl-bar').getBoundingClientRect(); pod.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * (pod.duration || ep.duration || 0); };
+$('#pl-bar').addEventListener('click', e => seek(e.clientX));
+$('#pl-bar').addEventListener('keydown', e => { if (e.key === 'ArrowRight') pod.currentTime += 10; if (e.key === 'ArrowLeft') pod.currentTime -= 10; });
 
 /* ---------- Listen mode (read aloud in the browser) ---------- */
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 let listening = false, wireOrder = [];
-function pickVoice(){
-  const vs = synth.getVoices();
-  return vs.find(v => /en[-_]IN/i.test(v.lang)) || vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+// Prefer the natural (neural) voices Edge and Chrome offer, Indian English first; a different voice per host
+function rankedVoices(){
+  const score = v => (/natural|neural|online|premium|enhanced/i.test(v.name) ? 4 : 0) + (/en[-_]IN/i.test(v.lang) ? 2 : /en[-_](GB|US)/i.test(v.lang) ? 1 : 0) + (/google/i.test(v.name) ? 1 : 0);
+  return synth.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a));
 }
+function pickVoice(host){ const vs = rankedVoices(); return (host === 'B' ? vs[1] || vs[0] : vs[0]) || null; }
 function setListen(on){
   listening = on; const b = $('#listen'); if (!b) return;
   b.classList.toggle('on', on); b.classList.remove('cue'); b.setAttribute('aria-pressed', String(on));
-  b.textContent = on ? '■ Stop' : '▶ Listen';
+  b.textContent = on ? '❚❚ Pause' : ep && ep.audio && ep.duration ? `▶ Listen · ${Math.max(1, Math.round(ep.duration / 60))} min` : '▶ Listen';
   if (!on) document.querySelectorAll('.story.speaking').forEach(e => e.classList.remove('speaking'));
 }
-function speak(parts){   // parts: [text, story id or ''][]
+function speak(parts){   // parts: [text, story id or '', host 'A' | 'B'][]
   if (!synth) return toast('Read aloud is not supported in this browser');
   synth.cancel(); setListen(true);
-  const v = pickVoice();
-  parts.forEach(([text, id], k) => {
+  parts.forEach(([text, id, host], k) => {
+    const v = pickVoice(host);
     const u = new SpeechSynthesisUtterance(text);
     if (v){ u.voice = v; u.lang = v.lang; }
     u.rate = 1.02;
@@ -911,6 +1095,24 @@ function speak(parts){   // parts: [text, story id or ''][]
   });
 }
 const sayStory = i => [i.title, i.summary && i.summary.length >= 40 ? i.summary : '', i.details || '', ...(Array.isArray(i.points) ? i.points : []), 'Why it matters: ' + i.why_it_matters].filter(Boolean).join('. ').replace(/\.\./g, '.');
+// No audio file (yet): the browser reads the episode script, still with two voices and the same context
+function speakScript(fromId){
+  let segs = ep.segments; const k = fromId ? segs.findIndex(sg => sg.id === fromId) : 0;
+  if (k > 0) segs = segs.slice(k);
+  speak(segs.map(sg => [sg.text, sg.id, sg.speaker]));
+}
+function listen(){
+  if (listening){ if (synth) synth.cancel(); pod.pause(); setListen(false); return; }
+  if (ep && playFrom(0)) return;
+  if (ep) return speakScript();
+  listenIssue();
+}
+function listenStory(it){
+  const c = ep && chapters.find(x => x.id === it.id);
+  if (c && playFrom(c.t)) { closeReader(); return; }
+  if (c) return speakScript(it.id);
+  speak([[sayStory(it), it.id]]);
+}
 function listenIssue(){
   const n = ISSUE || issueNo(new Date().toISOString());
   const lead = items.find(i => i.id === ($('.lead-body') || {}).dataset?.id);
@@ -1020,8 +1222,8 @@ document.addEventListener('click', async e => {
     if (votes[id] === v) delete votes[id]; else votes[id] = v; store.set('votes', votes);
     vt.parentNode.querySelectorAll('[data-vote]').forEach(a => a.classList.toggle('on', votes[id] === +a.dataset.vote));
     toast(votes[id] === 1 ? 'Thanks. More like this.' : votes[id] === -1 ? 'Got it. Fewer like this.' : 'Vote removed'); return; }
-  const pk = e.target.closest('[data-pk]'); if (pk){ e.preventDefault(); pkTab = pk.dataset.pk; store.set('pkTab', pkTab); drawPicks(); fitText(); return; }
-  const ls = e.target.closest('[data-listen-story]'); if (ls){ e.preventDefault(); const it = items.find(i => i.id === ls.dataset.listenStory); if (it) speak([[sayStory(it), it.id]]); return; }
+  const pk = e.target.closest('[data-pk]'); if (pk){ e.preventDefault(); setPkTab(pk.dataset.pk); return; }
+  const ls = e.target.closest('[data-listen-story]'); if (ls){ e.preventDefault(); const it = items.find(i => i.id === ls.dataset.listenStory); if (it) listenStory(it); return; }
   const fo = e.target.closest('[data-follow]'); if (fo){ e.preventDefault(); const c = fo.dataset.follow;
     follow.tracks = follow.tracks.includes(c) ? follow.tracks.filter(x => x !== c) : follow.tracks.concat(c);
     store.set('follow', follow); render(); $('#tracks').open = true; toast(follow.tracks.includes(c) ? `Following ${SHORT[c] || c}` : `Stopped following ${SHORT[c] || c}`); return; }
@@ -1045,7 +1247,10 @@ document.addEventListener('click', async e => {
     if (v.dataset.view === 'saved') toast('Showing saved stories. Click Front page to go back.');
     return; }
   if (e.target.closest('[data-close]')){ closeReader(); return; }
-  const pop = e.target.closest('[data-pop]'); if (pop){ e.preventDefault(); const st = pop.closest('.story'); openStory(items.find(i => i.id === (pop.dataset.id || (st && st.dataset.id)))); return; }
+  const pn = e.target.closest('[data-popnav]'); if (pn){ e.preventDefault(); stepPop(+pn.dataset.popnav); return; }
+  const pi = e.target.closest('[data-pick]'); if (pi){ e.preventDefault(); openPick(pi.dataset.pick); return; }
+  const pop = e.target.closest('[data-pop]'); if (pop){ e.preventDefault(); const st = pop.closest('.story'), id = pop.dataset.id || (st && st.dataset.id);
+    popList = listFor(pop, id); popIdx = popList.indexOf(id); openStory(items.find(i => i.id === id)); return; }
   const story = e.target.closest('.story'); if (!story) return;
   const id = story.dataset.id;
   if (e.target.closest('[data-article]')){ openArticle(items.find(i => i.id === id)); return; }
@@ -1059,6 +1264,10 @@ $('#reader').addEventListener('click', e => {   // a click outside the box (on t
 });
 $('#reader').addEventListener('cancel', e => { e.preventDefault(); closeReader(); });   // Esc
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ const b = menuFor; closeShare(); b.focus(); } });
+document.addEventListener('keydown', e => {   // ← → move between stories in the popup
+  if (!$('#reader').open || /input|textarea/i.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight'){ e.preventDefault(); stepPop(1); } else if (e.key === 'ArrowLeft'){ e.preventDefault(); stepPop(-1); }
+});
 document.addEventListener('keydown', e => {   // Follow a company or topic: type it, press Enter
   if (e.target.id !== 'follow-in' || e.key !== 'Enter') return;
   e.preventDefault(); const w = e.target.value.trim().replace(/\s+/g, ' ');
@@ -1080,13 +1289,11 @@ $('#markall').onclick = e => {
   toast('All marked read. Stories stay on the page; tap "Unread only" to hide them.');
 };
 // Listen: ?listen=1 (from the email's Listen button) gets the button ready; browsers need one tap to start speech
-if (!synth) $('#listen').style.display = 'none';
-else {
-  $('#listen').onclick = () => { if (listening){ synth.cancel(); setListen(false); } else listenIssue(); };
-  synth.getVoices(); synth.onvoiceschanged = () => synth.getVoices();
-  if (new URLSearchParams(location.search).get('listen') === '1'){ $('#listen').classList.add('cue'); setTimeout(() => toast('Tap ▶ Listen to hear this issue read aloud', 6000), 600); }
-}
+$('#listen').onclick = listen;
+if (synth){ synth.getVoices(); synth.onvoiceschanged = () => synth.getVoices(); }
+if (new URLSearchParams(location.search).get('listen') === '1'){ $('#listen').classList.add('cue'); setTimeout(() => toast('Tap ▶ Listen to play this issue\'s episode', 6000), 600); }
 window.addEventListener('pagehide', () => synth && synth.cancel());
+loadEpisode();
 // Installable app with offline reading
 let installEv = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('#install').hidden = false; });

@@ -16,12 +16,25 @@ jobs:
       HAS_CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
       HAS_CHATGPT_LOGIN: ${{ secrets.CODEX_AUTH_JSON != '' }}
       SCORER: ${{ vars.SCORER }}          # which login goes first: claude (default) or openai
-    timeout-minutes: 14
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
+      - name: Podcast voices (Kokoro, open-source neural text-to-speech; about 350 MB, cached)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Install the podcast voice model
+        continue-on-error: true      # without it the site reads the script with the browser's voice
+        run: |
+          pip install kokoro-onnx soundfile
+          mkdir -p ~/.cache/kokoro && cd ~/.cache/kokoro
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -s kokoro-v1.0.onnx ] || curl -sSfL -o kokoro-v1.0.onnx $base/kokoro-v1.0.onnx
+          [ -s voices-v1.0.bin ] || curl -sSfL -o voices-v1.0.bin $base/voices-v1.0.bin
       - name: Install Claude Code CLI (only when scoring with a Claude subscription)
         if: env.HAS_CLAUDE_TOKEN == 'true'
         run: npm install -g @anthropic-ai/claude-code
@@ -44,6 +57,14 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+      - name: Publish the podcast episode (GitHub release "audio", keeps the 30 newest)
+        if: always() && hashFiles('docs/audio/*.mp3') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view audio >/dev/null 2>&1 || gh release create audio --title "Podcast audio" --notes "The Daily Gradient podcast episodes, made by the newsbot." --latest=false
+          for f in docs/audio/*.mp3; do gh release upload audio "$f" --clobber && rm "$f"; done
+          gh release view audio --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[30:] | .[].name' | while read -r n; do gh release delete-asset audio "$n" -y; done
       - name: Store refreshed ChatGPT login (Codex rotates its tokens about weekly)
         if: always() && env.HAS_CHATGPT_LOGIN == 'true'
         env:

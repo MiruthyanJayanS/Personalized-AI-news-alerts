@@ -9,15 +9,31 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs');
-const TYPES = { '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.mp3': 'audio/mpeg', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json' };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.endsWith('/')) p += 'index.html';
   let f = path.join(DOCS, p);
   // picks.json is written by the newsbot; until the site has one, serve the test copy
-  if (p === '/picks.json' && !fs.existsSync(f)) f = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'picks.json');
+  const FIX = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+  if (p === '/picks.json' && !fs.existsSync(f)) f = path.join(FIX, 'picks.json');
+  else if (p === '/fixture-episode.mp3') f = path.join(FIX, 'episode.mp3');
+  else if (/^\/audio\/issue\d+\.json$/.test(p) && !fs.existsSync(f)) {   // a test episode for the podcast player
+    const n = +p.match(/issue(\d+)/)[1], ids = items.slice(0, 2).map(i => i.id);
+    res.writeHead(200, { 'content-type': 'application/json' });
+    return res.end(JSON.stringify({ issue: n, hosts: { A: 'Mira', B: 'Dev' }, duration: 46.7, audio: '/fixture-episode.mp3', segments: [
+      { speaker: 'A', text: 'Welcome.', id: '', t: 0 }, { speaker: 'B', text: 'Hi.', id: '', t: 15.9 },
+      { speaker: 'A', text: 'First story.', id: ids[0], t: 19.3 }, { speaker: 'B', text: 'Second story.', id: ids[1], t: 31.8 },
+      { speaker: 'A', text: 'Signal over noise.', id: '', t: 44.5 }] }));
+  }
   else if (!f.startsWith(DOCS) || !fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
-  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  const type = TYPES[path.extname(f)] || 'application/octet-stream', size = fs.statSync(f).size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+  if (m) {   // byte ranges, so the audio player can seek (GitHub's file host supports them too)
+    const a = m[1] ? +m[1] : 0, b = m[2] ? +m[2] : size - 1;
+    res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${b}/${size}`, 'content-length': b - a + 1 });
+    return fs.createReadStream(f, { start: a, end: b }).pipe(res);
+  }
+  res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': size });
   fs.createReadStream(f).pipe(res);
 });
 await new Promise(r => server.listen(0, r));
@@ -58,6 +74,8 @@ async function layoutProblems(page) {
       const f = document.querySelector('.fold');
       if (f && f.getBoundingClientRect().height > vh + 1) out.push(`front page taller than the screen (${Math.round(f.getBoundingClientRect().height)} > ${vh})`);
     }
+    // Every card stays on the front page down to 640 px tall windows (the picks card is the first to go below that)
+    if (fold && vh >= 640) for (const c of document.querySelectorAll('aside .card')) if (!vis(c)) out.push(`card hidden: ${name(c)}`);
     // Text cut off inside its box (rendered partly hidden)
     const TEXT = '.lead h2, .lead .deck p, .lead .quote span, .s-title a, .s-why, .ld > a, .ld-why, .card h3, .card dd, .card dt, .chip, .ms-btn, .navlink, .btn, .pill, .dateline span, .brand h1, .tag, .pk h4, .pk p, .pk li, .try, .pk-links, .pk-tabs, .ld-nav';
     for (const el of document.querySelectorAll(TEXT)) {
@@ -187,19 +205,41 @@ await test('no "more" links; long text ends in an ellipsis', async () => {
 });
 await test("Today's picks: 30s brief, Tool (copy), Paper (code link), Quick hits", async () => {
   await page.click('[data-pk="brief"]'); await page.waitForTimeout(100);
-  ok(await page.$$eval('#picks .pk-brief li', e => e.length) === 3, 'brief is not 3 bullets');
+  ok(await page.$$eval('#picks [data-panel="brief"] li', e => e.length) === 3, 'brief is not 3 bullets');
+  ok(await page.$('#picks [data-panel="brief"] a[data-pop]'), 'brief bullets do not open stories');
   await page.click('[data-pk="tool"]'); await page.waitForTimeout(100);
   ok(await page.$('#picks .try code') && await page.$('#picks .try [data-copy]'), 'no copyable try-it command');
   await page.click('[data-pk="paper"]'); await page.waitForTimeout(100);
-  ok((await page.$$eval('#picks .pk-lines li', e => e.length)) === 3, 'paper is not 3 lines');
-  ok(/Code/.test(await page.textContent('#picks .pk-links')), 'no code link');
+  ok((await page.$$eval('#picks .pk-panel.on .pk-lines li', e => e.length)) === 3, 'paper is not 3 lines');
+  ok(/Code/.test(await page.textContent('#picks .pk-panel.on .pk-links')), 'no code link');
+  const h1 = await page.$eval('.card.picks', c => c.offsetHeight);
+  await page.click('[data-pk="tool"]'); await page.waitForTimeout(350);
+  ok(h1 === await page.$eval('.card.picks', c => c.offsetHeight), 'card height jumps between tabs');
+  await page.click('#picks .pk-panel.on h4 a'); await page.waitForTimeout(900);
+  ok(await page.$eval('#reader', d => d.open) && /Tool of the day/i.test(await page.textContent('#reader')), 'tool popup did not open');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(1300);
+  await page.click('[data-pk="paper"]'); await page.waitForTimeout(350);
   await page.click('[data-pk="hits"]'); await page.waitForTimeout(100);
-  const hit = await page.$('#picks .pk-hits a');
+  const hit = await page.$('#picks .pk-panel.on .pk-hits a');
   if (hit) { await hit.click(); await page.waitForTimeout(300); ok(await page.$eval('#reader', d => d.open), 'quick hit did not open the popup'); await page.keyboard.press('Escape'); await page.waitForTimeout(1200); }
   ok(await page.evaluate(() => localStorage.getItem('pkTab')) === '"hits"', 'tab not remembered');
 });
+await test('popup Prev / Next walk the wire and assemble from dust', async () => {
+  await page.click('#wire-list .story .s-title a'); await page.waitForTimeout(120);
+  ok(await page.$eval('#reader', d => d.style.filter.includes('dust')), 'no reverse-snap on open');
+  await page.waitForTimeout(800);
+  ok(await page.$('#reader .pop-nav [data-popnav="1"]'), 'no Next link in the popup');
+  const t1 = (await page.textContent('#reader h2')).trim(), pos = await page.textContent('#reader .pop-nav span');
+  await page.click('#reader [data-popnav="1"]'); await page.waitForTimeout(1200);
+  const t2 = (await page.textContent('#reader h2')).trim();
+  ok(t1 !== t2 && pos !== await page.textContent('#reader .pop-nav span'), 'Next did not change the story');
+  await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(1200);
+  ok(t1 === (await page.textContent('#reader h2')).trim(), '← key did not go back');
+  ok(await page.$eval('#reader', d => d.open), 'popup closed while stepping');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(1300);
+});
 await test('popup: read time, listen, useful / not for me, related stories open in place', async () => {
-  await page.click('#wire-list .story .s-title a'); await page.waitForTimeout(400);
+  await page.click('#wire-list .story .s-title a'); await page.waitForTimeout(900);
   ok(/\d+ min read/.test(await page.textContent('#reader .s-top')), 'no read time');
   ok(await page.$('#reader [data-listen-story]'), 'no Listen link');
   await page.click('#reader [data-vote="1"]'); await page.waitForTimeout(100);
@@ -207,7 +247,7 @@ await test('popup: read time, listen, useful / not for me, related stories open 
   ok(Object.values(await page.evaluate(() => JSON.parse(localStorage.getItem('votes')))).includes(1), 'vote not saved');
   const rel = await page.$('#reader .related a');
   if (rel) { const t = (await page.textContent('#reader h2')).trim(); await rel.click(); await page.waitForTimeout(400);
-    ok(await page.$eval('#reader', d => d.open) && t !== (await page.textContent('#reader h2')).trim(), 'related story did not open'); }
+    await page.waitForTimeout(800); ok(await page.$eval('#reader', d => d.open) && t !== (await page.textContent('#reader h2')).trim(), 'related story did not open'); }
   await page.keyboard.press('Escape'); await page.waitForTimeout(1200);
   ok(/\d+ min/.test(await page.textContent('#checked')), 'no issue read time in the edition card');
 });
@@ -224,15 +264,28 @@ await test('follow a track and a company: starred and first in the wire', async 
   ok(!(await page.$('#wire-list .fol-mark')), 'star left after unfollow');
   await page.mouse.click(30, 600);
 });
-await test('listen mode: button, ?listen=1 cue, speaks the issue', async () => {
-  const p = await open(BASE + '?listen=1');
+await test('listen: ?listen=1 cue, podcast player with chapters, popup Listen seeks', async () => {
+  const p = await open(BASE + '?listen=1', undefined, { ctx: { } });
   ok(await p.$eval('#listen', b => b.classList.contains('cue')), 'no cue on ?listen=1');
-  await p.evaluate(() => { window.__said = []; speechSynthesis.speak = u => { window.__said.push(u.text); }; });
-  await p.click('#listen'); await p.waitForTimeout(150);
+  await p.waitForTimeout(300);
+  ok(/min/.test(await p.textContent('#listen')), 'button does not show the episode length');
+  await p.click('#listen'); await p.waitForTimeout(1200);
+  ok(!(await p.$eval('#player', e => e.hidden)), 'player did not open');
+  ok(await p.$$eval('#pl-bar b', e => e.length) >= 2, 'no chapter marks');
+  await p.click('#pl-next'); await p.waitForTimeout(400);
+  const t = await p.$eval('#pod', a => a.currentTime);
+  ok(t >= 15, `Next chapter did not seek (${t})`);
+  await p.click('#pl-rate'); ok(await p.$eval('#pod', a => a.playbackRate) === 1.25, 'speed did not change');
+  await p.click('#pl-close'); await p.waitForTimeout(200);
+  ok(await p.$eval('#player', e => e.hidden), 'player did not close');
+  await p.context().close();
+});
+await test('listen without audio: the episode script is read with the browser voice', async () => {
+  const p = await open(BASE);
+  await p.evaluate(() => { ep.audio = ''; window.__said = []; speechSynthesis.speak = u => window.__said.push(u.text); });
+  await p.click('#listen'); await p.waitForTimeout(200);
   const said = await p.evaluate(() => window.__said);
-  ok(said.length >= 3 && /Daily Gradient/.test(said[0]) && /Lead story/.test(said[1]), 'did not queue the issue');
-  ok(/Stop/.test(await p.textContent('#listen')), 'button did not switch to Stop');
-  await p.click('#listen'); ok(/Listen/.test(await p.textContent('#listen')), 'Stop did not reset');
+  ok(said[0] === 'Welcome.' && said.length === 5, 'did not read the script');
   await p.context().close();
 });
 await test('installable offline app: manifest, service worker caches data', async () => {

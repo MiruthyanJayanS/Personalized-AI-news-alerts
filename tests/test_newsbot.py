@@ -5,7 +5,7 @@ from unittest import mock
 
 import yaml
 
-from newsbot import dedupe, enrich, issues, main, picks, sources, state
+from newsbot import dedupe, enrich, issues, main, picks, podcast, sources, state
 from newsbot.sources import Item
 
 CFG = yaml.safe_load(open("config.yaml"))
@@ -109,7 +109,7 @@ class Picks(unittest.TestCase):
             return {"i": 0, "name": "Thing", "what": "A tool.", "try_it": "pip install thing", "link": "", "why": "Fast."}
         if "three short lines" in system:
             return {"lines": ["a", "b", "c", "d"]}
-        return {"bullets": ["one", "- two", "three", "four"]}
+        return {"bullets": [{"text": "one", "story": 0}, {"text": "- two", "story": 1}, {"text": "three", "story": 9}, {"text": "four", "story": 2}]}
 
     def test_daily_picks_brief_and_history(self):
         st = self._st()
@@ -122,7 +122,7 @@ class Picks(unittest.TestCase):
         self.assertEqual(p["tool"]["link"], "https://x.dev/0")          # empty link falls back to the story
         self.assertEqual(p["paper"]["lines"], ["a", "b", "c"])
         self.assertEqual(p["paper"]["code"], "https://github.com/a/b")
-        self.assertEqual(p["tldr"], ["one", "two", "three"])
+        self.assertEqual(p["tldr"], [{"text": "one", "id": "s0"}, {"text": "two", "id": "s1"}, {"text": "three", "id": ""}])
         self.assertIn(str(p["issue"]), p["history"])
         with mock.patch.object(picks, "ask", side_effect=AssertionError("asked again")):
             picks.update([paper], st, {})                               # same day, same top stories: no new calls
@@ -132,6 +132,27 @@ class Picks(unittest.TestCase):
         with mock.patch.object(picks, "ask", side_effect=KeyError("boom")), mock.patch.object(picks, "page_text", return_value=""):
             picks.update([], st, {})
         self.assertIsNone(st["picks"]["tool"])
+
+
+class Podcast(unittest.TestCase):
+    def test_script_chapters_and_no_repeat(self):
+        st = Picks._st(Picks())
+        today = issues.issue_no(state.now().isoformat())
+        segs = [{"speaker": "A", "text": "Welcome to issue two.", "story": -1},
+                {"speaker": "A", "text": "First, story zero.", "story": 0},
+                {"speaker": "B", "text": "Which matters because.", "story": 0},
+                {"speaker": "C", "text": "Then story one.", "story": 1},
+                {"speaker": "A", "text": "Signal over noise.", "story": 42}]
+        with mock.patch.object(podcast, "ask", return_value={"segments": segs}):
+            ep = podcast.write_script(st, {}, today)
+        self.assertEqual([s["id"] for s in ep["segments"]], ["", "s0", "s0", "s1", ""])
+        self.assertEqual(ep["segments"][3]["speaker"], "A")             # unknown host falls back to the lead
+        with mock.patch.object(podcast, "ask", side_effect=AssertionError("asked again")):
+            self.assertIsNone(podcast.write_script(st, {}, today))     # same top stories: no new episode
+
+    def test_no_voice_model_means_script_only(self):
+        with mock.patch.object(podcast, "_model", return_value=None):
+            self.assertIsNone(podcast.synth({"issue": 2, "segments": []}))
 
 
 class Enrich(unittest.TestCase):

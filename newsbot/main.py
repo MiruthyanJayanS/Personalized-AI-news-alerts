@@ -19,6 +19,7 @@ from . import issues
 from .compose import compose
 from .enrich import enrich
 from . import picks as picks_mod
+from . import podcast
 from .scoring import backend, keyword_prefilter, score_items
 from .sources import Item, fetch_all
 
@@ -132,6 +133,7 @@ def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
     if cfg:
         enrich(st["archive"], cfg, cfg["scoring"].get("enrich_per_run", 25))  # popup details
         picks_mod.update(st.pop("_fetched", []), st, cfg)                      # Tool / Paper of the Day
+        podcast.update(st, cfg)                                                # two-host audio episode
     st.pop("_fetched", None)
     (site / "picks.json").write_text(json.dumps({k: v for k, v in st.get("picks", {}).items() if k in ("issue", "tool", "paper", "tldr", "history")},
                                                 separators=(",", ":")))

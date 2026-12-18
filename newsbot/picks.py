@@ -94,13 +94,16 @@ def pick_paper(papers: list[Item], st: dict, cfg: dict) -> dict | None:
 
 TLDR_SCHEMA = {
     "type": "object",
-    "properties": {"bullets": {"type": "array", "items": {"type": "string"}}},
+    "properties": {"bullets": {"type": "array", "items": {
+        "type": "object", "properties": {"text": {"type": "string"}, "story": {"type": "integer"}},
+        "required": ["text", "story"], "additionalProperties": False}}},
     "required": ["bullets"],
     "additionalProperties": False,
 }
 TLDR_SYSTEM = """Write "In 30 seconds" for today's tech newsletter: exactly three bullets, one line each, max 18 words,
 covering the three most useful stories for an AI engineer from the numbered list (prefer AI, ML, tools and cloud
-over security). Plain language, concrete facts from the material, no hype, no emojis, no story numbers."""
+over security). Plain language, concrete facts from the material, no hype, no emojis, no story numbers in the text.
+story: the number of the story the bullet is about."""
 
 
 def make_tldr(st: dict, cfg: dict, today: int) -> tuple[str, list[str]] | None:
@@ -115,7 +118,9 @@ def make_tldr(st: dict, cfg: dict, today: int) -> tuple[str, list[str]] | None:
         return None
     lines = "\n".join(f"[{n}] ({e.get('category')}) {e['title']} - {e.get('why_it_matters', '')}" for n, e in enumerate(top))
     out = ask(TLDR_SYSTEM, "Stories:\n" + lines, TLDR_SCHEMA, cfg)
-    bullets = [b.strip().lstrip("-• ").strip() for b in out["bullets"] if b.strip()][:3]
+    bullets = [{"text": b["text"].strip().lstrip("-• ").strip(),
+                "id": top[b["story"]]["id"] if 0 <= b.get("story", -1) < len(top) else ""}
+               for b in out["bullets"] if b.get("text", "").strip()][:3]
     return (key, bullets) if bullets else None
 
 
@@ -145,7 +150,7 @@ def update(fetched: list[Item], st: dict, cfg: dict) -> None:
         got = make_tldr(st, cfg, today)
         if got:
             picks["tldr_key"], picks["tldr"] = got
-            print("in 30 seconds:", " | ".join(picks["tldr"]))
+            print("in 30 seconds:", " | ".join(b["text"] for b in picks["tldr"]))
     except Exception as exc:
         print(f"in 30 seconds skipped: {exc}")
     hist = picks.setdefault("history", {})
