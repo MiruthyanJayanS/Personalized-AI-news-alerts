@@ -247,30 +247,33 @@ def _ago_iso(text: str) -> str:
 
 def _youtube_videos_page(src: dict) -> list[Item]:
     """Fallback when YouTube's RSS feed is down (it often answers 503): read the channel's
-    Videos tab. Only full-length uploads are listed there (Shorts have their own tab)."""
-    page = _get(f"https://www.youtube.com/{src['handle']}/videos").text
+    Videos tab. Only full-length uploads are listed there (Shorts have their own tab).
+    Handles both page layouts (videoRenderer and the newer lockupViewModel)."""
+    page = _get(f"https://www.youtube.com/{src['handle']}/videos?hl=en&gl=US").text
+    dec = lambda x: json.loads(f'"{x}"')
     out, seen = [], set()
-    for m in re.finditer(r'"videoRenderer":\{"videoId":"([0-9A-Za-z_-]{11})"', page):
+    for m in re.finditer(r'"(?:videoId|contentId)":"([0-9A-Za-z_-]{11})"', page):
         vid = m.group(1)
         if vid in seen:
             continue
-        seen.add(vid)
-        chunk = page[m.end(): m.end() + 6000]
-        t = re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', chunk)
-        d = re.search(r'"descriptionSnippet":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', chunk)
-        w = re.search(r'"publishedTimeText":\{"simpleText":"([^"]+)"', chunk)
+        chunk = page[m.end(): m.end() + 8000]
+        t = (re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', chunk)
+             or re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', chunk))
+        w = _AGO.search(chunk)
         if not t or not w:
-            continue  # live streams and premieres without a publish time
-        dec = lambda x: json.loads(f'"{x}"')
+            continue
+        seen.add(vid)
+        d = re.search(r'"descriptionSnippet":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', chunk)
         out.append(Item(
             source=src["name"], tier=src["tier"], title=clean(dec(t.group(1)), 200),
             url=f"https://www.youtube.com/watch?v={vid}", summary=clean(dec(d.group(1)), 600) if d else "",
-            published=_ago_iso(w.group(1)), extra={"video_id": vid, "column": src.get("column", "video")},
+            published=_ago_iso(w.group(0)), extra={"video_id": vid, "column": src.get("column", "video")},
         ))
         if len(out) >= 15:
             break
     if not out:
-        raise RuntimeError("no videos found on the channel's Videos tab")
+        hints = {k: page.count(k) for k in ("videoRenderer", "lockupViewModel", "consent", "videoId", " ago")}
+        raise RuntimeError(f"no videos found on the Videos tab ({len(page)} bytes, {hints})")
     return out
 
 
