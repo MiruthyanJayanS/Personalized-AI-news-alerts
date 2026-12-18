@@ -1,11 +1,13 @@
 """Unit tests for the newsbot (no network, no AI calls). Run: python -m unittest discover tests"""
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import yaml
 
-from newsbot import dedupe, enrich, issues, main, picks, podcast, sources, state
+from newsbot import backup, dedupe, enrich, issues, main, picks, podcast, sources, state
 from newsbot.sources import Item
 
 CFG = yaml.safe_load(open("config.yaml"))
@@ -135,24 +137,110 @@ class Picks(unittest.TestCase):
 
 
 class Podcast(unittest.TestCase):
-    def test_script_chapters_and_no_repeat(self):
+    SEGS = [{"speaker": "A", "text": "Welcome to issue two.", "story": -1},
+            {"speaker": "A", "text": "First, story zero.", "story": 0},
+            {"speaker": "B", "text": "Which matters because.", "story": 0},
+            {"speaker": "C", "text": "Then story one.", "story": 1},
+            {"speaker": "A", "text": "Signal over noise.", "story": 42}]
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        p = mock.patch.object(podcast, "AUDIO", Path(self.tmp.name))
+        p.start(); self.addCleanup(p.stop); self.addCleanup(self.tmp.cleanup)
+        b = mock.patch.object(backup, "FILE", Path(self.tmp.name) / "backups.json")
+        b.start(); self.addCleanup(b.stop)
+
+    def test_script_chapters(self):
         st = Picks._st(Picks())
         today = issues.issue_no(state.now().isoformat())
-        segs = [{"speaker": "A", "text": "Welcome to issue two.", "story": -1},
-                {"speaker": "A", "text": "First, story zero.", "story": 0},
-                {"speaker": "B", "text": "Which matters because.", "story": 0},
-                {"speaker": "C", "text": "Then story one.", "story": 1},
-                {"speaker": "A", "text": "Signal over noise.", "story": 42}]
-        with mock.patch.object(podcast, "ask", return_value={"segments": segs}):
+        with mock.patch.object(podcast, "ask", return_value={"segments": self.SEGS}):
             ep = podcast.write_script(st, {}, today)
         self.assertEqual([s["id"] for s in ep["segments"]], ["", "s0", "s0", "s1", ""])
         self.assertEqual(ep["segments"][3]["speaker"], "A")             # unknown host falls back to the lead
-        with mock.patch.object(podcast, "ask", side_effect=AssertionError("asked again")):
-            self.assertIsNone(podcast.write_script(st, {}, today))     # same top stories: no new episode
+        self.assertTrue(ep["final"])
+
+    def test_every_story_of_the_day_is_covered(self):
+        now = state.now().isoformat()
+        cats = ["Cyber Security", "Cyber Security", "AI/LLM", "Leaders & Strategy", "Tools & Releases", "Cloud",
+                "AI Security", "Machine Learning", "Research", "Markets", "India Special"]
+        st = {"archive": [{"id": f"s{n}", "title": f"S{n}", "category": c, "score": 10 - n * .5, "found": now}
+                          for n, c in enumerate(cats)] + [{"id": "igr", "title": "IGR", "category": "IGR India",
+                                                            "article": True, "score": 9, "found": now}]}
+        top, deep = podcast._top(st, issues.issue_no(now))
+        self.assertEqual({e["id"] for e in top}, {e["id"] for e in st["archive"]})   # nothing missed
+        self.assertEqual(deep, podcast.DEEP)
+        lead = top[:deep]
+        self.assertNotIn("secur", lead[0]["category"].lower())                   # security never leads
+        self.assertEqual(sum("secur" in e["category"].lower() for e in lead), 1)  # at most one told in depth
+        self.assertFalse(any(e.get("article") or e["category"] == "Leaders & Strategy" for e in lead))
+
+    def test_one_episode_a_day_recorded_in_the_evening(self):
+        st = Picks._st(Picks())
+        day = issues.datetime(2026, 12, 18, tzinfo=issues.timezone.utc)
+        afternoon, evening = day.replace(hour=9), day.replace(hour=14, minute=40)   # 2:30 PM and 8:10 PM IST
+        for e in st["archive"]:
+            e["found"] = day.replace(hour=3).isoformat()
+        with mock.patch.object(podcast, "_model", return_value=None):
+            with mock.patch.object(podcast, "ask", side_effect=AssertionError("too early")):
+                podcast.update(st, {}, afternoon)
+            with mock.patch.object(podcast, "ask", return_value={"segments": self.SEGS}) as ask:
+                podcast.update(st, {}, evening)
+                self.assertEqual(ask.call_count, 1)
+            with mock.patch.object(podcast, "ask", side_effect=AssertionError("asked twice")):
+                (podcast.AUDIO / "issue02.json").write_text(json.dumps({**podcast._saved(2), "audio": "https://x/a.mp3"}))
+                podcast.update(st, {}, evening.replace(hour=15, minute=50))         # 9:20 PM backup run
+        self.assertTrue(podcast._saved(2)["final"])
 
     def test_no_voice_model_means_script_only(self):
         with mock.patch.object(podcast, "_model", return_value=None):
             self.assertIsNone(podcast.synth({"issue": 2, "segments": []}))
+
+    def _ep(self, n, audio=True):
+        ep = {"issue": n, "final": True, "hosts": {"A": "Mira", "B": "Dev"}, "duration": 60,
+              "segments": [{"speaker": "A", "text": "Hi.", "id": "", "t": 0}, {"speaker": "B", "text": "News.", "id": "x", "t": 3}],
+              "stories": [{"id": "x", "title": "X"}], "audio": f"https://gh/releases/download/audio/issue{n:02d}-a.mp3" if audio else ""}
+        (podcast.AUDIO / f"issue{n:02d}.json").write_text(json.dumps(ep))
+        return ep
+
+    def test_backup_takes_only_episodes_older_than_two_weeks(self):
+        for n in (1, 2, 3, 20):
+            self._ep(n)
+        self.assertEqual([e["issue"] for e in backup.due([], 17)], [1, 2, 3])
+        self.assertEqual(backup.due([{"status": "waiting", "created": "2026-12-01T00:00:00+00:00"}], 17), [])
+        recent = issues.datetime.now(issues.timezone.utc).isoformat()
+        self.assertEqual(backup.due([{"status": "downloaded", "created": recent}], 17), [])   # at most one zip a week
+
+    def test_files_deleted_only_after_the_zip_is_downloaded(self):
+        self._ep(1); self._ep(2)
+        gh = mock.Mock()
+        zips = [{"name": "z.zip", "id": 9, "download_count": 0}]
+        mp3s = [{"name": "issue01-a.mp3", "id": 1}, {"name": "issue02-a.mp3", "id": 2}]
+        gh.assets.side_effect = lambda tag: zips if tag == backup.RELEASE else mp3s
+        rows = [{"name": "z.zip", "issues": [1, 2], "status": "waiting", "created": "x", "notice": 5}]
+        backup.confirm(gh, rows)
+        gh.delete_asset.assert_not_called()
+        self.assertEqual(rows[0]["status"], "waiting")
+        zips[0]["download_count"] = 1
+        backup.confirm(gh, rows)
+        self.assertEqual(sorted(c.args[0] for c in gh.delete_asset.call_args_list), [1, 2, 9])
+        self.assertEqual(rows[0]["status"], "downloaded")
+        self.assertEqual(podcast._saved(1)["archived"], "z.zip")
+        self.assertEqual(podcast._saved(1)["audio"], "")
+        idx = json.loads((podcast.AUDIO / "index.json").read_text())
+        self.assertTrue(all(e.get("archived") for e in idx))                  # still listed, marked archived
+        txt = backup._script_txt(self._ep(1))
+        self.assertIn("0:03  X", txt)                                         # chapter times in the zip's script
+        self.assertIn("Dev: News.", txt)
+
+    def test_missing_zip_keeps_the_episodes(self):
+        self._ep(1)
+        gh = mock.Mock()
+        gh.assets.side_effect = lambda tag: []
+        rows = [{"name": "z.zip", "issues": [1], "status": "waiting", "created": "x"}]
+        backup.confirm(gh, rows)
+        gh.delete_asset.assert_not_called()
+        self.assertEqual(rows[0]["status"], "missing")
+        self.assertTrue(podcast._saved(1)["audio"])
 
 
 class Enrich(unittest.TestCase):

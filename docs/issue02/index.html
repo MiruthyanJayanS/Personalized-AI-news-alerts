@@ -264,6 +264,10 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .pod-ch li a{display:flex;gap:10px;padding:4px 0;text-decoration:none;color:var(--muted);font:400 14px/20px var(--f-body)}
 .pod-ch li a:hover{color:var(--primary)}
 .pod-ch .mono{flex:none;width:38px;color:var(--secondary)}
+.pod-ch li>span{display:inline-block;padding:4px 0;color:var(--muted);font:400 14px/20px var(--f-body)}
+.pod-ch li>span.mono{width:42px}
+.pod-card.off .s-title{color:var(--muted)}
+.pod-more summary{cursor:pointer;color:var(--secondary);font-size:12px;margin:-4px 0 8px}
 .pods .s-acts{gap:16px}
 .pods .s-acts a{color:var(--primary);text-decoration:none}
 @media (max-width:980px){.pods{grid-template-columns:1fr 1fr!important}.pods .story:nth-child(3n){border-right:1px solid var(--line)}.pods .story:nth-child(2n){border-right:0}}
@@ -1044,13 +1048,14 @@ async function loadEpisode(){
   if (ep && ep.audio && !episodes.some(e => e.issue === n)) episodes.unshift({issue: n, audio: ep.audio, duration: ep.duration, made: ep.made || '', hosts: ep.hosts,
     chapters: ep.segments.map((sg, k) => (!k || sg.id !== ep.segments[k - 1].id) ? {t: sg.t || 0, id: sg.id, title: k ? (items.find(i => i.id === sg.id) || {}).title || 'Tool, paper and sign-off' : 'Intro'} : null).filter(Boolean)});
   const b = $('#listen'), e = todayEp();
-  if (b && !listening && pod.paused) b.textContent = e ? `▶ Listen · ${Math.max(1, Math.round(e.duration / 60))} min` : '▶ Listen';
+  if (b && !listening && pod.paused) b.textContent = e ? `▶ Listen · ${Math.max(1, Math.round(e.duration / 60))} min` : !ISSUE && latestEp() ? '▶ Listen · latest' : '▶ Listen';
   drawPods();
 }
 const todayEp = () => episodes.find(e => e.issue === (ISSUE || issueNo(new Date().toISOString())) && e.audio);
+const latestEp = () => episodes.find(e => e.audio);
 // The part of an episode about one story: from its chapter mark to the next one
 function clipFor(id){
-  for (const e of episodes){ const k = e.chapters.findIndex(c => c.id === id);
+  for (const e of episodes){ if (!e.audio) continue; const k = e.chapters.findIndex(c => c.id === id);
     if (k >= 0) return {e, id, start: e.chapters[k].t, end: k + 1 < e.chapters.length ? e.chapters[k + 1].t : e.duration}; }
   return null;
 }
@@ -1143,6 +1148,11 @@ async function fillClipLines(id){
     await new Promise(r => setTimeout(r, 50));
   }
 }
+// A day's episode covers every story, so only the first chapters show; the rest fold out
+function chList(e, li){
+  const ch = e.chapters || [], ol = a => `<ol class="pod-ch">${a.map(c => `<li>${li(c)}</li>`).join('')}</ol>`;
+  return ch.length <= 7 ? ol(ch) : ol(ch.slice(0, 6)) + `<details class="pod-more"><summary class="mono">All ${ch.length} chapters</summary>${ol(ch.slice(6))}</details>`;
+}
 // Section C: every episode, newest first, with its recording time and timestamped chapters
 function drawPods(){
   const box = $('#pods'); if (!box) return;
@@ -1151,12 +1161,17 @@ function drawPods(){
   $('#pod-count').textContent = episodes.length ? `${episodes.length} episode${episodes.length > 1 ? 's' : ''}` : '';
   box.innerHTML = episodes.length ? episodes.slice(podPage * per, podPage * per + per).map(e => {
     const playing = cur && cur.issue === e.issue && !pod.paused && !clip;
+    if (!e.audio) return `<article class="story pod-card off"><div class="s-top mono"><span class="c-res">${issueLabel(e.issue)} · ${esc(issueDate(e.issue).toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'}))}</span><span style="color:var(--dim)">${Math.max(1, Math.round((e.duration || 0) / 60))} min</span></div>
+      <div class="s-title">Archived · The Daily Gradient, ${issueLabel(e.issue)}</div>
+      <p class="pod-made mono">Older than two weeks: saved in your downloaded backup (${esc(e.archived || 'zip')}) and removed from GitHub.</p>
+      ${chList(e, c => `<span class="mono">${fmt(c.t)}</span><span>${esc(c.title)}</span>`)}
+      <div class="s-acts"><a class="mono" href="${issueSlug(e.issue)}/">Read ${issueLabel(e.issue)} →</a></div></article>`;
     const when = issueDate(e.issue).toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
     const made = e.made ? new Date(e.made).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '';
     return `<article class="story pod-card ${playing ? 'on' : ''}"><div class="s-top mono"><span class="c-res">${issueLabel(e.issue)} · ${esc(when)}</span><span style="color:var(--dim)">${Math.max(1, Math.round((e.duration || 0) / 60))} min</span></div>
       <div class="s-title"><a href="#" data-ep="${e.issue}" data-t="0">${playing ? '❚❚ Playing' : '▶ Play'} · The Daily Gradient, ${issueLabel(e.issue)}</a></div>
       <p class="pod-made mono">${made ? `Recorded ${esc(made)} · ` : ''}${esc(hostsOf(e))}</p>
-      <ol class="pod-ch">${(e.chapters || []).map(c => `<li><a href="#" data-ep="${e.issue}" data-t="${c.t}"><span class="mono">${fmt(c.t)}</span><span>${esc(c.title)}</span></a></li>`).join('')}</ol>
+      ${chList(e, c => `<a href="#" data-ep="${e.issue}" data-t="${c.t}"><span class="mono">${fmt(c.t)}</span><span>${esc(c.title)}</span></a>`)}
       <div class="s-acts"><a class="mono" href="${issueSlug(e.issue)}/">Read ${issueLabel(e.issue)} →</a><a class="mono" href="${esc(e.audio)}" download>Download MP3</a></div></article>`;
   }).join('') + pager('pods', podPage, pages, episodes.length, 'back-pager').replace('stories', 'episodes')
     : `<div class="empty">Episodes show up here after the newsbot records the first one.</div>`;
@@ -1198,9 +1213,15 @@ function speakScript(fromId){
   if (k > 0) segs = segs.slice(k);
   speak(segs.map(sg => [sg.text, sg.id, sg.speaker]));
 }
+// One episode per issue, recorded after the 8 PM edition: until then Listen plays the latest episode
 function listen(){
   if (listening){ if (synth) synth.cancel(); pod.pause(); setListen(false); return; }
   if (playFrom(0)) return;
+  const n = ISSUE || issueNo(new Date().toISOString()), mine = episodes.find(e => e.issue === n);
+  if (mine && mine.archived) return toast(`${issueLabel(n)}'s episode is older than two weeks, so it now lives only in the downloaded backup.`, 4000);
+  if (ep && ep.final) return speakScript();
+  const last = !ISSUE && latestEp();
+  if (last){ toast(`Today's episode is recorded after the 8 PM edition. Playing ${issueLabel(last.issue)}.`, 4000); return playEpisode(last, 0); }
   if (ep) return speakScript();
   listenIssue();
 }

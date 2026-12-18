@@ -6,6 +6,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write               # the podcast backup notice ("zip ready to download")
 concurrency:
   group: newsbot-state        # alert and digest never run at the same time
   cancel-in-progress: false
@@ -57,7 +58,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-      - name: Publish the podcast episode (GitHub release "audio", one file per issue, all kept)
+      - name: Publish the podcast episode (GitHub release "audio", one file per issue, kept two weeks)
         if: always() && hashFiles('docs/audio/*.mp3') != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,8 +66,13 @@ jobs:
           gh release view audio >/dev/null 2>&1 || gh release create audio --title "Podcast audio" --notes "The Daily Gradient podcast episodes, made by the newsbot." --latest=false
           for f in docs/audio/*.mp3; do gh release upload audio "$f" --clobber && rm "$f"; done
           # keep every episode listed in docs/audio/index.json (one per issue); drop replaced versions
-          keep=$(python -c "import json; print(' '.join(e['audio'].rsplit('/', 1)[1] for e in json.load(open('docs/audio/index.json'))))")
+          keep=$(python -c "import json; print(' '.join(e['audio'].rsplit('/', 1)[1] for e in json.load(open('docs/audio/index.json')) if e.get('audio')))")
           gh release view audio --json assets --jq '.assets[].name' | while read -r n; do case " $keep " in *" $n "*) ;; *) gh release delete-asset audio "$n" -y;; esac; done
+      - name: Podcast backups (episodes older than two weeks are zipped for download, deleted once downloaded)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m newsbot.backup
       - name: Store refreshed ChatGPT login (Codex rotates its tokens about weekly)
         if: always() && env.HAS_CHATGPT_LOGIN == 'true'
         env:

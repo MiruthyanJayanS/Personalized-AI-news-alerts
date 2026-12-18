@@ -1,4 +1,4 @@
-"""The Daily Gradient podcast: a short two-host show for each issue.
+"""The Daily Gradient podcast: one two-host show per issue that sums up the whole day.
 
 Claude writes the script (two hosts who explain each story with context, not a list read out),
 and Kokoro, an open-source neural text-to-speech model, voices it on the GitHub runner.
@@ -44,51 +44,60 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
-SYSTEM = """You write "The Daily Gradient", a 5 to 6 minute daily tech podcast for AI engineers, with two hosts:
-Mira (speaker A, leads the show) and Dev (speaker B, the hands-on engineer who adds the practical angle).
+SYSTEM = """You write "The Daily Gradient", the one daily tech podcast for AI engineers that sums up the whole day,
+with two hosts: Mira (speaker A, leads the show) and Dev (speaker B, the hands-on engineer who adds the practical angle).
+Every story of the day is in the material, numbered. Every one of them must be covered, so a listener misses nothing.
 Write it like a good news podcast, not a list read aloud:
-- Open with a warm one-line welcome, the issue number and date, and a one-sentence preview of the top stories.
-- Cover the numbered stories in the order given, giving the first ones the most time. For each: what happened in
-  plain words, the context a listener needs (what the company or tool is, what came before), and why it matters
-  to an engineer, then a natural hand-off to the next story. The hosts react to each other briefly and naturally;
-  no fake banter, no hype, no jokes about the news.
+- Open with a warm one-line welcome, the issue number and date, and a one-sentence preview of the day's biggest stories.
+- Part one, the big stories: the stories marked DEEP, in the order given. For each: what happened in plain words, the
+  context a listener needs (what the company or tool is, what came before), and why it matters to an engineer, then a
+  natural hand-off. The hosts react to each other briefly and naturally; no fake banter, no hype, no jokes about the news.
+- Part two, "the rest of the day": every other story, grouped loosely by topic, one or two sentences each saying what
+  happened and why it matters. Keep security news short and calm. Name the source when it adds trust.
 - If there is a Tool of the Day or a paper, give each a short segment near the end.
 - Close with one line and "Signal over noise."
-- About 750 to 900 words in total; each segment is one to three sentences spoken by one host.
+- Each segment is one to three sentences spoken by one host and is about ONE story only; never merge two stories into
+  one segment (listeners jump to a story by its segment). Length: about 150 words per deep story and 30 to 45 words
+  per round-up story.
 - Write for the ear: no markdown, URLs, emojis, brackets or lists. Say acronyms the way people say them
   (e.g. "V L L M", "C V E", "G P U", "A W S"), say version numbers naturally ("version four point one"), and keep
   numbers that matter. Only use facts from the material; never invent numbers, quotes or dates.
 - story: the number of the story a segment is about, or -1 for the intro, picks and the close."""
 
-
-def _top(st: dict, today: int) -> list[dict]:
-    day = [e for e in st["archive"] if e.get("found") and issues.issue_no(e["found"]) == today
-           and e.get("category") != "Leaders & Strategy" and not e.get("article")]
-    sec = [e for e in day if "secur" in (e.get("category") or "").lower()]
-    rest = [e for e in day if e not in sec]
-    ranked = sorted(rest, key=lambda e: -e.get("score", 0))[:6]
-    # at most one security story, and never the lead (MJ's rule): it goes third
-    return ranked[:2] + sorted(sec, key=lambda e: -e.get("score", 0))[:1] + ranked[2:]
+DEEP = 6        # stories told in depth; every other story of the day gets a short round-up line
+MAX_STORIES = 32
 
 
-def write_script(st: dict, cfg: dict, today: int, past: bool = False) -> dict | None:
-    """A new script when the day's top stories change; None when nothing changed or too little news.
-    past=True writes the episode for an earlier issue that never got one."""
-    top = _top(st, today)
+def _top(st: dict, n: int) -> tuple[list[dict], int]:
+    """Every story of issue n, the big ones first: (stories, how many are told in depth).
+    At most one security story is told in depth and it is never the lead (MJ's rule)."""
+    day = [e for e in st["archive"] if e.get("found") and issues.issue_no(e["found"]) == n]
+    score = lambda e: -e.get("score", 0)
+    sec = sorted([e for e in day if "secur" in (e.get("category") or "").lower()], key=score)
+    main = sorted([e for e in day if e not in sec and e.get("category") != "Leaders & Strategy"
+                   and not e.get("article")], key=score)
+    deep = main[:2] + sec[:1] + main[2:DEEP - 1] if main else []
+    rest = [e for e in sorted(day, key=lambda e: (e.get("category") or "", score(e))) if e not in deep]
+    return (deep + rest)[:MAX_STORIES], len(deep)
+
+
+def write_script(st: dict, cfg: dict, n: int) -> dict | None:
+    """The one episode of issue n, covering every story of that day; None when the day has too little news."""
+    top, deep = _top(st, n)
     if len(top) < 3:
         return None
-    key = ",".join(sorted(e["id"] for e in top))
-    pod = st.setdefault("podcast", {})
-    if not past and pod.get("issue") == today and pod.get("key") == key:
-        return None
     allp = st.get("picks", {})
-    picks = allp if allp.get("issue") == today else (allp.get("history", {}).get(str(today)) or {})
-    date = issues.FIRST_ISSUE + issues.timedelta(days=today - 1)
-    parts = [f"Issue #{today:03d}, {date.strftime('%A %d %B %Y')}."]
-    for n, e in enumerate(top):
-        parts.append(f"[{n}] {e['title']} ({e.get('category')}, via {e.get('source')})\n"
-                     f"Description: {e.get('summary') or ''}\nDetails: {e.get('details') or ''}\n"
-                     f"Key points: {'; '.join(e.get('points') or [])}\nWhy it matters: {e.get('why_it_matters', '')}")
+    picks = allp if allp.get("issue") == n else (allp.get("history", {}).get(str(n)) or {})
+    date = issues.FIRST_ISSUE + issues.timedelta(days=n - 1)
+    parts = [f"Issue #{n:03d}, {date.strftime('%A %d %B %Y')}. {len(top)} stories today."]
+    for k, e in enumerate(top):
+        if k < deep:
+            parts.append(f"[{k}] DEEP. {e['title']} ({e.get('category')}, via {e.get('source')})\n"
+                         f"Description: {e.get('summary') or ''}\nDetails: {e.get('details') or ''}\n"
+                         f"Key points: {'; '.join(e.get('points') or [])}\nWhy it matters: {e.get('why_it_matters', '')}")
+        else:
+            parts.append(f"[{k}] ROUND-UP. {e['title']} ({e.get('category')}, via {e.get('source')})\n"
+                         f"Description: {(e.get('summary') or '')[:400]}\nWhy it matters: {e.get('why_it_matters', '')}")
     if picks.get("tool"):
         t = picks["tool"]
         parts.append(f"Tool of the Day: {t['name']}. {t['what']} Why try it: {t['why']}")
@@ -101,9 +110,7 @@ def write_script(st: dict, cfg: dict, today: int, past: bool = False) -> dict | 
             for s in out["segments"] if s.get("text", "").strip()]
     if len(segs) < 4:
         return None
-    if not past:
-        pod.update({"issue": today, "key": key})
-    return {"issue": today, "hosts": {k: v[0] for k, v in HOSTS.items()}, "segments": segs,
+    return {"issue": n, "final": True, "hosts": {k: v[0] for k, v in HOSTS.items()}, "segments": segs,
             "stories": [{"id": e["id"], "title": e["title"]} for e in top]}
 
 
@@ -146,32 +153,50 @@ def synth(ep: dict) -> Path | None:
     return mp3
 
 
-def update(st: dict, cfg: dict) -> None:
-    """Write (and voice) today's episode when the top stories changed, and one missing episode of an
-    earlier issue per run (so every issue gets one). Never stops the run."""
-    today = issues.issue_no(issues.datetime.now(issues.timezone.utc).isoformat())
-    _episode(st, cfg, today)
+RECORD_HOUR = 19      # IST: the day's one episode is recorded by the 8 PM run, after the last edition
+KEEP_DAYS = 14        # episodes older than this are zipped for download and removed (newsbot/backup.py)
+
+
+def _saved(n: int) -> dict:
+    f = AUDIO / f"{issues.slug(n)}.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def update(st: dict, cfg: dict, now=None) -> None:
+    """One episode per issue that sums up the whole day: recorded once, by the evening run (one script
+    call a day). Also records the episode of one earlier issue (within the last two weeks) that never got
+    a full-day episode, and voices a saved script whose audio failed last time. Never stops the run."""
+    now = now or issues.datetime.now(issues.timezone.utc)
+    today = issues.issue_no(now.isoformat())
+    ist_hour = (now + issues.timedelta(hours=5, minutes=30)).hour
+    if ist_hour >= RECORD_HOUR:
+        _episode(st, cfg, today)
     if not _model():
         return
-    for n in range(today - 1, 0, -1):
-        f = AUDIO / f"{issues.slug(n)}.json"
-        if not (f.exists() and json.loads(f.read_text()).get("audio")) and len(_top(st, n)) >= 3:
-            print(f"podcast: recording the missing episode for issue {n}")
-            _episode(st, cfg, n, past=True)
+    for n in range(today - 1, max(0, today - KEEP_DAYS), -1):
+        old = _saved(n)
+        if old.get("archived"):
             break
+        if not old.get("final") or not old.get("audio"):
+            if old.get("final") or len(_top(st, n)[0]) >= 3:
+                print(f"podcast: recording the full-day episode for issue {n}")
+                _episode(st, cfg, n)
+                break
 
 
-def _episode(st: dict, cfg: dict, today: int, past: bool = False) -> None:
-    try:
-        ep = write_script(st, cfg, today, past)
-    except Exception as exc:
-        print(f"podcast script skipped: {exc}")
-        return
-    saved = AUDIO / f"{issues.slug(today)}.json"
-    if not ep and not past and saved.exists() and _model():     # same script, but no audio made last time: voice it now
-        old = json.loads(saved.read_text())
-        if old.get("issue") == today and not old.get("audio"):
-            ep = old
+def _episode(st: dict, cfg: dict, n: int) -> None:
+    old = _saved(n)
+    if old.get("archived") or (old.get("final") and old.get("audio")):
+        return                                       # this issue already has its one episode
+    ep = None
+    if old.get("final") and _model():                # script written, but no audio made last time: voice it now
+        ep = old
+    else:
+        try:
+            ep = write_script(st, cfg, n)
+        except Exception as exc:
+            print(f"podcast script skipped: {exc}")
+            return
     if not ep:
         return
     try:
@@ -184,10 +209,10 @@ def _episode(st: dict, cfg: dict, today: int, past: bool = False) -> None:
         ep["audio"] = f"https://github.com/{repo}/releases/download/audio/{mp3.name}"
         ep["made"] = issues.datetime.now(issues.timezone.utc).isoformat(timespec="seconds")
     AUDIO.mkdir(parents=True, exist_ok=True)
-    (AUDIO / f"{issues.slug(today)}.json").write_text(json.dumps(ep, ensure_ascii=False, separators=(",", ":")))
+    (AUDIO / f"{issues.slug(n)}.json").write_text(json.dumps(ep, ensure_ascii=False, separators=(",", ":")))
     build_index()
     words = sum(len(s["text"].split()) for s in ep["segments"])
-    print(f"podcast: {len(ep['segments'])} segments, {words} words" + (f", {ep.get('duration')} s audio" if mp3 else ""))
+    print(f"podcast: issue {n}, {len(ep['segments'])} segments, {words} words" + (f", {ep.get('duration')} s audio" if mp3 else ""))
 
 
 def chapters(ep: dict) -> list[dict]:
@@ -202,14 +227,15 @@ def chapters(ep: dict) -> list[dict]:
 
 
 def build_index() -> list[dict]:
-    """docs/audio/index.json: every episode that has audio, newest first, with its recording time and
-    timestamped chapters. The workflow keeps exactly these MP3 files in the "audio" release."""
+    """docs/audio/index.json: every episode (with audio, or archived to a downloaded zip), newest first, with its recording time and
+    timestamped chapters. The workflow keeps exactly the listed MP3 files in the "audio" release."""
     eps = []
     for f in sorted(AUDIO.glob("issue*.json")):
         ep = json.loads(f.read_text())
-        if ep.get("audio"):
-            eps.append({"issue": ep["issue"], "audio": ep["audio"], "duration": ep.get("duration"),
-                        "made": ep.get("made", ""), "hosts": ep.get("hosts", {}), "chapters": chapters(ep)})
+        if ep.get("audio") or ep.get("archived"):
+            eps.append({"issue": ep["issue"], "audio": ep.get("audio", ""), "duration": ep.get("duration"),
+                        "made": ep.get("made", ""), "hosts": ep.get("hosts", {}), "chapters": chapters(ep),
+                        **({"archived": ep["archived"]} if ep.get("archived") else {})})
     eps.sort(key=lambda e: -e["issue"])
     (AUDIO / "index.json").write_text(json.dumps(eps, ensure_ascii=False, separators=(",", ":")))
     return eps

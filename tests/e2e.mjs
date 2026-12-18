@@ -14,7 +14,7 @@ const TYPES = { '.mp3': 'audio/mpeg', '.html': 'text/html', '.json': 'applicatio
 // Today's issue number (IST day), and a 47-second test episode about today's first two stories
 const ISSUE_NOW = Math.max(1, Math.floor((Date.now() - Date.UTC(2026, 11, 17) + 330 * 6e4) / 864e5) + 1);
 const EP_IDS = () => { const t = items.filter(i => Math.max(1, Math.floor((new Date(i.found) - Date.UTC(2026, 11, 17) + 330 * 6e4) / 864e5) + 1) === ISSUE_NOW && !/leader/i.test(i.category) && !i.article); return (t.length >= 2 ? t : items).slice(0, 2).map(i => i.id); };
-const EPISODE = () => ({ issue: ISSUE_NOW, hosts: { A: 'Mira', B: 'Dev' }, duration: 46.7, audio: '/fixture-episode.mp3', segments: [
+const EPISODE = () => ({ issue: ISSUE_NOW, final: true, hosts: { A: 'Mira', B: 'Dev' }, duration: 46.7, audio: '/fixture-episode.mp3', segments: [
   { speaker: 'A', text: 'Welcome.', id: '', t: 0 }, { speaker: 'B', text: 'Hi.', id: '', t: 15.9 },
   { speaker: 'A', text: 'First story.', id: EP_IDS()[0], t: 19.3 }, { speaker: 'B', text: 'Second story.', id: EP_IDS()[1], t: 31.8 },
   { speaker: 'A', text: 'Signal over noise.', id: '', t: 44.5 }] });
@@ -322,6 +322,23 @@ await test('listen without audio: the episode script is read with the browser vo
   await p.click('#listen'); await p.waitForTimeout(200);
   const said = await p.evaluate(() => window.__said);
   ok(said[0] === 'Welcome.' && said.length === 5, 'did not read the script');
+  await p.context().close();
+});
+await test('one episode a day: before 8 PM Listen plays the latest; archived episodes listed without audio', async () => {
+  const p = await open(BASE);
+  await p.evaluate(n => {
+    const ch = [{ t: 0, id: '', title: 'Intro' }, ...Array.from({ length: 12 }, (_, k) => ({ t: 5 + k * 3, id: 'x' + k, title: 'Story ' + k }))];
+    ep = null; episodes = [{ issue: n - 1, audio: '/fixture-episode.mp3', duration: 46.7, made: '2026-12-18T14:50:00+00:00', hosts: { A: 'Mira', B: 'Dev' }, chapters: ch },
+      { issue: n - 2, audio: '', archived: 'daily-gradient-podcast-issue01-issue07.zip', duration: 600, hosts: { A: 'Mira', B: 'Dev' }, chapters: ch }];
+    podPage = 0; drawPods();
+  }, ISSUE_NOW);
+  const cards = await p.$$eval('#pods .pod-card', e => e.map(c => c.textContent));
+  ok(cards.length === 2 && /Archived/.test(cards[1]) && !/Download MP3|Play/.test(cards[1]), 'archived card wrong');
+  ok(/All 13 chapters/.test(cards[0]), 'long chapter list not folded');
+  await p.click('#listen'); await p.waitForTimeout(900);
+  ok(/8 PM/.test(await p.textContent('#toast')), 'no "recorded after 8 PM" note');
+  ok(/fixture-episode/.test(await p.$eval('#pod', a => a.getAttribute('src') || '')), 'latest episode not playing');
+  ok(!(await p.$eval('#player', e => e.hidden)), 'player did not open');
   await p.context().close();
 });
 await test('installable offline app: manifest, service worker caches data', async () => {
