@@ -2050,6 +2050,76 @@
    "why_it_matters": "Parachute tests are a real human-rating milestone for Gaganyaan's crew return system, though the 2027 first-flight timeline shows schedule slippage."
   }
  ],
+ "picks": {
+  "history": {
+   "2": {
+    "paper": {
+     "code": "https://github.com/worv-ai/COOK-E",
+     "hf": "https://huggingface.co/papers/2612.27404",
+     "lines": [
+      "Existing benchmarks test robot skills without real humans or latency; COOK-E offers five long-horizon kitchen collaboration tasks to evaluate embodied policies with humans.",
+      "The abstract is truncated, so no results or numbers are given; it only says current policies' ability to collaborate with humans is unclear.",
+      "Useful for engineers building embodied or HRC systems who need evaluation covering manipulation, planning, communication and inference latency with real human partners."
+     ],
+     "paper": "https://arxiv.org/abs/2612.27404",
+     "project": "https://worv-ai.github.io/COOK-E/",
+     "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+     "upvotes": 37
+    },
+    "tldr": [
+     "On EKS and SageMaker HyperPod, placement-aware training can recover nearly half the throughput bad network layouts lose.",
+     "Mistral 5 Nano and Flash are new models; test them for cost and latency against your current stack.",
+     "LiteRT now accelerates Gemma 4 on desktop through TensorRT RTX, Core AI and OpenVINO, improving local inference speed."
+    ],
+    "tool": {
+     "id": "41ac156a3a67f40f",
+     "link": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+     "name": "Ollama Nemotron 3.5 Decision",
+     "source": "Ollama releases",
+     "story_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+     "try_it": "ollama run nemotron-3.5-decision \"Our checkout is down.\" --ask \"Is this urgent?\"",
+     "what": "NVIDIA's first open decision model, now runnable in Ollama v0.40.23. It takes text and questions, and returns choices, yes/no probabilities and scores. A 7.2 GB download.",
+     "why": "Get probability-scored yes/no routing and triage locally in minutes, without prompting a chat model for free-form text."
+    }
+   }
+  },
+  "issue": 2,
+  "paper": {
+   "code": "https://github.com/worv-ai/COOK-E",
+   "hf": "https://huggingface.co/papers/2612.27404",
+   "lines": [
+    "Existing benchmarks test robot skills without real humans or latency; COOK-E offers five long-horizon kitchen collaboration tasks to evaluate embodied policies with humans.",
+    "The abstract is truncated, so no results or numbers are given; it only says current policies' ability to collaborate with humans is unclear.",
+    "Useful for engineers building embodied or HRC systems who need evaluation covering manipulation, planning, communication and inference latency with real human partners."
+   ],
+   "paper": "https://arxiv.org/abs/2612.27404",
+   "project": "https://worv-ai.github.io/COOK-E/",
+   "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+   "upvotes": 37
+  },
+  "papers_done": [
+   "2612.27404"
+  ],
+  "tldr": [
+   "On EKS and SageMaker HyperPod, placement-aware training can recover nearly half the throughput bad network layouts lose.",
+   "Mistral 5 Nano and Flash are new models; test them for cost and latency against your current stack.",
+   "LiteRT now accelerates Gemma 4 on desktop through TensorRT RTX, Core AI and OpenVINO, improving local inference speed."
+  ],
+  "tldr_key": "224080d5625f3e12,2955448204d96171,329aa057841bfb64,4fdb5b2f86503eab,7ad7d1ad5b679869,abc6c2fe5d52cfc4,b2038f33b6766e39,dfd8b8a6f0d9928b",
+  "tool": {
+   "id": "41ac156a3a67f40f",
+   "link": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+   "name": "Ollama Nemotron 3.5 Decision",
+   "source": "Ollama releases",
+   "story_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+   "try_it": "ollama run nemotron-3.5-decision \"Our checkout is down.\" --ask \"Is this urgent?\"",
+   "what": "NVIDIA's first open decision model, now runnable in Ollama v0.40.23. It takes text and questions, and returns choices, yes/no probabilities and scores. A 7.2 GB download.",
+   "why": "Get probability-scored yes/no routing and triage locally in minutes, without prompting a chat model for free-form text."
+  },
+  "tools_done": [
+   "41ac156a3a67f40f"
+  ]
+ },
  "seen": {
   "003a6dd08e360129": "2026-12-17T07:02:25.150330+00:00",
   "006edd3580860493": "2026-12-18T04:44:44.515993+00:00",
@@ -2166,6 +2236,7 @@
   "1c1029e3ac6adc66": "2026-12-17T07:02:25.150330+00:00",
   "1c3019c9b4857107": "2026-12-17T07:02:25.150330+00:00",
   "1cc388fb9b6750c5": "2026-12-17T07:02:25.150330+00:00",
+  "1cd8a463c6b19422": "2026-12-18T07:25:10.996527+00:00",
   "1d0c151fefed0dea": "2026-12-17T07:02:25.150330+00:00",
   "1d4cff712a9a1281": "2026-12-17T07:02:25.150330+00:00",
   "1dc08ada76bb0ad2": "2026-12-17T07:02:25.150330+00:00",
@@ -2206,6 +2277,7 @@
   "244ab0f21d623d03": "2026-12-17T09:09:33.758764+00:00",
   "246f49f1cf279c7a": "2026-12-17T07:02:25.150330+00:00",
   "24792f0dd6ba07a2": "2026-12-17T07:02:25.150330+00:00",
+  "24ad0c2004e3b6f1": "2026-12-18T07:25:10.996527+00:00",
   "24d5705315e06601": "2026-12-17T09:09:33.758764+00:00",
   "24dfa296ca639314": "2026-12-17T09:08:48.879987+00:00",
   "250fe17bbcbb989e": "2026-12-17T07:02:25.150330+00:00",
@@ -2218,6 +2290,7 @@
   "26005cd2c688a9cc": "2026-12-17T07:02:25.150330+00:00",
   "26014f39c0a66ca3": "2026-12-17T09:09:33.758764+00:00",
   "261bece6d30f8f69": "2026-12-17T09:08:48.879987+00:00",
+  "2621a255233d0a9a": "2026-12-18T07:25:10.996527+00:00",
   "26704865ba4f1c54": "2026-12-17T07:02:25.150330+00:00",
   "269206ef872f6e7f": "2026-12-17T07:02:25.150330+00:00",
   "2695eb3bd9fb881e": "2026-12-17T07:02:25.150330+00:00",
@@ -2241,6 +2314,7 @@
   "2b180420f9a848e4": "2026-12-17T07:02:25.150330+00:00",
   "2b882e1b8e7677a3": "2026-12-17T07:02:25.150330+00:00",
   "2c56d76a1b0a57c6": "2026-12-17T09:08:48.879987+00:00",
+  "2ccfb694c884fa13": "2026-12-18T07:25:06.183289+00:00",
   "2cd0c96efad0acc8": "2026-12-17T07:02:25.150330+00:00",
   "2cf5f02862c112da": "2026-12-17T07:02:25.150330+00:00",
   "2d5c812283ea6460": "2026-12-17T09:09:33.758764+00:00",
@@ -2254,6 +2328,7 @@
   "2e80f13493668de0": "2026-12-17T07:02:25.150330+00:00",
   "2ec195861d314385": "2026-12-17T07:03:04.595038+00:00",
   "2ec9060bd9533f2e": "2026-12-17T07:02:25.150330+00:00",
+  "2ed2a27ed757f9e4": "2026-12-18T07:25:06.192350+00:00",
   "2f4c9c47f44a3342": "2026-12-17T07:02:25.150330+00:00",
   "2f84abf2faced5de": "2026-12-17T09:08:48.879987+00:00",
   "2f92a8ca47fb31cc": "2026-12-17T07:02:25.150330+00:00",
@@ -2267,6 +2342,7 @@
   "30a9fdda0d8d439b": "2026-12-17T07:02:25.150330+00:00",
   "30de8039d8352415": "2026-12-17T09:08:48.762879+00:00",
   "30f6bbf3ca5ea09d": "2026-12-18T06:07:29.551526+00:00",
+  "311b29a19d57d388": "2026-12-18T07:25:06.181224+00:00",
   "311e095023e6d9fd": "2026-12-17T07:02:25.150330+00:00",
   "3141be786030722e": "2026-12-17T09:09:33.758764+00:00",
   "316153953adff70c": "2026-12-17T07:02:25.150330+00:00",
@@ -2553,6 +2629,7 @@
   "68e3de130cf5b6d1": "2026-12-17T07:02:25.150330+00:00",
   "68e9fb1705e10808": "2026-12-17T07:02:25.150330+00:00",
   "691e64a24bee194f": "2026-12-17T07:03:04.595038+00:00",
+  "695c5ed7745b38e6": "2026-12-18T07:25:10.996527+00:00",
   "69939fd402dfe365": "2026-12-17T07:02:25.150330+00:00",
   "6995aaace51a2159": "2026-12-18T04:45:13.912608+00:00",
   "69a698b4515f9445": "2026-12-17T09:09:33.758764+00:00",
@@ -2878,6 +2955,7 @@
   "a88bddb17214a029": "2026-12-17T07:02:25.150330+00:00",
   "a8d5fa7d24b3647f": "2026-12-17T07:02:25.150330+00:00",
   "a914997cff1f97cb": "2026-12-17T07:02:25.150330+00:00",
+  "a9216dee046c5ad7": "2026-12-18T07:25:10.996527+00:00",
   "a93eb8df02babe00": "2026-12-17T07:02:25.150330+00:00",
   "a982050b356ce81f": "2026-12-17T07:03:04.595038+00:00",
   "a998381d83f78eed": "2026-12-17T07:02:25.150330+00:00",
@@ -3040,6 +3118,7 @@
   "ce0fbc02420aab4d": "2026-12-17T07:02:25.150330+00:00",
   "ce3046f563c57046": "2026-12-17T09:08:48.795989+00:00",
   "ce5a5399d02a7f83": "2026-12-17T09:08:48.879987+00:00",
+  "ce9837d36aed5697": "2026-12-18T07:25:10.996527+00:00",
   "ceac9a66b19dbf06": "2026-12-17T09:08:48.879987+00:00",
   "cf0ab3901613e285": "2026-12-17T09:08:48.879987+00:00",
   "cf110853a2fa5f53": "2026-12-17T07:02:25.150330+00:00",
@@ -23922,6 +24001,334 @@
     ]
    },
    "ts": "2026-12-18T06:33:30.552861+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1st",
+     "explained",
+     "gaganyaan",
+     "india",
+     "isro",
+     "parachute",
+     "reefing",
+     "test",
+     "two-stage"
+    ],
+    "title": [
+     "1st",
+     "explained",
+     "gaganyaan",
+     "india",
+     "isro",
+     "parachute",
+     "reefing",
+     "test",
+     "two-stage"
+    ]
+   },
+   "ts": "2026-12-18T07:25:06.181224+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "cloud",
+     "india",
+     "outlook",
+     "rally",
+     "rupee",
+     "rupee-oil",
+     "surge",
+     "trade"
+    ],
+    "title": [
+     "cloud",
+     "india",
+     "outlook",
+     "rally",
+     "rupee",
+     "rupee-oil",
+     "surge",
+     "trade"
+    ]
+   },
+   "ts": "2026-12-18T07:25:06.183289+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "benioff",
+     "binge",
+     "buying",
+     "salesforce"
+    ],
+    "title": [
+     "benioff",
+     "binge",
+     "buying",
+     "salesforce"
+    ]
+   },
+   "ts": "2026-12-18T07:25:06.192350+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "boot",
+     "camp",
+     "chandigarh",
+     "collaboration",
+     "innovator",
+     "isro",
+     "next-generation",
+     "nurture",
+     "satellite",
+     "space",
+     "technology",
+     "university"
+    ],
+    "title": [
+     "2026",
+     "boot",
+     "camp",
+     "chandigarh",
+     "collaboration",
+     "innovator",
+     "isro",
+     "next-generation",
+     "nurture",
+     "satellite",
+     "space",
+     "technology",
+     "university"
+    ]
+   },
+   "ts": "2026-12-18T07:25:10.996527+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bharat",
+     "build",
+     "drdo",
+     "ex-hal",
+     "expert",
+     "fifth-generation",
+     "fighter",
+     "forge",
+     "india",
+     "jet",
+     "taps"
+    ],
+    "title": [
+     "bharat",
+     "build",
+     "drdo",
+     "ex-hal",
+     "expert",
+     "fifth-generation",
+     "fighter",
+     "forge",
+     "india",
+     "jet",
+     "taps"
+    ]
+   },
+   "ts": "2026-12-18T07:25:10.996527+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1password",
+     "account",
+     "back",
+     "began",
+     "code",
+     "company",
+     "customer",
+     "data",
+     "developer",
+     "download",
+     "encrypted",
+     "evidence",
+     "fake",
+     "found",
+     "hack",
+     "interview",
+     "job",
+     "led",
+     "manager",
+     "one",
+     "password",
+     "production",
+     "published",
+     "push",
+     "record",
+     "responder",
+     "rolled",
+     "service",
+     "stolen",
+     "theft",
+     "token",
+     "two",
+     "unreviewed",
+     "used",
+     "vaul",
+     "yesterday"
+    ],
+    "title": [
+     "1password",
+     "account",
+     "began",
+     "customer",
+     "data",
+     "fake",
+     "hack",
+     "interview",
+     "job",
+     "led",
+     "theft"
+    ]
+   },
+   "ts": "2026-12-18T07:25:10.996527+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "account",
+     "acroni",
+     "already",
+     "backup",
+     "both",
+     "company",
+     "cpanel",
+     "data",
+     "escalation",
+     "high-severity",
+     "hold",
+     "limited",
+     "low-privileged",
+     "meaning",
+     "plugin",
+     "privilege",
+     "protection",
+     "targeted",
+     "two",
+     "used",
+     "week",
+     "whm"
+    ],
+    "title": [
+     "acroni",
+     "backup",
+     "cpanel",
+     "escalation",
+     "privilege",
+     "two"
+    ]
+   },
+   "ts": "2026-12-18T07:25:10.996527+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "across",
+     "action",
+     "aims",
+     "benchmark",
+     "camera",
+     "camera-conditioned",
+     "control",
+     "dynamic",
+     "endure",
+     "evolve",
+     "explicit",
+     "faithfully",
+     "generation",
+     "intelligence",
+     "interact",
+     "large-scale",
+     "persistent",
+     "physically",
+     "plausible",
+     "respond",
+     "state",
+     "synthesi",
+     "synthesize",
+     "time",
+     "toward",
+     "unified",
+     "video",
+     "viewpoint",
+     "whose",
+     "world",
+     "worldatla",
+     "yet"
+    ],
+    "title": [
+     "benchmark",
+     "generation",
+     "intelligence",
+     "large-scale",
+     "toward",
+     "unified",
+     "world",
+     "worldatla"
+    ]
+   },
+   "ts": "2026-12-18T07:25:10.996527+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "binary",
+     "cannot",
+     "control",
+     "cost",
+     "efficiently",
+     "failure",
+     "general-purpose",
+     "high",
+     "learning",
+     "limitation",
+     "make",
+     "model",
+     "nearly",
+     "pear-go",
+     "reasoning",
+     "reinforcement",
+     "reward",
+     "robot",
+     "robot-use",
+     "ruas",
+     "separate",
+     "succeed",
+     "success",
+     "them",
+     "trace",
+     "train",
+     "two",
+     "well"
+    ],
+    "title": [
+     "efficiently",
+     "learning",
+     "pear-go",
+     "robot"
+    ]
+   },
+   "ts": "2026-12-18T07:25:10.996527+00:00"
   }
  ],
  "titles": {
@@ -23931,6 +24338,7 @@
   "0rc3": "2026-12-17T07:02:25.150330+00:00",
   "0rc4": "2026-12-17T07:02:25.150330+00:00",
   "180b parameters 32gb ram pushing moe inference the limit with transformers": "2026-12-17T07:02:25.150330+00:00",
+  "1password hack began with fake job interview and led customer account data theft": "2026-12-18T07:25:10.996527+00:00",
   "1rc0 perf qwen4exp add sm100 and skinny gemm plans 69529": "2026-12-17T07:02:25.150330+00:00",
   "2026 cyber threat trends soc can afford ignore 2027": "2026-12-17T07:02:25.150330+00:00",
   "abundant intelligence": "2026-12-17T09:08:48.879987+00:00",
@@ -24074,6 +24482,7 @@
   "beyond the chat window calling gemini enterprise agents with a2a": "2026-12-18T04:45:13.912608+00:00",
   "beyond tree cover mapping the world forest types": "2026-12-17T07:02:25.150330+00:00",
   "beyond trial and error paradigm shift toward reliable omni modal video generatio": "2026-12-17T07:02:25.150330+00:00",
+  "bharat forge taps hal drdo experts build india fifth generation fighter jet": "2026-12-18T07:25:10.996527+00:00",
   "boost protein expression and predict variant effects with codonfm": "2026-12-17T07:02:25.150330+00:00",
   "botpsy device personal assistant with sub billion parameter agentic language mod": "2026-12-17T07:02:25.150330+00:00",
   "bringing climate risk into focus with genfocal": "2026-12-17T07:02:25.150330+00:00",
@@ -24110,6 +24519,7 @@
   "catalyzing scientific impact through global partnerships and open resources": "2026-12-17T07:02:25.150330+00:00",
   "catch token misuse with agent anomaly detection": "2026-12-17T09:09:33.758764+00:00",
   "cellgemma predicting cell responses help accelerate cancer research": "2026-12-17T07:02:25.150330+00:00",
+  "chandigarh university collaboration with isro launches satellite technology boot": "2026-12-18T07:25:10.996527+00:00",
   "chatgpt ads increases its market presence countries": "2026-12-17T07:02:25.150330+00:00",
   "chatgpt enterprise now available aws marketplace": "2026-12-17T07:02:25.150330+00:00",
   "chatgpt plus for veterans and servicemembers": "2026-12-17T07:02:25.150330+00:00",
@@ -24244,6 +24654,7 @@
   "evaluating sandbox agents with harbor gemini platform": "2026-12-17T09:09:33.758764+00:00",
   "expanding access for california public servants": "2026-12-17T07:02:25.150330+00:00",
   "expanding our heat resilience data global cities": "2026-12-17T07:02:25.150330+00:00",
+  "explained for gaganyaan isro tests india 1st two stage reefing parachute": "2026-12-18T07:25:06.181224+00:00",
   "explore the codex security plugin": "2026-12-17T07:02:25.150330+00:00",
   "exploring the feasibility conversational diagnostic real world clinical study": "2026-12-17T07:02:25.150330+00:00",
   "exploring the world languages with language explorer": "2026-12-17T07:02:25.150330+00:00",
@@ -24373,6 +24784,7 @@
   "hackers exploit critical fortiweb flaw plant admin backdoors that survive patchi": "2026-12-17T07:03:04.595038+00:00",
   "hackers exploit critical vite flaw deploy havoc via shellcode hidden battery che": "2026-12-17T07:02:25.150330+00:00",
   "hackers exploit cvss sap netweaver flaw target privileged accounts": "2026-12-17T07:03:04.595038+00:00",
+  "hackers exploit two more acronis backup flaws cpanel privilege escalation attack": "2026-12-18T07:25:10.996527+00:00",
   "hackers use malicious chrome extension hijack bank transfers and hide payment fr": "2026-12-17T07:02:25.150330+00:00",
   "half precision inference doubles device inference performance": "2026-12-17T09:08:48.704034+00:00",
   "hard startups": "2026-12-17T09:08:48.879987+00:00",
@@ -24470,6 +24882,7 @@
   "india must secure critical infrastructure against cyberattacks says zscaler foun": "2026-12-18T05:25:14.099151+00:00",
   "india orders whatsapp telegram and signal bind accounts sims from january 2027": "2026-12-17T07:02:25.150330+00:00",
   "india propose raising fii limit psbs through bill winter session": "2026-12-18T06:07:29.551526+00:00",
+  "india rupee oil surge trade rally cloud rupee outlook": "2026-12-18T07:25:06.183289+00:00",
   "indian air force aces gaganyaan parachute test india moves step closer safe astr": "2026-12-18T06:33:30.552861+00:00",
   "indian scientists develop self cleaning smart glass with potential reduce depend": "2026-12-18T06:07:05.442414+00:00",
   "indian scientists invent smart window that can reduce bills save power": "2026-12-18T06:07:29.551526+00:00",
@@ -24749,6 +25162,7 @@
   "patch release": "2026-12-17T07:02:25.150330+00:00",
   "patients move closer better treatments nvidia and healthcare leaders speed resea": "2026-12-17T09:08:48.864832+00:00",
   "pay for hugging face hub with your google cloud account": "2026-12-17T07:02:25.150330+00:00",
+  "pear learning use robots efficiently": "2026-12-18T07:25:10.996527+00:00",
   "people must remain control the future": "2026-12-17T07:02:25.150330+00:00",
   "people season": "2026-12-17T09:08:48.879987+00:00",
   "perfectted making everyone advantage": "2026-12-17T09:40:33.071385+00:00",
@@ -24871,6 +25285,7 @@
   "rupee against dollar key factors watch oil prices recover": "2026-12-18T06:07:29.551526+00:00",
   "safeguarding cryptocurrency disclosing quantum vulnerabilities responsibly": "2026-12-17T07:02:25.150330+00:00",
   "safety can wait need bold action now protect the public": "2026-12-17T09:08:48.879987+00:00",
+  "salesforce benioff buying binge for": "2026-12-18T07:25:06.192350+00:00",
   "sam altman openai leaders push for new federal agency regulate powerful systems ": "2026-12-18T05:25:20.953732+00:00",
   "same cluster points more utilization what changed was the order": "2026-12-17T07:02:25.150330+00:00",
   "samsung hikes investment chipmaking 133": "2026-12-18T06:07:29.551526+00:00",
@@ -25136,6 +25551,7 @@
   "windscribe leaving canada": "2026-12-17T07:03:04.595038+00:00",
   "wire run deploy workflows gradio": "2026-12-17T07:02:25.150330+00:00",
   "work the frontier effect freelance work": "2026-12-17T07:02:25.150330+00:00",
+  "worldatlas unified large scale benchmark for world generation toward world intel": "2026-12-18T07:25:10.996527+00:00",
   "worried about don dario amodei taking advice from his pet horse arwa mahdawi": "2026-12-18T05:25:20.953732+00:00",
   "xkcd 3338 internet friends": "2026-12-17T09:09:33.758764+00:00",
   "xorg server": "2026-12-17T07:03:04.595038+00:00",
