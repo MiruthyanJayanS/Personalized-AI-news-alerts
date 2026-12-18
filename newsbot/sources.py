@@ -62,10 +62,40 @@ def _iso(struct) -> str:
     return datetime.fromtimestamp(time.mktime(struct), tz=timezone.utc).isoformat()
 
 
-def _get(url: str) -> requests.Response:
-    r = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT)
-    r.raise_for_status()
-    return r
+def _get(url: str, tries: int = 3) -> requests.Response:
+    """GET with a short retry: feeds like YouTube's often answer 5xx or time out for a moment."""
+    import time
+    for n in range(tries):
+        try:
+            r = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT)
+            if r.status_code < 500 or n == tries - 1:
+                r.raise_for_status()
+                return r
+        except (requests.ConnectionError, requests.Timeout):
+            if n == tries - 1:
+                raise
+        time.sleep(2 + 4 * n)
+    raise RuntimeError("unreachable")
+
+
+def _fetch_page(url: str) -> str:
+    """Raw HTML of an article page (first 600 KB), or "" on any problem."""
+    if not url or "news.google.com" in url:
+        return ""
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=8, stream=True)
+        if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+            return ""
+        return r.raw.read(600_000, decode_content=True).decode(r.encoding or "utf-8", "ignore")
+    except (requests.RequestException, OSError, ValueError):
+        return ""
+
+
+def page_text(url: str, limit: int = 4000) -> str:
+    """The article's own paragraphs as plain text (for writing key points), or ""."""
+    page = _fetch_page(url)
+    paras = [clean(p, 2000) for p in _PARA.findall(page)]
+    return " ".join(p for p in paras if len(p) > 60)[:limit]
 
 
 _META = re.compile(

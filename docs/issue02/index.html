@@ -211,6 +211,20 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .reader p{font:400 17px/27px var(--f-body);margin:0 0 14px}
 .reader .quote{margin:18px 0}
 .reader-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reader .story.pop{border:0;padding:0;margin:0}
+.reader .pop-desc{color:var(--muted)}
+.pts{margin:0 0 14px;padding-left:20px;font:400 16px/25px var(--f-body)}
+.pts li{margin:0 0 6px}
+.pts li::marker{color:var(--secondary)}
+.pop-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px}
+.pop-foot .src{color:var(--dim);font-size:12px;letter-spacing:.4px;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-links{display:flex;align-items:center;gap:14px;flex:none}
+.pop-links a{color:var(--primary);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.pop-links a:hover{text-decoration:underline}
+.more{color:var(--secondary);font:600 11px/1 var(--f-mono);letter-spacing:.4px;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}
+.more:hover{text-decoration:underline}
+.lead-body p{margin:0 0 12px}
+.lead-body .pts{font-size:inherit;line-height:inherit;margin:0 0 8px}
 .reader-acts .btn{text-decoration:none}
 .issue-nav .btn{flex:1 1 auto;text-align:center;text-decoration:none}
 .back .story:nth-child(4n+1){padding-left:0}
@@ -273,7 +287,7 @@ footer a:hover{color:var(--primary)}
   .col{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:20px 24px 20px}
   .lead h2{font-size:clamp(26px,4.4vh,40px);line-height:1.15;margin:12px 0 8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:none}
   .lead .byline{margin-bottom:10px;flex:none}
-  .lead .deck{flex:1 1 0;min-height:3em;margin:0 0 14px!important;overflow:hidden;font-size:clamp(15px,2.1vh,18px);line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical}
+  .lead .deck{flex:1 1 0;min-height:3em;margin:0 0 14px!important;overflow:hidden;font-size:clamp(15px,2.1vh,18px);line-height:1.55;display:block}
   .lead .quote{flex:none;margin:auto 0 14px;padding:12px 0;font-size:clamp(16px,2.3vh,20px);line-height:1.35}
   .lead .quote > span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}   /* clamp inside the padding so no 5th line peeks out */
   .lead .lead-foot{flex:none;margin-top:auto}
@@ -382,6 +396,7 @@ const $ = s => document.querySelector(s);
 const store = { get(k,d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k,v){ localStorage.setItem(k, JSON.stringify(v)) } };
 const FIRST_ISSUE = Date.UTC(2026, 11, 17);              // Vol. 01, Issue #001
 const RUN_HOURS_IST = [8, 14, 20];                        // keep in sync with .github/workflows/alerts.yml
+const LEAD_SEED = Math.random();   // new lead pick on every refresh
 let items = [], status = {}, cats = new Set(store.get('tracks', [])), ldIdx = 0, view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
 let read = new Set(store.get('read', [])), saved = new Set(store.get('saved', [])), notifySeen = new Set(store.get('notifySeen', []));
 
@@ -442,9 +457,9 @@ function pool(){
 function storyHTML(i, opts = {}){
   return `<article class="story ${read.has(i.id)?'read':''}" data-id="${esc(i.id)}">
     <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${i.extra && i.extra.tag ? esc(i.extra.tag) : esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${opts.issue ? day(i.found) : ago(i.found)}</span></span></div>
-    <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-open>${esc(i.title)}</a>
+    <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-pop>${esc(i.title)}</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></div>
-    <p class="s-why" title="${esc(i.why_it_matters)}">${esc(i.why_it_matters)}</p>
+    <p class="s-why">${esc(i.why_it_matters)}</p>
     <div class="s-acts"><span class="mono src" title="${esc(i.source)}">${esc(i.source)}</span>
       ${i.article ? `<button class="link-btn" data-article>Read article</button>` : ''}
       <button class="link-btn" data-save>${saved.has(i.id)?'★ Saved':'☆ Save'}</button>
@@ -453,6 +468,26 @@ function storyHTML(i, opts = {}){
 }
 
 // Clamp long text to the whole lines that fit its box (no faded half-lines)
+// Cut text at a whole word so it fits its box, then add an inline "more" link to the story popup
+function wordFit(el, box){
+  box = box || el;
+  el.style.webkitLineClamp = 'unset'; el.style.display = 'block';
+  if (box === el){ el.style.maxHeight = ''; }
+  const fits = () => box.scrollHeight <= box.clientHeight + 1;
+  if (box === el){
+    const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || 20;
+    const lines = +(el.closest('.wire-list') && el.classList.contains('s-why') ? getComputedStyle(el.closest('.wire-list')).getPropertyValue('--why') || 2 : 2);
+    const tight = el.classList.contains('s-why') && el.closest('.wire-list.tight');
+    el.style.maxHeight = (lh * (tight ? 1 : lines) + 1) + 'px'; el.style.overflow = 'hidden';
+  }
+  if (fits()) return;
+  const full = el.dataset.full || (el.dataset.full = el.textContent.replace(/\s*more$/, '')), words = full.split(/\s+/);
+  const bid = box.dataset.id ? ` data-id="${box.dataset.id}"` : '';
+  const more = el.tagName === 'A' ? '<span class="more">more</span>' : `<a href="#" class="more" data-pop${bid}>more</a>`;
+  let lo = 0, hi = words.length;
+  while (lo < hi){ const mid = Math.ceil((lo + hi) / 2); el.innerHTML = esc(words.slice(0, mid).join(' ')) + ' ' + more; if (fits()) lo = mid; else hi = mid - 1; }
+  el.innerHTML = esc(words.slice(0, Math.max(lo, 1)).join(' ')) + ' ' + more;
+}
 function fitText(){
   // Editor's note: on very short screens drop its heading rather than cut the note
   const note = document.querySelector('aside .card.rose'), h = note && note.querySelector('h3');
@@ -466,13 +501,19 @@ function fitText(){
       if (over()){ h.style.display = 'none'; if (why){ why.style.display = ''; if (over()) why.style.display = 'none'; } }
     }
   }
-  document.querySelectorAll('.lead .deck').forEach(el => {
-    el.style.webkitLineClamp = ''; el.style.flex = '';
+  // Lead body: drop whole blocks (key points first, then whole list items) that don't fit;
+  // the last paragraph that doesn't fit is cut at a word and ends with a "more" link (no "…").
+  document.querySelectorAll('.lead .lead-body').forEach(el => {
     if (!foldMode()) return;
-    const lh = parseFloat(getComputedStyle(el).lineHeight) || 24;
-    el.style.webkitLineClamp = String(Math.max(1, Math.floor((el.clientHeight + 1) / lh)));
-    el.style.flex = 'none';   // shrink the box to the whole lines kept, so no half-line peeks out
+    const over = () => el.scrollHeight > el.clientHeight + 1;
+    const lis = [...el.querySelectorAll('li')];
+    while (over() && lis.length) { const li = lis.pop(); const ul = li.parentNode; li.remove(); if (!ul.children.length) ul.remove(); }
+    let blocks = [...el.children];
+    while (over() && blocks.length > 1) blocks.pop().remove();
+    if (over() && el.firstElementChild) wordFit(el.firstElementChild, el);
   });
+  // Wire: headlines and notes that don't fit end in a "more" link that opens the popup (no "…")
+  document.querySelectorAll('.wire-list .s-title a, .wire-list .s-why').forEach(el => wordFit(el));
 }
 // Front page with nothing to show: say why, and on a fresh day point to the last issue
 // Until the publisher's description is fetched (next run), point to the source instead of leaving a gap.
@@ -485,6 +526,26 @@ function leadSignal(i){
   return `<p class="deck" style="color:var(--muted)">The publisher's description is fetched on the next run. Meanwhile, read it on <a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:var(--primary)">${esc(host || i.source)}</a>${bits.length ? ' (' + bits.join(', ') + ')' : ''}${x.discussion ? `, or see the <a href="${esc(x.discussion)}" target="_blank" rel="noopener" style="color:var(--primary)">discussion</a>` : ''}.</p>`;
 }
 // Column articles (IGR India): Claude's write-up of a news video, shown in a reader with a link to the video
+// Story popup: full headline, the publisher's description, Claude's details and key points
+function openStory(i){
+  if (!i) return;
+  if (i.article) return openArticle(i);
+  const d = $('#reader'), pts = Array.isArray(i.points) ? i.points : [];
+  d.innerHTML = `<article class="story pop" data-id="${esc(i.id)}">
+    <div class="s-top mono"><span class="${catClass(i.category)}">${esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${ago(i.published || i.found)}</span></span></div>
+    <h2>${esc(i.title)}</h2>
+    ${i.summary && i.summary.length >= 40 ? `<p class="pop-desc">${esc(i.summary)}</p>` : ''}
+    ${i.details ? `<p>${esc(i.details)}</p>` : ''}
+    ${pts.length ? `<ul class="pts">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+    <div class="quote">"${esc(i.why_it_matters)}"</div>
+    ${!i.details && !pts.length ? `<p class="mono" style="color:var(--dim);font-size:12px">More details are added on the next run.</p>` : ''}
+    <div class="pop-foot"><span class="mono src">${esc(i.source)}</span>
+      <span class="pop-links"><a class="mono" href="${esc(i.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
+      <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button>
+      <button class="link-btn" data-close>Close</button></span></div>
+  </article>`;
+  d.showModal(); read.add(i.id); store.set('read', [...read]);
+}
 function openArticle(i){
   if (!i) return;
   const d = $('#reader');
@@ -517,14 +578,17 @@ function render(){
   // Lead: top-scored story of the last 24 h (falls back to the newest top story in range)
   const leadPool = all.filter(i => new Date(i.found) >= todayCut);
   const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i) && !isColumn(i) && i.category !== 'Markets').sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
-  const top = ranked[0], alt = ranked.find(i => !isSec(i));
-  const lead = top && isSec(top) && alt && alt.score >= top.score - 1 ? alt : top;
+  // Shuffled on every page load among the best unread stories; once read, the next one takes over
+  const unread = ranked.filter(i => !read.has(i.id));
+  let cands = unread.filter(i => i.score >= (unread[0] ? unread[0].score : 0) - 2).slice(0, 6);
+  if (cands.some(i => !isSec(i))) cands = cands.filter(i => !isSec(i));
+  const lead = cands.length ? cands[Math.floor(LEAD_SEED * cands.length)] : ranked[0];
 
   $('#lead').innerHTML = lead ? `
     <div class="lead-meta"><span class="pill pink">Lead dispatch</span><span class="mono s-when">${attnTag(lead)}<span>${ago(lead.found)}</span></span></div>
     <h2><a href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>${esc(lead.title)}</a></h2>
     <div class="byline mono">From ${esc(lead.source)} · <span class="${catClass(lead.category)}">${esc(lead.category)}</span></div>
-    ${lead.summary && lead.summary.length >= 60 ? `<p class="deck">${esc(lead.summary)}</p>` : leadSignal(lead)}
+    <div class="deck lead-body" data-id="${esc(lead.id)}">${lead.summary && lead.summary.length >= 60 ? `<p>${esc(lead.summary)}${/[.!?"”)]$/.test(lead.summary.trim()) ? '' : ` <a href="#" class="more" data-pop data-id="${esc(lead.id)}">more</a>`}</p>` : leadSignal(lead).replace('class="deck"', '')}${lead.details ? `<p>${esc(lead.details)}</p>` : ''}${Array.isArray(lead.points) && lead.points.length ? `<ul class="pts">${lead.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>
     <div class="quote"><span>"${esc(lead.why_it_matters)}"</span></div>
     <div class="lead-foot story" data-id="${esc(lead.id)}" style="border-bottom:0;padding-bottom:0">
       <span class="mono">Section A · Page 1</span>
@@ -653,9 +717,10 @@ function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 520p
 function perPage(){ return innerWidth <= 680 ? 4 : innerWidth <= 980 ? 4 : 3; }
 function pager(kind, page, pages, total, extra = ''){
   if (pages <= 1) return '';
-  return `<div class="pager ${extra}"><button class="btn alt press" data-page="${kind}" data-dir="-1" ${page === 0 ? 'disabled' : ''}>← Prev</button>
+  // Loops: Next on the last page goes back to page 1, Prev on page 1 goes to the last page
+  return `<div class="pager ${extra}"><button class="btn alt press" data-page="${kind}" data-dir="-1" data-pages="${pages}">← Prev</button>
     <span class="mono">Page ${page + 1} of ${pages} · ${total} stories</span>
-    <button class="btn press" data-page="${kind}" data-dir="1" ${page >= pages - 1 ? 'disabled' : ''}>Next →</button></div>`;
+    <button class="btn press" data-page="${kind}" data-dir="1" data-pages="${pages}">${page >= pages - 1 ? 'Back to page 1 ↺' : 'Next →'}</button></div>`;
 }
 
 function nextRun(){
@@ -742,7 +807,8 @@ document.addEventListener('click', async e => {
     return; }
   if (!e.target.closest('#tracks')) $('#tracks').open = false;
   const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
-    if (pg.dataset.page === 'wire') wirePage += +pg.dataset.dir; else backPage += +pg.dataset.dir;
+    const np = +pg.dataset.pages || 1, step = v => (v + +pg.dataset.dir + np) % np;
+    if (pg.dataset.page === 'wire') wirePage = step(wirePage); else backPage = step(backPage);
     render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
     if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({block:'start'}); return; }
   const v = e.target.closest('[data-view]'); if (v){
@@ -756,13 +822,14 @@ document.addEventListener('click', async e => {
     if (target){ const el = $(target); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1900); }   // show where you landed
     if (v.dataset.view === 'saved') toast('Showing saved stories. Click Front page to go back.');
     return; }
-  if (e.target.closest('[data-close]')){ $('#reader').close(); return; }
+  if (e.target.closest('[data-close]')){ $('#reader').close(); render(); return; }
+  const pop = e.target.closest('[data-pop]'); if (pop){ e.preventDefault(); const st = pop.closest('.story'); openStory(items.find(i => i.id === (pop.dataset.id || (st && st.dataset.id)))); return; }
   const story = e.target.closest('.story'); if (!story) return;
   const id = story.dataset.id;
   if (e.target.closest('[data-article]')){ openArticle(items.find(i => i.id === id)); return; }
   if (e.target.closest('[data-save]')){ saved.has(id) ? saved.delete(id) : saved.add(id); store.set('saved', [...saved]); toast(saved.has(id) ? 'Saved' : 'Removed from saved'); render(); }
   else if (e.target.closest('[data-read]')){ read.has(id) ? read.delete(id) : read.add(id); store.set('read', [...read]); render(); }
-  else if (e.target.closest('[data-open]')){ read.add(id); store.set('read', [...read]); setTimeout(render, 300); }
+  else if (e.target.closest('[data-open]')){ read.add(id); store.set('read', [...read]); setTimeout(() => { if ($('#reader').open) $('#reader').close(); render(); }, 300); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ const b = menuFor; closeShare(); b.focus(); } });
 document.addEventListener('change', e => {

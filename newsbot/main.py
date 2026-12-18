@@ -17,6 +17,7 @@ from . import mailer, render, state
 from .dedupe import fingerprint, same_story
 from . import issues
 from .compose import compose
+from .enrich import enrich
 from .scoring import backend, keyword_prefilter, score_items
 from .sources import Item, fetch_all
 
@@ -98,7 +99,8 @@ def deliver(subject: str, html_body: str, text_body: str, dry: bool) -> None:
     print(f"sent: {subject}")
 
 
-SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra", "summary", "article")
+SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra", "summary", "article",
+               "details", "points")
 
 
 def drop_untrusted(entries: list[dict], cfg: dict) -> list[dict]:
@@ -126,6 +128,8 @@ def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
     site.mkdir(exist_ok=True)
     backfill_descriptions(st)
     st["archive"] = unique_stories(drop_untrusted(st["archive"], cfg) if cfg else st["archive"])
+    if cfg:
+        enrich(st["archive"], cfg, cfg["scoring"].get("enrich_per_run", 25))  # popup details
     items = [{k: (i.get(k) or "")[:320] if k == "summary" else i.get(k) for k in SITE_FIELDS} for i in st["archive"]]
     (site / "items.json").write_text(json.dumps(items, separators=(",", ":")))
     (site / "status.json").write_text(json.dumps({
