@@ -1435,6 +1435,35 @@
    "title": "From AI euphoria to anxiety: Nvidia's turbulent 2026 in five charts",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDd2clp3bTJiVklmbFJJOFppeHBTekEyNkFOcDVJUXdudURSLUt2akJneGVfMlZHR0hkaFVuVmlYU1ZwRHMwV3Zzc2Z4WHpOTF9lUFp5ZTMwbUxYWEtaZi13WVlid1Exbk1PaDc5Z2ZyLTRUa2o2WHdqVXRtY3lFeFF5QXk4Y0Z6SEh2Sk9aQmxNSkNPZjVTVnYzTTE3dndWM3o1blhadlp3SkE?oc=5",
    "why_it_matters": "Retrospective on Nvidia's 2026 sentiment swings; useful context on AI-chip demand but no concrete news."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "A new paper introduces ARC-AGI-3D, a physics-based benchmark for testing how well agents carry out tasks from abstract goals in simulated 3D scenes. It has 12 scenes, five domains and 48 tasks, each with a standard and an abstract prompt (96 variants). The best agent solved 45.8% of variants, while humans solved 88.1%.",
+   "extra": {
+    "code": "https://github.com/Tulirous/ARC-AGI-3D",
+    "paper_id": "2612.28817",
+    "project": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
+    "upvotes": 33
+   },
+   "found": "2026-12-18T15:58:34.526411+00:00",
+   "hype": false,
+   "id": "d7ca280d46347854",
+   "points": [
+    "High-Level evaluation: top agent solved 44/96 variants (45.8%); 20 humans solved 846/960 (88.1%).",
+    "Emergency tasks remain largely unsolved, at 4/240.",
+    "Native track covers five simulated robots; privileged-state replay confirmed 48/48 tasks solvable. Autonomous visuomotor benchmarking is left open.",
+    "Paper submitted 17 Dec 2026 under cs.RO; the page lists code links."
+   ],
+   "points_tried": true,
+   "published": "2026-12-17T09:40:56.000Z",
+   "score": 6,
+   "source": "HF Daily Papers",
+   "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
+   "tier": "fast",
+   "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+   "url": "https://arxiv.org/abs/2612.28817",
+   "why_it_matters": "A new open 3D physics benchmark with code tests agents on abstract-goal task execution, rule discovery, planning and memory, which is useful for evaluating embodied agents."
   }
  ],
  "arxiv_scored": {
@@ -1657,6 +1686,35 @@
    "title": "From AI euphoria to anxiety: Nvidia's turbulent 2026 in five charts",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDd2clp3bTJiVklmbFJJOFppeHBTekEyNkFOcDVJUXdudURSLUt2akJneGVfMlZHR0hkaFVuVmlYU1ZwRHMwV3Zzc2Z4WHpOTF9lUFp5ZTMwbUxYWEtaZi13WVlid1Exbk1PaDc5Z2ZyLTRUa2o2WHdqVXRtY3lFeFF5QXk4Y0Z6SEh2Sk9aQmxNSkNPZjVTVnYzTTE3dndWM3o1blhadlp3SkE?oc=5",
    "why_it_matters": "Retrospective on Nvidia's 2026 sentiment swings; useful context on AI-chip demand but no concrete news."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "A new paper introduces ARC-AGI-3D, a physics-based benchmark for testing how well agents carry out tasks from abstract goals in simulated 3D scenes. It has 12 scenes, five domains and 48 tasks, each with a standard and an abstract prompt (96 variants). The best agent solved 45.8% of variants, while humans solved 88.1%.",
+   "extra": {
+    "code": "https://github.com/Tulirous/ARC-AGI-3D",
+    "paper_id": "2612.28817",
+    "project": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
+    "upvotes": 33
+   },
+   "found": "2026-12-18T15:58:34.526411+00:00",
+   "hype": false,
+   "id": "d7ca280d46347854",
+   "points": [
+    "High-Level evaluation: top agent solved 44/96 variants (45.8%); 20 humans solved 846/960 (88.1%).",
+    "Emergency tasks remain largely unsolved, at 4/240.",
+    "Native track covers five simulated robots; privileged-state replay confirmed 48/48 tasks solvable. Autonomous visuomotor benchmarking is left open.",
+    "Paper submitted 17 Dec 2026 under cs.RO; the page lists code links."
+   ],
+   "points_tried": true,
+   "published": "2026-12-17T09:40:56.000Z",
+   "score": 6,
+   "source": "HF Daily Papers",
+   "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
+   "tier": "fast",
+   "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+   "url": "https://arxiv.org/abs/2612.28817",
+   "why_it_matters": "A new open 3D physics benchmark with code tests agents on abstract-goal task execution, rule discovery, planning and memory, which is useful for evaluating embodied agents."
   }
  ],
  "picks": {
@@ -2054,6 +2112,7 @@
   "349bca1a08ccae47": "2026-12-17T07:02:25.150330+00:00",
   "34aa5b1d1b261a3e": "2026-12-17T07:02:25.150330+00:00",
   "34b0bf3f94c3851e": "2026-12-17T07:02:25.150330+00:00",
+  "34b468ae51dc8c18": "2026-12-18T15:58:31.342756+00:00",
   "354f89a6c7dbf10c": "2026-12-17T07:02:25.150330+00:00",
   "35717aeeb710d1d7": "2026-12-17T07:02:25.150330+00:00",
   "3588ceed41552e46": "2026-12-17T07:02:25.150330+00:00",
@@ -2324,6 +2383,7 @@
   "5dea721207c01d98": "2026-12-17T09:08:48.879987+00:00",
   "5e65c3e89f652651": "2026-12-18T08:37:22.519869+00:00",
   "5e79a69eb14c1c0c": "2026-12-18T08:37:22.519869+00:00",
+  "5eaf66682b8f40c5": "2026-12-18T15:58:31.332382+00:00",
   "5ecb76be37d8b7a7": "2026-12-17T09:09:33.758764+00:00",
   "5ef94984dce414f6": "2026-12-17T07:02:25.150330+00:00",
   "5f9eac6d621aeefb": "2026-12-18T04:44:44.544759+00:00",
@@ -2506,6 +2566,7 @@
   "7c455661ca47e4f4": "2026-12-17T09:08:48.795161+00:00",
   "7c4d82be4673730d": "2026-12-17T09:08:48.762188+00:00",
   "7c671f72088225d3": "2026-12-17T07:02:25.150330+00:00",
+  "7c83b0e0c02e06da": "2026-12-18T15:58:34.526556+00:00",
   "7c9c93e7a4bcfe57": "2026-12-18T08:37:22.519869+00:00",
   "7ce265f64ba8f49c": "2026-12-17T09:08:48.879987+00:00",
   "7d075d34b6327c7d": "2026-12-18T09:35:43.973325+00:00",
@@ -3046,6 +3107,7 @@
   "d77e515deef82e75": "2026-12-17T07:02:25.150330+00:00",
   "d7812f0ce4864c25": "2026-12-18T09:35:36.871546+00:00",
   "d7a371224cc51aa9": "2026-12-17T07:02:25.150330+00:00",
+  "d7ca280d46347854": "2026-12-18T15:58:34.526556+00:00",
   "d7f78a692717f0f6": "2026-12-18T08:37:22.519869+00:00",
   "d819af4ebaa04a75": "2026-12-18T08:37:22.519869+00:00",
   "d823f0eb647dbd65": "2026-12-18T08:35:59.163432+00:00",
@@ -3194,6 +3256,7 @@
   "ed65c23e137f6ad2": "2026-12-17T09:09:33.758764+00:00",
   "ed6724cffe9371f6": "2026-12-17T07:03:04.595038+00:00",
   "eda0c62df63a4f1e": "2026-12-18T15:22:31.128828+00:00",
+  "ee907a5cebfa9526": "2026-12-18T15:58:34.526556+00:00",
   "ee9a46c1cdcaac1c": "2026-12-17T09:08:48.879987+00:00",
   "eeaae76fda2ea576": "2026-12-17T09:08:48.879987+00:00",
   "ef181c3e039465a6": "2026-12-17T07:02:25.150330+00:00",
@@ -3239,6 +3302,7 @@
   "f4c21858b7194a04": "2026-12-18T04:45:13.912608+00:00",
   "f4e7bfce10d680c6": "2026-12-17T07:02:25.150330+00:00",
   "f5158196084b6aae": "2026-12-17T07:02:25.150330+00:00",
+  "f51a2634204f48ee": "2026-12-18T15:58:31.339993+00:00",
   "f5209b3a304cde8b": "2026-12-17T09:09:33.758764+00:00",
   "f5236ab2fcd3d9a6": "2026-12-17T07:02:25.150330+00:00",
   "f55ad5cd998fa802": "2026-12-18T04:45:13.912608+00:00",
@@ -37443,6 +37507,204 @@
     ]
    },
    "ts": "2026-12-18T15:22:46.840466+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1797609016",
+     "add",
+     "attention",
+     "backward",
+     "dtypesifxpu",
+     "flash",
+     "forward",
+     "opinfo",
+     "pytorch",
+     "strict",
+     "viable",
+     "xpu"
+    ],
+    "title": [
+     "1797609016",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-18T15:58:31.332382+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "air",
+     "clear",
+     "deliverie",
+     "first",
+     "force",
+     "hal",
+     "march",
+     "mk1a",
+     "squadron",
+     "teja"
+    ],
+    "title": [
+     "2027",
+     "air",
+     "clear",
+     "deliverie",
+     "first",
+     "force",
+     "hal",
+     "march",
+     "mk1a",
+     "squadron",
+     "teja"
+    ]
+   },
+   "ts": "2026-12-18T15:58:31.339993+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "cleared",
+     "expected",
+     "first",
+     "induction",
+     "march",
+     "mk1a",
+     "squadron",
+     "teja"
+    ],
+    "title": [
+     "2027",
+     "cleared",
+     "expected",
+     "first",
+     "induction",
+     "march",
+     "mk1a",
+     "squadron",
+     "teja"
+    ]
+   },
+   "ts": "2026-12-18T15:58:31.342756+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "big",
+     "errand",
+     "forget",
+     "next",
+     "off",
+     "sending",
+     "shift",
+     "side-by-side",
+     "working"
+    ],
+    "title": [
+     "agent",
+     "big",
+     "errand",
+     "forget",
+     "next",
+     "off",
+     "sending",
+     "shift",
+     "side-by-side",
+     "working"
+    ]
+   },
+   "ts": "2026-12-18T15:58:34.526556+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "embrace",
+     "iit",
+     "innovator",
+     "interact",
+     "joshi",
+     "madra",
+     "minister",
+     "pralhad",
+     "research",
+     "student",
+     "urge",
+     "young"
+    ],
+    "title": [
+     "embrace",
+     "iit",
+     "innovator",
+     "interact",
+     "joshi",
+     "madra",
+     "minister",
+     "pralhad",
+     "research",
+     "student",
+     "urge",
+     "young"
+    ]
+   },
+   "ts": "2026-12-18T15:58:34.526556+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "abstract",
+     "abstraction",
+     "agent",
+     "along",
+     "arc-agi-3d",
+     "axes",
+     "benchmark",
+     "benchmarking",
+     "complementary",
+     "domain",
+     "environment",
+     "execute",
+     "execution",
+     "five",
+     "goal",
+     "instruction",
+     "interaction",
+     "introduce",
+     "l1-l4",
+     "level",
+     "physics-based",
+     "robot",
+     "scene",
+     "simulated",
+     "spanning",
+     "task",
+     "through",
+     "two",
+     "visual",
+     "well"
+    ],
+    "title": [
+     "abstract",
+     "arc-agi-3d",
+     "benchmarking",
+     "environment",
+     "execution",
+     "goal",
+     "simulated",
+     "task"
+    ]
+   },
+   "ts": "2026-12-18T15:58:34.526556+00:00"
   }
  ],
  "titles": {
@@ -37535,6 +37797,7 @@
   "agents fortune 500 firms download researcher planted packages supply chain exper": "2026-12-17T15:17:45.199169+00:00",
   "agents need persistent awareness not just external memory": "2026-12-17T09:08:48.879987+00:00",
   "agile deliberation how helps humans define the gray areas": "2026-12-17T07:02:25.150330+00:00",
+  "air force clears hal for tejas mk1a deliveries first squadron march 2027": "2026-12-18T15:58:31.339993+00:00",
   "algorithmic stability ltl safety specification mining for llm agent runtime moni": "2026-12-18T08:35:59.025466+00:00",
   "all about the angle your photos composed": "2026-12-17T07:02:25.150330+00:00",
   "allstate blames service disruptions driven cyberattacks": "2026-12-17T07:03:04.595038+00:00",
@@ -37569,6 +37832,7 @@
   "apple ios brings back icloud private relay bug exposing real addresses": "2026-12-17T07:02:25.150330+00:00",
   "approximate posterior calibration": "2026-12-18T08:37:22.519869+00:00",
   "arabic asr with nvidia nemotron transcribe why the prompt language matters": "2026-12-18T05:08:38.744371+00:00",
+  "arc agi benchmarking task execution from abstract goals simulated environments": "2026-12-18T15:58:34.526556+00:00",
   "ash drives real robot arm from jetson with skills learned simulation": "2026-12-17T07:02:25.150330+00:00",
   "asian benchmarks mostly rise after stock rally sent wall street higher": "2026-12-18T10:08:05.589342+00:00",
   "ask how stop getting dumber": "2026-12-17T09:09:33.758764+00:00",
@@ -37882,6 +38146,7 @@
   "flowguide future motion aware attention with hazard anticipation for monocular e": "2026-12-18T08:37:22.519869+00:00",
   "fluid natural voice translation with gemini live translate": "2026-12-17T07:02:25.150330+00:00",
   "foreign investors are not india economic report card": "2026-12-18T09:35:43.973325+00:00",
+  "forget sending agents off errands the next big shift working side side": "2026-12-18T15:58:34.526556+00:00",
   "forgotten just hidden stress testing how models unlearn": "2026-12-17T07:02:25.150330+00:00",
   "formally verifying agent written full stack web apps with pdd kit": "2026-12-17T07:02:25.150330+00:00",
   "formally verifying signal security the machine code level": "2026-12-18T15:22:46.840466+00:00",
@@ -38113,6 +38378,7 @@
   "iit bombay hackathon winners visit russia top engineering centres explore intern": "2026-12-18T10:30:11.683781+00:00",
   "iit bombay rosatom announce winners atomic hack india 2026 team nucleus gets mos": "2026-12-18T06:07:29.551526+00:00",
   "iit kanpur new military drone hub wants reduce india import dependence": "2026-12-18T06:07:29.551526+00:00",
+  "iit madras students interact with pralhad joshi minister urges young innovators ": "2026-12-18T15:58:34.526556+00:00",
   "implicit manifold reconstruction potential learning with diffusion score functio": "2026-12-18T08:35:59.122312+00:00",
   "improving breast cancer screening workflows with machine learning": "2026-12-17T07:02:25.150330+00:00",
   "improving forecasts through bias correction application heatwaves": "2026-12-18T08:37:22.519869+00:00",
@@ -38560,6 +38826,7 @@
   "pytorch viable strict 1797580230 coalesce same peer p2p ops into one nccl group ": "2026-12-18T09:35:36.846167+00:00",
   "pytorch viable strict 1797585693": "2026-12-18T09:35:36.844573+00:00",
   "pytorch viable strict 1797590999": "2026-12-18T15:22:31.008293+00:00",
+  "pytorch viable strict 1797609016": "2026-12-18T15:58:31.332382+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
   "query google maps platform geospatial analytics bigquery with agents and skills": "2026-12-17T09:09:33.758764+00:00",
   "quote the day nvidia ceo jensen huang you are not going lose your job but you ar": "2026-12-18T05:25:14.060763+00:00",
@@ -38791,6 +39058,7 @@
   "tech stocks set slide after one day surge": "2026-12-18T09:35:43.973325+00:00",
   "tech stocks surge and oil gains markets for dec": "2026-12-18T06:07:29.551526+00:00",
   "tech stocks surge optimism returns and nvidia shares soar": "2026-12-18T06:07:29.551526+00:00",
+  "tejas mk1a cleared for induction first squadron expected march 2027": "2026-12-18T15:58:31.342756+00:00",
   "tell canada just passed privacy destroying bill companies are leaving": "2026-12-17T07:03:04.595038+00:00",
   "tell your story with new muse image and video features": "2026-12-17T09:09:33.758764+00:00",
   "tenda technology hg15": "2026-12-18T04:44:44.553604+00:00",
