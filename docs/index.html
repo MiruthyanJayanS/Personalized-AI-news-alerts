@@ -517,14 +517,15 @@ function followUp(i){
 // Useful / not for me: kept in this browser; a track with more "not for me" than "useful" moves down the wire
 const trackVote = c => items.filter(i => i.category === c && votes[i.id]).reduce((t, i) => t + votes[i.id], 0);
 // Related stories for the popup: shared headline / description words, plus a nudge for the same track
-const STOP = new Set('the and for with from that this into over your about after their what will have more than been were them they its new how why who are was has can not but all out use using says said now just also make makes made one two first year years week today amid like get gets via'.split(' '));
+const STOP = new Set('the and for with from that this into over your about after their what will have more than been were them they its new how why who are was has can not but all out use using model models data now available open release released based says said now just also make makes made one two first year years week today amid like get gets via'.split(' '));
 const toks = i => new Set(((`${i.title} ${i.summary || ''}`).toLowerCase().match(/[a-z0-9][a-z0-9+-]{2,}/g) || []).filter(w => !STOP.has(w)));
 function related(i){
   const a = toks(i);
-  return items.filter(j => j.id !== i.id && !j.article).map(j => {
+  const t = new Date(i.found);
+  return items.filter(j => j.id !== i.id && !j.article && Math.abs(t - new Date(j.found)) < 14 * 864e5).map(j => {
     const b = toks(j); let s = 0; a.forEach(w => { if (b.has(w)) s++; });
     return [s + (j.category === i.category ? 1 : 0), j]; })
-    .filter(([s]) => s >= 3).sort((x, y) => y[0] - x[0] || (y[1].found || '').localeCompare(x[1].found || '')).slice(0, 3).map(x => x[1]);
+    .filter(([s]) => s >= 4).sort((x, y) => y[0] - x[0] || (y[1].found || '').localeCompare(x[1].found || '')).slice(0, 3).map(x => x[1]);
 }
 // Front-page order: most important first, but security may take at most one slot in three,
 // so AI, ML, tools and cloud news lead the paper. Held-back security stories follow after.
