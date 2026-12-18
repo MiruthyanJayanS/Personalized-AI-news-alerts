@@ -2054,17 +2054,17 @@
   "history": {
    "2": {
     "paper": {
-     "code": "https://github.com/worv-ai/COOK-E",
-     "hf": "https://huggingface.co/papers/2612.27404",
+     "code": "https://github.com/OpenEnvision/WorldAtlas",
+     "hf": "https://huggingface.co/papers/2612.29238",
      "lines": [
-      "Existing benchmarks test robot skills without real humans or latency; COOK-E offers five long-horizon kitchen collaboration tasks to evaluate embodied policies with humans.",
-      "The abstract is truncated, so no results or numbers are given; it only says current policies' ability to collaborate with humans is unclear.",
-      "Useful for engineers building embodied or HRC systems who need evaluation covering manipulation, planning, communication and inference latency with real human partners."
+      "World generation models (video, camera-controlled, 3D/4D, interactive) are judged inconsistently; WorldAtlas offers one benchmark that scores all as videos on quality, consistency, physics, control.",
+      "Across 44 models, strong visual quality often comes with weak camera control or implausible dynamics; from 30 to 60 seconds, strict action accuracy drops in 18 of 19 models.",
+      "Anyone building or comparing world models or interactive generators should read it, since visual polish alone doesn't show consistent, controllable, persistent worlds."
      ],
-     "paper": "https://arxiv.org/abs/2612.27404",
-     "project": "https://worv-ai.github.io/COOK-E/",
-     "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
-     "upvotes": 37
+     "paper": "https://arxiv.org/abs/2612.29238",
+     "project": "https://openenvision.org/WorldAtlas",
+     "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+     "upvotes": 34
     },
     "tldr": [
      "On EKS and SageMaker HyperPod, placement-aware training can recover nearly half the throughput bad network layouts lose.",
@@ -2085,20 +2085,21 @@
   },
   "issue": 2,
   "paper": {
-   "code": "https://github.com/worv-ai/COOK-E",
-   "hf": "https://huggingface.co/papers/2612.27404",
+   "code": "https://github.com/OpenEnvision/WorldAtlas",
+   "hf": "https://huggingface.co/papers/2612.29238",
    "lines": [
-    "Existing benchmarks test robot skills without real humans or latency; COOK-E offers five long-horizon kitchen collaboration tasks to evaluate embodied policies with humans.",
-    "The abstract is truncated, so no results or numbers are given; it only says current policies' ability to collaborate with humans is unclear.",
-    "Useful for engineers building embodied or HRC systems who need evaluation covering manipulation, planning, communication and inference latency with real human partners."
+    "World generation models (video, camera-controlled, 3D/4D, interactive) are judged inconsistently; WorldAtlas offers one benchmark that scores all as videos on quality, consistency, physics, control.",
+    "Across 44 models, strong visual quality often comes with weak camera control or implausible dynamics; from 30 to 60 seconds, strict action accuracy drops in 18 of 19 models.",
+    "Anyone building or comparing world models or interactive generators should read it, since visual polish alone doesn't show consistent, controllable, persistent worlds."
    ],
-   "paper": "https://arxiv.org/abs/2612.27404",
-   "project": "https://worv-ai.github.io/COOK-E/",
-   "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
-   "upvotes": 37
+   "paper": "https://arxiv.org/abs/2612.29238",
+   "project": "https://openenvision.org/WorldAtlas",
+   "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+   "upvotes": 34
   },
   "papers_done": [
-   "2612.27404"
+   "2612.27404",
+   "2612.29238"
   ],
   "tldr": [
    "On EKS and SageMaker HyperPod, placement-aware training can recover nearly half the throughput bad network layouts lose.",
