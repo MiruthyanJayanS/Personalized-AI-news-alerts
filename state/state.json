@@ -1823,6 +1823,7 @@
   "4966dd55d8f35398": "2026-12-17T07:02:25.150330+00:00",
   "496fd2263571ae2a": "2026-12-18T10:08:05.589342+00:00",
   "4990250770242d9e": "2026-12-17T07:02:25.150330+00:00",
+  "49ba85a2cb8dabf6": "2026-12-18T10:30:11.685055+00:00",
   "49db83e253edbf07": "2026-12-17T07:03:04.595038+00:00",
   "4a017e88336f540c": "2026-12-18T06:07:29.551526+00:00",
   "4a084023ad1d6d2c": "2026-12-18T04:45:13.912608+00:00",
@@ -2619,6 +2620,7 @@
   "cf4c73d79350a6db": "2026-12-17T07:02:25.150330+00:00",
   "cfcc7acb02e9ca79": "2026-12-17T07:02:25.150330+00:00",
   "d0233605c78a4ce5": "2026-12-17T07:02:25.150330+00:00",
+  "d0a3e94ae3f57210": "2026-12-18T10:30:13.896251+00:00",
   "d0b6930b6246aa5a": "2026-12-17T07:03:04.595038+00:00",
   "d1318183fe172893": "2026-12-17T07:02:25.150330+00:00",
   "d1430a2ee2f7ff45": "2026-12-18T08:37:22.519869+00:00",
@@ -2730,6 +2732,7 @@
   "e24bba949e871838": "2026-12-17T09:08:48.879987+00:00",
   "e27391c8c1b6d8c6": "2026-12-17T09:08:48.776499+00:00",
   "e29ac258c013c12c": "2026-12-17T07:02:25.150330+00:00",
+  "e2af9fffa2b686e7": "2026-12-18T10:30:11.683781+00:00",
   "e2b0221483802904": "2026-12-17T07:02:25.150330+00:00",
   "e2bf3d72acd93610": "2026-12-17T07:02:25.150330+00:00",
   "e2d99d5a76970538": "2026-12-18T08:37:22.519869+00:00",
@@ -35443,6 +35446,100 @@
     ]
    },
    "ts": "2026-12-18T10:17:54.398003+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bombay",
+     "centre",
+     "engineering",
+     "explore",
+     "hackathon",
+     "iit",
+     "internship",
+     "russia",
+     "top",
+     "visit",
+     "winner"
+    ],
+    "title": [
+     "bombay",
+     "centre",
+     "engineering",
+     "explore",
+     "hackathon",
+     "iit",
+     "internship",
+     "russia",
+     "top",
+     "visit",
+     "winner"
+    ]
+   },
+   "ts": "2026-12-18T10:30:11.683781+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bank",
+     "end",
+     "higher",
+     "losing",
+     "nifty",
+     "psu",
+     "rally",
+     "sensex",
+     "six-day",
+     "snap",
+     "stock",
+     "streak"
+    ],
+    "title": [
+     "bank",
+     "end",
+     "higher",
+     "losing",
+     "nifty",
+     "psu",
+     "rally",
+     "sensex",
+     "six-day",
+     "snap",
+     "stock",
+     "streak"
+    ]
+   },
+   "ts": "2026-12-18T10:30:11.685055+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "abilene",
+     "campu",
+     "cent",
+     "cloud",
+     "complete",
+     "oracle",
+     "per",
+     "revenue",
+     "rise"
+    ],
+    "title": [
+     "abilene",
+     "campu",
+     "cent",
+     "cloud",
+     "complete",
+     "oracle",
+     "per",
+     "revenue",
+     "rise"
+    ]
+   },
+   "ts": "2026-12-18T10:30:13.896251+00:00"
   }
  ],
  "titles": {
@@ -36086,6 +36183,7 @@
   "idea generation": "2026-12-17T09:08:48.879987+00:00",
   "identifying drift diffusion and causal structure from temporal snapshots": "2026-12-18T08:37:22.519869+00:00",
   "ignite 2026 building the frontier ecosystem": "2026-12-17T09:08:48.879987+00:00",
+  "iit bombay hackathon winners visit russia top engineering centres explore intern": "2026-12-18T10:30:11.683781+00:00",
   "iit bombay rosatom announce winners atomic hack india 2026 team nucleus gets mos": "2026-12-18T06:07:29.551526+00:00",
   "iit kanpur new military drone hub wants reduce india import dependence": "2026-12-18T06:07:29.551526+00:00",
   "implicit manifold reconstruction potential learning with diffusion score functio": "2026-12-18T08:35:59.122312+00:00",
@@ -36427,6 +36525,7 @@
   "optimizing splash attention with jax and xla ironwood tpu v7x": "2026-12-17T09:09:33.758764+00:00",
   "optimizing token usage with semantic caching": "2026-12-17T09:09:33.758764+00:00",
   "optunahub platform for black box optimization": "2026-12-18T08:37:22.519869+00:00",
+  "oracle completes abilene campus cloud revenue rises per cent": "2026-12-18T10:30:13.896251+00:00",
   "our approach bioresilience": "2026-12-17T07:02:25.150330+00:00",
   "our first phase embedded assessments": "2026-12-17T07:02:25.150330+00:00",
   "our new blog for science": "2026-12-17T07:02:25.150330+00:00",
@@ -36641,6 +36740,7 @@
   "seeing beyond bmi estimating cardiometabolic risk with smartphone imagery": "2026-12-17T07:02:25.150330+00:00",
   "self spreading worm exploits critical asp net rce flaw infect microsoft iis serv": "2026-12-17T07:02:25.150330+00:00",
   "semidefinite programming relaxations and debiasing for maxcut based clustering": "2026-12-18T08:37:22.519869+00:00",
+  "sensex nifty end higher psu banks rally stocks snap six day losing streak": "2026-12-18T10:30:11.685055+00:00",
   "sensex rises 750 pts from day low nifty reclaims 750 key reasons behind sharp ma": "2026-12-18T09:35:43.973325+00:00",
   "sensex slips over 350 pts early trade nifty below 600": "2026-12-18T06:23:51.611746+00:00",
   "sensorfm towards general intelligence and interface for wearable health data": "2026-12-17T07:02:25.150330+00:00",
