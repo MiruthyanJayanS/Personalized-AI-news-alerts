@@ -109,10 +109,10 @@ sources:
     category: "Leaders & Strategy"
     max_items: 20
     queries:
-      - '("Sundar Pichai" OR "Satya Nadella" OR "Jensen Huang" OR "Sam Altman" OR "Dario Amodei" OR "Demis Hassabis" OR "Mark Zuckerberg") (AI OR cloud OR chips OR security) when:3d'
-      - '("Andy Jassy" OR "Matt Garman" OR "Thomas Kurian" OR "Lisa Su" OR "Mustafa Suleyman" OR "Arvind Krishna" OR "Tim Cook" OR "Elon Musk") (AI OR cloud OR chips) when:3d'
-      - '("Yann LeCun" OR "Andrej Karpathy" OR "Ilya Sutskever" OR "Fei-Fei Li" OR "Geoffrey Hinton" OR "Mira Murati" OR "Nandan Nilekani") AI when:3d'
-      - '("George Kurtz" OR "Nikesh Arora" OR "Jay Chaudhry" OR "Brad Smith") (AI OR security OR cyber) when:3d'
+      - '("Sundar Pichai" OR "Satya Nadella" OR "Jensen Huang" OR "Sam Altman" OR "Dario Amodei" OR "Demis Hassabis" OR "Mark Zuckerberg") (AI OR "AI agents" OR model OR cloud OR chips OR compute) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("Andy Jassy" OR "Matt Garman" OR "Thomas Kurian" OR "Lisa Su" OR "Mustafa Suleyman" OR "Arvind Krishna" OR "Kevin Scott" OR "Greg Brockman") (AI OR cloud OR chips OR "data centers" OR agents) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("Yann LeCun" OR "Andrej Karpathy" OR "Ilya Sutskever" OR "Fei-Fei Li" OR "Geoffrey Hinton" OR "Andrew Ng" OR "Nandan Nilekani") (AI OR "deep learning" OR "machine learning" OR LLM OR AGI) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
+      - '("George Kurtz" OR "Nikesh Arora" OR "Jay Chaudhry" OR "Brad Smith" OR "Charlie Bell" OR "Heather Adkins") (AI OR cybersecurity OR security OR hackers) (says OR said OR interview OR keynote OR warns OR predicts OR plans) -affair -"net worth" -richest -lawsuit -sued -divorce -stake when:3d'
     outlets: [reuters.com, bloomberg.com, cnbc.com, theverge.com, techcrunch.com, ft.com, wsj.com, nytimes.com,
       bbc.com, bbc.co.uk, apnews.com, axios.com, wired.com, arstechnica.com, technologyreview.com, fortune.com,
       businessinsider.com, theinformation.com, semafor.com, venturebeat.com, zdnet.com, theregister.com,

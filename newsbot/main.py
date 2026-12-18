@@ -189,6 +189,9 @@ def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
     print(f"{len(to_score)} new items to score")
     scored = merge(to_score, score_items(to_score, cfg))
     mark_seen(to_score, st)
+    for s_ in scored:
+        if s_.get("category") == "Leaders & Strategy":
+            print(f"  leader {s_['score']}/10{' hype' if s_.get('hype') else ''}: {s_['title'][:90]}")
 
     alert_t, digest_t = cfg["scoring"]["alert_threshold"], cfg["scoring"]["digest_threshold"]
     alerts = [] if bootstrap else sorted([s for s in scored if s["score"] >= alert_t], key=lambda s: -s["score"])
