@@ -314,7 +314,13 @@ def fetch_gnews(src: dict) -> list[Item]:
     out, seen = [], set()
     for q in src["queries"]:
         url = f"https://news.google.com/rss/search?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
-        feed = feedparser.parse(_get(url).content)
+        try:
+            feed = feedparser.parse(_get(url).content)
+        except Exception as exc:  # one rate-limited query must not drop the whole section
+            print(f"  {src['name']}: query skipped ({exc.__class__.__name__})")
+            continue
+        finally:
+            time.sleep(1.5)  # be gentle with Google News between queries
         for e in feed.entries[:40]:
             outlet = e.get("source") or {}
             home, name = outlet.get("href", ""), outlet.get("title", "")
