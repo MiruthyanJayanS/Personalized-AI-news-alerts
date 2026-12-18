@@ -198,7 +198,9 @@ def fetch_hf_papers(src: dict) -> list[Item]:
         out.append(Item(
             source=src["name"], tier=src["tier"], title=clean(paper.get("title", ""), 300),
             url=f"https://arxiv.org/abs/{pid}", summary=clean(paper.get("summary", "")),
-            published=p.get("publishedAt", ""), extra={"upvotes": paper.get("upvotes")},
+            published=p.get("publishedAt", ""),
+            extra={"upvotes": paper.get("upvotes"), "paper_id": pid,
+                   "code": paper.get("githubRepo") or "", "project": paper.get("projectPage") or ""},
         ))
     return out
 

@@ -1,8 +1,10 @@
 {
   "name": "The Daily Gradient",
   "short_name": "Gradient",
-  "description": "MJ's personalized AI, ML, Cloud & Security. Signal over noise.",
+  "description": "MJ's daily read on the tech frontier. Signal over noise.",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#141219",
   "theme_color": "#141219",

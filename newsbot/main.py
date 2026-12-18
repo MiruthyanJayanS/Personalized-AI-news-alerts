@@ -18,6 +18,7 @@ from .dedupe import fingerprint, same_story
 from . import issues
 from .compose import compose
 from .enrich import enrich
+from . import picks as picks_mod
 from .scoring import backend, keyword_prefilter, score_items
 from .sources import Item, fetch_all
 
@@ -130,6 +131,10 @@ def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
     st["archive"] = unique_stories(drop_untrusted(st["archive"], cfg) if cfg else st["archive"])
     if cfg:
         enrich(st["archive"], cfg, cfg["scoring"].get("enrich_per_run", 25))  # popup details
+        picks_mod.update(st.pop("_fetched", []), st, cfg)                      # Tool / Paper of the Day
+    st.pop("_fetched", None)
+    (site / "picks.json").write_text(json.dumps({k: v for k, v in st.get("picks", {}).items() if k in ("issue", "tool", "paper", "tldr", "history")},
+                                                separators=(",", ":")))
     items = [{k: (i.get(k) or "")[:320] if k == "summary" else i.get(k) for k in SITE_FIELDS} for i in st["archive"]]
     (site / "items.json").write_text(json.dumps(items, separators=(",", ":")))
     (site / "status.json").write_text(json.dumps({
@@ -170,6 +175,7 @@ def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
     for e in errors:
         print("  feed error:", e)
     fresh = recent_first(dedupe(items, st))
+    st["_fetched"] = items   # for today's picks (not saved)
 
     bootstrap = not st.get("bootstrapped")
     if bootstrap:

@@ -109,7 +109,7 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 
 /* ---------- Front page grid ---------- */
 .front{display:grid;grid-template-columns:5fr 4fr 3fr;gap:0;border-bottom:2px dashed var(--line)}
-.col{padding:28px 28px 32px}
+.col{padding:28px 28px 32px;min-width:0;overflow-wrap:anywhere}
 .col:first-child{padding-left:0;border-right:1px solid var(--line)}
 .col:nth-child(2){border-right:1px solid var(--line)}
 .col:last-child{padding-right:0}
@@ -163,7 +163,66 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .card .links{display:flex;gap:18px;flex-wrap:wrap}
 .card .links a{font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--secondary);text-decoration:none}
 .card .links a:hover{text-decoration:underline}
-.card.tally{border-color:var(--green);display:none}
+.card.picks{border-color:var(--green)}
+.pk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;white-space:nowrap}
+.pk-tabs{display:flex;flex-wrap:nowrap;flex:none;gap:11px;align-items:center;white-space:nowrap}
+.card.picks{container-type:inline-size}
+@container (max-width:240px){#pk-label{display:none}.pk-tabs{margin:0 auto 0 0}}
+.pk-tabs a{color:var(--dim);text-decoration:none;font-weight:600}
+.pk-tabs a:hover{color:var(--secondary)}
+.pk-tabs a.on{color:var(--secondary);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pk h4{font:700 18px/23px var(--f-display);margin:8px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pk h4 a{text-decoration:none}
+.pk h4 a:hover{text-decoration:underline}
+.card .pk p,.pk ol{font:400 13px/19px var(--f-body);color:var(--muted);margin:0 0 8px}
+.pk p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pk ol{padding-left:18px}
+.pk ol li{margin:0 0 3px}
+.pk ol li::marker{color:var(--secondary);font-weight:600}
+.try{display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:5px 5px 5px 10px;margin:0 0 8px}
+.try code{flex:1;min-width:0;font:500 12px/18px var(--f-mono);color:var(--secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.try button{flex:none;font:600 11px/14px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:9999px;padding:3px 9px;cursor:pointer}
+.try button:hover{border-color:var(--secondary);color:var(--secondary)}
+.pk-links{display:flex;gap:14px;align-items:center;white-space:nowrap;font-size:11px}
+.pk-links a{color:var(--secondary);text-decoration:none;font-weight:600}
+.pk-links a:hover{text-decoration:underline}
+.pk-links span{color:var(--dim);margin-left:auto}
+.pk-empty{font-size:13px!important;line-height:19px!important}
+.fit-hide{display:none!important}
+.fit-1{-webkit-line-clamp:1!important}
+.fol{flex:none;background:none;border:0;padding:0 2px;font-size:15px;line-height:16px;color:var(--dim);cursor:pointer}
+.fol:hover,.fol.on{color:var(--secondary)}
+.fol-mark{color:var(--secondary);margin-right:4px}
+.ms-follow{border-top:1px solid var(--line);margin-top:4px;padding:8px 6px 4px}
+.ms-follow input{width:100%;font:400 13px/18px var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:6px 8px;outline:none}
+.ms-follow input:focus{border-color:var(--primary)}
+.ms-follow .chips{margin-top:6px}
+.ms-follow .chip{font-size:11px;padding:3px 9px;border-color:var(--secondary);color:var(--secondary)}
+.ms-hint{display:block;color:var(--dim);font:500 11px/15px var(--f-mono);letter-spacing:.3px;text-transform:uppercase;margin:0 0 6px}
+#listen.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+@keyframes cue{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--secondary) 60%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+#listen.cue{border-color:var(--secondary);color:var(--secondary);animation:cue 1.4s ease-in-out infinite}
+.story.speaking{box-shadow:inset 3px 0 0 var(--secondary);padding-left:10px!important}
+.related{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.related .mono{color:var(--dim)}
+.related ul{list-style:none;margin:6px 0 0;padding:0}
+.related li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font:600 15px/21px var(--f-display)}
+.related li a{text-decoration:none;color:var(--ink)}
+.related li a:hover{text-decoration:underline;color:var(--primary)}
+.related li span{flex:none;color:var(--dim);font-size:11px}
+.card.tally{display:none}
+.pk ul.pk-brief{list-style:none;padding:0;margin:8px 0 0}
+.pk-brief li{position:relative;padding:0 0 0 14px;margin:0 0 7px;font:400 13px/19px var(--f-body);color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pk-brief li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--secondary)}
+.pk-hits li a{text-decoration:none;color:var(--ink);cursor:pointer}
+.pk-hits li a:hover{text-decoration:underline;color:var(--primary)}
+.tag-stack{color:var(--cloud)!important}
+.tag-fu{color:var(--tertiary);margin-right:4px}
+.s-acts a.code{color:var(--secondary);text-decoration:none}
+.vote{display:flex;align-items:center;gap:14px;margin-top:12px;color:var(--dim);font-size:12px}
+.vote a{color:var(--secondary);text-decoration:none;font-weight:600}
+.vote a.on{color:var(--on-green);background:var(--green);border-radius:9999px;padding:1px 8px}
+.vote a:hover{text-decoration:underline}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .nums b{display:block;font:700 28px/32px var(--f-display);color:var(--ink)}
 .nums span{font:600 11px/14px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim)}
@@ -317,10 +376,20 @@ footer a:hover{color:var(--primary)}
   aside.col:last-child{padding-right:6px;padding-bottom:24px}
   aside .card + .card{margin-top:0}
   aside .card{flex:none}
+  .fold #alerts2{display:none}
   aside .card.rose{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
   aside .card.rose .leaders{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
   aside .card.rose p{flex:none;margin-bottom:0}
 }
+/* Short desktop windows (browser zoom 125-175%): tighter cards so every card keeps its links */
+@media (min-width:981px) and (min-height:600px) and (max-height:760px){
+  aside.col{gap:12px}
+  aside .card{padding:12px 16px}
+  aside .card h3{font-size:19px;line-height:24px;margin:4px 0}
+  aside .facts{margin:6px 0 2px;gap:4px 12px}
+  .pk h4{margin:4px 0 2px}
+}
+.errs:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -346,6 +415,7 @@ footer a:hover{color:var(--primary)}
       <span class="sr">Search</span><input type="search" id="q" placeholder="Search headlines, sources, notes"></label>
     <select id="range" aria-label="Time range"><option value="issue" selected>This issue</option><option value="24">Last 24 h</option><option value="72">Last 3 days</option><option value="168">Last 7 days</option><option value="0">Everything</option></select>
     <button class="toggle" id="unread">Unread only</button>
+    <button class="toggle" id="listen" aria-pressed="false" title="Read this issue aloud">▶ Listen</button>
     <button class="toggle" id="theme" aria-label="Switch light or dark">Light</button>
   </div>
 
@@ -364,9 +434,10 @@ footer a:hover{color:var(--primary)}
         <button class="btn press" id="alerts2" style="width:100%">Turn on alerts</button>
         <div class="errs" id="errs"></div>
       </div>
-      <div class="card tally">
-        <span class="mono" style="color:var(--secondary)">Today in numbers</span>
-        <div class="nums" id="nums"></div>
+      <div class="card picks">
+        <div class="pk-head"><span class="mono" style="color:var(--secondary)" id="pk-label">Picks</span>
+          <nav class="pk-tabs mono" aria-label="Today's picks"><a href="#" data-pk="brief" title="In 30 seconds">30s</a><a href="#" data-pk="tool" title="Tool of the day">Tool</a><a href="#" data-pk="paper" title="Paper corner">Paper</a><a href="#" data-pk="hits" title="Quick hits">Hits</a></nav></div>
+        <div id="picks"></div>
       </div>
       <div class="card rose">
         <span class="mono" style="color:var(--tertiary)">Leaders' desk</span>
@@ -387,7 +458,7 @@ footer a:hover{color:var(--primary)}
 
   <footer>
     <div><b>The Daily Gradient</b><div style="font-size:14px">Claude reads trusted sources three times a day and keeps only what engineers need. No hype, no repeats. Hosted on GitHub Pages, zero trackers.</div></div>
-    <div class="links mono"><a href="#front" data-view="front">Back to top</a><a href="#archive" data-view="archive">Archive</a><a id="repo" href="#" target="_blank" rel="noopener">GitHub repo</a><a id="prefs" href="#" target="_blank" rel="noopener">Edit interests</a><a href="#" id="markall">Mark all read</a></div>
+    <div class="links mono"><a href="#front" data-view="front">Back to top</a><a href="#archive" data-view="archive">Archive</a><a id="repo" href="#" target="_blank" rel="noopener">GitHub repo</a><a id="prefs" href="#" target="_blank" rel="noopener">Edit interests</a><a href="#" id="markall">Mark all read</a><a href="#" id="install" hidden>Install app</a></div>
   </footer>
 </div>
 
@@ -406,6 +477,8 @@ const FIRST_ISSUE = Date.UTC(2026, 11, 17);              // Vol. 01, Issue #001
 const RUN_HOURS_IST = [8, 14, 20];                        // keep in sync with .github/workflows/alerts.yml
 const LEAD_SEED = Math.random();   // new lead pick on every refresh
 let items = [], status = {}, cats = new Set(store.get('tracks', [])), ldIdx = 0, view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
+let votes = store.get('votes', {});
+let picks = {}, pkTab = store.get('pkTab', 'brief'), follow = store.get('follow', {tracks: [], words: []});
 let read = new Set(store.get('read', [])), saved = new Set(store.get('saved', [])), notifySeen = new Set(store.get('notifySeen', []));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -426,6 +499,35 @@ const isSec = i => /secur/i.test(i.category || '');
 const attn = i => i.score >= 8 ? ['hi','Must read'] : i.score >= 6 ? ['mid','Worth a look'] : ['lo','Light read'];
 const attnTag = i => { const [k, t] = attn(i); return `<span class="att att-${k}">${t}</span>`; };
 const isLeader = i => /leader/i.test(i.category || '');
+// Read time: the popup text (headline, description, details, key points, why it matters) at 200 words a minute
+const words = i => [i.title, i.summary, i.details, ...(Array.isArray(i.points) ? i.points : []), i.why_it_matters, i.article].join(' ').split(/\s+/).filter(Boolean).length;
+const readMin = i => Math.max(1, Math.round(words(i) / 200));
+// Follow a track or a company / topic: those stories get a star and go first in the wire
+const reEsc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const followed = i => follow.tracks.includes(i.category) || follow.words.some(w => new RegExp(`(^|[^a-z0-9])${reEsc(w)}($|[^a-z0-9])`, 'i').test(`${i.title} ${i.summary || ''} ${i.source}`));
+// "Your stack": stories that mention tools you use (same list as the email; a guess until MJ confirms it)
+const STACK = ["PyTorch", "TensorFlow", "JAX", "Hugging Face", "Transformers", "vLLM", "Ollama", "LangChain", "LlamaIndex", "CUDA", "Docker", "Kubernetes", "Python", "Jupyter", "scikit-learn", "pandas", "AWS", "Azure", "Google Cloud", "GCP", "Next.js", "Grafana", "Linux", "GitHub"];
+const stackOf = i => STACK.filter(t => new RegExp(`(^|[^\\w.])${reEsc(t)}(?![\\w])`, 'i').test(`${i.title} ${i.summary || ''} ${i.details || ''}`));
+// Follow-up: a security story that reports a patch or update to an earlier story from the last week
+const CVE = /CVE-\d{4}-\d{4,}/gi;
+function followUp(i){
+  if (!isSec(i) || !/\b(patch(es|ed)?|fix(es|ed)?|update[sd]?|mitigat\w*|advisory)\b/i.test(`${i.title} ${i.summary || ''}`)) return false;
+  const t = new Date(i.found), mine = new Set((`${i.title} ${i.summary || ''}`.match(CVE) || []).map(c => c.toUpperCase())), a = toks(i);
+  return items.some(j => j.id !== i.id && isSec(j) && new Date(j.found) < t && t - new Date(j.found) < 7 * 864e5 &&
+    ((`${j.title} ${j.summary || ''}`.match(CVE) || []).some(c => mine.has(c.toUpperCase())) || [...toks(j)].filter(w => a.has(w)).length >= 4));
+}
+// Useful / not for me: kept in this browser; a track with more "not for me" than "useful" moves down the wire
+const trackVote = c => items.filter(i => i.category === c && votes[i.id]).reduce((t, i) => t + votes[i.id], 0);
+// Related stories for the popup: shared headline / description words, plus a nudge for the same track
+const STOP = new Set('the and for with from that this into over your about after their what will have more than been were them they its new how why who are was has can not but all out use using says said now just also make makes made one two first year years week today amid like get gets via'.split(' '));
+const toks = i => new Set(((`${i.title} ${i.summary || ''}`).toLowerCase().match(/[a-z0-9][a-z0-9+-]{2,}/g) || []).filter(w => !STOP.has(w)));
+function related(i){
+  const a = toks(i);
+  return items.filter(j => j.id !== i.id && !j.article).map(j => {
+    const b = toks(j); let s = 0; a.forEach(w => { if (b.has(w)) s++; });
+    return [s + (j.category === i.category ? 1 : 0), j]; })
+    .filter(([s]) => s >= 3).sort((x, y) => y[0] - x[0] || (y[1].found || '').localeCompare(x[1].found || '')).slice(0, 3).map(x => x[1]);
+}
 // Front-page order: most important first, but security may take at most one slot in three,
 // so AI, ML, tools and cloud news lead the paper. Held-back security stories follow after.
 function balance(list){
@@ -443,8 +545,9 @@ const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 async function load(){
   try {
     const t = '?t=' + Date.now();
-    const [a, b] = await Promise.all([fetch('items.json' + t), fetch('status.json' + t)]);
+    const [a, b, c] = await Promise.all([fetch('items.json' + t), fetch('status.json' + t), fetch('picks.json' + t).catch(() => null)]);
     items = a.ok ? await a.json() : []; status = b.ok ? await b.json() : {};
+    picks = c && c.ok ? await c.json() : {};
   } catch (e) { console.log('load failed', e); }
   if (status.repo){ $('#repo').href = `https://github.com/${status.repo}`; $('#prefs').href = `https://github.com/${status.repo}/edit/main/config.yaml`; }
   maybeNotify(); render();
@@ -464,53 +567,44 @@ function pool(){
 /* ---------- Rendering ---------- */
 function storyHTML(i, opts = {}){
   return `<article class="story ${read.has(i.id)?'read':''}" data-id="${esc(i.id)}">
-    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${i.extra && i.extra.tag ? esc(i.extra.tag) : esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${opts.issue ? day(i.found) : ago(i.found)}</span></span></div>
+    <div class="s-top mono"><span class="${catClass(i.category)}">${followed(i) ? '<span class="fol-mark" title="You follow this">★</span>' : ''}${followUp(i) ? '<span class="tag-fu">Follow-up ·</span>' : ''}${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${i.extra && i.extra.tag ? esc(i.extra.tag) : esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${opts.issue ? day(i.found) : ago(i.found)}</span></span></div>
     <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-pop>${esc(i.title)}</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></div>
     <p class="s-why">${esc(i.why_it_matters)}</p>
-    <div class="s-acts"><span class="mono src" title="${esc(i.source)}">${esc(i.source)}</span>
+    <div class="s-acts">${stackOf(i).length ? `<span class="mono tag-stack" title="Mentions ${esc(stackOf(i).join(', '))}">Your stack</span>` : ''}<span class="mono src" title="${esc(i.source)}">${esc(i.source)}</span>
+      ${i.extra && i.extra.code ? `<a class="mono code" href="${esc(i.extra.code)}" target="_blank" rel="noopener">Code available</a>` : ''}
       ${i.article ? `<button class="link-btn" data-article>Read article</button>` : ''}
       <button class="link-btn" data-save>${saved.has(i.id)?'★ Saved':'☆ Save'}</button>
       <button class="link-btn" data-read>${read.has(i.id)?'Mark unread':'Mark read'}</button></div>
   </article>`;
 }
 
-// Clamp long text to the whole lines that fit its box (no faded half-lines)
-// Cut text at a whole word so it fits its box, then add an inline "more" link to the story popup
-function wordFit(el, box){
-  box = box || el;
-  el.style.webkitLineClamp = 'unset'; el.style.display = 'block';
-  if (box === el){ el.style.maxHeight = ''; }
-  const fits = () => box.scrollHeight <= box.clientHeight + 3;   // small slack: mixed fonts can add a pixel or two
-  if (box === el){
-    const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || 20;
-    const lines = +el.dataset.lines || +(el.closest('.wire-list') && el.classList.contains('s-why') ? getComputedStyle(el.closest('.wire-list')).getPropertyValue('--why') || 2 : 2);
-    const tight = el.classList.contains('s-why') && el.closest('.wire-list.tight');
-    el.style.maxHeight = (lh * (tight ? 1 : lines) + 1) + 'px'; el.style.overflow = 'hidden';
-  }
-  if (fits()) return;
-  const full = el.dataset.full || (el.dataset.full = el.textContent.replace(/\s*more$/, '')), words = full.split(/\s+/);
-  const bid = box.dataset.id ? ` data-id="${box.dataset.id}"` : '';
-  const more = el.tagName === 'A' ? '<span class="more">more</span>' : `<a href="#" class="more" data-pop${bid}>more</a>`;
-  let lo = 0, hi = words.length;
-  while (lo < hi){ const mid = Math.ceil((lo + hi) / 2); el.innerHTML = esc(words.slice(0, mid).join(' ')) + ' ' + more; if (fits()) lo = mid; else hi = mid - 1; }
-  el.innerHTML = esc(words.slice(0, Math.max(lo, 1)).join(' ')) + ' ' + more;
+// Text that doesn't fit ends in "…" (CSS line clamps). On the one-screen desktop layout the
+// Leaders' desk, Today's picks and the lead body give up their least important lines first.
+function clampLines(el, room){
+  const lh = parseFloat(getComputedStyle(el).lineHeight) || 24;
+  const n = Math.max(1, Math.floor((room + 1) / lh));
+  el.style.display = '-webkit-box'; el.style.webkitBoxOrient = 'vertical'; el.style.webkitLineClamp = String(n); el.style.overflow = 'hidden';
+}
+function fitAside(){
+  const aside = document.querySelector('aside.col'); if (!aside) return;
+  aside.querySelectorAll('.fit-hide, .fit-1').forEach(e => e.classList.remove('fit-hide', 'fit-1'));
+  if (!foldMode()) return;
+  const boxes = [...aside.querySelectorAll('.card, #leaders, #picks')];
+  const over = () => aside.scrollHeight > aside.clientHeight + 1 || boxes.some(b => b.offsetParent && b.scrollHeight > b.clientHeight + 1);
+  // each step returns an undo, so steps that turn out not to be needed are given back afterwards
+  const mark = (sel, cls) => { const els = [...aside.querySelectorAll(sel)]; els.forEach(e => e.classList.add(cls)); return () => els.forEach(e => e.classList.remove(cls)); };
+  const hide = sel => mark(sel, 'fit-hide'), one = sel => mark(sel, 'fit-1');
+  const steps = [() => hide('.pk-brief li:nth-child(n+4)'), () => hide('.pk-why'), () => hide('.ld-why'), () => one('.pk h4, .pk-what'), () => hide('#checked dt:nth-of-type(n+3), #checked dd:nth-of-type(n+3)'),
+    () => one('.leaders .ld > a'), () => hide('.card.rose h3'), () => one('.pk-brief li'), () => hide('.pk ol li:nth-child(n+2), .pk-brief li:nth-child(n+3)'), () => hide('.pk-what, .pk-lines'), () => hide('.try'), () => hide('#next'), () => hide('.card.picks')];
+  const done = [];
+  for (const step of steps){ if (!over()) break; done.push(step()); }
+  for (let k = done.length - 2; k >= 0; k--){ done[k](); if (over()) steps[k](); }   // keep as much text as fits
 }
 function fitText(){
-  // Editor's note: on very short screens drop its heading rather than cut the note
-  const note = document.querySelector('aside .card.rose'), h = note && note.querySelector('h3');
-  if (h){
-    h.style.display = '';
-    const list = note.querySelector('#leaders'), why = note.querySelector('.ld-why');
-    if (why) why.style.display = '';
-    const over = () => list.scrollHeight > list.clientHeight + 1 || note.scrollHeight > note.clientHeight + 1;
-    if (foldMode()){   // keep Prev / Next / Shuffle visible: drop the summary line, then the heading
-      if (why && over()) why.style.display = 'none';
-      if (over()){ h.style.display = 'none'; if (why){ why.style.display = ''; if (over()) why.style.display = 'none'; } }
-    }
-  }
+  fitAside();
   // Lead body: drop whole blocks (key points first, then whole list items) that don't fit;
-  // the last paragraph that doesn't fit is cut at a word and ends with a "more" link (no "…").
+  // the last paragraph is clamped to the lines that fit and ends in "…".
   document.querySelectorAll('.lead .lead-body').forEach(el => {
     if (!foldMode()) return;
     const over = () => el.scrollHeight > el.clientHeight + 1;
@@ -518,10 +612,9 @@ function fitText(){
     while (over() && lis.length) { const li = lis.pop(); const ul = li.parentNode; li.remove(); if (!ul.children.length) ul.remove(); }
     let blocks = [...el.children];
     while (over() && blocks.length > 1) blocks.pop().remove();
-    if (over() && el.firstElementChild) wordFit(el.firstElementChild, el);
+    const last = el.lastElementChild;
+    if (over() && last) clampLines(last, el.getBoundingClientRect().bottom - last.getBoundingClientRect().top);
   });
-  // Wire: headlines and notes that don't fit end in a "more" link that opens the popup (no "…")
-  document.querySelectorAll('.wire-list .s-title a, .wire-list .s-why, .leaders .ld > a, .leaders .ld-why').forEach(el => wordFit(el));
 }
 // Front page with nothing to show: say why, and on a fresh day point to the last issue
 // Until the publisher's description is fetched (next run), point to the source instead of leaving a gap.
@@ -539,7 +632,8 @@ function leadSignal(i){
 function openReader(){
   const d = $('#reader');
   d.classList.remove('dusting'); d.style.filter = ''; d.style.opacity = ''; d.style.transform = '';
-  d.showModal(); d.classList.remove('popping'); void d.offsetWidth; d.classList.add('popping');
+  if (!d.open) d.showModal();   // a related story opens in the same popup
+  d.scrollTop = 0; d.classList.remove('popping'); void d.offsetWidth; d.classList.add('popping');
 }
 let dusting = false;
 function closeReader(){
@@ -566,7 +660,7 @@ function openStory(i){
   if (i.article) return openArticle(i);
   const d = $('#reader'), pts = Array.isArray(i.points) ? i.points : [];
   d.innerHTML = `<article class="story pop" data-id="${esc(i.id)}">
-    <div class="s-top mono"><span class="${catClass(i.category)}">${esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${ago(i.published || i.found)}</span></span></div>
+    <div class="s-top mono"><span class="${catClass(i.category)}">${followed(i) ? '<span class="fol-mark">★</span>' : ''}${followUp(i) ? '<span class="tag-fu">Follow-up ·</span>' : ''}${esc(i.category)}${stackOf(i).length ? ` · <span class="tag-stack">Your stack: ${esc(stackOf(i).slice(0, 3).join(', '))}</span>` : ''}</span><span class="s-when">${attnTag(i)}<span>${readMin(i)} min read · ${ago(i.published || i.found)}</span></span></div>
     <h2>${esc(i.title)}</h2>
     ${i.summary && i.summary.length >= 40 ? `<p class="pop-desc">${esc(i.summary)}</p>` : ''}
     ${i.details ? `<p>${esc(i.details)}</p>` : ''}
@@ -574,8 +668,10 @@ function openStory(i){
     <div class="quote">"${esc(i.why_it_matters)}"</div>
     ${!i.details && !pts.length ? `<p class="mono" style="color:var(--dim);font-size:12px">More details are added on the next run.</p>` : ''}
     <div class="pop-foot"><span class="mono src">${esc(i.source)}</span>
-      <span class="pop-links"><a class="mono" href="${esc(i.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
+      <span class="pop-links">${synth ? `<a class="mono" href="#" data-listen-story="${esc(i.id)}">▶ Listen</a>` : ''}<a class="mono" href="${esc(i.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></span></div>
+    <div class="vote mono"><span>Useful?</span><a href="#" data-vote="1" class="${votes[i.id] === 1 ? 'on' : ''}">👍 Yes</a><a href="#" data-vote="-1" class="${votes[i.id] === -1 ? 'on' : ''}">👎 Not for me</a>${i.extra && i.extra.code ? `<a href="${esc(i.extra.code)}" target="_blank" rel="noopener" style="margin-left:auto">Code available →</a>` : ''}</div>
+    ${(rel => rel.length ? `<div class="related"><span class="mono">Related stories</span><ul>${rel.map(j => `<li><a href="${esc(j.url)}" data-pop data-id="${esc(j.id)}">${esc(j.title)}</a><span class="mono">${ago(j.published || j.found)}</span></li>`).join('')}</ul></div>` : '')(related(i))}
   </article>`;
   openReader(); read.add(i.id); store.set('read', [...read]);
 }
@@ -620,8 +716,8 @@ function render(){
   $('#lead').innerHTML = lead ? `
     <div class="lead-meta"><span class="pill pink">Lead dispatch</span><span class="mono s-when">${attnTag(lead)}<span>${ago(lead.found)}</span></span></div>
     <h2><a href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>${esc(lead.title)}</a></h2>
-    <div class="byline mono">From ${esc(lead.source)} · <span class="${catClass(lead.category)}">${esc(lead.category)}</span></div>
-    <div class="deck lead-body" data-id="${esc(lead.id)}">${lead.summary && lead.summary.length >= 60 ? `<p>${esc(lead.summary)}${/[.!?"”)]$/.test(lead.summary.trim()) ? '' : ` <a href="#" class="more" data-pop data-id="${esc(lead.id)}">more</a>`}</p>` : leadSignal(lead).replace('class="deck"', '')}${lead.details ? `<p>${esc(lead.details)}</p>` : ''}${Array.isArray(lead.points) && lead.points.length ? `<ul class="pts">${lead.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>
+    <div class="byline mono">${followed(lead) ? '<span class="fol-mark" title="You follow this">★</span>' : ''}From ${esc(lead.source)} · <span class="${catClass(lead.category)}">${esc(lead.category)}</span> · ${readMin(lead)} min read</div>
+    <div class="deck lead-body" data-id="${esc(lead.id)}">${lead.summary && lead.summary.length >= 60 ? `<p>${esc(lead.summary.trim())}${/[.!?"”)…]$/.test(lead.summary.trim()) ? '' : '…'}</p>` : leadSignal(lead).replace('class="deck"', '')}${lead.details ? `<p>${esc(lead.details)}</p>` : ''}${Array.isArray(lead.points) && lead.points.length ? `<ul class="pts">${lead.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>
     <div class="quote"><span>"${esc(lead.why_it_matters)}"</span></div>
     <div class="lead-foot story" data-id="${esc(lead.id)}" style="border-bottom:0;padding-bottom:0">
       <span class="mono">Section A · Page 1</span>
@@ -638,10 +734,17 @@ function render(){
   const tracks = Object.keys(counts).sort((a,b) => counts[b]-counts[a] || a.localeCompare(b));
   const picked = [...cats].filter(c => counts[c]);
   $('#tracks-label').textContent = !picked.length ? `All tracks · ${wireAll.length}` : picked.length === 1 ? (SHORT[picked[0]] || picked[0]) : `${picked.length} tracks`;
+  const hadFocus = document.activeElement && document.activeElement.id === 'follow-in';
   $('#tracks-panel').innerHTML = `<label class="ms-opt"><input type="checkbox" data-track="" ${picked.length ? '' : 'checked'}><span>All tracks</span><span class="n">${wireAll.length}</span></label>`
-    + tracks.map(c => `<label class="ms-opt" title="${esc(c)}"><input type="checkbox" data-track="${esc(c)}" ${cats.has(c) ? 'checked' : ''}><span>${esc(SHORT[c] || c)}</span><span class="n">${counts[c]}</span></label>`).join('');
+    + tracks.map(c => { const f = follow.tracks.includes(c);
+      return `<label class="ms-opt" title="${esc(c)}"><input type="checkbox" data-track="${esc(c)}" ${cats.has(c) ? 'checked' : ''}><span>${esc(SHORT[c] || c)}</span><span class="n">${counts[c]}</span><button type="button" class="fol ${f ? 'on' : ''}" data-follow="${esc(c)}" aria-pressed="${f}" title="${f ? 'Unfollow' : 'Follow'} ${esc(c)}">${f ? '★' : '☆'}</button></label>`; }).join('')
+    + `<div class="ms-follow"><span class="ms-hint">★ Follow: starred stories go first</span><input id="follow-in" type="text" placeholder="Follow a company or topic, then Enter" aria-label="Follow a company or topic" maxlength="30">${follow.words.length ? `<div class="chips">${follow.words.map(w => `<button type="button" class="chip" data-unfollow="${esc(w)}" title="Stop following ${esc(w)}">★ ${esc(w)} ×</button>`).join('')}</div>` : ''}</div>`;
+  if (hadFocus) $('#follow-in').focus();
   const inTrack = i => !picked.length || picked.includes(i.category);
-  const wire = view === 'saved' ? wireAll.filter(inTrack) : balance(wireAll.filter(inTrack));
+  const sorted = view === 'saved' ? wireAll.filter(inTrack) : balance(wireAll.filter(inTrack));
+  const down = i => !followed(i) && trackVote(i.category) < 0;
+  const wire = sorted.filter(followed).concat(sorted.filter(i => !followed(i) && !down(i)), sorted.filter(down));   // followed first, "not for me" tracks last
+  wireOrder = wire;
   $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : ISSUE ? 'The wire' : "Today's wire";
   // On a desktop screen the front page is one screen tall: show as many stories as fit, then page.
   const fit = foldMode();
@@ -700,9 +803,9 @@ function render(){
     : `<div class="empty">${ISSUE ? 'No other issues yet.' : 'Yesterday\'s paper shows up here once today\'s first edition prints.'}</div>`;
   $('#more').textContent = nums.length ? `${nums.length} back issue${nums.length > 1 ? 's' : ''}` : '';
 
-  // Tally card
+  // Today in numbers (now inside the edition card)
   const day1 = items.filter(i => issueNo(i.found) === current);
-  $('#nums').innerHTML = `<div><b>${day1.length}</b><span>Stories</span></div><div><b>${day1.filter(i => i.score >= 8).length}</b><span>Must read</span></div><div><b>${new Set(day1.map(i => i.source)).size}</b><span>Sources</span></div>`;
+  const issueMin = n => Math.max(1, Math.round(n.reduce((t, i) => t + words(i), 0) / 200));
 
   // Edition card
   const last = status.last_run, stale = last && (Date.now() - new Date(last)) > 7 * 36e5;
@@ -710,7 +813,7 @@ function render(){
   $('#edition').textContent = last ? (stale ? 'Edition delayed' : 'Live edition') : 'Edition status';
   $('#next').textContent = `Next edition at ${nextRun()}`;
   $('#checked').innerHTML = last
-    ? `<dt>Last checked</dt><dd>${ago(last)}</dd><dt>Stories on file</dt><dd>${items.length}</dd><dt>Scored by</dt><dd>${({'claude-subscription':'Claude plan','chatgpt-subscription':'ChatGPT plan','api':'Claude API','keywords':'Keywords only'})[status.backend] || esc(status.backend || 'Claude')}</dd>`
+    ? `<dt>Last checked</dt><dd>${ago(last)}</dd><dt>Today's read</dt><dd>${day1.length} stories · ${day1.length ? issueMin(day1) : 0} min</dd><dt>Must read</dt><dd>${day1.filter(i => i.score >= 8).length}</dd><dt>Scored by</dt><dd>${({'claude-subscription':'Claude plan','chatgpt-subscription':'ChatGPT plan','api':'Claude API','keywords':'Keywords only'})[status.backend] || esc(status.backend || 'Claude')}</dd>`
     : '<dt>Status</dt><dd>Waiting for the first run</dd>';
   const errs = status.feed_errors || [];
   $('#errs').textContent = errs.length ? `${errs.length} source(s) failed last run: ` + errs.map(e => e.split(':')[0]).join(', ') : '';
@@ -721,7 +824,7 @@ function render(){
     const n = byIssue[ISSUE] || [], prev = nums.filter(k => k < ISSUE)[0], next = nums.filter(k => k > ISSUE).pop();
     $('#edition').textContent = 'Back issue';
     $('#next').textContent = `${issueLabel(ISSUE)} · ${issueDate(ISSUE).toLocaleDateString(undefined, {month:'short', day:'numeric'})}`;
-    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length}</dd><dt>Must read</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
+    $('#checked').innerHTML = `<dt>Stories</dt><dd>${n.length} · ${n.length ? issueMin(n) : 0} min read</dd><dt>Must read</dt><dd>${n.filter(i => i.score >= 8).length}</dd><dt>Sources</dt><dd>${new Set(n.map(i => i.source)).size}</dd>`;
     if ($('#alerts2')) $('#alerts2').outerHTML = `<div class="issue-nav">${prev ? `<a class="btn alt press" href="${issueSlug(prev)}/">← ${issueLabel(prev)}</a>` : ''}${next ? `<a class="btn alt press" href="${issueSlug(next)}/">${issueLabel(next)} →</a>` : ''}<a class="btn press" href="./">Today's edition →</a></div>`;
     $('#live').classList.remove('stale'); $('#errs').textContent = '';
     document.title = `${issueLabel(ISSUE)} · The Daily Gradient`;
@@ -731,6 +834,7 @@ function render(){
   ['#alerts', '#alerts2'].filter(s => $(s)).forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
   // Leaders' desk: concrete updates from tech leaders and company heads (no hype; Claude filters those out)
   drawLeaders();
+  drawPicks();
   fitText();   // last, once every card has its final text and height
 }
 
@@ -744,6 +848,81 @@ function drawLeaders(){
       <p class="ld-why" data-lines="1" data-id="${esc(i.id)}">${esc(i.why_it_matters)}</p>
       <span class="ld-meta mono"><span class="src">${esc(i.source)}</span><span>${ago(i.published || i.found)}</span></span></div>
     <nav class="ld-nav mono" aria-label="Browse leaders' statements">${nav ? `<a href="#" data-ld="-1">← Prev</a><span>${ldIdx + 1}/${L.length}</span><a href="#" data-ld="1">Next →</a><a href="#" data-ld="shuffle">Shuffle</a>` : `<span>1 / 1</span>`}</nav>`;
+}
+
+// Today's picks: Tool of the Day (with a copyable first step) and the Paper corner (three lines + code)
+function dayPicks(){
+  const n = ISSUE || issueNo(new Date().toISOString()), h = (picks.history || {})[n];
+  if (h) return h;
+  return !ISSUE ? {tool: picks.tool, paper: picks.paper, tldr: picks.tldr, old: picks.issue && picks.issue !== n} : {};
+}
+function drawPicks(){
+  const d = dayPicks(), t = d.tool, p = d.paper, n = ISSUE || issueNo(new Date().toISOString());
+  const day = items.filter(i => issueNo(i.found) === n && !isLeader(i) && !i.article);
+  // 30 seconds: Claude's three bullets (until they are written, the top three stories' one-liners)
+  const brief = (d.tldr && d.tldr.length ? d.tldr : [...day].sort((a, b) => b.score - a.score).slice(0, 3).map(i => i.why_it_matters)).slice(0, 3);
+  // Quick hits: the day's lighter stories in one line each
+  const hits = [...day].sort((a, b) => a.score - b.score || (b.found || '').localeCompare(a.found || '')).slice(0, 5);
+  const has = {brief: brief.length, tool: !!t, paper: !!p, hits: hits.length};
+  if (!has[pkTab]) pkTab = ['brief', 'tool', 'paper', 'hits'].find(k => has[k]) || 'brief';
+  document.querySelectorAll('[data-pk]').forEach(a => a.classList.toggle('on', a.dataset.pk === pkTab));
+  $('#pk-label').textContent = d.old ? 'Yesterday' : 'Picks';
+  $('#pk-label').title = ISSUE ? `Picks of ${issueLabel(ISSUE)}` : d.old ? "Yesterday's picks (today's come with the first run)" : "Today's picks";
+  const a = (u, txt, cls = '') => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" ${cls}>${txt}</a>` : '';
+  $('#picks').innerHTML = pkTab === 'brief' && brief.length ? `<div class="pk"><ul class="pk-brief" aria-label="In 30 seconds">${brief.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>`
+    : pkTab === 'hits' && hits.length ? `<div class="pk"><ul class="pk-brief pk-hits" aria-label="Quick hits">${hits.map(i => `<li><a href="${esc(i.url)}" data-pop data-id="${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ul></div>`
+    : pkTab === 'tool' && t ? `<div class="pk">
+      <h4>${a(t.link, esc(t.name))}</h4>
+      <p class="pk-what">${esc(t.what)}</p>
+      <div class="try"><code title="${esc(t.try_it)}">${esc(t.try_it)}</code><button type="button" data-copy="${esc(t.try_it)}" data-msg="Copied. Paste it in your terminal">Copy</button></div>
+      <p class="pk-why">${esc(t.why)}</p>
+      <div class="pk-links mono">${a(t.link, 'Start here →')}${t.story_url && t.story_url !== t.link ? a(t.story_url, 'The story') : ''}</div></div>`
+    : pkTab === 'paper' && p ? `<div class="pk">
+      <h4>${a(p.hf || p.paper, esc(p.title))}</h4>
+      <ol class="pk-lines">${(p.lines || []).map(l => `<li>${esc(l)}</li>`).join('')}</ol>
+      <div class="pk-links mono">${a(p.paper, 'Paper')}${a(p.code, 'Code')}${a(p.project, 'Project')}${p.upvotes ? `<span>▲ ${esc(p.upvotes)}</span>` : ''}</div></div>`
+    : `<p class="pk-empty">${ISSUE ? 'No picks were made for this issue.' : 'The Tool of the Day and the Paper corner are picked on the first run of each day.'}</p>`;
+}
+
+/* ---------- Listen mode (read aloud in the browser) ---------- */
+const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+let listening = false, wireOrder = [];
+function pickVoice(){
+  const vs = synth.getVoices();
+  return vs.find(v => /en[-_]IN/i.test(v.lang)) || vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+function setListen(on){
+  listening = on; const b = $('#listen'); if (!b) return;
+  b.classList.toggle('on', on); b.classList.remove('cue'); b.setAttribute('aria-pressed', String(on));
+  b.textContent = on ? '■ Stop' : '▶ Listen';
+  if (!on) document.querySelectorAll('.story.speaking').forEach(e => e.classList.remove('speaking'));
+}
+function speak(parts){   // parts: [text, story id or ''][]
+  if (!synth) return toast('Read aloud is not supported in this browser');
+  synth.cancel(); setListen(true);
+  const v = pickVoice();
+  parts.forEach(([text, id], k) => {
+    const u = new SpeechSynthesisUtterance(text);
+    if (v){ u.voice = v; u.lang = v.lang; }
+    u.rate = 1.02;
+    u.onstart = () => { document.querySelectorAll('.story.speaking').forEach(e => e.classList.remove('speaking'));
+      if (id) document.querySelectorAll(`.wire-list .story[data-id="${CSS.escape(id)}"]`).forEach(e => e.classList.add('speaking')); };
+    if (k === parts.length - 1) u.onend = () => setListen(false);
+    synth.speak(u);
+  });
+}
+const sayStory = i => [i.title, i.summary && i.summary.length >= 40 ? i.summary : '', i.details || '', ...(Array.isArray(i.points) ? i.points : []), 'Why it matters: ' + i.why_it_matters].filter(Boolean).join('. ').replace(/\.\./g, '.');
+function listenIssue(){
+  const n = ISSUE || issueNo(new Date().toISOString());
+  const lead = items.find(i => i.id === ($('.lead-body') || {}).dataset?.id);
+  const parts = [[`The Daily Gradient. ${issueLabel(n)}, ${(ISSUE ? issueDate(ISSUE) : new Date()).toLocaleDateString('en-IN', {weekday:'long', month:'long', day:'numeric'})}.`, '']];
+  if (lead) parts.push([`Lead story. ${sayStory(lead)}`, lead.id]);
+  wireOrder.filter(i => !i.article).slice(0, 14).forEach((i, k) => parts.push([`${k ? 'Next' : 'On the wire'}. ${SHORT[i.category] || i.category}. ${i.title}. ${i.why_it_matters}`, i.id]));
+  const d = dayPicks();
+  if (d.tool) parts.push([`Tool of the day: ${d.tool.name}. ${d.tool.what}`, '']);
+  if (d.paper) parts.push([`From the paper corner: ${d.paper.title}. ${(d.paper.lines || []).join(' ')}`, '']);
+  parts.push(["That's the issue. Signal over noise.", '']);
+  speak(parts);
 }
 
 function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 600px)').matches; }
@@ -823,12 +1002,12 @@ function openShare(btn){
   menu.querySelector('a,button')?.focus({preventScroll:true});
 }
 function closeShare(){ $('#menu').classList.remove('open'); menuFor?.setAttribute('aria-expanded', 'false'); menuFor = null; }
-let toastT; function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+let toastT; function toast(msg, ms = 2200){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 
 /* ---------- Events ---------- */
 document.addEventListener('click', async e => {
   const share = e.target.closest('[data-share]'); if (share){ e.preventDefault(); openShare(share); return; }
-  const copy = e.target.closest('[data-copy]'); if (copy){ try { await navigator.clipboard.writeText(copy.dataset.copy); toast('Link copied'); } catch { toast('Copy failed'); } closeShare(); return; }
+  const copy = e.target.closest('[data-copy]'); if (copy){ try { await navigator.clipboard.writeText(copy.dataset.copy); toast(copy.dataset.msg || 'Link copied'); } catch { toast('Copy failed'); } closeShare(); return; }
   const nat = e.target.closest('[data-native]'); if (nat){ const it = items.find(i => i.id === nat.dataset.native); closeShare(); try { await navigator.share({title: it.title, text: it.title, url: it.url}); } catch {} return; }
   if (e.target.closest('#menu a')){ setTimeout(closeShare, 50); return; }
   if (!e.target.closest('#menu')) closeShare();
@@ -838,6 +1017,17 @@ document.addEventListener('click', async e => {
     else ldIdx += +d;
     drawLeaders(); fitText(); const a = $(`.ld-nav [data-ld="${d}"]`); if (a){ a.classList.add('pressed'); setTimeout(() => a.classList.remove('pressed'), 700); }
     return; }
+  const vt = e.target.closest('[data-vote]'); if (vt){ e.preventDefault(); const id = vt.closest('.story').dataset.id, v = +vt.dataset.vote;
+    if (votes[id] === v) delete votes[id]; else votes[id] = v; store.set('votes', votes);
+    vt.parentNode.querySelectorAll('[data-vote]').forEach(a => a.classList.toggle('on', votes[id] === +a.dataset.vote));
+    toast(votes[id] === 1 ? 'Thanks. More like this.' : votes[id] === -1 ? 'Got it. Fewer like this.' : 'Vote removed'); return; }
+  const pk = e.target.closest('[data-pk]'); if (pk){ e.preventDefault(); pkTab = pk.dataset.pk; store.set('pkTab', pkTab); drawPicks(); fitText(); return; }
+  const ls = e.target.closest('[data-listen-story]'); if (ls){ e.preventDefault(); const it = items.find(i => i.id === ls.dataset.listenStory); if (it) speak([[sayStory(it), it.id]]); return; }
+  const fo = e.target.closest('[data-follow]'); if (fo){ e.preventDefault(); const c = fo.dataset.follow;
+    follow.tracks = follow.tracks.includes(c) ? follow.tracks.filter(x => x !== c) : follow.tracks.concat(c);
+    store.set('follow', follow); render(); $('#tracks').open = true; toast(follow.tracks.includes(c) ? `Following ${SHORT[c] || c}` : `Stopped following ${SHORT[c] || c}`); return; }
+  const uf = e.target.closest('[data-unfollow]'); if (uf){ e.preventDefault(); follow.words = follow.words.filter(w => w !== uf.dataset.unfollow);
+    store.set('follow', follow); render(); $('#tracks').open = true; return; }
   if (!e.target.closest('#tracks')) $('#tracks').open = false;
   const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
     const np = +pg.dataset.pages || 1, step = v => (v + +pg.dataset.dir + np) % np;
@@ -870,6 +1060,12 @@ $('#reader').addEventListener('click', e => {   // a click outside the box (on t
 });
 $('#reader').addEventListener('cancel', e => { e.preventDefault(); closeReader(); });   // Esc
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ const b = menuFor; closeShare(); b.focus(); } });
+document.addEventListener('keydown', e => {   // Follow a company or topic: type it, press Enter
+  if (e.target.id !== 'follow-in' || e.key !== 'Enter') return;
+  e.preventDefault(); const w = e.target.value.trim().replace(/\s+/g, ' ');
+  if (w.length >= 2 && !follow.words.some(x => x.toLowerCase() === w.toLowerCase())){ follow.words = follow.words.concat(w).slice(-12); store.set('follow', follow); toast(`Following "${w}"`); }
+  render(); $('#tracks').open = true; $('#follow-in').focus();
+});
 document.addEventListener('change', e => {
   const t = e.target.closest('[data-track]'); if (!t) return;
   if (!t.dataset.track) cats.clear(); else t.checked ? cats.add(t.dataset.track) : cats.delete(t.dataset.track);
@@ -884,6 +1080,20 @@ $('#markall').onclick = e => {
   onlyUnread = false; $('#unread').classList.remove('on'); render();
   toast('All marked read. Stories stay on the page; tap "Unread only" to hide them.');
 };
+// Listen: ?listen=1 (from the email's Listen button) gets the button ready; browsers need one tap to start speech
+if (!synth) $('#listen').style.display = 'none';
+else {
+  $('#listen').onclick = () => { if (listening){ synth.cancel(); setListen(false); } else listenIssue(); };
+  synth.getVoices(); synth.onvoiceschanged = () => synth.getVoices();
+  if (new URLSearchParams(location.search).get('listen') === '1'){ $('#listen').classList.add('cue'); setTimeout(() => toast('Tap ▶ Listen to hear this issue read aloud', 6000), 600); }
+}
+window.addEventListener('pagehide', () => synth && synth.cancel());
+// Installable app with offline reading
+let installEv = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('#install').hidden = false; });
+$('#install').onclick = async e => { e.preventDefault(); if (!installEv) return; installEv.prompt(); await installEv.userChoice.catch(() => {}); installEv = null; $('#install').hidden = true; };
+window.addEventListener('appinstalled', () => { $('#install').hidden = true; toast('Installed. It opens like an app and works offline.'); });
+window.addEventListener('offline', () => toast('Offline: showing the last saved edition', 4000));
 $('#alerts').onclick = toggleAlerts; $('#alerts2').onclick = toggleAlerts;
 function applyTheme(t){ document.documentElement.classList.toggle('dark', t !== 'light'); $('#theme').textContent = t === 'light' ? 'Dark' : 'Light';
   document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#EFE8DC' : '#141219'; }

@@ -13,8 +13,10 @@ const TYPES = { '.html': 'text/html', '.json': 'application/json', '.svg': 'imag
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.endsWith('/')) p += 'index.html';
-  const f = path.join(DOCS, p);
-  if (!f.startsWith(DOCS) || !fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
+  let f = path.join(DOCS, p);
+  // picks.json is written by the newsbot; until the site has one, serve the test copy
+  if (p === '/picks.json' && !fs.existsSync(f)) f = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'picks.json');
+  else if (!f.startsWith(DOCS) || !fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
   res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
 });
@@ -57,10 +59,21 @@ async function layoutProblems(page) {
       if (f && f.getBoundingClientRect().height > vh + 1) out.push(`front page taller than the screen (${Math.round(f.getBoundingClientRect().height)} > ${vh})`);
     }
     // Text cut off inside its box (rendered partly hidden)
-    for (const el of document.querySelectorAll('.lead h2, .lead .deck p, .lead .quote span, .s-title a, .s-why, .ld > a, .ld-why, .card h3, .card dd, .card dt, .nums b, .nums span, .chip, .ms-btn, .navlink, .btn, .pill, .dateline span, .brand h1, .tag')) {
+    const TEXT = '.lead h2, .lead .deck p, .lead .quote span, .s-title a, .s-why, .ld > a, .ld-why, .card h3, .card dd, .card dt, .chip, .ms-btn, .navlink, .btn, .pill, .dateline span, .brand h1, .tag, .pk h4, .pk p, .pk li, .try, .pk-links, .pk-tabs, .ld-nav';
+    for (const el of document.querySelectorAll(TEXT)) {
       if (!vis(el)) continue;
-      const cs = getComputedStyle(el);
-      if ((cs.overflow === 'hidden' || cs.overflowY === 'hidden') && el.scrollHeight > el.clientHeight + 3) out.push(`text cut off: ${name(el)}`);
+      const cs = getComputedStyle(el), clamp = cs.webkitLineClamp && cs.webkitLineClamp !== 'none';
+      // Clamped text ends in "…" (the person's choice); it must show whole lines, never a half line
+      if (clamp) { const lh = parseFloat(cs.lineHeight); if (lh && Math.abs(el.clientHeight - Math.round(el.clientHeight / lh) * lh) > 3 && el.scrollHeight > el.clientHeight + 3) out.push(`half line shown: ${name(el)}`); }
+      else if ((cs.overflow === 'hidden' || cs.overflowY === 'hidden') && el.scrollHeight > el.clientHeight + 3) out.push(`text cut off: ${name(el)}`);
+      // Hidden by a box around it (e.g. the Leaders' desk links cut off at the bottom of the card)
+      const r = el.getBoundingClientRect();
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        const acs = getComputedStyle(a);
+        if (acs.overflow === 'visible' && acs.overflowY === 'visible') continue;
+        const b = a.getBoundingClientRect();
+        if (r.bottom > b.bottom + 2 || r.right > b.right + 2) { out.push(`clipped by ${name(a)}: ${name(el)}`); break; }
+      }
       if (el.scrollWidth > el.clientWidth + 2 && cs.textOverflow !== 'ellipsis' && cs.overflowX === 'hidden') out.push(`text cut sideways: ${name(el)}`);
     }
     // Children spilling out of their card / column
@@ -73,14 +86,10 @@ async function layoutProblems(page) {
         if (r.bottom > b.bottom + 2 || r.right > b.right + 2) { out.push(`spills out of ${name(box)}: ${name(c)}`); break; }
       }
     }
-    // The person's rule: no "…" ellipses in the wire or Leaders' desk (use a "more" link instead)
-    for (const el of document.querySelectorAll('#wire-list *, #leaders *')) {
-      if (!vis(el) || el.children.length) continue;
-      const cs = getComputedStyle(el);
-      if (/…|\.\.\.$/.test(el.textContent) || (cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1)) { out.push(`ellipsis in ${name(el)}`); }
-    }
+    // The person's rule (18 Dec): text that doesn't fit ends in "…", no green "more" links
+    if (document.querySelector('.more')) out.push('a "more" link is back');
     // Row of actions on one line (inline buttons)
-    for (const row of document.querySelectorAll('.s-acts, .ld-nav, .pop-links')) {
+    for (const row of document.querySelectorAll('.s-acts, .ld-nav, .pop-links, .pk-tabs, .pk-links')) {
       if (!vis(row)) continue;
       const tops = [...row.children].filter(vis).map(c => Math.round(c.getBoundingClientRect().top + c.getBoundingClientRect().height / 2));
       if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 6) { out.push(`buttons wrap to two lines: ${name(row)}`); }
@@ -172,11 +181,66 @@ await test('Esc closes the popup', async () => {
   await page.keyboard.press('Escape'); await page.waitForTimeout(1200);
   ok(!(await page.$eval('#reader', d => d.open)), 'still open');
 });
-await test('"more" link opens the popup', async () => {
-  const more = await page.$('#wire-list .more, #leaders .more'); if (!more) return;
-  await more.click(); await page.waitForTimeout(300);
-  ok(await page.$eval('#reader', d => d.open), 'popup did not open');
+await test('no "more" links; long text ends in an ellipsis', async () => {
+  ok(!(await page.$('.more')), '"more" link present');
+  ok(!(await page.$('script[src*="wordFit"]')) && !(await page.evaluate(() => typeof wordFit !== 'undefined')), 'wordFit still defined');
+});
+await test("Today's picks: 30s brief, Tool (copy), Paper (code link), Quick hits", async () => {
+  await page.click('[data-pk="brief"]'); await page.waitForTimeout(100);
+  ok(await page.$$eval('#picks .pk-brief li', e => e.length) === 3, 'brief is not 3 bullets');
+  await page.click('[data-pk="tool"]'); await page.waitForTimeout(100);
+  ok(await page.$('#picks .try code') && await page.$('#picks .try [data-copy]'), 'no copyable try-it command');
+  await page.click('[data-pk="paper"]'); await page.waitForTimeout(100);
+  ok((await page.$$eval('#picks .pk-lines li', e => e.length)) === 3, 'paper is not 3 lines');
+  ok(/Code/.test(await page.textContent('#picks .pk-links')), 'no code link');
+  await page.click('[data-pk="hits"]'); await page.waitForTimeout(100);
+  const hit = await page.$('#picks .pk-hits a');
+  if (hit) { await hit.click(); await page.waitForTimeout(300); ok(await page.$eval('#reader', d => d.open), 'quick hit did not open the popup'); await page.keyboard.press('Escape'); await page.waitForTimeout(1200); }
+  ok(await page.evaluate(() => localStorage.getItem('pkTab')) === '"hits"', 'tab not remembered');
+});
+await test('popup: read time, listen, useful / not for me, related stories open in place', async () => {
+  await page.click('#wire-list .story .s-title a'); await page.waitForTimeout(400);
+  ok(/\d+ min read/.test(await page.textContent('#reader .s-top')), 'no read time');
+  ok(await page.$('#reader [data-listen-story]'), 'no Listen link');
+  await page.click('#reader [data-vote="1"]'); await page.waitForTimeout(100);
+  ok(await page.$('#reader [data-vote="1"].on'), 'vote not shown');
+  ok(Object.values(await page.evaluate(() => JSON.parse(localStorage.getItem('votes')))).includes(1), 'vote not saved');
+  const rel = await page.$('#reader .related a');
+  if (rel) { const t = (await page.textContent('#reader h2')).trim(); await rel.click(); await page.waitForTimeout(400);
+    ok(await page.$eval('#reader', d => d.open) && t !== (await page.textContent('#reader h2')).trim(), 'related story did not open'); }
   await page.keyboard.press('Escape'); await page.waitForTimeout(1200);
+  ok(/\d+ min/.test(await page.textContent('#checked')), 'no issue read time in the edition card');
+});
+await test('follow a track and a company: starred and first in the wire', async () => {
+  await page.click('#tracks summary');
+  const c = await page.$eval('[data-follow]', b => b.dataset.follow);
+  await page.click(`[data-follow="${c}"]`); await page.waitForTimeout(150);
+  ok(await page.$eval('#tracks', d => d.open), 'dropdown closed');
+  ok(JSON.parse(await page.evaluate(() => localStorage.getItem('follow'))).tracks.includes(c), 'track not saved');
+  ok(await page.$('#wire-list .story:first-child .fol-mark'), 'first story has no star');
+  await page.fill('#follow-in', 'OpenAI'); await page.press('#follow-in', 'Enter'); await page.waitForTimeout(150);
+  ok(await page.$('[data-unfollow="OpenAI"]'), 'company chip missing');
+  await page.click('[data-unfollow="OpenAI"]'); await page.click(`[data-follow="${c}"]`); await page.waitForTimeout(150);
+  ok(!(await page.$('#wire-list .fol-mark')), 'star left after unfollow');
+  await page.mouse.click(30, 600);
+});
+await test('listen mode: button, ?listen=1 cue, speaks the issue', async () => {
+  const p = await open(BASE + '?listen=1');
+  ok(await p.$eval('#listen', b => b.classList.contains('cue')), 'no cue on ?listen=1');
+  await p.evaluate(() => { window.__said = []; speechSynthesis.speak = u => { window.__said.push(u.text); }; });
+  await p.click('#listen'); await p.waitForTimeout(150);
+  const said = await p.evaluate(() => window.__said);
+  ok(said.length >= 3 && /Daily Gradient/.test(said[0]) && /Lead story/.test(said[1]), 'did not queue the issue');
+  ok(/Stop/.test(await p.textContent('#listen')), 'button did not switch to Stop');
+  await p.click('#listen'); ok(/Listen/.test(await p.textContent('#listen')), 'Stop did not reset');
+  await p.context().close();
+});
+await test('installable offline app: manifest, service worker caches data', async () => {
+  const m = await page.evaluate(() => fetch('manifest.json').then(r => r.json()));
+  ok(m.display === 'standalone' && m.icons.length && /tech frontier/.test(m.description), 'manifest');
+  const sw = await page.evaluate(() => fetch('sw.js').then(r => r.text()));
+  ok(/items\.json/.test(sw) && /picks\.json/.test(sw), 'data not precached');
+  ok(await page.$('footer #install'), 'no install link');
 });
 await test("Leaders' desk: one at a time, Prev/Next/Shuffle links, popup", async () => {
   const n = await page.$$eval('#leaders .ld', e => e.length); ok(n === 1, `shows ${n} entries`);

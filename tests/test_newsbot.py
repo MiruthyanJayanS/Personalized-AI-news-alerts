@@ -5,7 +5,7 @@ from unittest import mock
 
 import yaml
 
-from newsbot import dedupe, enrich, issues, main, sources
+from newsbot import dedupe, enrich, issues, main, picks, sources, state
 from newsbot.sources import Item
 
 CFG = yaml.safe_load(open("config.yaml"))
@@ -94,6 +94,44 @@ class YouTube(unittest.TestCase):
              mock.patch.object(sources, "_youtube_videos_page", return_value=["ok"]) as fb:
             self.assertEqual(sources.fetch_youtube(self.SRC), ["ok"])
             fb.assert_called_once()
+
+
+class Picks(unittest.TestCase):
+    def _st(self):
+        now = state.now().isoformat()
+        arch = [{"id": f"s{n}", "title": f"Story {n}", "url": f"https://x.dev/{n}", "category": c, "score": 9 - n,
+                 "found": now, "why_it_matters": "why", "summary": "pip install thing"} for n, c in
+                enumerate(["Tools & Releases", "AI/LLM", "Cloud", "Machine Learning"])]
+        return {"archive": arch}
+
+    def fake_ask(self, system, prompt, schema, cfg):
+        if "Tool of the Day" in system:
+            return {"i": 0, "name": "Thing", "what": "A tool.", "try_it": "pip install thing", "link": "", "why": "Fast."}
+        if "three short lines" in system:
+            return {"lines": ["a", "b", "c", "d"]}
+        return {"bullets": ["one", "- two", "three", "four"]}
+
+    def test_daily_picks_brief_and_history(self):
+        st = self._st()
+        paper = Item(source="HF", tier="research", title="P", url="https://hf.co/papers/1", summary="abs",
+                     extra={"paper_id": "2512.1", "upvotes": 5, "code": "https://github.com/a/b"})
+        with mock.patch.object(picks, "ask", side_effect=self.fake_ask), mock.patch.object(picks, "page_text", return_value=""):
+            picks.update([paper], st, {})
+        p = st["picks"]
+        self.assertEqual(p["tool"]["name"], "Thing")
+        self.assertEqual(p["tool"]["link"], "https://x.dev/0")          # empty link falls back to the story
+        self.assertEqual(p["paper"]["lines"], ["a", "b", "c"])
+        self.assertEqual(p["paper"]["code"], "https://github.com/a/b")
+        self.assertEqual(p["tldr"], ["one", "two", "three"])
+        self.assertIn(str(p["issue"]), p["history"])
+        with mock.patch.object(picks, "ask", side_effect=AssertionError("asked again")):
+            picks.update([paper], st, {})                               # same day, same top stories: no new calls
+
+    def test_failed_pick_never_stops_the_run(self):
+        st = self._st()
+        with mock.patch.object(picks, "ask", side_effect=KeyError("boom")), mock.patch.object(picks, "page_text", return_value=""):
+            picks.update([], st, {})
+        self.assertIsNone(st["picks"]["tool"])
 
 
 class Enrich(unittest.TestCase):
