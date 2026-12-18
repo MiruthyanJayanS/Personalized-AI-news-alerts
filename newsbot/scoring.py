@@ -28,6 +28,14 @@ and infrastructure bets, safety or security positions, or a clear view on where 
 A leader's warning or forecast about AI risk, safety, jobs, compute or security is NOT hype when it
 gives reasons or specifics. It is hype only if it is about personalities, feuds, politics, pay,
 wealth, stock moves or empty slogans.
+Use "India Special" for Indian inventions, research, space tech and defence tech: score 6-7 for a real
+milestone (launch, successful test, induction, patent, peer-reviewed result, first-of-its-kind product),
+8 for a landmark; announcements of intent, ministers' speeches and ceremonies score 4 or lower.
+Use "Markets" for stock and economy news. Score it 6+ ONLY when it is a large move or trend tied to
+technology (IT, semiconductors, AI, telecom, data centres, chip policy) that clearly affects the Indian
+economy or Indian tech, or a global tech-market shift (Nasdaq, AI/chip stocks, major earnings) with
+knock-on effects for India. Say that effect in why_it_matters. Routine daily closes, stock tips, target
+prices and single small-cap moves score 3 or lower.
 Mark hype=true for drama, funding, lawsuits, personalities, idle predictions,
 marketing with no technical content, or clickbait; hype items must score 3 or lower.
 Write why_it_matters as one plain sentence aimed at a practising engineer (max 30 words).
@@ -48,7 +56,7 @@ SCHEMA = {
                     "category": {"type": "string", "enum": [
                         "AI/LLM", "Machine Learning", "Deep Learning", "Data Science",
                         "Cyber Security", "AI Security", "Tools & Releases", "Cloud", "Leaders & Strategy",
-                        "Research", "Other"]},
+                        "India Special", "Markets", "Research", "Other"]},
                     "hype": {"type": "boolean"},
                     "why_it_matters": {"type": "string"},
                 },

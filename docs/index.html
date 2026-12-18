@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Daily Gradient</title>
-<meta name="description" content="MJ&#39;s personalized AI, ML, cloud and security news, filtered by Claude. Signal over noise.">
+<meta name="description" content="MJ&#39;s daily read on the tech frontier, filtered by Claude. Signal over noise.">
 <meta name="theme-color" content="#141219">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -140,7 +140,7 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
   transition:transform 120ms var(--ease),border-color 120ms var(--ease)}
 .share-btn:hover{border-color:var(--primary);color:var(--primary);transform:translate(-1px,-1px)}
 .share-btn svg{width:16px;height:16px}
-.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--res)} .c-cloud{color:var(--cloud)} .c-igr{color:var(--tertiary)} .c-lead{color:var(--ink)}
+.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--res)} .c-cloud{color:var(--cloud)} .c-igr{color:var(--tertiary)} .c-india{color:var(--tertiary)} .c-mkt{color:var(--secondary)} .c-lead{color:var(--ink)}
 .card{background:var(--s-low);border:2px solid var(--line);border-radius:8px;padding:20px;box-shadow:4px 4px 0 var(--hard)}
 .card + .card{margin-top:20px}
 .card.violet{border-color:var(--violet)}
@@ -311,7 +311,7 @@ footer a:hover{color:var(--primary)}
   <header class="mast">
     <div class="brand">
       <h1>The Daily <em>Gradient</em></h1>
-      <div class="tag mono">MJ&#39;s personalized AI, ML, Cloud &amp; Security · Signal over noise</div>
+      <div class="tag mono">MJ&#39;s daily read on the tech frontier · Signal over noise</div>
     </div>
     <nav aria-label="Sections">
       <button class="navlink on" data-view="front">Front page</button>
@@ -393,9 +393,9 @@ const ISSUE = window.ISSUE || 0;                               // set on /issueN
 const issueSlug = n => 'issue' + String(n).padStart(2, '0');   // /issue01/, /issue02/ ...
 const issueDate = n => new Date(FIRST_ISSUE + (n - 1) * 864e5 + 12 * 36e5);   // noon UTC on that IST day
 const issueLabel = n => `Issue #${String(n).padStart(3,'0')}`;
-const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : /cloud/i.test(c) ? 'c-cloud' : /leader/i.test(c) ? 'c-lead' : /igr/i.test(c) ? 'c-igr' : 'c-ai';
+const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : /cloud/i.test(c) ? 'c-cloud' : /leader/i.test(c) ? 'c-lead' : /igr/i.test(c) ? 'c-igr' : /india/i.test(c) ? 'c-india' : /market/i.test(c) ? 'c-mkt' : 'c-ai';
 const isColumn = i => !!(i.article);
-const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data', 'IGR India':'IGR'};
+const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data', 'IGR India':'IGR', 'India Special':'India Special', 'Markets':'Markets'};
 const isSec = i => /secur/i.test(i.category || '');
 // Scores stay in the backend; readers see a quiet attention tag instead
 const attn = i => i.score >= 8 ? ['hi','Must read'] : i.score >= 6 ? ['mid','Worth a look'] : ['lo','Light read'];
@@ -514,7 +514,7 @@ function render(){
   const todayCut = oneIssue ? 0 : Date.now() - 24 * 36e5;
   // Lead: top-scored story of the last 24 h (falls back to the newest top story in range)
   const leadPool = all.filter(i => new Date(i.found) >= todayCut);
-  const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i) && !isColumn(i)).sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
+  const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i) && !isColumn(i) && i.category !== 'Markets').sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
   const top = ranked[0], alt = ranked.find(i => !isSec(i));
   const lead = top && isSec(top) && alt && alt.score >= top.score - 1 ? alt : top;
 

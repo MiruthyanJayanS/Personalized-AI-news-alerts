@@ -15,7 +15,16 @@ profile: |
   3. Concrete announcements from tech leaders and company heads (CEOs, CTOs,
      heads of AI): product direction, platform or API strategy, open-source
      or model-release plans. Only what changes what engineers build.
-  4. Cyber security, kept to the essentials: actively exploited or critical
+  4. India Special: Indian inventions and research breakthroughs (IITs, IISc,
+     CSIR, startups), space tech (ISRO, IN-SPACe, private launchers) and
+     defence tech (DRDO, HAL, BEL, indigenous systems). Real milestones
+     only: launches, tests, patents, papers, deployments.
+  5. Markets: only big, technology-linked moves. Trends that move the
+     Indian economy (Sensex/Nifty swings driven by IT, semis, AI or
+     telecom; rupee, FII flows, policy on chips or data centres) and global
+     tech market shifts (Nasdaq, AI/chip stocks, major earnings) that
+     affect Indian tech. No daily ticker noise, tips or penny stocks.
+  6. Cyber security, kept to the essentials: actively exploited or critical
      flaws in widely used developer, cloud, AI/ML or Python infrastructure.
      Routine breaches, ransomware news, scams and vendor patch notes are low.
   I do NOT want: funding rounds, opinion pieces, drama, lawsuits,
@@ -123,6 +132,37 @@ sources:
       geekwire.com, siliconangle.com, economictimes.indiatimes.com, livemint.com, thehindu.com,
       business-standard.com, moneycontrol.com, indianexpress.com, hindustantimes.com, cnn.com, forbes.com,
       theguardian.com, washingtonpost.com, yourstory.com, inc42.com]
+  # --- India Special: Indian inventions, research, space tech and defence tech ---
+  - name: India Special
+    kind: gnews
+    tier: fast
+    category: "India Special"
+    max_items: 25
+    queries:
+      - '(ISRO OR "IN-SPACe" OR Skyroot OR Agnikul OR Gaganyaan OR Chandrayaan OR "Pixxel" OR "Dhruva Space") when:2d'
+      - '(DRDO OR "HAL" OR "Bharat Electronics" OR "indigenous" ) (missile OR drone OR radar OR fighter OR test OR "defence technology") India when:2d'
+      - '(IIT OR IISc OR CSIR OR "Indian scientists" OR "Indian researchers") (develop OR invent OR breakthrough OR patent OR study) when:2d'
+      - '("India Semiconductor Mission" OR "IndiaAI" OR "made in India" chip OR "Indian startup" deeptech) when:2d'
+    outlets: [pib.gov.in, isro.gov.in, drdo.gov.in, thehindu.com, indianexpress.com, hindustantimes.com, livemint.com,
+      economictimes.indiatimes.com, business-standard.com, moneycontrol.com, timesofindia.indiatimes.com, ndtv.com,
+      theprint.in, thewire.in, scroll.in, financialexpress.com, deccanherald.com, news18.com, indiatoday.in,
+      wionews.com, firstpost.com, swarajyamag.com, yourstory.com, inc42.com, reuters.com, bloomberg.com, bbc.com,
+      spacenews.com, space.com, nature.com, science.org, defensenews.com, janes.com, thehindubusinessline.com]
+  # --- Markets: big, tech-linked moves in Indian and global markets ---
+  - name: Markets
+    kind: gnews
+    tier: fast
+    category: "Markets"
+    max_items: 25
+    queries:
+      - '(Sensex OR Nifty) (IT OR tech OR Infosys OR TCS OR Wipro OR HCLTech OR semiconductor OR AI) when:1d'
+      - '(rupee OR FII OR "foreign investors") (tech OR IT OR AI OR chips) India market when:1d'
+      - '(Nasdaq OR "tech stocks" OR "chip stocks" OR "AI stocks" OR Nvidia OR TSMC) (rally OR selloff OR slump OR surge OR record OR earnings) when:1d'
+      - '("data centre" OR "data center" OR semiconductor OR "AI") India investment billion when:2d'
+    outlets: [reuters.com, bloomberg.com, cnbc.com, ft.com, wsj.com, apnews.com, bbc.com, economictimes.indiatimes.com,
+      livemint.com, business-standard.com, moneycontrol.com, thehindubusinessline.com, financialexpress.com,
+      ndtvprofit.com, thehindu.com, indianexpress.com, hindustantimes.com, cnbctv18.com, marketwatch.com, barrons.com,
+      fortune.com, businessinsider.com, theinformation.com, nikkei.com, asia.nikkei.com]
   # --- Columns: news videos written up as short articles (own words, credited, linked) ---
   - {name: India Global Review, kind: youtube, tier: fast, handle: "@IndiaGlobalReview", category: "IGR India", column: true, max_per_run: 3}
   # --- Community signal ---
