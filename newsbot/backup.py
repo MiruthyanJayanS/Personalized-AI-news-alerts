@@ -164,6 +164,9 @@ def make(gh: GitHub, rows: list[dict], eps: list[dict], owner: str, site: str) -
             z.writestr(f"{issues.slug(e['issue'])}.mp3", gh.download(e["audio"]))
             z.writestr(f"{issues.slug(e['issue'])}-script.txt", _script_txt(e))
     data = buf.getvalue()
+    for a in gh.assets(RELEASE) if gh.release(RELEASE, create=True) else []:
+        if a["name"] == name:              # left over from a run that stopped half-way
+            gh.delete_asset(a["id"])
     asset = gh.upload(RELEASE, name, data)
     url = asset["browser_download_url"]
     size = f"{len(data) / 1e6:.0f} MB"
