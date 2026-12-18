@@ -260,8 +260,8 @@ def main() -> None:
     cfg, st = load_cfg(), state.load()
     errors = (run_alert if args.mode == "alert" else run_digest)(cfg, st, args.dry_run)
     if not args.dry_run:
+        write_site(st, errors, cfg)   # also fills popup details on stored stories
         state.save(st)
-        write_site(st, errors, cfg)
 
 
 if __name__ == "__main__":
