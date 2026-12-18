@@ -102,6 +102,8 @@ sources:
   - {name: Official Microsoft Blog, kind: rss, tier: fast, url: "https://blogs.microsoft.com/feed/"}
   - {name: NVIDIA Newsroom,        kind: rss, tier: fast,  url: "https://nvidianews.nvidia.com/rss.xml"}
   - {name: Meta Newsroom,          kind: rss, tier: fast,  url: "https://about.fb.com/feed/"}
+  # --- Columns: news videos written up as short articles (own words, credited, linked) ---
+  - {name: India Global Review, kind: youtube, tier: fast, handle: "@IndiaGlobalReview", category: "IGR India", column: true, max_per_run: 3}
   # --- Community signal ---
   - name: Hacker News
     kind: hn

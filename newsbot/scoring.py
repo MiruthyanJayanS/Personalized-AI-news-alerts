@@ -159,46 +159,83 @@ def _system(cfg: dict) -> str:
         "\nReturn one result per item, using the item's [number] as i."
 
 
-def _claude_batch(chunk: list[Item], cfg: dict, workdir: str) -> list[dict]:
-    """One batch through the Claude Code CLI, signed in with a Claude subscription.
+def ask_claude(system: str, prompt: str, schema: dict, cfg: dict, workdir: str) -> dict:
+    """One structured answer from the Claude Code CLI, signed in with a Claude subscription.
 
     Uses CLAUDE_CODE_OAUTH_TOKEN (made with `claude setup-token`), so usage counts
     against your Pro/Max plan instead of API billing. Tools are switched off.
     """
     model = cfg["scoring"].get("subscription_model", "sonnet")
-    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
-           "--system-prompt", _system(cfg), "--model", model, "--tools", "",
+    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(schema),
+           "--system-prompt", system, "--model", model, "--tools", "",
            "--strict-mcp-config", "--no-session-persistence", "--max-turns", "3"]
-    proc = subprocess.run(cmd, input=f"Score these {len(chunk)} items:\n\n{_listing(chunk)}",
-                          capture_output=True, text=True, timeout=300, cwd=workdir)
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=300, cwd=workdir)
     data = json.loads(proc.stdout)
     if data.get("is_error") or "structured_output" not in data:
         raise RuntimeError(str(data.get("result") or proc.stderr)[:300])
-    return data["structured_output"]["results"]
+    return data["structured_output"]
 
 
-def _codex_batch(chunk: list[Item], cfg: dict, workdir: str) -> list[dict]:
-    """One batch through OpenAI's Codex CLI, signed in with a ChatGPT plan (auth.json in CODEX_HOME).
+def ask_codex(system: str, prompt: str, schema: dict, cfg: dict, workdir: str) -> dict:
+    """One structured answer from OpenAI's Codex CLI, signed in with a ChatGPT plan (auth.json in CODEX_HOME).
 
-    Read-only sandbox, no git repo, nothing saved; the answer must match SCHEMA.
+    Read-only sandbox, no git repo, nothing saved; the answer must match the schema.
     """
     schema_path = os.path.join(workdir, "schema.json")
     out_path = os.path.join(workdir, "out.json")
     with open(schema_path, "w") as f:
-        json.dump(SCHEMA, f)
+        json.dump(schema, f)
     if os.path.exists(out_path):
         os.remove(out_path)
     cmd = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only",
            "--output-schema", schema_path, "-o", out_path]
     if cfg["scoring"].get("openai_model"):
         cmd += ["--model", cfg["scoring"]["openai_model"]]
-    prompt = (_system(cfg) + "\n\nDo not run any commands or read any files; just answer.\n\n"
-              f"Score these {len(chunk)} items:\n\n{_listing(chunk)}")
-    proc = subprocess.run(cmd + ["-"], input=prompt, capture_output=True, text=True, timeout=300, cwd=workdir)
+    full = system + "\n\nDo not run any commands or read any files; just answer.\n\n" + prompt
+    proc = subprocess.run(cmd + ["-"], input=full, capture_output=True, text=True, timeout=300, cwd=workdir)
     if proc.returncode != 0 or not os.path.exists(out_path):
         raise RuntimeError(f"codex exit {proc.returncode}: {proc.stderr[-300:]}")
     with open(out_path) as f:
-        return json.load(f)["results"]
+        return json.load(f)
+
+
+def ask_api(system: str, prompt: str, schema: dict, cfg: dict, workdir: str = "") -> dict:
+    """One structured answer from the Claude API (ANTHROPIC_API_KEY)."""
+    model = cfg["scoring"].get("model", "claude-opus-5-5")
+    fallback = {} if "haiku" in model else {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+    resp = _client().beta.messages.create(
+        model=model, max_tokens=8000, system=system, **fallback,
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+        messages=[{"role": "user", "content": prompt}])
+    if resp.stop_reason == "refusal":
+        raise RuntimeError("model declined")
+    return json.loads(next(b.text for b in resp.content if b.type == "text"))
+
+
+ASKERS = {"api": ask_api, "claude-subscription": ask_claude, "chatgpt-subscription": ask_codex}
+
+
+def ask(system: str, prompt: str, schema: dict, cfg: dict) -> dict:
+    """A structured answer from the first working backend (API key, Claude login, ChatGPT login)."""
+    workdir = tempfile.mkdtemp(prefix="newsbot-")
+    last: Exception | None = None
+    for name in backends():
+        if name not in ASKERS:
+            continue
+        try:
+            return ASKERS[name](system, prompt, schema, cfg, workdir)
+        except Exception as exc:  # try the next login
+            print(f"{name} failed ({type(exc).__name__}: {str(exc)[:200]})")
+            last = exc
+    raise RuntimeError(f"no AI backend available ({last})")
+
+
+def _claude_batch(chunk: list[Item], cfg: dict, workdir: str) -> list[dict]:
+    return ask_claude(_system(cfg), f"Score these {len(chunk)} items:\n\n{_listing(chunk)}", SCHEMA, cfg, workdir)["results"]
+
+
+def _codex_batch(chunk: list[Item], cfg: dict, workdir: str) -> list[dict]:
+    return ask_codex(_system(cfg), f"Score these {len(chunk)} items:\n\n{_listing(chunk)}", SCHEMA, cfg, workdir)["results"]
 
 
 LOGIN_SCORERS = {"claude-subscription": _claude_batch, "chatgpt-subscription": _codex_batch}

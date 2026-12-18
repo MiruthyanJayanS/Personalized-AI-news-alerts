@@ -16,6 +16,7 @@ import yaml
 from . import mailer, render, state
 from .dedupe import fingerprint, same_story
 from . import issues
+from .compose import compose
 from .scoring import backend, keyword_prefilter, score_items
 from .sources import Item, fetch_all
 
@@ -94,7 +95,7 @@ def deliver(subject: str, html_body: str, text_body: str, dry: bool) -> None:
     print(f"sent: {subject}")
 
 
-SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra", "summary")
+SITE_FIELDS = ("id", "title", "url", "source", "category", "score", "why_it_matters", "found", "published", "extra", "summary", "article")
 
 
 def drop_untrusted(entries: list[dict], cfg: dict) -> list[dict]:
@@ -132,6 +133,29 @@ def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
     issues.build(site)  # back-issue pages: docs/issue01/, docs/issue02/ ...
 
 
+def run_columns(cfg: dict, st: dict, fresh: list) -> list:
+    """Write a short article for each new item from a column source (videos, IGN); return the rest."""
+    cols = {s["name"]: s for s in cfg["sources"] if s.get("column")}
+    videos = [i for i in fresh if i.source in cols]
+    if not videos:
+        return fresh
+    rest = [i for i in fresh if i.source not in cols]
+    cutoff = (state.now() - timedelta(hours=36)).isoformat()
+    for name, src in cols.items():
+        mine = sorted([v for v in videos if v.source == name], key=lambda v: v.published, reverse=True)
+        recent = [v for v in mine if v.published >= cutoff][: src.get("max_per_run", 3)]
+        mark_seen([v for v in mine if v not in recent], st)  # older videos: skip, don't pile up
+        ts = state.now().isoformat()
+        for v in recent:
+            story = compose(v, cfg, src.get("category", name))
+            if story:
+                story["found"] = ts
+                st["archive"].append(story)
+                mark_seen([v], st)
+                print(f"column article: {story['title']}")
+    return rest
+
+
 def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
     items, errors = fetch_all(cfg["sources"], {"fast"})
     print(f"fetched {len(items)} items, {len(errors)} feed errors")
@@ -152,6 +176,8 @@ def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
         stale = [i for i in fresh if i.published and i.published < cutoff]
         mark_seen(stale, st)
         fresh = [i for i in fresh if not (i.published and i.published < cutoff)]
+
+    fresh = run_columns(cfg, st, fresh)  # video columns (IGR India) are written up, not scored
 
     cap = cfg["scoring"]["max_items_per_run"]
     to_score, overflow = fresh[:cap], fresh[cap:]

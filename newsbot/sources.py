@@ -190,7 +190,42 @@ def fetch_cisa_kev(src: dict) -> list[Item]:
     return out
 
 
-FETCHERS = {"rss": fetch_rss, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "cisa_kev": fetch_cisa_kev}
+def _channel_id(src: dict) -> str:
+    """UC... id of a YouTube channel, from config or read off its @handle page."""
+    if src.get("channel_id"):
+        return src["channel_id"]
+    page = _get(f"https://www.youtube.com/{src['handle']}").text
+    m = re.search(r'"(?:channelId|externalId)":"(UC[0-9A-Za-z_-]{22})"', page) or \
+        re.search(r'youtube\.com/channel/(UC[0-9A-Za-z_-]{22})', page)
+    if not m:
+        raise RuntimeError(f"no channel id found for {src['handle']}")
+    return m.group(1)
+
+
+def fetch_youtube(src: dict) -> list[Item]:
+    """Latest full-length videos of a YouTube channel (its public RSS feed). Shorts are skipped."""
+    feed = feedparser.parse(_get(f"https://www.youtube.com/feeds/videos.xml?channel_id={_channel_id(src)}").content)
+    out = []
+    for e in feed.entries[:15]:
+        link = e.get("link") or ""
+        vid = e.get("yt_videoid") or ""
+        if not vid or "/shorts/" in link:
+            continue
+        desc = ""
+        if e.get("media_group"):
+            desc = e["media_group"][0].get("media_description", "")
+        desc = desc or e.get("summary", "")
+        out.append(Item(
+            source=src["name"], tier=src["tier"], title=clean(e.get("title", ""), 200),
+            url=f"https://www.youtube.com/watch?v={vid}", summary=clean(desc.split("\n\n")[0], 600),
+            published=_iso(e.get("published_parsed") or e.get("updated_parsed")),
+            extra={"video_id": vid, "column": src.get("column", "video")},
+        ))
+    return out
+
+
+FETCHERS = {"rss": fetch_rss, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "cisa_kev": fetch_cisa_kev,
+            "youtube": fetch_youtube}
 
 
 def fetch_all(sources: list[dict], tiers: set[str]) -> tuple[list[Item], list[str]]:
