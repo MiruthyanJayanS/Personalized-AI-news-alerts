@@ -68,6 +68,27 @@ def _get(url: str) -> requests.Response:
     return r
 
 
+_META = re.compile(
+    r"""<meta[^>]+(?:property|name)=["'](?:og:description|twitter:description|description)["'][^>]*>""", re.I)
+_CONTENT = re.compile(r"""content=["']([^"']+)["']""", re.I)
+
+
+def page_description(url: str) -> str:
+    """The publisher's own short description of a page (og:description / meta description)."""
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=6, stream=True)
+        if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+            return ""
+        head = r.raw.read(300_000, decode_content=True).decode(r.encoding or "utf-8", "ignore")
+        for tag in _META.findall(head):
+            m = _CONTENT.search(tag)
+            if m and len(m.group(1).strip()) > 40:
+                return clean(m.group(1))
+    except (requests.RequestException, OSError, ValueError):
+        pass
+    return ""
+
+
 def fetch_rss(src: dict) -> list[Item]:
     feed = feedparser.parse(_get(src["url"]).content)
     out = []
@@ -109,9 +130,12 @@ def fetch_hn(src: dict) -> list[Item]:
         if allow and not trusted(h.get("url") or "", allow):
             continue  # Hacker News links anywhere; keep only stories from trusted publishers
         hn_link = f"https://news.ycombinator.com/item?id={h['objectID']}"
+        summary = clean(h.get("story_text") or "")
+        if not summary and h.get("url"):
+            summary = page_description(h["url"])  # HN gives only a link; use the article's own blurb
         out.append(Item(
             source=src["name"], tier=src["tier"], title=h.get("title") or "",
-            url=h.get("url") or hn_link, summary=clean(h.get("story_text") or ""),
+            url=h.get("url") or hn_link, summary=summary,
             published=h.get("created_at", ""),
             extra={"points": h.get("points"), "comments": h.get("num_comments"), "discussion": hn_link},
         ))

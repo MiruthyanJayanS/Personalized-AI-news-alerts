@@ -77,7 +77,16 @@ def recent_first(items: list[Item]) -> list[Item]:
 
 def merge(items: list[Item], scores: dict) -> list[dict]:
     ts = state.now().isoformat()
-    return [{**it.to_dict(), **scores[it.id], "found": ts} for it in items if it.id in scores]
+    out = []
+    for it in items:
+        if it.id not in scores:
+            continue
+        d = {**it.to_dict(), **scores[it.id], "found": ts}
+        if len(d.get("summary") or "") < 60 and d.get("brief"):
+            d["summary"] = d["brief"]  # feed gave no real description: use Claude's short factual brief
+        d.pop("brief", None)
+        out.append(d)
+    return out
 
 
 def deliver(subject: str, html_body: str, text_body: str, dry: bool) -> None:
@@ -99,10 +108,21 @@ def drop_untrusted(entries: list[dict], cfg: dict) -> list[dict]:
     return [e for e in entries if e.get("source") not in allow or trusted(e.get("url", ""), allow[e["source"]])]
 
 
+def backfill_descriptions(st: dict, limit: int = 10) -> None:
+    """Stored stories with no real description (older Hacker News links): fetch the page's own blurb once."""
+    from .sources import page_description
+    for it in [i for i in st["archive"] if len(i.get("summary") or "") < 60 and not i.get("desc_tried")][:limit]:
+        it["desc_tried"] = True
+        desc = page_description(it.get("url") or "")
+        if desc:
+            it["summary"] = desc
+
+
 def write_site(st: dict, errors: list[str], cfg: dict | None = None) -> None:
     """Data files read by the web app in docs/ (served by GitHub Pages)."""
     site = ROOT / "docs"
     site.mkdir(exist_ok=True)
+    backfill_descriptions(st)
     st["archive"] = unique_stories(drop_untrusted(st["archive"], cfg) if cfg else st["archive"])
     items = [{k: (i.get(k) or "")[:320] if k == "summary" else i.get(k) for k in SITE_FIELDS} for i in st["archive"]]
     (site / "items.json").write_text(json.dumps(items, separators=(",", ":")))
