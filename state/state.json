@@ -1541,6 +1541,7 @@
  ],
  "seen": {
   "003a6dd08e360129": "2026-12-17T07:02:25.150330+00:00",
+  "005c848e63412817": "2026-12-18T05:18:37.196021+00:00",
   "006edd3580860493": "2026-12-18T04:44:44.515993+00:00",
   "00974c847642968e": "2026-12-17T07:02:25.150330+00:00",
   "00e6f8ce9d578423": "2026-12-18T04:45:13.912608+00:00",
@@ -1582,6 +1583,7 @@
   "0c408eb57745ee74": "2026-12-18T04:45:13.912608+00:00",
   "0c538b7a1eb4b148": "2026-12-18T04:45:13.912608+00:00",
   "0c76e263238ace1d": "2026-12-18T04:45:13.912608+00:00",
+  "0c7b863ad0bd3b04": "2026-12-18T05:18:45.863504+00:00",
   "0c98957ebc689d49": "2026-12-17T09:08:48.879987+00:00",
   "0cdf7eb146c122e0": "2026-12-17T07:03:04.595038+00:00",
   "0d053c9ee31026e8": "2026-12-17T09:09:33.758764+00:00",
@@ -1625,6 +1627,7 @@
   "16a7b27ed0ae9a75": "2026-12-17T07:02:25.150330+00:00",
   "16cdedc1bf5df620": "2026-12-17T07:02:25.150330+00:00",
   "175c6ba53705d9e3": "2026-12-17T07:02:25.150330+00:00",
+  "175d7dc9faa5a3b1": "2026-12-18T05:18:37.203529+00:00",
   "1768695a9eb51506": "2026-12-17T07:03:04.595038+00:00",
   "17808eda7307df18": "2026-12-17T07:02:25.150330+00:00",
   "17a555419ce7357f": "2026-12-18T04:45:13.912608+00:00",
@@ -1727,7 +1730,9 @@
   "2e0612d18143103c": "2026-12-17T07:02:25.150330+00:00",
   "2e0aae10ded81ffe": "2026-12-17T07:02:25.150330+00:00",
   "2e4e0e7733c5d12f": "2026-12-17T07:02:25.150330+00:00",
+  "2e70e72ab54e165e": "2026-12-18T05:18:45.863504+00:00",
   "2e80f13493668de0": "2026-12-17T07:02:25.150330+00:00",
+  "2e9f30197152c889": "2026-12-18T05:18:45.863504+00:00",
   "2ec195861d314385": "2026-12-17T07:03:04.595038+00:00",
   "2ec9060bd9533f2e": "2026-12-17T07:02:25.150330+00:00",
   "2f4c9c47f44a3342": "2026-12-17T07:02:25.150330+00:00",
@@ -1759,6 +1764,7 @@
   "33966744854236be": "2026-12-17T09:08:48.879987+00:00",
   "33a78d478b5917fa": "2026-12-17T09:09:33.758764+00:00",
   "33b1db43646da4ac": "2026-12-17T07:03:04.595038+00:00",
+  "33c09aeb722a8ed1": "2026-12-18T05:18:45.863504+00:00",
   "347d71f1c41d10e8": "2026-12-17T07:02:25.150330+00:00",
   "349bca1a08ccae47": "2026-12-17T07:02:25.150330+00:00",
   "34aa5b1d1b261a3e": "2026-12-17T07:02:25.150330+00:00",
@@ -1793,6 +1799,7 @@
   "3b56822db3be2947": "2026-12-17T07:02:25.150330+00:00",
   "3bf7f4bcfffbb288": "2026-12-17T09:40:33.071385+00:00",
   "3c044bdb31d6dc05": "2026-12-17T07:02:25.150330+00:00",
+  "3c3899edef38de8a": "2026-12-18T05:18:45.863504+00:00",
   "3c6728c1bfd19879": "2026-12-17T07:02:25.150330+00:00",
   "3d39bad411aadc77": "2026-12-17T07:02:25.150330+00:00",
   "3d7fd68f46cce24c": "2026-12-17T07:02:25.150330+00:00",
@@ -1813,6 +1820,7 @@
   "416b0e09baceca40": "2026-12-17T09:08:48.879987+00:00",
   "41ac156a3a67f40f": "2026-12-17T09:09:33.758764+00:00",
   "41dc972095bf5b59": "2026-12-17T07:02:25.150330+00:00",
+  "4270970b3a2a2ae3": "2026-12-18T05:18:37.206562+00:00",
   "42b77c184ced4166": "2026-12-17T07:02:25.150330+00:00",
   "42c9ac6e168d1465": "2026-12-17T07:02:25.150330+00:00",
   "42e75c4eeacc3a39": "2026-12-17T07:02:25.150330+00:00",
@@ -1980,6 +1988,7 @@
   "6437dd862207468c": "2026-12-17T07:02:25.150330+00:00",
   "644db884346b8e03": "2026-12-17T07:02:25.150330+00:00",
   "64cff47a11cc6efb": "2026-12-17T07:02:25.150330+00:00",
+  "650019f35485d767": "2026-12-18T05:18:45.863504+00:00",
   "650a8372208467a7": "2026-12-17T09:09:33.758764+00:00",
   "654ba11c9faceaf3": "2026-12-17T07:02:25.150330+00:00",
   "655df0fb22ace891": "2026-12-17T07:02:25.150330+00:00",
@@ -2019,6 +2028,7 @@
   "6be4bceedcce7e7f": "2026-12-17T09:08:48.879987+00:00",
   "6bfe8dfb4e397151": "2026-12-17T07:02:25.150330+00:00",
   "6c1f442dff00b5bf": "2026-12-17T07:02:25.150330+00:00",
+  "6c2df2831a7fd921": "2026-12-18T05:18:37.207584+00:00",
   "6c6209d948464cb3": "2026-12-17T07:02:25.150330+00:00",
   "6c7d117aaa8ba0fc": "2026-12-17T07:02:25.150330+00:00",
   "6ca1d014712bf287": "2026-12-17T09:09:33.758764+00:00",
@@ -2188,6 +2198,7 @@
   "90d79223706ea3ab": "2026-12-17T07:02:25.150330+00:00",
   "912bb3a5c1c5182a": "2026-12-17T09:09:33.758764+00:00",
   "914ed32ad555468d": "2026-12-17T07:02:25.150330+00:00",
+  "91507f21f2dc40fa": "2026-12-18T05:18:45.863504+00:00",
   "915aeeb7b9518e50": "2026-12-17T09:08:48.879987+00:00",
   "91625e27c986178e": "2026-12-17T07:02:25.150330+00:00",
   "91e58e2ea930c2fa": "2026-12-17T07:02:25.150330+00:00",
@@ -2234,6 +2245,7 @@
   "9aeecdebea99c6ef": "2026-12-17T07:03:04.595038+00:00",
   "9b37315ee36ff6ce": "2026-12-17T07:02:25.150330+00:00",
   "9b3f19aef7e6f03c": "2026-12-17T07:03:04.595038+00:00",
+  "9bb66b0283739210": "2026-12-18T05:18:45.863504+00:00",
   "9bc9f09ce2990f71": "2026-12-17T09:08:48.879987+00:00",
   "9c1670c01a95be81": "2026-12-17T07:02:25.150330+00:00",
   "9c2d2be8f2107b43": "2026-12-17T07:02:25.150330+00:00",
@@ -2260,6 +2272,7 @@
   "9fcdb2188011bf2f": "2026-12-17T07:02:25.150330+00:00",
   "a045ec708b22e25e": "2026-12-17T07:02:25.150330+00:00",
   "a0beaac744c1327e": "2026-12-17T07:02:25.150330+00:00",
+  "a1017a2c0fd4ba90": "2026-12-18T05:18:45.863504+00:00",
   "a10399d12c891ef2": "2026-12-17T07:02:25.150330+00:00",
   "a1765f446c5b64b5": "2026-12-17T07:02:25.150330+00:00",
   "a18e97945e0f0f1e": "2026-12-17T07:02:25.150330+00:00",
@@ -2354,6 +2367,7 @@
   "b50e3245caf23f64": "2026-12-17T07:02:25.150330+00:00",
   "b50ee1c35847d0c5": "2026-12-17T07:02:25.150330+00:00",
   "b527b6f0ddceafec": "2026-12-17T07:02:25.150330+00:00",
+  "b5344c623ea597cf": "2026-12-18T05:18:45.863504+00:00",
   "b597a3d03ee72b44": "2026-12-17T07:02:25.150330+00:00",
   "b5bd2734bcbd8d3c": "2026-12-17T07:02:25.150330+00:00",
   "b5bd8a025f35173b": "2026-12-17T07:03:04.595038+00:00",
@@ -2410,6 +2424,7 @@
   "c064ec7bcbb77124": "2026-12-17T07:02:25.150330+00:00",
   "c0a99f31e4d22055": "2026-12-17T07:02:25.150330+00:00",
   "c0c6a768336802f1": "2026-12-17T07:03:04.595038+00:00",
+  "c15aeea1e2fcad3d": "2026-12-18T05:18:37.196306+00:00",
   "c1c7392f6975ca2c": "2026-12-17T09:08:48.704034+00:00",
   "c1dcd53bb2ebdf7c": "2026-12-17T09:08:48.879987+00:00",
   "c1fd0865d24686bc": "2026-12-17T07:02:25.150330+00:00",
@@ -2451,6 +2466,7 @@
   "ce3046f563c57046": "2026-12-17T09:08:48.795989+00:00",
   "ce5a5399d02a7f83": "2026-12-17T09:08:48.879987+00:00",
   "ceac9a66b19dbf06": "2026-12-17T09:08:48.879987+00:00",
+  "cee72a01b8e94de9": "2026-12-18T05:18:45.863504+00:00",
   "cf0ab3901613e285": "2026-12-17T09:08:48.879987+00:00",
   "cf110853a2fa5f53": "2026-12-17T07:02:25.150330+00:00",
   "cf4c73d79350a6db": "2026-12-17T07:02:25.150330+00:00",
@@ -2479,6 +2495,7 @@
   "d4855f4b064e6090": "2026-12-17T07:02:25.150330+00:00",
   "d4e55a9164f4783e": "2026-12-17T07:02:25.150330+00:00",
   "d4fd9bc49ff0ae8e": "2026-12-17T09:09:33.758764+00:00",
+  "d590afea36e0b9e5": "2026-12-18T05:18:37.194809+00:00",
   "d5942b39bff049f3": "2026-12-17T15:17:45.199169+00:00",
   "d60ff530563c5412": "2026-12-17T07:02:25.150330+00:00",
   "d6163a6a77f09ad2": "2026-12-17T09:08:48.879987+00:00",
@@ -2495,6 +2512,7 @@
   "d9d01bde1a56ac0a": "2026-12-17T09:08:48.770151+00:00",
   "d9f9f4aaa4b76924": "2026-12-17T09:08:48.879987+00:00",
   "da3b0da547a17562": "2026-12-18T04:44:44.510865+00:00",
+  "da549a9b90304390": "2026-12-18T05:18:37.198648+00:00",
   "da65197b3cc36dd0": "2026-12-17T09:08:48.879987+00:00",
   "daa1068445e0a904": "2026-12-17T09:08:48.879987+00:00",
   "dab79a89e42d507a": "2026-12-17T07:03:04.595038+00:00",
@@ -2507,6 +2525,7 @@
   "dc6b6a949d4d50b2": "2026-12-17T07:02:25.150330+00:00",
   "dc804eb1f524e344": "2026-12-18T04:45:13.912608+00:00",
   "dcc27e5ec751b187": "2026-12-17T09:08:48.726729+00:00",
+  "dce4d87ac6099ff6": "2026-12-18T05:18:45.863504+00:00",
   "dd5ffeb6b8e0b5f4": "2026-12-17T07:02:25.150330+00:00",
   "dd694cc3ffee148b": "2026-12-17T07:02:25.150330+00:00",
   "dd743dda0e19af76": "2026-12-17T07:02:25.150330+00:00",
@@ -2522,6 +2541,7 @@
   "e05dc292a20c9694": "2026-12-17T07:02:25.150330+00:00",
   "e084eda0d3231037": "2026-12-17T09:08:48.780088+00:00",
   "e093bb0035b60f22": "2026-12-17T07:02:25.150330+00:00",
+  "e0e7f5d6759ea0af": "2026-12-18T05:18:45.863504+00:00",
   "e1c113cf7eac76ad": "2026-12-17T07:02:25.150330+00:00",
   "e1c742c1d925baf7": "2026-12-17T07:02:25.150330+00:00",
   "e2324f34bfee3970": "2026-12-17T07:02:25.150330+00:00",
@@ -20254,6 +20274,606 @@
     ]
    },
    "ts": "2026-12-18T05:08:38.744371+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "addiction",
+     "elon",
+     "gambling",
+     "man",
+     "maryland",
+     "musk",
+     "spacexsi",
+     "sued",
+     "suicide"
+    ],
+    "title": [
+     "addiction",
+     "elon",
+     "gambling",
+     "man",
+     "maryland",
+     "musk",
+     "spacexsi",
+     "sued",
+     "suicide"
+    ]
+   },
+   "ts": "2026-12-18T05:18:37.194809+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ceo",
+     "embattled",
+     "huang",
+     "jensen",
+     "lutnick",
+     "nvidia",
+     "stand"
+    ],
+    "title": [
+     "ceo",
+     "embattled",
+     "huang",
+     "jensen",
+     "lutnick",
+     "nvidia",
+     "stand"
+    ]
+   },
+   "ts": "2026-12-18T05:18:37.196021+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amid",
+     "billion",
+     "deal",
+     "face",
+     "huang",
+     "hugging",
+     "jensen",
+     "nvidia",
+     "scrutiny",
+     "tout"
+    ],
+    "title": [
+     "amid",
+     "billion",
+     "deal",
+     "face",
+     "huang",
+     "hugging",
+     "jensen",
+     "nvidia",
+     "scrutiny",
+     "tout"
+    ]
+   },
+   "ts": "2026-12-18T05:18:37.196306+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ceo",
+     "china",
+     "democrat",
+     "doj",
+     "face",
+     "fbi",
+     "fresh",
+     "hindustan",
+     "huang",
+     "jensen",
+     "nvidia",
+     "probe",
+     "question",
+     "scrutiny",
+     "time"
+    ],
+    "title": [
+     "ceo",
+     "china",
+     "democrat",
+     "doj",
+     "face",
+     "fbi",
+     "fresh",
+     "hindustan",
+     "huang",
+     "jensen",
+     "nvidia",
+     "probe",
+     "question",
+     "scrutiny",
+     "time"
+    ]
+   },
+   "ts": "2026-12-18T05:18:37.198648+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "broadcom",
+     "chip",
+     "developing",
+     "in-house",
+     "spacex"
+    ],
+    "title": [
+     "broadcom",
+     "chip",
+     "developing",
+     "in-house",
+     "spacex"
+    ]
+   },
+   "ts": "2026-12-18T05:18:37.203529+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "air",
+     "centre",
+     "colossu",
+     "data",
+     "elon",
+     "find",
+     "higher",
+     "hindustan",
+     "linked",
+     "mit",
+     "musk",
+     "pollution",
+     "rising",
+     "study",
+     "time"
+    ],
+    "title": [
+     "air",
+     "centre",
+     "colossu",
+     "data",
+     "elon",
+     "find",
+     "higher",
+     "hindustan",
+     "linked",
+     "mit",
+     "musk",
+     "pollution",
+     "rising",
+     "study",
+     "time"
+    ]
+   },
+   "ts": "2026-12-18T05:18:37.206562+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "affair",
+     "alert",
+     "huang",
+     "jensen",
+     "national",
+     "personal",
+     "put",
+     "relationship"
+    ],
+    "title": [
+     "affair",
+     "alert",
+     "huang",
+     "jensen",
+     "national",
+     "personal",
+     "put",
+     "relationship"
+    ]
+   },
+   "ts": "2026-12-18T05:18:37.207584+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "gemini",
+     "google",
+     "him",
+     "ibiza",
+     "next",
+     "pichai",
+     "show",
+     "suggest",
+     "sundar",
+     "titanium",
+     "video"
+    ],
+    "title": [
+     "gemini",
+     "google",
+     "him",
+     "ibiza",
+     "next",
+     "pichai",
+     "show",
+     "suggest",
+     "sundar",
+     "titanium",
+     "video"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "around",
+     "deepen",
+     "huang",
+     "investigation",
+     "jensen",
+     "nvidia"
+    ],
+    "title": [
+     "around",
+     "deepen",
+     "huang",
+     "investigation",
+     "jensen",
+     "nvidia"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "advised",
+     "allegedly",
+     "debt",
+     "elon",
+     "gambling",
+     "grok",
+     "him",
+     "hindustan",
+     "man",
+     "musk",
+     "pushed",
+     "spacex",
+     "sued",
+     "suicide",
+     "time"
+    ],
+    "title": [
+     "advised",
+     "allegedly",
+     "debt",
+     "elon",
+     "gambling",
+     "grok",
+     "him",
+     "hindustan",
+     "man",
+     "musk",
+     "pushed",
+     "spacex",
+     "sued",
+     "suicide",
+     "time"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "congress",
+     "found",
+     "guy",
+     "huang",
+     "jensen",
+     "madder"
+    ],
+    "title": [
+     "congress",
+     "found",
+     "guy",
+     "huang",
+     "jensen",
+     "madder"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "alice",
+     "chinese",
+     "huang",
+     "indicted",
+     "nvidia",
+     "official",
+     "row",
+     "soon",
+     "spy",
+     "suspected",
+     "top",
+     "trump",
+     "very"
+    ],
+    "title": [
+     "alice",
+     "chinese",
+     "huang",
+     "indicted",
+     "nvidia",
+     "official",
+     "row",
+     "soon",
+     "spy",
+     "suspected",
+     "top",
+     "trump",
+     "very"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "232.7",
+     "become",
+     "billion",
+     "larry",
+     "mark",
+     "page",
+     "passe",
+     "person",
+     "third-richest",
+     "world",
+     "worth",
+     "zuckerberg"
+    ],
+    "title": [
+     "232.7",
+     "become",
+     "billion",
+     "larry",
+     "mark",
+     "page",
+     "passe",
+     "person",
+     "third-richest",
+     "world",
+     "worth",
+     "zuckerberg"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "case",
+     "democrat",
+     "doj",
+     "failure",
+     "huang",
+     "investigate",
+     "jensen",
+     "probe",
+     "trump"
+    ],
+    "title": [
+     "case",
+     "democrat",
+     "doj",
+     "failure",
+     "huang",
+     "investigate",
+     "jensen",
+     "probe",
+     "trump"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "account",
+     "children",
+     "donate",
+     "elon",
+     "gets",
+     "lockup",
+     "musk",
+     "share",
+     "spacex",
+     "stock",
+     "trump",
+     "waiver"
+    ],
+    "title": [
+     "account",
+     "children",
+     "donate",
+     "elon",
+     "gets",
+     "lockup",
+     "musk",
+     "share",
+     "spacex",
+     "stock",
+     "trump",
+     "waiver"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "broadcom",
+     "chip",
+     "denie",
+     "developing",
+     "elon",
+     "in-house",
+     "musk",
+     "spacex"
+    ],
+    "title": [
+     "broadcom",
+     "chip",
+     "denie",
+     "developing",
+     "elon",
+     "in-house",
+     "musk",
+     "spacex"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "blame",
+     "call",
+     "centre",
+     "chatbot",
+     "doom",
+     "gaslit",
+     "huang",
+     "jensen",
+     "loop",
+     "stefan",
+     "stern",
+     "stuck",
+     "syndrome"
+    ],
+    "title": [
+     "blame",
+     "call",
+     "centre",
+     "chatbot",
+     "doom",
+     "gaslit",
+     "huang",
+     "jensen",
+     "loop",
+     "stefan",
+     "stern",
+     "stuck",
+     "syndrome"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amazon",
+     "boss",
+     "cyber-attack",
+     "join",
+     "microsoft",
+     "mounting",
+     "pact",
+     "tech",
+     "trump"
+    ],
+    "title": [
+     "amazon",
+     "boss",
+     "cyber-attack",
+     "join",
+     "microsoft",
+     "mounting",
+     "pact",
+     "tech",
+     "trump"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "admit",
+     "affair",
+     "foreign",
+     "huang",
+     "jensen",
+     "national",
+     "nvidia"
+    ],
+    "title": [
+     "admit",
+     "affair",
+     "foreign",
+     "huang",
+     "jensen",
+     "national",
+     "nvidia"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "anyone",
+     "betray",
+     "building",
+     "competitor",
+     "didn",
+     "hollywood",
+     "mira",
+     "murati",
+     "openai",
+     "portrayal"
+    ],
+    "title": [
+     "anyone",
+     "betray",
+     "building",
+     "competitor",
+     "didn",
+     "hollywood",
+     "mira",
+     "murati",
+     "openai",
+     "portrayal"
+    ]
+   },
+   "ts": "2026-12-18T05:18:45.863504+00:00"
   }
  ],
  "titles": {
@@ -20468,6 +21088,7 @@
   "commitment tuning training reasoning models without annotated rationales": "2026-12-17T07:02:25.150330+00:00",
   "condemn alp and anthropic anti scientific behavior": "2026-12-17T07:03:04.595038+00:00",
   "configure certify and operate kubernetes gpu clusters with nvidia dsx": "2026-12-17T07:02:25.150330+00:00",
+  "congress found guy they madder than jensen huang": "2026-12-18T05:18:45.863504+00:00",
   "connect gemini agents any oracle database with adk mcp and a2ui": "2026-12-17T09:09:33.758764+00:00",
   "connected intelligence for house legal": "2026-12-17T07:02:25.150330+00:00",
   "connecting energy use scientific output with science per joule": "2026-12-17T07:02:25.150330+00:00",
@@ -20509,6 +21130,7 @@
   "decoupled diloco new frontier for resilient distributed training": "2026-12-17T07:02:25.150330+00:00",
   "delete the paper beat the authors introducing frontiercs": "2026-12-17T09:08:48.879987+00:00",
   "demand secret scanning expands code chat": "2026-12-17T09:08:48.721266+00:00",
+  "democrats probe trump doj failure investigate jensen huang case": "2026-12-18T05:18:45.863504+00:00",
   "deploying daybreak red": "2026-12-17T07:02:25.150330+00:00",
   "design proteins with rfd4 proteina using reward guided inference time search": "2026-12-17T07:02:25.150330+00:00",
   "designing sparse attention for efficient long context inference": "2026-12-17T07:02:25.150330+00:00",
@@ -20522,6 +21144,7 @@
   "dharma field extractor any document structured fields json out": "2026-12-17T07:02:25.150330+00:00",
   "diagnose distributed workload failures with nvidia attribution": "2026-12-17T07:02:25.150330+00:00",
   "did the user ask for this securing agents against intent hijacking with semantic": "2026-12-17T09:09:33.758764+00:00",
+  "didn betray anyone mira murati building openai competitor and her hollywood port": "2026-12-18T05:18:45.863504+00:00",
   "diffusiongemma faster text generation": "2026-12-17T07:02:25.150330+00:00",
   "digital currency": "2026-12-17T09:08:48.879987+00:00",
   "discover reusable mip algorithms with coding agents and nvidia cuopt": "2026-12-17T07:02:25.150330+00:00",
@@ -20540,6 +21163,9 @@
   "edge wonderland": "2026-12-17T07:02:25.150330+00:00",
   "efficient mixture experts with speculative decoding via expert coactivation": "2026-12-18T04:45:13.912608+00:00",
   "egyptian and nigerian english join the open asr leaderboard": "2026-12-17T07:02:25.150330+00:00",
+  "elon musk gets spacex stock lockup waiver donate shares children trump accounts": "2026-12-18T05:18:45.863504+00:00",
+  "elon musk spacex sued after grok allegedly pushed man into gambling debt and adv": "2026-12-18T05:18:45.863504+00:00",
+  "elon musk spacexsi sued over maryland man gambling addiction suicide": "2026-12-18T05:18:37.194809+00:00",
   "embeddinggemma open lightweight multimodal embedding model": "2026-12-17T07:02:25.150330+00:00",
   "embodied safeworld comprehensive benchmark for human centric safety embodied": "2026-12-17T09:08:48.879987+00:00",
   "empirical research assistance era from nature publication catalyzing computation": "2026-12-17T07:02:25.150330+00:00",
@@ -20593,6 +21219,7 @@
   "from hours seconds support agents with adk and cloud sql": "2026-12-18T04:45:13.912608+00:00",
   "from kubernetes dashboard headlamp understanding the transition": "2026-12-17T09:08:48.795989+00:00",
   "from lean everyday formal methods for technical docs": "2026-12-17T09:09:33.758764+00:00",
+  "from personal affairs national security why jensen huang relationships have put ": "2026-12-18T05:18:37.207584+00:00",
   "from pilot production what takes deploy aws quick enterprise scale": "2026-12-17T07:02:25.150330+00:00",
   "from pixels planning earth for nature restoration": "2026-12-17T07:02:25.150330+00:00",
   "from sovereign datacenters the factory floor azure your terms microsoft ignite 2": "2026-12-17T09:08:48.879987+00:00",
@@ -20622,6 +21249,7 @@
   "gemini robotics powering robotics with video understanding task orchestration an": "2026-12-17T07:02:25.150330+00:00",
   "gemini text speech says hello": "2026-12-17T07:02:25.150330+00:00",
   "gemini titanium": "2026-12-17T07:03:04.595038+00:00",
+  "gemini titanium sundar pichai suggests ibiza for next google after video shows h": "2026-12-18T05:18:45.863504+00:00",
   "gemma byte for byte the most capable open models": "2026-12-17T07:02:25.150330+00:00",
   "generate more videos google vids through january": "2026-12-17T09:09:33.758764+00:00",
   "generated attack bitcoin and ethereum cryptography goes public but stays impract": "2026-12-17T15:17:45.199169+00:00",
@@ -20827,6 +21455,7 @@
   "introducing weathernext our most advanced and accurate global weather model": "2026-12-17T07:02:25.150330+00:00",
   "intuit and openai build nightfalcon secure complex workflows": "2026-12-17T07:02:25.150330+00:00",
   "invent 2026 recap control costs and govern agent fleets with amazon bedrock agen": "2026-12-17T07:02:25.150330+00:00",
+  "investigations deepen around nvidia and jensen huang": "2026-12-18T05:18:45.863504+00:00",
   "investing multi agent safety research": "2026-12-17T07:02:25.150330+00:00",
   "investing san francisco": "2026-12-17T07:02:25.150330+00:00",
   "jakub and szymon": "2026-12-17T09:08:48.879987+00:00",
@@ -20888,6 +21517,7 @@
   "longitudinal simulations for evaluating health agents": "2026-12-17T09:09:33.758764+00:00",
   "low carbon computing platform from your retired phones": "2026-12-17T07:02:25.150330+00:00",
   "lpd max lpd 503": "2026-12-18T04:44:44.561702+00:00",
+  "lutnick stands embattled nvidia ceo jensen huang": "2026-12-18T05:18:37.196021+00:00",
   "luxury watchmaker omega discloses data breach impacting customers": "2026-12-17T07:03:04.595038+00:00",
   "lvmh media division announces strategic partnership with openai": "2026-12-17T07:02:25.150330+00:00",
   "lyria evolving music generation into production": "2026-12-17T07:02:25.150330+00:00",
@@ -20905,6 +21535,7 @@
   "mapping global methane emissions from space with deep learning": "2026-12-17T07:02:25.150330+00:00",
   "mapping the evaluation ecosystem expertise access and openness": "2026-12-18T04:45:13.912608+00:00",
   "mapping the modern world how s2vec learns the language our cities": "2026-12-17T07:02:25.150330+00:00",
+  "mark zuckerberg passes larry page become the world third richest person worth 23": "2026-12-18T05:18:45.863504+00:00",
   "mcp apps the github copilot app": "2026-12-17T09:08:48.719434+00:00",
   "measure gpu compute efficiency scale with nvidia tensor flop utilization": "2026-12-17T07:02:25.150330+00:00",
   "measuring benchmark optimization speech recognition": "2026-12-17T07:02:25.150330+00:00",
@@ -20916,6 +21547,7 @@
   "meta scam bacho goes musical adnan sami takes adnan scammy": "2026-12-17T09:09:33.758764+00:00",
   "micron and apple expand partnership with american made memory": "2026-12-17T07:03:04.595038+00:00",
   "microsoft 365 flaw let attackers spoof over 100 brands and bypass email authenti": "2026-12-17T07:02:25.150330+00:00",
+  "microsoft and amazon join trump pact tech boss warns mounting cyber attacks": "2026-12-18T05:18:45.863504+00:00",
   "microsoft and oracle bring agentic into flow enterprise work": "2026-12-17T09:08:48.879987+00:00",
   "microsoft details shadowwraith windows backdoor that compiles and runs memory": "2026-12-17T07:02:25.150330+00:00",
   "microsoft expand azure maia system multi gigawatt deployments": "2026-12-17T09:08:48.879987+00:00",
@@ -20957,11 +21589,13 @@
   "nvidia advances wireless networks platforms for physical": "2026-12-17T09:08:48.879987+00:00",
   "nvidia aerial sense unlocking high fidelity sensing cellular networks": "2026-12-17T07:02:25.150330+00:00",
   "nvidia and aws bring vera rubin general availability amazon ec2 advancing agenti": "2026-12-17T09:08:48.879987+00:00",
+  "nvidia ceo jensen huang faces fresh scrutiny democrat questions fbi doj over chi": "2026-12-18T05:18:37.198648+00:00",
   "nvidia cuda brings nvidia vera rubin support": "2026-12-17T07:02:25.150330+00:00",
   "nvidia expands its genesis mission work with new fusion technology advance disco": "2026-12-17T09:08:48.879987+00:00",
   "nvidia geonemo helps developers build agents speed geospatial intelligence from ": "2026-12-17T09:08:48.879987+00:00",
   "nvidia gilad shainer the network connects racks servers into one computer": "2026-12-17T09:08:48.879987+00:00",
   "nvidia ian buck america factories are being built home and headed orbit": "2026-12-17T09:08:48.859295+00:00",
+  "nvidia jensen huang admits more affairs with foreign nationals": "2026-12-18T05:18:45.863504+00:00",
   "nvidia justin boitano building the technology foundation for safe secure agents": "2026-12-17T09:08:48.858125+00:00",
   "nvidia kari briski open models are driving fundamental shift developing and buil": "2026-12-17T09:08:48.879987+00:00",
   "nvidia kumo labs tabular language prediction model brings tabular context learni": "2026-12-17T07:02:25.150330+00:00",
@@ -20975,6 +21609,7 @@
   "nvidia sam stanwyck super intelligence simulation and error correction breakthro": "2026-12-17T09:08:48.879987+00:00",
   "nvidia space computing platform expands computing orbit and accelerates geospati": "2026-12-17T07:02:25.150330+00:00",
   "nvidia tensorrt llm delivers fastest mlperf training nvidia vera rubin": "2026-12-17T07:02:25.150330+00:00",
+  "nvidia touts billion hugging face deal amid jensen huang scrutiny": "2026-12-18T05:18:37.196306+00:00",
   "nvidia vera rubin nvl72 achieves blackwell ultra performance mlperf training": "2026-12-17T07:02:25.150330+00:00",
   "nvidia vera rubin nvl72 leads agentic inference performance mlperf endpoints": "2026-12-17T07:02:25.150330+00:00",
   "offis dcmtk": "2026-12-18T04:44:44.557723+00:00",
@@ -21194,6 +21829,8 @@
   "sora": "2026-12-17T09:08:48.879987+00:00",
   "sora update": "2026-12-17T09:08:48.879987+00:00",
   "sovereignty you can verify how microsoft and intel build trust into every layer": "2026-12-18T04:44:44.528410+00:00",
+  "spacex developing house chip with broadcom": "2026-12-18T05:18:37.203529+00:00",
+  "spacex developing house chip with broadcom elon musk denies report": "2026-12-18T05:18:45.863504+00:00",
   "speed image generation with flux image klein nvidia blackwell gpus": "2026-12-17T07:02:25.150330+00:00",
   "speeding planning decisions with": "2026-12-17T07:02:25.150330+00:00",
   "spotlight device management": "2026-12-17T09:08:48.879987+00:00",
@@ -21210,6 +21847,7 @@
   "strengthening nato and allied cyber defenses with": "2026-12-17T07:02:25.150330+00:00",
   "strengthening singapore future new national partnership": "2026-12-17T07:02:25.150330+00:00",
   "strengthening the fight against online child sexual abuse with new tools and sup": "2026-12-17T07:02:25.150330+00:00",
+  "stuck call centre doom loop gaslit chatbot blame jensen huang syndrome stefan st": "2026-12-18T05:18:45.863504+00:00",
   "sungrow logger1000a": "2026-12-17T07:02:25.150330+00:00",
   "sunhillo sureline": "2026-12-17T07:02:25.150330+00:00",
   "supercharging transformer residual connections": "2026-12-17T07:02:25.150330+00:00",
@@ -21217,6 +21855,7 @@
   "supporting georgia working forests and building with local timber": "2026-12-17T09:09:33.758764+00:00",
   "supporting research and children safety": "2026-12-17T07:02:25.150330+00:00",
   "suspected agent exploits critical citrix netscaler flaw steals configs six hour ": "2026-12-17T07:02:25.150330+00:00",
+  "suspected chinese spy alice huang indicted very soon over nvidia row top trump o": "2026-12-18T05:18:45.863504+00:00",
   "suspected hack for hire group targets gulf strategic sectors with targeted crede": "2026-12-17T09:40:33.071385+00:00",
   "swarms flocks gangs how build train and evaluate multi agent systems": "2026-12-17T07:02:25.150330+00:00",
   "swarms solos messageboards and artifactory when does help let swarm talk": "2026-12-17T07:02:25.150330+00:00",
@@ -21265,6 +21904,7 @@
   "threatsday nvidia zero click rce linux backdoor returns antivirus killing driver": "2026-12-17T07:02:25.150330+00:00",
   "threatsday second account hijack powered bank hacks 100 critical flaws and more ": "2026-12-18T04:45:13.912608+00:00",
   "three observations": "2026-12-17T09:08:48.879987+00:00",
+  "times higher elon musk colossus data centre linked rising air pollution mit stud": "2026-12-18T05:18:37.206562+00:00",
   "timesfm zero shot foundation model for multivariate forecasting": "2026-12-17T07:02:25.150330+00:00",
   "token pooling aware training for multi vector embedding models": "2026-12-17T07:02:25.150330+00:00",
   "tokeneconomizer learning from experience make coding agents more efficient": "2026-12-17T07:02:25.150330+00:00",
