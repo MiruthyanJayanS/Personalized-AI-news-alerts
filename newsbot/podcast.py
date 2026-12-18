@@ -165,7 +165,34 @@ def update(st: dict, cfg: dict) -> None:
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     if mp3 and repo:
         ep["audio"] = f"https://github.com/{repo}/releases/download/audio/{mp3.name}"
+        ep["made"] = issues.datetime.now(issues.timezone.utc).isoformat(timespec="seconds")
     AUDIO.mkdir(parents=True, exist_ok=True)
     (AUDIO / f"{issues.slug(today)}.json").write_text(json.dumps(ep, ensure_ascii=False, separators=(",", ":")))
+    build_index()
     words = sum(len(s["text"].split()) for s in ep["segments"])
     print(f"podcast: {len(ep['segments'])} segments, {words} words" + (f", {ep.get('duration')} s audio" if mp3 else ""))
+
+
+def chapters(ep: dict) -> list[dict]:
+    """Where each story starts in the episode: [{t, id, title}] (id "" for the intro and the sign-off)."""
+    titles = {x["id"]: x["title"] for x in ep.get("stories", [])}
+    out = []
+    for k, sg in enumerate(ep.get("segments", [])):
+        if k == 0 or sg.get("id") != ep["segments"][k - 1].get("id"):
+            out.append({"t": sg.get("t", 0), "id": sg.get("id", ""),
+                        "title": titles.get(sg.get("id"), "Intro" if k == 0 else "Tool, paper and sign-off")})
+    return out
+
+
+def build_index() -> list[dict]:
+    """docs/audio/index.json: every episode that has audio, newest first, with its recording time and
+    timestamped chapters. The workflow keeps exactly these MP3 files in the "audio" release."""
+    eps = []
+    for f in sorted(AUDIO.glob("issue*.json")):
+        ep = json.loads(f.read_text())
+        if ep.get("audio"):
+            eps.append({"issue": ep["issue"], "audio": ep["audio"], "duration": ep.get("duration"),
+                        "made": ep.get("made", ""), "hosts": ep.get("hosts", {}), "chapters": chapters(ep)})
+    eps.sort(key=lambda e: -e["issue"])
+    (AUDIO / "index.json").write_text(json.dumps(eps, ensure_ascii=False, separators=(",", ":")))
+    return eps

@@ -9,7 +9,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs');
+const items = JSON.parse(fs.readFileSync(path.join(DOCS, 'items.json'), 'utf8'));
 const TYPES = { '.mp3': 'audio/mpeg', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json' };
+// Today's issue number (IST day), and a 47-second test episode about today's first two stories
+const ISSUE_NOW = Math.max(1, Math.floor((Date.now() - Date.UTC(2026, 11, 17) + 330 * 6e4) / 864e5) + 1);
+const EP_IDS = () => { const t = items.filter(i => Math.max(1, Math.floor((new Date(i.found) - Date.UTC(2026, 11, 17) + 330 * 6e4) / 864e5) + 1) === ISSUE_NOW && !/leader/i.test(i.category) && !i.article); return (t.length >= 2 ? t : items).slice(0, 2).map(i => i.id); };
+const EPISODE = () => ({ issue: ISSUE_NOW, hosts: { A: 'Mira', B: 'Dev' }, duration: 46.7, audio: '/fixture-episode.mp3', segments: [
+  { speaker: 'A', text: 'Welcome.', id: '', t: 0 }, { speaker: 'B', text: 'Hi.', id: '', t: 15.9 },
+  { speaker: 'A', text: 'First story.', id: EP_IDS()[0], t: 19.3 }, { speaker: 'B', text: 'Second story.', id: EP_IDS()[1], t: 31.8 },
+  { speaker: 'A', text: 'Signal over noise.', id: '', t: 44.5 }] });
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.endsWith('/')) p += 'index.html';
@@ -18,13 +26,11 @@ const server = http.createServer((req, res) => {
   const FIX = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
   if (p === '/picks.json' && !fs.existsSync(f)) f = path.join(FIX, 'picks.json');
   else if (p === '/fixture-episode.mp3') f = path.join(FIX, 'episode.mp3');
-  else if (/^\/audio\/issue\d+\.json$/.test(p) && !fs.existsSync(f)) {   // a test episode for the podcast player
-    const n = +p.match(/issue(\d+)/)[1], ids = items.slice(0, 2).map(i => i.id);
+  else if (/^\/audio\/(issue\d+|index)\.json$/.test(p)) {   // test episode for the podcast (the real one lives on GitHub)
     res.writeHead(200, { 'content-type': 'application/json' });
-    return res.end(JSON.stringify({ issue: n, hosts: { A: 'Mira', B: 'Dev' }, duration: 46.7, audio: '/fixture-episode.mp3', segments: [
-      { speaker: 'A', text: 'Welcome.', id: '', t: 0 }, { speaker: 'B', text: 'Hi.', id: '', t: 15.9 },
-      { speaker: 'A', text: 'First story.', id: ids[0], t: 19.3 }, { speaker: 'B', text: 'Second story.', id: ids[1], t: 31.8 },
-      { speaker: 'A', text: 'Signal over noise.', id: '', t: 44.5 }] }));
+    return res.end(JSON.stringify(p.endsWith('index.json') ? [{ ...EPISODE(), segments: undefined, made: '2026-12-18T09:41:00+00:00',
+      chapters: [{ t: 0, id: '', title: 'Intro' }, { t: 19.3, id: EP_IDS()[0], title: 'First' }, { t: 31.8, id: EP_IDS()[1], title: 'Second' }, { t: 44.5, id: '', title: 'Tool, paper and sign-off' }] }]
+      : EPISODE()));
   }
   else if (!f.startsWith(DOCS) || !fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
   const type = TYPES[path.extname(f)] || 'application/octet-stream', size = fs.statSync(f).size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
@@ -40,7 +46,6 @@ await new Promise(r => server.listen(0, r));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const SHOTS = process.env.SHOTS;
-const items = JSON.parse(fs.readFileSync(path.join(DOCS, 'items.json'), 'utf8'));
 
 let pass = 0, fail = 0; const failures = [];
 async function test(name, fn) {
@@ -241,7 +246,6 @@ await test('popup Prev / Next walk the wire and assemble from dust', async () =>
 await test('popup: read time, listen, useful / not for me, related stories open in place', async () => {
   await page.click('#wire-list .story .s-title a'); await page.waitForTimeout(900);
   ok(/\d+ min read/.test(await page.textContent('#reader .s-top')), 'no read time');
-  ok(await page.$('#reader [data-listen-story]'), 'no Listen link');
   await page.click('#reader [data-vote="1"]'); await page.waitForTimeout(100);
   ok(await page.$('#reader [data-vote="1"].on'), 'vote not shown');
   ok(Object.values(await page.evaluate(() => JSON.parse(localStorage.getItem('votes')))).includes(1), 'vote not saved');
@@ -280,9 +284,41 @@ await test('listen: ?listen=1 cue, podcast player with chapters, popup Listen se
   ok(await p.$eval('#player', e => e.hidden), 'player did not close');
   await p.context().close();
 });
+await test('popup holds that story\'s podcast clip with its own player and the hosts\' lines', async () => {
+  const p = await open(BASE);
+  await p.waitForTimeout(300);
+  const id = await p.evaluate(() => episodes[0].chapters[1].id);
+  await p.evaluate(id => { popList = [id]; popIdx = 0; openStory(items.find(i => i.id === id)); }, id);
+  await p.waitForTimeout(1000);
+  ok(await p.$('#reader .clip [data-clip-play]'), 'no clip player in the popup');
+  ok(/0:19–0:31/.test(await p.textContent('#reader .clip')), 'clip time range missing');
+  ok(!(await p.$('#reader [data-listen-story]')), 'old read-aloud link still there');
+  await p.click('#reader .clip-text summary'); await p.waitForTimeout(200);
+  ok(/Mira/.test(await p.textContent('#reader .clip-lines')) && /First story/.test(await p.textContent('#reader .clip-lines')), 'hosts\' lines missing');
+  await p.click('#reader [data-clip-play]'); await p.waitForTimeout(800);
+  const t = await p.$eval('#pod', a => a.currentTime);
+  ok(t >= 19 && t < 32, `clip did not start at its chapter (${t})`);
+  ok(await p.$eval('#player', e => e.hidden), 'main player opened for a clip');
+  await p.evaluate(() => { document.querySelector('#pod').currentTime = 31.7; }); await p.waitForTimeout(700);
+  ok(await p.$eval('#pod', a => a.paused), 'clip did not stop at the next story');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(1300);
+  await p.context().close();
+});
+await test('Section C lists every episode with recording time and timestamped chapters', async () => {
+  const p = await open(BASE);
+  await p.waitForTimeout(300);
+  ok(await p.$$eval('#pods .pod-card', e => e.length) === 1, 'no episode card');
+  const t = await p.textContent('#pods');
+  ok(/Recorded/.test(t) && /0:19/.test(t) && /Download MP3/.test(t), 'card misses time stamps');
+  await p.click('#pods .pod-ch li:nth-child(3) a'); await p.waitForTimeout(800);
+  ok(!(await p.$eval('#player', e => e.hidden)), 'player did not open');
+  ok(await p.$eval('#pod', a => a.currentTime) >= 31, 'did not jump to the chapter');
+  ok(await p.$('footer a[href="#podcasts"]'), 'no footer link to the podcast');
+  await p.context().close();
+});
 await test('listen without audio: the episode script is read with the browser voice', async () => {
   const p = await open(BASE);
-  await p.evaluate(() => { ep.audio = ''; window.__said = []; speechSynthesis.speak = u => window.__said.push(u.text); });
+  await p.evaluate(() => { episodes = []; window.__said = []; speechSynthesis.speak = u => window.__said.push(u.text); });
   await p.click('#listen'); await p.waitForTimeout(200);
   const said = await p.evaluate(() => window.__said);
   ok(said[0] === 'Welcome.' && said.length === 5, 'did not read the script');

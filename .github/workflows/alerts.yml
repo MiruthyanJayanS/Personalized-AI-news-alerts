@@ -57,14 +57,16 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-      - name: Publish the podcast episode (GitHub release "audio", keeps the 30 newest)
+      - name: Publish the podcast episode (GitHub release "audio", one file per issue, all kept)
         if: always() && hashFiles('docs/audio/*.mp3') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view audio >/dev/null 2>&1 || gh release create audio --title "Podcast audio" --notes "The Daily Gradient podcast episodes, made by the newsbot." --latest=false
           for f in docs/audio/*.mp3; do gh release upload audio "$f" --clobber && rm "$f"; done
-          gh release view audio --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[30:] | .[].name' | while read -r n; do gh release delete-asset audio "$n" -y; done
+          # keep every episode listed in docs/audio/index.json (one per issue); drop replaced versions
+          keep=$(python -c "import json; print(' '.join(e['audio'].rsplit('/', 1)[1] for e in json.load(open('docs/audio/index.json'))))")
+          gh release view audio --json assets --jq '.assets[].name' | while read -r n; do case " $keep " in *" $n "*) ;; *) gh release delete-asset audio "$n" -y;; esac; done
       - name: Store refreshed ChatGPT login (Codex rotates its tokens about weekly)
         if: always() && env.HAS_CHATGPT_LOGIN == 'true'
         env:

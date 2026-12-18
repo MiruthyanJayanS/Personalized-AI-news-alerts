@@ -243,6 +243,29 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .pl-side a{color:var(--secondary);text-decoration:none;font-weight:600}
 .pl-side a:hover{text-decoration:underline}
 .pl-host{color:var(--tertiary)}
+.clip{display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:12px 14px;border:1.5px solid var(--green);border-radius:10px;background:var(--s-low)}
+.clip .pl-top span:first-child{white-space:normal}
+.clip .pl-bar{margin-top:8px}
+.clip-text{margin:0 0 14px}
+.clip-text summary{cursor:pointer;color:var(--secondary);font-size:12px;list-style:none}
+.clip-text summary::-webkit-details-marker{display:none}
+.clip-text summary::before{content:"▸ "}
+.clip-text[open] summary::before{content:"▾ "}
+.clip-lines p{font:400 15px/23px var(--f-body);margin:8px 0 0;color:var(--muted)}
+.clip-lines b{color:var(--tertiary);font-weight:600;margin-right:4px}
+.pods{grid-template-columns:repeat(3,1fr)!important}
+.pods .story{border-right:1px solid var(--line)}
+.pods .story:nth-child(3n){border-right:0}
+.pod-card.on{box-shadow:inset 0 3px 0 var(--secondary)}
+.pod-made{color:var(--dim);margin:2px 0 8px;font-size:11px}
+.pod-ch{list-style:none;margin:0 0 10px;padding:0}
+.pod-ch li a{display:flex;gap:10px;padding:4px 0;text-decoration:none;color:var(--muted);font:400 14px/20px var(--f-body)}
+.pod-ch li a:hover{color:var(--primary)}
+.pod-ch .mono{flex:none;width:38px;color:var(--secondary)}
+.pods .s-acts{gap:16px}
+.pods .s-acts a{color:var(--primary);text-decoration:none}
+@media (max-width:980px){.pods{grid-template-columns:1fr 1fr!important}.pods .story:nth-child(3n){border-right:1px solid var(--line)}.pods .story:nth-child(2n){border-right:0}}
+@media (max-width:680px){.pods{grid-template-columns:1fr!important}.pods .story{border-right:0!important}}
 .pk ul.pk-brief{list-style:none;padding:0;margin:8px 0 0}
 .pk-brief li{position:relative;padding:0 0 0 14px;margin:0 0 7px;font:400 13px/19px var(--f-body);color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pk-brief li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--secondary)}
@@ -496,9 +519,17 @@ footer a:hover{color:var(--primary)}
     <div class="back" id="back"></div>
   </section>
 
+  <section class="sec-b" id="podcasts">
+    <div class="sec-head">
+      <div><span class="mono">The podcast · Section C</span><h2>Every episode</h2></div>
+      <span class="mono" id="pod-count" style="color:var(--dim)"></span>
+    </div>
+    <div class="back pods" id="pods"></div>
+  </section>
+
   <footer>
     <div><b>The Daily Gradient</b><div style="font-size:14px">Claude reads trusted sources three times a day and keeps only what engineers need. No hype, no repeats. Hosted on GitHub Pages, zero trackers.</div></div>
-    <div class="links mono"><a href="#front" data-view="front">Back to top</a><a href="#archive" data-view="archive">Archive</a><a id="repo" href="#" target="_blank" rel="noopener">GitHub repo</a><a id="prefs" href="#" target="_blank" rel="noopener">Edit interests</a><a href="#" id="markall">Mark all read</a><a href="#" id="install" hidden>Install app</a></div>
+    <div class="links mono"><a href="#front" data-view="front">Back to top</a><a href="#archive" data-view="archive">Archive</a><a href="#podcasts">Podcast</a><a id="repo" href="#" target="_blank" rel="noopener">GitHub repo</a><a id="prefs" href="#" target="_blank" rel="noopener">Edit interests</a><a href="#" id="markall">Mark all read</a><a href="#" id="install" hidden>Install app</a></div>
   </footer>
 </div>
 
@@ -697,6 +728,7 @@ function dust(d, dir, T){
 async function present(html){
   const d = $('#reader');
   if (anim || dusting) return;
+  stopClip();
   if (reduced()){ d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; return; }
   anim = true;
   if (d.open){ await dust(d, 'out', 380); d.innerHTML = html; d.scrollTop = 0; await dust(d, 'in', 620); }
@@ -707,7 +739,7 @@ async function closeReader(){
   const d = $('#reader');
   if (!d.open || dusting) return;
   if (reduced()){ d.close(); render(); return; }
-  dusting = true; d.classList.add('dusting');
+  dusting = true; d.classList.add('dusting'); stopClip();
   while (anim) await new Promise(r => setTimeout(r, 30));
   await dust(d, 'out', 850);
   d.close(); d.classList.remove('dusting'); d.style.filter = ''; d.style.opacity = ''; d.style.transform = ''; $('#dust-map').setAttribute('scale', '0');
@@ -745,15 +777,17 @@ function openStory(i){
     ${i.details ? `<p>${esc(i.details)}</p>` : ''}
     ${pts.length ? `<ul class="pts">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
     <div class="quote">"${esc(i.why_it_matters)}"</div>
+    ${clipHTML(i)}
     ${!i.details && !pts.length ? `<p class="mono" style="color:var(--dim);font-size:12px">More details are added on the next run.</p>` : ''}
     <div class="pop-foot"><span class="mono src">${esc(i.source)}</span>
-      <span class="pop-links">${synth || (ep && ep.audio) ? `<a class="mono" href="#" data-listen-story="${esc(i.id)}">▶ Listen</a>` : ''}<a class="mono" href="${esc(i.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
+      <span class="pop-links"><a class="mono" href="${esc(i.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></span></div>
     <div class="vote mono"><span>Useful?</span><a href="#" data-vote="1" class="${votes[i.id] === 1 ? 'on' : ''}">👍 Yes</a><a href="#" data-vote="-1" class="${votes[i.id] === -1 ? 'on' : ''}">👎 Not for me</a>${i.extra && i.extra.code ? `<a href="${esc(i.extra.code)}" target="_blank" rel="noopener" style="margin-left:auto">Code available →</a>` : ''}</div>
     ${(rel => rel.length ? `<div class="related"><span class="mono">Related stories</span><ul>${rel.map(j => `<li><a href="${esc(j.url)}" data-pop data-id="${esc(j.id)}">${esc(j.title)}</a><span class="mono">${ago(j.published || j.found)}</span></li>`).join('')}</ul></div>` : '')(related(i))}
     ${popNav()}
   </article>`);
   read.add(i.id); store.set('read', [...read]);
+  fillClipLines(i.id);
 }
 function openArticle(i){
   if (!i) return;
@@ -991,79 +1025,140 @@ function openPick(kind){
   </article>`);
 }
 
-/* ---------- Podcast player (two-host episode made by the newsbot) ---------- */
-let ep = null, epFor = 0, chapters = [];
+/* ---------- Podcast (two-host episodes made by the newsbot, kept for every issue) ---------- */
+let ep = null, epFor = 0, episodes = [], cur = null, chapters = [], clip = null, podPage = 0;
+const scripts = {};
 const pod = $('#pod'), fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const hostsOf = e => Object.values((e && e.hosts) || {}).join(' & ') || 'Mira & Dev';
+async function getJSON(u){ try { const r = await fetch(u + '?t=' + Date.now()); return r.ok ? await r.json() : null; } catch { return null; } }
+async function scriptOf(n){ if (!(n in scripts)) scripts[n] = await getJSON(`audio/${issueSlug(n)}.json`); return scripts[n]; }
 async function loadEpisode(){
   const n = ISSUE || issueNo(new Date().toISOString());
-  try { const r = await fetch(`audio/${issueSlug(n)}.json?t=` + Date.now()); ep = r.ok ? await r.json() : null; } catch { ep = null; }
-  if (ep && ep.issue !== n) ep = null;
-  epFor = n;
-  chapters = [];
-  if (ep) ep.segments.forEach((sg, k) => { if (!k || sg.id !== ep.segments[k - 1].id) chapters.push({t: sg.t || 0, id: sg.id, k}); });
-  const b = $('#listen');
-  if (b && !listening && pod.paused) b.textContent = ep && ep.audio && ep.duration ? `▶ Listen · ${Math.max(1, Math.round(ep.duration / 60))} min` : '▶ Listen';
+  const [idx, today] = await Promise.all([getJSON('audio/index.json'), getJSON(`audio/${issueSlug(n)}.json`)]);
+  episodes = Array.isArray(idx) ? idx : [];
+  ep = today && today.issue === n ? today : null; epFor = n;
+  if (ep) scripts[n] = ep;
+  // an episode that has audio but is not in the list yet (made before the list existed)
+  if (ep && ep.audio && !episodes.some(e => e.issue === n)) episodes.unshift({issue: n, audio: ep.audio, duration: ep.duration, made: ep.made || '', hosts: ep.hosts,
+    chapters: ep.segments.map((sg, k) => (!k || sg.id !== ep.segments[k - 1].id) ? {t: sg.t || 0, id: sg.id, title: k ? (items.find(i => i.id === sg.id) || {}).title || 'Tool, paper and sign-off' : 'Intro'} : null).filter(Boolean)});
+  const b = $('#listen'), e = todayEp();
+  if (b && !listening && pod.paused) b.textContent = e ? `▶ Listen · ${Math.max(1, Math.round(e.duration / 60))} min` : '▶ Listen';
+  drawPods();
 }
-const chapTitle = c => { const it = c && c.id && items.find(i => i.id === c.id); return it ? it.title : c && c.k === 0 ? 'Intro' : 'Tool, paper and sign-off'; };
+const todayEp = () => episodes.find(e => e.issue === (ISSUE || issueNo(new Date().toISOString())) && e.audio);
+// The part of an episode about one story: from its chapter mark to the next one
+function clipFor(id){
+  for (const e of episodes){ const k = e.chapters.findIndex(c => c.id === id);
+    if (k >= 0) return {e, id, start: e.chapters[k].t, end: k + 1 < e.chapters.length ? e.chapters[k + 1].t : e.duration}; }
+  return null;
+}
 function curChapter(){ let c = chapters[0]; for (const x of chapters) if (pod.currentTime + .2 >= x.t) c = x; return c; }
-function showPlayer(on){
-  const pl = $('#player'); if (pl.hidden === !on) return;
-  pl.hidden = !on; render();
-}
-function playFrom(t){
-  if (!ep || !ep.audio) return false;
-  if (!pod.src.endsWith(ep.audio)) pod.src = ep.audio;
+function showPlayer(on){ const pl = $('#player'); if (pl.hidden === !on) return; pl.hidden = !on; render(); }
+function playEpisode(e, t = 0, asClip = null){
+  if (!e || !e.audio) return false;
+  if (synth) synth.cancel();
+  cur = e; chapters = e.chapters || []; clip = asClip;
+  if (pod.getAttribute('src') !== e.audio){ pod.src = e.audio; }
   pod.playbackRate = store.get('rate', 1);
-  $('#pl-title').textContent = `The Daily Gradient · ${issueLabel(ep.issue)} · with ${Object.values(ep.hosts || {}).join(' & ')}`;
-  $('#pl-rate').textContent = pod.playbackRate + '×';
-  showPlayer(true);
-  const go = () => { pod.currentTime = t || 0; pod.play().catch(() => toast('Tap ▶ to start the episode')); };
+  if (!asClip){
+    $('#pl-title').textContent = `The Daily Gradient · ${issueLabel(e.issue)} · with ${hostsOf(e)}`;
+    $('#pl-rate').textContent = pod.playbackRate + '×';
+    showPlayer(true);
+  }
+  const go = () => { pod.currentTime = t; pod.play().catch(() => toast('Tap ▶ to start the episode')); drawTicks(); };
   if (pod.readyState >= 1) go(); else { pod.addEventListener('loadedmetadata', go, {once: true}); pod.load(); }
   if ('mediaSession' in navigator){
-    navigator.mediaSession.metadata = new MediaMetadata({title: `${issueLabel(ep.issue)} · The Daily Gradient`, artist: 'The Daily Gradient', album: 'Signal over noise', artwork: [{src: 'icon.svg', sizes: 'any', type: 'image/svg+xml'}]});
+    navigator.mediaSession.metadata = new MediaMetadata({title: `${issueLabel(e.issue)} · The Daily Gradient`, artist: 'The Daily Gradient', album: 'Signal over noise', artwork: [{src: 'icon.svg', sizes: 'any', type: 'image/svg+xml'}]});
     navigator.mediaSession.setActionHandler('nexttrack', () => jump(1));
     navigator.mediaSession.setActionHandler('previoustrack', () => jump(-1));
   }
+  drawPods();
   return true;
 }
+const playFrom = t => playEpisode(todayEp(), t);
 function jump(dir){
-  const c = curChapter(), k = chapters.indexOf(c);
+  const c = curChapter(); if (!c) return; const k = chapters.indexOf(c);
   const to = dir < 0 && pod.currentTime - c.t > 3 ? c : chapters[Math.min(chapters.length - 1, Math.max(0, k + dir))];
   if (to) pod.currentTime = to.t;
 }
+function stopClip(){ if (clip){ clip = null; pod.pause(); } }
 function tick(){
-  if (!ep) return;
-  const d = pod.duration || ep.duration || 1, c = curChapter();
+  if (!cur) return;
+  if (clip){
+    const el = $('#reader .clip'), len = clip.end - clip.start, at = Math.max(0, pod.currentTime - clip.start);
+    if (pod.currentTime >= clip.end - .05){ pod.pause(); pod.currentTime = clip.start; }
+    if (el){ el.querySelector('.pl-bar i').style.width = Math.min(100, 100 * at / len) + '%'; el.querySelector('.clip-time').textContent = `${fmt(Math.min(at, len))} / ${fmt(len)}`; }
+    return;
+  }
+  const d = pod.duration || cur.duration || 1, c = curChapter();
   $('#pl-fill').style.width = (100 * pod.currentTime / d) + '%';
   $('#pl-bar').setAttribute('aria-valuenow', String(Math.round(100 * pod.currentTime / d)));
   $('#pl-time').textContent = `${fmt(pod.currentTime)} / ${fmt(d)}`;
-  const now = $('#pl-now'), seg = ep.segments.filter(sg => (sg.t || 0) <= pod.currentTime + .1).pop();
-  now.textContent = chapTitle(c); now.dataset.id = c && c.id || '';
-  now.title = seg ? `${(ep.hosts || {})[seg.speaker] || ''}: ${seg.text}` : '';
+  const now = $('#pl-now'); now.textContent = c ? c.title : ''; now.dataset.id = c && c.id || '';
+  const sc = scripts[cur.issue], seg = sc && sc.segments.filter(sg => (sg.t || 0) <= pod.currentTime + .1).pop();
+  now.title = seg ? `${(sc.hosts || {})[seg.speaker] || ''}: ${seg.text}` : '';
   document.querySelectorAll('.story.speaking').forEach(e => { if (e.dataset.id !== (c && c.id)) e.classList.remove('speaking'); });
   if (c && c.id) document.querySelectorAll(`.wire-list .story[data-id="${CSS.escape(c.id)}"]`).forEach(e => e.classList.add('speaking'));
 }
 function drawTicks(){
-  const d = pod.duration || (ep && ep.duration); if (!d) return;
+  const d = pod.duration || (cur && cur.duration); if (!d) return;
   $('#pl-bar').querySelectorAll('b').forEach(b => b.remove());
   chapters.slice(1).forEach(c => { const b = document.createElement('b'); b.style.left = (100 * c.t / d) + '%'; $('#pl-bar').appendChild(b); });
 }
+function setClipBtn(){ const b = $('#reader .clip [data-clip-play]'); if (b) b.textContent = clip && !pod.paused ? '❚❚' : '▶'; }
 pod.addEventListener('timeupdate', tick);
 pod.addEventListener('loadedmetadata', drawTicks);
-pod.addEventListener('play', () => { $('#pl-play').textContent = '❚❚'; $('#pl-play').setAttribute('aria-label', 'Pause'); setListen(true); });
-pod.addEventListener('pause', () => { $('#pl-play').textContent = '▶'; $('#pl-play').setAttribute('aria-label', 'Play'); setListen(false); });
-pod.addEventListener('ended', () => { showPlayer(false); setListen(false); });
+pod.addEventListener('play', () => { $('#pl-play').textContent = '❚❚'; $('#pl-play').setAttribute('aria-label', 'Pause'); if (!clip) setListen(true); setClipBtn(); drawPods(); });
+pod.addEventListener('pause', () => { $('#pl-play').textContent = '▶'; $('#pl-play').setAttribute('aria-label', 'Play'); setListen(false); setClipBtn(); drawPods(); });
+pod.addEventListener('ended', () => { if (!clip) showPlayer(false); setListen(false); });
 pod.addEventListener('error', () => { if (!pod.getAttribute('src')) return; pod.removeAttribute('src'); showPlayer(false);
-  if (ep){ ep.audio = ''; toast('The audio is not ready yet. Reading the episode script instead.', 3500); speakScript(); } });
+  toast('The audio file could not be loaded. Reading the episode script instead.', 3500); if (ep) speakScript(); });
 $('#pl-play').onclick = () => pod.paused ? pod.play() : pod.pause();
 $('#pl-prev').onclick = e => { e.preventDefault(); jump(-1); };
 $('#pl-next').onclick = e => { e.preventDefault(); jump(1); };
 $('#pl-rate').onclick = e => { e.preventDefault(); const r = {1: 1.25, 1.25: 1.5, 1.5: 0.9, 0.9: 1}[pod.playbackRate] || 1; pod.playbackRate = r; store.set('rate', r); e.target.textContent = r + '×'; };
 $('#pl-close').onclick = e => { e.preventDefault(); pod.pause(); showPlayer(false); };
 $('#pl-now').onclick = e => { e.preventDefault(); const it = items.find(i => i.id === e.currentTarget.dataset.id); if (it){ popList = chapters.map(c => c.id).filter(Boolean); popIdx = popList.indexOf(it.id); openStory(it); } };
-const seek = x => { const r = $('#pl-bar').getBoundingClientRect(); pod.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * (pod.duration || ep.duration || 0); };
+const seek = x => { const r = $('#pl-bar').getBoundingClientRect(); pod.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * (pod.duration || cur.duration || 0); };
 $('#pl-bar').addEventListener('click', e => seek(e.clientX));
 $('#pl-bar').addEventListener('keydown', e => { if (e.key === 'ArrowRight') pod.currentTime += 10; if (e.key === 'ArrowLeft') pod.currentTime -= 10; });
+// Inside a story popup: that story's part of the episode, with its own player and what the hosts say
+function clipHTML(i){
+  const c = clipFor(i.id); if (!c) return '';
+  const len = c.end - c.start;
+  return `<div class="clip" data-clip="${esc(i.id)}"><button class="pl-btn" data-clip-play aria-label="Play this story from the podcast">▶</button>
+    <div class="pl-mid"><div class="pl-top mono"><span>🎧 ${issueLabel(c.e.issue)} podcast · ${fmt(c.start)}–${fmt(c.end)} · ${esc(hostsOf(c.e))}</span><span class="clip-time">0:00 / ${fmt(len)}</span></div>
+    <div class="pl-bar" data-clip-bar><i></i></div></div></div>
+    <details class="clip-text"><summary class="mono">What ${esc(hostsOf(c.e))} say</summary><div class="clip-lines" data-for="${esc(i.id)}">Loading…</div></details>`;
+}
+async function fillClipLines(id){
+  const c = clipFor(id); if (!c) return;
+  const sc = await scriptOf(c.e.issue);
+  const lines = sc ? sc.segments.filter(sg => sg.id === id) : [];
+  for (let n = 0; n < 40; n++){   // the popup may still be swapping in
+    const el = document.querySelector(`#reader .clip-lines[data-for="${CSS.escape(id)}"]`);
+    if (el){ el.innerHTML = lines.length ? lines.map(sg => `<p><b>${esc((sc.hosts || {})[sg.speaker] || sg.speaker)}</b> ${esc(sg.text)}</p>`).join('') : '<p>No script for this part.</p>'; return; }
+    await new Promise(r => setTimeout(r, 50));
+  }
+}
+// Section C: every episode, newest first, with its recording time and timestamped chapters
+function drawPods(){
+  const box = $('#pods'); if (!box) return;
+  const per = innerWidth <= 980 ? 2 : 3, pages = Math.max(1, Math.ceil(episodes.length / per));
+  podPage = Math.min(podPage, pages - 1);
+  $('#pod-count').textContent = episodes.length ? `${episodes.length} episode${episodes.length > 1 ? 's' : ''}` : '';
+  box.innerHTML = episodes.length ? episodes.slice(podPage * per, podPage * per + per).map(e => {
+    const playing = cur && cur.issue === e.issue && !pod.paused && !clip;
+    const when = issueDate(e.issue).toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+    const made = e.made ? new Date(e.made).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '';
+    return `<article class="story pod-card ${playing ? 'on' : ''}"><div class="s-top mono"><span class="c-res">${issueLabel(e.issue)} · ${esc(when)}</span><span style="color:var(--dim)">${Math.max(1, Math.round((e.duration || 0) / 60))} min</span></div>
+      <div class="s-title"><a href="#" data-ep="${e.issue}" data-t="0">${playing ? '❚❚ Playing' : '▶ Play'} · The Daily Gradient, ${issueLabel(e.issue)}</a></div>
+      <p class="pod-made mono">${made ? `Recorded ${esc(made)} · ` : ''}${esc(hostsOf(e))}</p>
+      <ol class="pod-ch">${(e.chapters || []).map(c => `<li><a href="#" data-ep="${e.issue}" data-t="${c.t}"><span class="mono">${fmt(c.t)}</span><span>${esc(c.title)}</span></a></li>`).join('')}</ol>
+      <div class="s-acts"><a class="mono" href="${issueSlug(e.issue)}/">Read ${issueLabel(e.issue)} →</a><a class="mono" href="${esc(e.audio)}" download>Download MP3</a></div></article>`;
+  }).join('') + pager('pods', podPage, pages, episodes.length, 'back-pager').replace('stories', 'episodes')
+    : `<div class="empty">Episodes show up here after the newsbot records the first one.</div>`;
+}
 
 /* ---------- Listen mode (read aloud in the browser) ---------- */
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
@@ -1103,14 +1198,13 @@ function speakScript(fromId){
 }
 function listen(){
   if (listening){ if (synth) synth.cancel(); pod.pause(); setListen(false); return; }
-  if (ep && playFrom(0)) return;
+  if (playFrom(0)) return;
   if (ep) return speakScript();
   listenIssue();
 }
 function listenStory(it){
-  const c = ep && chapters.find(x => x.id === it.id);
-  if (c && playFrom(c.t)) { closeReader(); return; }
-  if (c) return speakScript(it.id);
+  const c = clipFor(it.id);
+  if (c) return playEpisode(c.e, c.start, c);
   speak([[sayStory(it), it.id]]);
 }
 function listenIssue(){
@@ -1232,8 +1326,8 @@ document.addEventListener('click', async e => {
   if (!e.target.closest('#tracks')) $('#tracks').open = false;
   const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
     const np = +pg.dataset.pages || 1, step = v => (v + +pg.dataset.dir + np) % np;
-    if (pg.dataset.page === 'wire') wirePage = step(wirePage); else backPage = step(backPage);
-    render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
+    if (pg.dataset.page === 'wire') wirePage = step(wirePage); else if (pg.dataset.page === 'pods') podPage = step(podPage); else backPage = step(backPage);
+    render(); drawPods(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : pg.dataset.page === 'pods' ? $('#podcasts') : $('#archive');
     if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({block:'start'}); return; }
   const v = e.target.closest('[data-view]'); if (v){
     e.preventDefault();
@@ -1247,6 +1341,12 @@ document.addEventListener('click', async e => {
     if (v.dataset.view === 'saved') toast('Showing saved stories. Click Front page to go back.');
     return; }
   if (e.target.closest('[data-close]')){ closeReader(); return; }
+  const cp = e.target.closest('[data-clip-play]'); if (cp){ e.preventDefault(); const id = cp.closest('.clip').dataset.clip, c = clipFor(id);
+    if (clip && clip.id === id){ pod.paused ? pod.play() : pod.pause(); } else if (c) playEpisode(c.e, c.start, c); return; }
+  const cb = e.target.closest('[data-clip-bar]'); if (cb && clip){ const r = cb.getBoundingClientRect(); pod.currentTime = clip.start + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (clip.end - clip.start); return; }
+  const pe = e.target.closest('[data-ep]'); if (pe){ e.preventDefault(); const en = episodes.find(x => x.issue === +pe.dataset.ep);
+    if (cur === en && !clip && !pod.paused && +pe.dataset.t === 0) pod.pause(); else playEpisode(en, +pe.dataset.t);
+    $('#player').scrollIntoView({block: 'nearest'}); return; }
   const pn = e.target.closest('[data-popnav]'); if (pn){ e.preventDefault(); stepPop(+pn.dataset.popnav); return; }
   const pi = e.target.closest('[data-pick]'); if (pi){ e.preventDefault(); openPick(pi.dataset.pick); return; }
   const pop = e.target.closest('[data-pop]'); if (pop){ e.preventDefault(); const st = pop.closest('.story'), id = pop.dataset.id || (st && st.dataset.id);
