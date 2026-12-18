@@ -27,8 +27,6 @@ model or open-source plans); interviews, personal views and corporate PR are hyp
 Mark hype=true for drama, funding, lawsuits, personalities, predictions,
 marketing with no technical content, or clickbait; hype items must score 3 or lower.
 Write why_it_matters as one plain sentence aimed at a practising engineer (max 30 words).
-Write brief as one or two plain sentences (max 45 words) saying what the item actually is or
-announces, using only the given title, summary and signal. No hype, no guessing beyond them.
 
 Reader profile:
 {profile}"""
@@ -49,9 +47,8 @@ SCHEMA = {
                         "Research", "Other"]},
                     "hype": {"type": "boolean"},
                     "why_it_matters": {"type": "string"},
-                    "brief": {"type": "string"},
                 },
-                "required": ["i", "score", "category", "hype", "why_it_matters", "brief"],
+                "required": ["i", "score", "category", "hype", "why_it_matters"],
                 "additionalProperties": False,
             },
         }
@@ -110,8 +107,7 @@ def _apply(results: list[dict], chunk: list[Item], out: dict) -> None:
         if 0 <= i < len(chunk):
             score = min(r["score"], 3) if r["hype"] else r["score"]
             out[chunk[i].id] = {"score": max(0, min(10, int(score))), "category": r["category"],
-                                "hype": bool(r["hype"]), "why_it_matters": r["why_it_matters"],
-                                "brief": r.get("brief", "")}
+                                "hype": bool(r["hype"]), "why_it_matters": r["why_it_matters"]}
 
 
 def score_items(items: list[Item], cfg: dict) -> dict[str, dict]:

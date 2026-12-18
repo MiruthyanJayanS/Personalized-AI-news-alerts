@@ -430,12 +430,14 @@ function fitText(){
   });
 }
 // Front page with nothing to show: say why, and on a fresh day point to the last issue
-// When a story has no description of its own (Hacker News links), show its signal instead of a gap
+// Until the publisher's description is fetched (next run), point to the source instead of leaving a gap.
+// The highlighted quote below stays Claude's "why it matters" line.
 function leadSignal(i){
   const x = i.extra || {}, bits = [];
+  let host = ''; try { host = new URL(i.url).hostname.replace(/^www\./, ''); } catch (e) {}
   if (x.points) bits.push(`${x.points} points`);
-  if (x.comments) bits.push(`${x.comments} comments`);
-  return `<div class="quote">${esc(i.source)}${bits.length ? ' · ' + bits.join(' · ') : ''}${x.discussion ? ` · <a href="${esc(x.discussion)}" target="_blank" rel="noopener">Read the discussion →</a>` : ''}</div>`;
+  if (x.comments) bits.push(`${x.comments} comments on Hacker News`);
+  return `<p class="deck" style="color:var(--muted)">The publisher's description is fetched on the next run. Meanwhile, read it on <a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:var(--primary)">${esc(host || i.source)}</a>${bits.length ? ' (' + bits.join(', ') + ')' : ''}${x.discussion ? `, or see the <a href="${esc(x.discussion)}" target="_blank" rel="noopener" style="color:var(--primary)">discussion</a>` : ''}.</p>`;
 }
 function emptyLead(){
   const head = h => `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${h}</h2>`;
@@ -463,9 +465,8 @@ function render(){
     <div class="lead-meta"><span class="pill pink">Lead dispatch</span><span class="mono">${lead.score}/10 · ${ago(lead.found)}</span></div>
     <h2><a href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>${esc(lead.title)}</a></h2>
     <div class="byline mono">From ${esc(lead.source)} · <span class="${catClass(lead.category)}">${esc(lead.category)}</span></div>
-    ${lead.summary && lead.summary.length >= 60
-      ? `<p class="deck">${esc(lead.summary)}</p><div class="quote">"${esc(lead.why_it_matters)}"</div>`
-      : `<p class="deck">${esc([lead.summary, lead.why_it_matters].filter(Boolean).join(' '))}</p>${leadSignal(lead)}`}
+    ${lead.summary && lead.summary.length >= 60 ? `<p class="deck">${esc(lead.summary)}</p>` : leadSignal(lead)}
+    <div class="quote">"${esc(lead.why_it_matters)}"</div>
     <div class="lead-foot story" data-id="${esc(lead.id)}" style="border-bottom:0;padding-bottom:0">
       <span class="mono">Section A · Page 1</span>
       <span style="display:flex;gap:12px;align-items:center"><a class="mono" href="${esc(lead.url)}" target="_blank" rel="noopener" data-open>Read the full story →</a>

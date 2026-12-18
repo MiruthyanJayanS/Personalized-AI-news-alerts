@@ -81,11 +81,7 @@ def merge(items: list[Item], scores: dict) -> list[dict]:
     for it in items:
         if it.id not in scores:
             continue
-        d = {**it.to_dict(), **scores[it.id], "found": ts}
-        if len(d.get("summary") or "") < 60 and d.get("brief"):
-            d["summary"] = d["brief"]  # feed gave no real description: use Claude's short factual brief
-        d.pop("brief", None)
-        out.append(d)
+        out.append({**it.to_dict(), **scores[it.id], "found": ts})
     return out
 
 
@@ -109,9 +105,10 @@ def drop_untrusted(entries: list[dict], cfg: dict) -> list[dict]:
 
 
 def backfill_descriptions(st: dict, limit: int = 10) -> None:
-    """Stored stories with no real description (older Hacker News links): fetch the page's own blurb once."""
+    """Stories with no description from their feed: read it from the publisher's own page (tried once each)."""
     from .sources import page_description
-    for it in [i for i in st["archive"] if len(i.get("summary") or "") < 60 and not i.get("desc_tried")][:limit]:
+    todo = [i for i in st["archive"] if len(i.get("summary") or "") < 60 and not i.get("desc_tried")]
+    for it in sorted(todo, key=lambda i: i.get("found") or "", reverse=True)[:limit]:  # newest first
         it["desc_tried"] = True
         desc = page_description(it.get("url") or "")
         if desc:

@@ -71,21 +71,34 @@ def _get(url: str) -> requests.Response:
 _META = re.compile(
     r"""<meta[^>]+(?:property|name)=["'](?:og:description|twitter:description|description)["'][^>]*>""", re.I)
 _CONTENT = re.compile(r"""content=["']([^"']+)["']""", re.I)
+_JSONLD_DESC = re.compile(r'"description"\s*:\s*"((?:[^"\\]|\\.){40,600})"')
+_PARA = re.compile(r"<p[^>]*>(.*?)</p>", re.I | re.S)
 
 
 def page_description(url: str) -> str:
-    """The publisher's own short description of a page (og:description / meta description)."""
+    """The publisher's own description of a page, read from the official site.
+
+    Tries, in order: og/twitter/meta description, the JSON-LD description, then the
+    first real paragraph of the article. Never invents text.
+    """
     try:
-        r = requests.get(url, headers={"User-Agent": UA}, timeout=6, stream=True)
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=8, stream=True)
         if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
             return ""
-        head = r.raw.read(300_000, decode_content=True).decode(r.encoding or "utf-8", "ignore")
-        for tag in _META.findall(head):
-            m = _CONTENT.search(tag)
-            if m and len(m.group(1).strip()) > 40:
-                return clean(m.group(1))
+        page = r.raw.read(600_000, decode_content=True).decode(r.encoding or "utf-8", "ignore")
     except (requests.RequestException, OSError, ValueError):
-        pass
+        return ""
+    for tag in _META.findall(page):
+        m = _CONTENT.search(tag)
+        if m and len(m.group(1).strip()) > 40:
+            return clean(m.group(1))
+    m = _JSONLD_DESC.search(page)
+    if m:
+        return clean(m.group(1).encode().decode("unicode_escape", "ignore"))
+    for p in _PARA.findall(page):
+        text = clean(p)
+        if len(text) > 80:
+            return text
     return ""
 
 
