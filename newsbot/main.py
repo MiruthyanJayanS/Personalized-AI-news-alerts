@@ -200,6 +200,11 @@ def run_alert(cfg: dict, st: dict, dry: bool) -> list[str]:
     alert_t, digest_t = cfg["scoring"]["alert_threshold"], cfg["scoring"]["digest_threshold"]
     alerts = [] if bootstrap else sorted([s for s in scored if s["score"] >= alert_t], key=lambda s: -s["score"])
     keep = [s for s in scored if s["score"] >= digest_t]
+    # Security stays small (the reader's rule): per run keep every 8+ security story but at most
+    # `security_per_run` (default 2) of the rest, best first.
+    sec = sorted([s for s in keep if "Secur" in s.get("category", "") and s["score"] < alert_t], key=lambda s: -s["score"])
+    drop = {id(s) for s in sec[cfg["scoring"].get("security_per_run", 2):]}
+    keep = [s for s in keep if id(s) not in drop]
     # The Leaders' desk is its own section: any non-hype leader statement on AI, cloud or security (3+)
     leaders_t = cfg["scoring"].get("leaders_threshold", 3)
     keep += [s for s in scored if s.get("category") == "Leaders & Strategy" and not s.get("hype")

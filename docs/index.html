@@ -79,7 +79,7 @@ nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ms-opt:first-child{border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:4px}
 .leaders .ld{flex:none}
 .ld-why{font:400 13px/18px var(--f-body)!important;color:var(--muted);margin:6px 0 8px!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.ld-nav{flex:none;display:flex;align-items:center;gap:12px;white-space:nowrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.2px;text-transform:uppercase;color:var(--dim)}
+.ld-nav{flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:12px;white-space:nowrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.2px;text-transform:uppercase;color:var(--dim)}
 .ld-nav a{color:var(--secondary);text-decoration:none;font-weight:600}
 .ld-nav a:hover{text-decoration:underline}
 .ld-nav a:last-child{margin-left:auto}
@@ -275,7 +275,7 @@ footer a:hover{color:var(--primary)}
   .back .story{border-right:0;padding:16px 0;border-bottom:1px solid var(--line)}
 }
 /* ---------- Desktop: front page fits exactly one screen ---------- */
-@media (min-width:981px) and (min-height:520px){
+@media (min-width:981px) and (min-height:600px){
   .fold{height:100vh;display:flex;flex-direction:column}
   .dateline{padding:8px 0}
   .mast{padding:clamp(8px,1.6vh,16px) 0 clamp(6px,1.2vh,12px)}
@@ -744,7 +744,7 @@ function drawLeaders(){
     <nav class="ld-nav mono" aria-label="Browse leaders' statements">${nav ? `<a href="#" data-ld="-1">← Prev</a><span>${ldIdx + 1}/${L.length}</span><a href="#" data-ld="1">Next →</a><a href="#" data-ld="shuffle">Shuffle</a>` : `<span>1 / 1</span>`}</nav>`;
 }
 
-function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 520px)').matches; }
+function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 600px)').matches; }
 function perPage(){ return innerWidth <= 680 ? 4 : innerWidth <= 980 ? 4 : 3; }
 function pager(kind, page, pages, total, extra = ''){
   if (pages <= 1) return '';

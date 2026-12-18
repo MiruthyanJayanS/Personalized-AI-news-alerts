@@ -122,3 +122,9 @@ python -m newsbot.main digest --dry-run
   For faster alerts, change the cron in `.github/workflows/alerts.yml`.
 - Some labs (e.g. Anthropic, Meta AI) publish no RSS feed; Hacker News usually catches their
   big announcements.
+
+## Tests
+
+- `python -m unittest discover tests` checks the newsbot (issue numbers, dedupe, trusted sources, Google News sections, the YouTube fallback, popup details) with no network or AI calls.
+- `node tests/e2e.mjs` serves `docs/` and drives the web app in Chromium: every feature (lead, tracks dropdown, looping pager, popups, Leaders' desk, IGR reader, save/read, search, theme, share, issue pages), then the layout at 11 window sizes and browser zoom levels (no sideways scroll, no cut-off text, no "…", buttons on one row). Needs `npm i playwright`.
+- Both run on GitHub Actions (`tests` workflow) whenever the site, the newsbot or the config changes.

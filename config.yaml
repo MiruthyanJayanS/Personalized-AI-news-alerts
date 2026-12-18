@@ -68,6 +68,7 @@ scoring:
   alert_threshold: 8            # score >= this sends an instant email (0-10). GUESS
   digest_threshold: 6           # score >= this goes into the daily digest. GUESS
   max_age_hours: 72             # ignore items older than this (stops a new source dumping its backlog)
+  security_per_run: 2           # security stories (below 8) kept per run; the rest are dropped
   max_items_per_run: 150        # safety cap on how many new items get scored per run
   arxiv_daily_cap: 120          # max arXiv papers scored per day after keyword filter
 
