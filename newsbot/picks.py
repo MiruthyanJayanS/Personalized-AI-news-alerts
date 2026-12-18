@@ -6,6 +6,7 @@ Paper: the most up-voted Hugging Face Daily Paper not picked before, explained i
 """
 from __future__ import annotations
 
+import re
 from datetime import timedelta
 
 from . import issues, state
@@ -48,7 +49,8 @@ PAPER_SYSTEM = """Explain one research paper to an AI engineer in exactly three 
 1. What problem it tackles and the idea (max 22 words).
 2. The headline result, with the number if the abstract gives one (max 22 words).
 3. Why it matters in practice or who should read it (max 22 words).
-Plain language, no hype, no invented numbers."""
+Plain language, no hype, no invented numbers. Never mention the abstract, the material or anything missing or
+truncated: if no number is given, state the main finding instead."""
 
 
 def _today() -> int:
@@ -117,6 +119,12 @@ def make_tldr(st: dict, cfg: dict, today: int) -> tuple[str, list[str]] | None:
     return (key, bullets) if bullets else None
 
 
+def _meta(pick: dict) -> bool:
+    """A pick that talks about its own source text ("the abstract is truncated") is redone."""
+    text = " ".join(pick.get("lines") or [pick.get("what", ""), pick.get("why", "")])
+    return bool(re.search(r"\b(abstract|truncated|the material|not (given|provided))\b", text, re.I))
+
+
 def update(fetched: list[Item], st: dict, cfg: dict) -> None:
     """Refresh today's picks once per IST day (and retry a pick that failed or found nothing)."""
     picks = st.setdefault("picks", {})
@@ -125,7 +133,7 @@ def update(fetched: list[Item], st: dict, cfg: dict) -> None:
         picks.update({"issue": today, "tool": None, "paper": None, "tldr": [], "tldr_key": ""})
     papers = [i for i in fetched if i.extra.get("paper_id")]
     for key, fn in (("tool", lambda: pick_tool(st, cfg)), ("paper", lambda: pick_paper(papers, st, cfg))):
-        if picks.get(key):
+        if picks.get(key) and not _meta(picks[key]):
             continue
         try:
             picks[key] = fn()
