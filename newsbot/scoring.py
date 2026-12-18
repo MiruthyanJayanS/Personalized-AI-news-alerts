@@ -25,8 +25,10 @@ Use category "Cloud" for cloud platform news (AWS, Google Cloud, Azure, Kubernet
 when a well-known tech leader says something substantive about AI, ML, deep learning, cloud or
 cyber security: product or model direction, platform or API strategy, open-source plans, compute
 and infrastructure bets, safety or security positions, or a clear view on where the field is going.
-It is hype only if it is about personalities, feuds, pay, stock moves or empty slogans.
-Mark hype=true for drama, funding, lawsuits, personalities, predictions,
+A leader's warning or forecast about AI risk, safety, jobs, compute or security is NOT hype when it
+gives reasons or specifics. It is hype only if it is about personalities, feuds, politics, pay,
+wealth, stock moves or empty slogans.
+Mark hype=true for drama, funding, lawsuits, personalities, idle predictions,
 marketing with no technical content, or clickbait; hype items must score 3 or lower.
 Write why_it_matters as one plain sentence aimed at a practising engineer (max 30 words).
 
