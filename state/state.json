@@ -755,6 +755,28 @@
    "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
    "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
    "why_it_matters": "LiteRT adds Gemma 4 desktop acceleration via TensorRT RTX, Core AI and OpenVINO, which improves local inference performance."
+  },
+  {
+   "article": "The US Congress is debating and voting on whether to override President Donald Trump's veto of a bill on the Epstein files, according to a live broadcast by India Global Review. The bill would require the release of more files connected to the case.\n\nThe material available for this report is limited to the video's title and description, so it does not give the vote count, the outcome or the reasons Mr Trump gave for the veto. It also does not say what the files contain.\n\nOverriding a presidential veto is a demanding step in the US system. It normally needs a two-thirds majority in both the House of Representatives and the Senate. The vote is therefore a test of how far lawmakers are willing to go against the president on the issue.\n\nReaders should check the final result and the details of the bill with official congressional records or established news agencies.",
+   "category": "IGR India",
+   "extra": {
+    "column": true,
+    "from_transcript": false,
+    "orig_title": "Trump vs Congress LIVE: US Congress Votes on Overriding Trump\u2019s Veto of Epstein Files Bill | IGR",
+    "tag": "Politics",
+    "video_id": "74iPWQpHFEw"
+   },
+   "found": "2026-12-18T05:08:29.114608+00:00",
+   "hype": false,
+   "id": "774f7412d1a369d1",
+   "published": "2026-12-18T03:55:45+00:00",
+   "score": 6,
+   "source": "India Global Review",
+   "summary": "Congress debates and votes on overriding President Donald Trump\u2019s veto of Epstein bill requiring release of more files.",
+   "tier": "fast",
+   "title": "US Congress votes on overriding Trump's veto of Epstein files bill",
+   "url": "https://www.youtube.com/watch?v=74iPWQpHFEw",
+   "why_it_matters": "It shows how far the US legislature can push back against the president, which shapes how stable and predictable Washington's policymaking is for India and its partners."
   }
  ],
  "arxiv_scored": {},
@@ -1553,6 +1575,7 @@
   "0990939c7d6ea9f7": "2026-12-17T07:02:25.150330+00:00",
   "09a39f2629ebdd36": "2026-12-17T07:02:25.150330+00:00",
   "09daa46bdf04485b": "2026-12-17T15:17:45.199169+00:00",
+  "09e52cbe43908f4b": "2026-12-18T05:08:38.744371+00:00",
   "0ad8df1b25df5466": "2026-12-17T09:08:48.745731+00:00",
   "0b45e1f95ce7d1d2": "2026-12-18T04:44:44.561702+00:00",
   "0c4016648d8053a9": "2026-12-17T07:03:04.595038+00:00",
@@ -1751,6 +1774,7 @@
   "36fe20458ab3346e": "2026-12-17T07:02:25.150330+00:00",
   "3733c75a28bf26df": "2026-12-17T07:02:25.150330+00:00",
   "37677f219d8a8b3d": "2026-12-17T07:02:25.150330+00:00",
+  "377042a8a52c28fb": "2026-12-18T05:08:29.106681+00:00",
   "379141a325b260b6": "2026-12-17T09:08:48.879987+00:00",
   "3899b6e8ee3cc1f1": "2026-12-17T07:02:25.150330+00:00",
   "396b95f3429cd00b": "2026-12-17T07:02:25.150330+00:00",
@@ -1971,6 +1995,7 @@
   "66a22631f3539625": "2026-12-17T07:02:25.150330+00:00",
   "66f9073e55af8d21": "2026-12-17T07:02:25.150330+00:00",
   "67201bfd1bac3549": "2026-12-18T04:44:44.491510+00:00",
+  "672a064d08386d3d": "2026-12-18T05:08:38.744371+00:00",
   "676b58ceeee7bff8": "2026-12-17T07:02:25.150330+00:00",
   "679cee5ea1466f1f": "2026-12-17T07:02:25.150330+00:00",
   "67b002383a05ea9a": "2026-12-18T04:45:13.912608+00:00",
@@ -2035,6 +2060,7 @@
   "75cdef5e58da9703": "2026-12-17T09:08:48.879987+00:00",
   "763f7b94f11864e5": "2026-12-17T07:02:25.150330+00:00",
   "774d78458bc0ee79": "2026-12-18T04:45:13.912608+00:00",
+  "774f7412d1a369d1": "2026-12-18T05:08:29.112937+00:00",
   "779325a81e559cd2": "2026-12-17T09:08:48.879987+00:00",
   "77ab3d65a27896e8": "2026-12-17T07:02:25.150330+00:00",
   "77b0cbf9c57cd81a": "2026-12-17T09:08:48.715841+00:00",
@@ -2110,6 +2136,7 @@
   "85562dc16345cc8b": "2026-12-17T07:02:25.150330+00:00",
   "8557505aad98445c": "2026-12-17T15:17:45.199169+00:00",
   "8582da8610c6bbb2": "2026-12-17T09:08:48.728410+00:00",
+  "8590f9f1609fcd47": "2026-12-18T05:08:38.744371+00:00",
   "85912f21b4e97f7a": "2026-12-17T07:02:25.150330+00:00",
   "85ba9cf467fad77b": "2026-12-17T09:08:48.740212+00:00",
   "85d975255b4f9d00": "2026-12-17T07:02:25.150330+00:00",
@@ -2531,6 +2558,7 @@
   "e80447c026b2aebe": "2026-12-17T09:08:48.775052+00:00",
   "e80673100088ff2d": "2026-12-17T07:02:25.150330+00:00",
   "e83d70611f6b9834": "2026-12-17T07:02:25.150330+00:00",
+  "e86c773126ef292a": "2026-12-18T05:08:38.744371+00:00",
   "e875584a2c413c3b": "2026-12-18T04:44:44.489261+00:00",
   "e879c6fc35d4933f": "2026-12-17T07:02:25.150330+00:00",
   "e8fe24fe37bf5532": "2026-12-18T04:45:13.912608+00:00",
@@ -2622,6 +2650,7 @@
   "fa8d1c82d89e82ca": "2026-12-17T07:02:25.150330+00:00",
   "fab14ff83da4a85c": "2026-12-17T07:02:25.150330+00:00",
   "fb0b67d2a82f5ae6": "2026-12-17T07:02:25.150330+00:00",
+  "fb25bcca443dcf75": "2026-12-18T05:08:38.744371+00:00",
   "fb4b6e85afe4e153": "2026-12-17T09:08:48.879987+00:00",
   "fb8ad85c459c0cb6": "2026-12-17T07:02:25.150330+00:00",
   "fbf9cb8d3dc8a3f9": "2026-12-17T09:08:48.879987+00:00",
@@ -20033,6 +20062,198 @@
     ]
    },
    "ts": "2026-12-18T04:45:13.912608+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "3068a991d07c696b4daeeef221a7314d7e8dfe17",
+     "c10d",
+     "collective",
+     "label",
+     "migrate",
+     "object",
+     "pytorch",
+     "refactoring",
+     "test",
+     "testcase",
+     "trunk"
+    ],
+    "title": [
+     "3068a991d07c696b4daeeef221a7314d7e8dfe17",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-18T05:08:29.106681+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "administration",
+     "amid",
+     "anger",
+     "approach",
+     "banking",
+     "chipmaker",
+     "commerce",
+     "committee",
+     "congress",
+     "face",
+     "grilling",
+     "growing",
+     "howard",
+     "igr",
+     "live",
+     "lutnick",
+     "nvidia",
+     "relationship",
+     "secretary",
+     "senate",
+     "set",
+     "specifically",
+     "thursday",
+     "ties",
+     "trump"
+    ],
+    "title": [
+     "administration",
+     "face",
+     "grilling",
+     "howard",
+     "igr",
+     "live",
+     "lutnick",
+     "nvidia",
+     "senate",
+     "ties",
+     "trump"
+    ]
+   },
+   "ts": "2026-12-18T05:08:29.112937+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "6493d77f8ffd6ae518a07ea210a41ecf53585ed3",
+     "compare",
+     "comparison",
+     "cpython",
+     "dynamo",
+     "item",
+     "max",
+     "min",
+     "ord",
+     "pytorch",
+     "rich",
+     "trunk"
+    ],
+    "title": [
+     "6493d77f8ffd6ae518a07ea210a41ecf53585ed3",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-18T05:08:38.744371+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "62e4116e38bbe484ad921bea927fb492d68e9089",
+     "dynamo",
+     "exact",
+     "index",
+     "int",
+     "int-subclass",
+     "pytorch",
+     "return",
+     "trunk"
+    ],
+    "title": [
+     "62e4116e38bbe484ad921bea927fb492d68e9089",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-18T05:08:38.744371+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "3.5",
+     "arabic",
+     "asr",
+     "language",
+     "matter",
+     "nemotron",
+     "nvidia",
+     "prompt",
+     "transcribe"
+    ],
+    "title": [
+     "3.5",
+     "arabic",
+     "asr",
+     "language",
+     "matter",
+     "nemotron",
+     "nvidia",
+     "prompt",
+     "transcribe"
+    ]
+   },
+   "ts": "2026-12-18T05:08:38.744371+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "102bcc973406d05776314c3f051eaeceafe89cdc",
+     "five",
+     "lapack",
+     "need",
+     "parametrization",
+     "pytorch",
+     "test",
+     "trunk",
+     "unskip"
+    ],
+    "title": [
+     "102bcc973406d05776314c3f051eaeceafe89cdc",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-18T05:08:38.744371+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "6-axi",
+     "accessory",
+     "device",
+     "dtof",
+     "flight",
+     "imu",
+     "lidar",
+     "remifm",
+     "sensor",
+     "time",
+     "usb",
+     "usb-lidar-vl53l9",
+     "vl53l9"
+    ],
+    "title": [
+     "lidar",
+     "usb"
+    ]
+   },
+   "ts": "2026-12-18T05:08:38.744371+00:00"
   }
  ],
  "titles": {
@@ -20137,6 +20358,7 @@
   "anylanguagemodel one year local models apple platforms": "2026-12-17T07:02:25.150330+00:00",
   "apertus release notes": "2026-12-17T07:02:25.150330+00:00",
   "apple ios brings back icloud private relay bug exposing real addresses": "2026-12-17T07:02:25.150330+00:00",
+  "arabic asr with nvidia nemotron transcribe why the prompt language matters": "2026-12-18T05:08:38.744371+00:00",
   "ash drives real robot arm from jetson with skills learned simulation": "2026-12-17T07:02:25.150330+00:00",
   "ask how stop getting dumber": "2026-12-17T09:09:33.758764+00:00",
   "assign code scanning alerts agentic autofix via rest api": "2026-12-17T09:09:33.758764+00:00",
@@ -20661,6 +20883,7 @@
   "light switch dimmer nvidia vladimir troy and warren barkley data centers that wo": "2026-12-17T09:08:48.879987+00:00",
   "linux privilege escalation every kernel from": "2026-12-17T07:03:04.595038+00:00",
   "list github code quality findings with the github mcp server": "2026-12-18T04:44:44.509623+00:00",
+  "live howard lutnick faces senate grilling over trump administration nvidia ties ": "2026-12-18T05:08:29.112937+00:00",
   "llmon llm native markup language now granite and": "2026-12-17T07:02:25.150330+00:00",
   "longitudinal simulations for evaluating health agents": "2026-12-17T09:09:33.758764+00:00",
   "low carbon computing platform from your retired phones": "2026-12-17T07:02:25.150330+00:00",
@@ -20830,14 +21053,18 @@
   "putting sign language into users hands": "2026-12-17T07:02:25.150330+00:00",
   "pytorch trunk 036087ff18d0b2367f159bd21a0eae66baeb5364": "2026-12-18T04:44:44.492470+00:00",
   "pytorch trunk 088c1ca875a454f1bb67985feed5d0bd8b765034": "2026-12-17T09:09:33.758764+00:00",
+  "pytorch trunk 102bcc973406d05776314c3f051eaeceafe89cdc": "2026-12-18T05:08:38.744371+00:00",
   "pytorch trunk 25dbd267c2f32327f76763e4ffc9b8e9e8589d14": "2026-12-18T04:44:44.497330+00:00",
   "pytorch trunk 269b809161dab9237a6be60c018094132f1c890d triton hash update update": "2026-12-18T04:44:44.495453+00:00",
   "pytorch trunk 275a53c5bd89d216fda12e8477f3e637b25b1065 test xpu enable xpu for t": "2026-12-17T09:09:33.758764+00:00",
   "pytorch trunk 300532a83ff00cb2d138f6c8ecdb219e8f52b282 inductor track symbols us": "2026-12-18T04:44:44.491510+00:00",
+  "pytorch trunk 3068a991d07c696b4daeeef221a7314d7e8dfe17": "2026-12-18T05:08:29.106681+00:00",
   "pytorch trunk 3309e780d696446615644ed02d32dcbda654aeab replace cudaipctypes with": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 594bbb75759ceb2778fd5f660d803c5e2cc8f41e": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 61eae8a1a4ec7b4b7784f3911227ef6f7a004b99": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 6212803074e1854554741e316dcc9fe7838a151a": "2026-12-17T15:17:45.199169+00:00",
+  "pytorch trunk 62e4116e38bbe484ad921bea927fb492d68e9089": "2026-12-18T05:08:38.744371+00:00",
+  "pytorch trunk 6493d77f8ffd6ae518a07ea210a41ecf53585ed3": "2026-12-18T05:08:38.744371+00:00",
   "pytorch trunk 7fff217b6cda86a1daaaa50e69e08c3c3343119d": "2026-12-18T04:44:44.500408+00:00",
   "pytorch trunk 8a82e3fc85a38e8cbf4b967f287acc7d31ec49db update dynamic cpu amp fr": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 8e1542dbf592635f3d8e559d5db599c0073cd11e enable tensor ipc support": "2026-12-18T04:44:44.498173+00:00",
@@ -21086,6 +21313,7 @@
   "unlocking tensor core performance for machine learning interatomic potentials": "2026-12-17T07:02:25.150330+00:00",
   "unpatched critical vulnerabilities orjson": "2026-12-17T09:08:48.879987+00:00",
   "upcoming critical php security release": "2026-12-17T07:03:04.595038+00:00",
+  "usb lidar": "2026-12-18T05:08:38.744371+00:00",
   "use accelerating the gap between companies": "2026-12-17T07:02:25.150330+00:00",
   "use nvidia nemo turn agent failures into tests and harness fixes": "2026-12-17T07:02:25.150330+00:00",
   "using agents teach robots like microduck walk simulation": "2026-12-17T07:02:25.150330+00:00",

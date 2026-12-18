@@ -122,7 +122,7 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
   transition:transform 120ms var(--ease),border-color 120ms var(--ease)}
 .share-btn:hover{border-color:var(--primary);color:var(--primary);transform:translate(-1px,-1px)}
 .share-btn svg{width:16px;height:16px}
-.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--res)} .c-cloud{color:var(--cloud)} .c-lead{color:var(--ink)}
+.c-ai{color:var(--primary)} .c-sec{color:var(--tertiary)} .c-tools{color:var(--secondary)} .c-res{color:var(--res)} .c-cloud{color:var(--cloud)} .c-igr{color:var(--tertiary)} .c-lead{color:var(--ink)}
 .card{background:var(--s-low);border:2px solid var(--line);border-radius:8px;padding:20px;box-shadow:4px 4px 0 var(--hard)}
 .card + .card{margin-top:20px}
 .card.violet{border-color:var(--violet)}
@@ -173,6 +173,13 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .issue-more li{margin:2px 0}
 .issue-card .s-acts a{color:var(--primary);text-decoration:none}
 .issue-nav{display:flex;flex-wrap:wrap;gap:8px}
+.reader{max-width:680px;width:calc(100% - 32px);background:var(--s);color:var(--ink);border:2px solid var(--rose);border-radius:12px;box-shadow:4px 4px 0 var(--hard);padding:28px}
+.reader::backdrop{background:rgba(0,0,0,.6)}
+.reader h2{font:700 30px/36px var(--f-display);margin:10px 0 14px}
+.reader p{font:400 17px/27px var(--f-body);margin:0 0 14px}
+.reader .quote{margin:18px 0}
+.reader-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reader-acts .btn{text-decoration:none}
 .issue-nav .btn{flex:1 1 auto;text-align:center;text-decoration:none}
 .back .story:nth-child(4n+1){padding-left:0}
 .back .s-title a{font-size:17px}
@@ -338,6 +345,7 @@ footer a:hover{color:var(--primary)}
 
 <div class="menu" id="menu" role="menu" aria-label="Share this story"></div>
 <div class="toast" id="toast" role="status"></div>
+<dialog class="reader" id="reader" aria-label="Article"></dialog>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -357,8 +365,9 @@ const ISSUE = window.ISSUE || 0;                               // set on /issueN
 const issueSlug = n => 'issue' + String(n).padStart(2, '0');   // /issue01/, /issue02/ ...
 const issueDate = n => new Date(FIRST_ISSUE + (n - 1) * 864e5 + 12 * 36e5);   // noon UTC on that IST day
 const issueLabel = n => `Issue #${String(n).padStart(3,'0')}`;
-const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : /cloud/i.test(c) ? 'c-cloud' : /leader/i.test(c) ? 'c-lead' : 'c-ai';
-const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data'};
+const catClass = c => /secur/i.test(c) ? 'c-sec' : /tool|release/i.test(c) ? 'c-tools' : /research|science/i.test(c) ? 'c-res' : /cloud/i.test(c) ? 'c-cloud' : /leader/i.test(c) ? 'c-lead' : /igr/i.test(c) ? 'c-igr' : 'c-ai';
+const isColumn = i => !!(i.article);
+const SHORT = {'Leaders & Strategy':'Leaders', 'Tools & Releases':'Tools', 'Cyber Security':'Security', 'AI Security':'AI security', 'Machine Learning':'ML', 'Deep Learning':'Deep learning', 'Data Science':'Data', 'IGR India':'IGR'};
 const isSec = i => /secur/i.test(i.category || '');
 const isLeader = i => /leader/i.test(i.category || '');
 // Front-page order: most important first, but security may take at most one slot in three,
@@ -399,11 +408,12 @@ function pool(){
 /* ---------- Rendering ---------- */
 function storyHTML(i, opts = {}){
   return `<article class="story ${read.has(i.id)?'read':''}" data-id="${esc(i.id)}">
-    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${esc(i.category)}</span><span style="color:var(--dim)">${i.score}/10 · ${opts.issue ? day(i.found) : ago(i.found)}</span></div>
+    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${esc(i.category)}${i.extra && i.extra.tag ? ` · ${esc(i.extra.tag)}` : ''}</span><span style="color:var(--dim)">${i.score}/10 · ${opts.issue ? day(i.found) : ago(i.found)}</span></div>
     <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-open>${esc(i.title)}</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></div>
     <p class="s-why" title="${esc(i.why_it_matters)}">${esc(i.why_it_matters)}</p>
     <div class="s-acts"><span class="mono" style="color:var(--dim)">${esc(i.source)}</span>
+      ${i.article ? `<button class="link-btn" data-article>Read article</button>` : ''}
       <button class="link-btn" data-save>${saved.has(i.id)?'★ Saved':'☆ Save'}</button>
       <button class="link-btn" data-read>${read.has(i.id)?'Mark unread':'Mark read'}</button></div>
   </article>`;
@@ -439,6 +449,20 @@ function leadSignal(i){
   if (x.comments) bits.push(`${x.comments} comments on Hacker News`);
   return `<p class="deck" style="color:var(--muted)">The publisher's description is fetched on the next run. Meanwhile, read it on <a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:var(--primary)">${esc(host || i.source)}</a>${bits.length ? ' (' + bits.join(', ') + ')' : ''}${x.discussion ? `, or see the <a href="${esc(x.discussion)}" target="_blank" rel="noopener" style="color:var(--primary)">discussion</a>` : ''}.</p>`;
 }
+// Column articles (IGR India): Claude's write-up of a news video, shown in a reader with a link to the video
+function openArticle(i){
+  if (!i) return;
+  const d = $('#reader');
+  d.innerHTML = `<article>
+    <div class="s-top mono"><span class="c-igr">${esc(i.category)}${i.extra && i.extra.tag ? ' · ' + esc(i.extra.tag) : ''}</span><span style="color:var(--dim)">${ago(i.found)}</span></div>
+    <h2>${esc(i.title)}</h2>
+    ${i.article.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}
+    <div class="quote">"${esc(i.why_it_matters)}"</div>
+    <p class="mono" style="color:var(--dim)">Written by Claude from ${i.extra && i.extra.from_transcript ? "the video's transcript" : "the video's title and description"}. Source: ${esc(i.source)}.</p>
+    <div class="reader-acts"><a class="btn press" href="${esc(i.url)}" target="_blank" rel="noopener">${i.extra && i.extra.video_id ? 'Watch on YouTube' : 'Read the original'} →</a><button class="btn alt press" data-close>Close</button></div>
+  </article>`;
+  d.showModal(); read.add(i.id); store.set('read', [...read]);
+}
 function emptyLead(){
   const head = h => `<div class="lead-meta"><span class="pill pink">Lead dispatch</span></div><h2>${h}</h2>`;
   if (!items.length) return head('The presses are warming up.') + '<p class="deck" style="color:var(--muted)">The first edition prints after the next run.</p>';
@@ -457,7 +481,7 @@ function render(){
   const todayCut = oneIssue ? 0 : Date.now() - 24 * 36e5;
   // Lead: top-scored story of the last 24 h (falls back to the newest top story in range)
   const leadPool = all.filter(i => new Date(i.found) >= todayCut);
-  const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i)).sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
+  const ranked = [...(leadPool.length ? leadPool : all)].filter(i => !isLeader(i) && !isColumn(i)).sort((a,b) => b.score - a.score || (b.found||'').localeCompare(a.found||''));
   const top = ranked[0], alt = ranked.find(i => !isSec(i));
   const lead = top && isSec(top) && alt && alt.score >= top.score - 1 ? alt : top;
 
@@ -676,8 +700,10 @@ document.addEventListener('click', async e => {
     if (target){ const el = $(target); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1900); }   // show where you landed
     if (v.dataset.view === 'saved') toast('Showing saved stories. Click Front page to go back.');
     return; }
+  if (e.target.closest('[data-close]')){ $('#reader').close(); return; }
   const story = e.target.closest('.story'); if (!story) return;
   const id = story.dataset.id;
+  if (e.target.closest('[data-article]')){ openArticle(items.find(i => i.id === id)); return; }
   if (e.target.closest('[data-save]')){ saved.has(id) ? saved.delete(id) : saved.add(id); store.set('saved', [...saved]); toast(saved.has(id) ? 'Saved' : 'Removed from saved'); render(); }
   else if (e.target.closest('[data-read]')){ read.has(id) ? read.delete(id) : read.add(id); store.set('read', [...read]); render(); }
   else if (e.target.closest('[data-open]')){ read.add(id); store.set('read', [...read]); setTimeout(render, 300); }
