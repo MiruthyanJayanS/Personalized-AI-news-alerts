@@ -66,20 +66,23 @@ def _top(st: dict, today: int) -> list[dict]:
            and e.get("category") != "Leaders & Strategy" and not e.get("article")]
     sec = [e for e in day if "secur" in (e.get("category") or "").lower()]
     rest = [e for e in day if e not in sec]
-    ranked = sorted(rest, key=lambda e: -e.get("score", 0))[:6] + sorted(sec, key=lambda e: -e.get("score", 0))[:1]
-    return sorted(ranked, key=lambda e: -e.get("score", 0))
+    ranked = sorted(rest, key=lambda e: -e.get("score", 0))[:6]
+    # at most one security story, and never the lead (MJ's rule): it goes third
+    return ranked[:2] + sorted(sec, key=lambda e: -e.get("score", 0))[:1] + ranked[2:]
 
 
-def write_script(st: dict, cfg: dict, today: int) -> dict | None:
-    """A new script when the day's top stories change; None when nothing changed or too little news."""
+def write_script(st: dict, cfg: dict, today: int, past: bool = False) -> dict | None:
+    """A new script when the day's top stories change; None when nothing changed or too little news.
+    past=True writes the episode for an earlier issue that never got one."""
     top = _top(st, today)
     if len(top) < 3:
         return None
     key = ",".join(sorted(e["id"] for e in top))
     pod = st.setdefault("podcast", {})
-    if pod.get("issue") == today and pod.get("key") == key:
+    if not past and pod.get("issue") == today and pod.get("key") == key:
         return None
-    picks = st.get("picks", {}) if st.get("picks", {}).get("issue") == today else {}
+    allp = st.get("picks", {})
+    picks = allp if allp.get("issue") == today else (allp.get("history", {}).get(str(today)) or {})
     date = issues.FIRST_ISSUE + issues.timedelta(days=today - 1)
     parts = [f"Issue #{today:03d}, {date.strftime('%A %d %B %Y')}."]
     for n, e in enumerate(top):
@@ -98,7 +101,8 @@ def write_script(st: dict, cfg: dict, today: int) -> dict | None:
             for s in out["segments"] if s.get("text", "").strip()]
     if len(segs) < 4:
         return None
-    pod.update({"issue": today, "key": key})
+    if not past:
+        pod.update({"issue": today, "key": key})
     return {"issue": today, "hosts": {k: v[0] for k, v in HOSTS.items()}, "segments": segs,
             "stories": [{"id": e["id"], "title": e["title"]} for e in top]}
 
@@ -143,15 +147,28 @@ def synth(ep: dict) -> Path | None:
 
 
 def update(st: dict, cfg: dict) -> None:
-    """Write (and voice) today's episode when the top stories changed. Never stops the run."""
+    """Write (and voice) today's episode when the top stories changed, and one missing episode of an
+    earlier issue per run (so every issue gets one). Never stops the run."""
     today = issues.issue_no(issues.datetime.now(issues.timezone.utc).isoformat())
+    _episode(st, cfg, today)
+    if not _model():
+        return
+    for n in range(today - 1, 0, -1):
+        f = AUDIO / f"{issues.slug(n)}.json"
+        if not (f.exists() and json.loads(f.read_text()).get("audio")) and len(_top(st, n)) >= 3:
+            print(f"podcast: recording the missing episode for issue {n}")
+            _episode(st, cfg, n, past=True)
+            break
+
+
+def _episode(st: dict, cfg: dict, today: int, past: bool = False) -> None:
     try:
-        ep = write_script(st, cfg, today)
+        ep = write_script(st, cfg, today, past)
     except Exception as exc:
         print(f"podcast script skipped: {exc}")
         return
     saved = AUDIO / f"{issues.slug(today)}.json"
-    if not ep and saved.exists() and _model():     # same script, but no audio made last time: voice it now
+    if not ep and not past and saved.exists() and _model():     # same script, but no audio made last time: voice it now
         old = json.loads(saved.read_text())
         if old.get("issue") == today and not old.get("audio"):
             ep = old
