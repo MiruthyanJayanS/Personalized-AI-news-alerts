@@ -64,6 +64,26 @@ nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hard)}
 .press:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--hard)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.ms{position:relative}
+.ms-btn{list-style:none;cursor:pointer;font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;padding:5px 12px;border-radius:9999px;border:1.5px solid var(--line);color:var(--ink);white-space:nowrap;user-select:none}
+.ms-btn::-webkit-details-marker{display:none}
+.ms-btn::after{content:" ▾";color:var(--dim)}
+.ms[open] .ms-btn{border-color:var(--violet);background:var(--violet);color:var(--on-violet)}
+.ms[open] .ms-btn::after{content:" ▴";color:inherit}
+.ms-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:220px;max-height:320px;overflow:auto;background:var(--s-low);border:2px solid var(--line);border-radius:8px;box-shadow:4px 4px 0 var(--hard);padding:6px}
+.ms-opt{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;cursor:pointer;font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--ink)}
+.ms-opt:hover{background:var(--line)}
+.ms-opt input{accent-color:var(--violet);width:15px;height:15px;margin:0}
+.ms-opt span:nth-child(2){flex:1}
+.ms-opt .n{color:var(--dim)}
+.ms-opt:first-child{border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:4px}
+.leaders .ld{flex:none}
+.ld-why{font:400 13px/18px var(--f-body)!important;color:var(--muted);margin:6px 0 8px!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ld-nav{flex:none;display:flex;align-items:center;gap:12px;white-space:nowrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.2px;text-transform:uppercase;color:var(--dim)}
+.ld-nav a{color:var(--secondary);text-decoration:none;font-weight:600}
+.ld-nav a:hover{text-decoration:underline}
+.ld-nav a:last-child{margin-left:auto}
+.ld-nav a:active,.ld-nav a.pressed{background:linear-gradient(90deg,var(--secondary),var(--primary),var(--tertiary));-webkit-background-clip:text;background-clip:text;color:transparent}
 .chip{font:600 12px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;padding:5px 11px;border-radius:9999px;border:1.5px solid var(--line);
   background:transparent;color:var(--ink);cursor:pointer;transition:transform 120ms var(--ease)}
 .chip:hover{transform:translate(-1px,-1px)}
@@ -129,7 +149,7 @@ select{font:600 13px/18px var(--f-mono);color:var(--ink);background:var(--s-low)
 .facts dt{font:600 11px/16px var(--f-mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim);margin:0}
 .facts dd{margin:0;font:600 14px/18px var(--f-body);color:var(--ink);text-align:right}
 .leaders{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-.leaders .ld a{font:700 15px/20px var(--f-display);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.leaders .ld a{font:700 16px/21px var(--f-display);color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .leaders .ld a:hover{text-decoration:underline}
 .leaders .ld-meta{color:var(--dim);font-size:11px;line-height:16px}
 .leaders .empty-ld{color:var(--muted);font-size:14px;line-height:20px;margin:0}
@@ -277,7 +297,7 @@ footer a:hover{color:var(--primary)}
   aside .card + .card{margin-top:0}
   aside .card{flex:none}
   aside .card.rose{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
-  aside .card.rose .leaders{flex:1 1 0;min-height:0;overflow:hidden}
+  aside .card.rose .leaders{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
   aside .card.rose p{flex:none;margin-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -311,8 +331,7 @@ footer a:hover{color:var(--primary)}
   <section class="front" id="front">
     <article class="col lead" id="lead"></article>
     <section class="col" id="wire" aria-label="Today's wire">
-      <div class="wire-head"><span class="pill green" id="wire-label">Today's wire</span><span class="mono">Filter by track</span></div>
-      <div class="chips" id="chips"></div>
+      <div class="wire-head"><span class="pill green" id="wire-label">Today's wire</span><details class="ms" id="tracks"><summary class="ms-btn mono" id="tracks-label">All tracks</summary><div class="ms-panel" id="tracks-panel" role="group" aria-label="Filter by track"></div></details></div>
       <div class="wire-list" id="wire-list"></div>
       <div id="wire-pager"></div>
     </section>
@@ -360,7 +379,7 @@ const $ = s => document.querySelector(s);
 const store = { get(k,d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k,v){ localStorage.setItem(k, JSON.stringify(v)) } };
 const FIRST_ISSUE = Date.UTC(2026, 11, 17);              // Vol. 01, Issue #001
 const RUN_HOURS_IST = [8, 14, 20];                        // keep in sync with .github/workflows/alerts.yml
-let items = [], status = {}, cat = '', view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
+let items = [], status = {}, cats = new Set(store.get('tracks', [])), ldIdx = 0, view = 'front', onlyUnread = false, wirePage = 0, backPage = 0;
 let read = new Set(store.get('read', [])), saved = new Set(store.get('saved', [])), notifySeen = new Set(store.get('notifySeen', []));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -419,7 +438,7 @@ function pool(){
 /* ---------- Rendering ---------- */
 function storyHTML(i, opts = {}){
   return `<article class="story ${read.has(i.id)?'read':''}" data-id="${esc(i.id)}">
-    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${i.extra && i.extra.tag ? `${esc(SHORT[i.category] || i.category)} · ${esc(i.extra.tag)}` : esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${opts.issue ? day(i.found) : ago(i.found)}</span></span></div>
+    <div class="s-top mono"><span class="${catClass(i.category)}">${opts.issue ? `Issue #${String(issueNo(i.found)).padStart(3,'0')} · ` : ''}${i.extra && i.extra.tag ? esc(i.extra.tag) : esc(i.category)}</span><span class="s-when">${attnTag(i)}<span>${opts.issue ? day(i.found) : ago(i.found)}</span></span></div>
     <div class="s-title"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-open>${esc(i.title)}</a>
       <button class="share-btn" data-share="${esc(i.id)}" aria-label="Share this story" aria-haspopup="menu">${SHARE_ICON}</button></div>
     <p class="s-why" title="${esc(i.why_it_matters)}">${esc(i.why_it_matters)}</p>
@@ -510,11 +529,17 @@ function render(){
 
   // Wire: everything in range except the lead (or saved items in Saved view)
   const rest = all.filter(i => !lead || i.id !== lead.id || view === 'saved');
-  const counts = {}; rest.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
-  $('#chips').innerHTML = [`<button class="chip ${cat?'':'on'}" data-cat="">All<span class="n">${rest.length}</span></button>`]
-    .concat(Object.keys(counts).sort((a,b) => counts[b]-counts[a]).map(c => `<button class="chip ${cat===c?'on':''}" data-cat="${esc(c)}" title="${esc(c)}">${esc(SHORT[c] || c)}<span class="n">${counts[c]}</span></button>`)).join('');
-  const wire = view === 'saved' ? rest.filter(i => !cat || i.category === cat)
-    : balance(rest.filter(i => cat ? i.category === cat : !isLeader(i)));   // leaders live in their own desk
+  // Track filter: a multi-select dropdown whose options grow with the categories in the data.
+  // Leaders never appear in the wire; they live only in the Leaders' desk.
+  const wireAll = rest.filter(i => !isLeader(i));
+  const counts = {}; wireAll.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
+  const tracks = Object.keys(counts).sort((a,b) => counts[b]-counts[a] || a.localeCompare(b));
+  const picked = [...cats].filter(c => counts[c]);
+  $('#tracks-label').textContent = !picked.length ? `All tracks · ${wireAll.length}` : picked.length === 1 ? (SHORT[picked[0]] || picked[0]) : `${picked.length} tracks`;
+  $('#tracks-panel').innerHTML = `<label class="ms-opt"><input type="checkbox" data-track="" ${picked.length ? '' : 'checked'}><span>All tracks</span><span class="n">${wireAll.length}</span></label>`
+    + tracks.map(c => `<label class="ms-opt" title="${esc(c)}"><input type="checkbox" data-track="${esc(c)}" ${cats.has(c) ? 'checked' : ''}><span>${esc(SHORT[c] || c)}</span><span class="n">${counts[c]}</span></label>`).join('');
+  const inTrack = i => !picked.length || picked.includes(i.category);
+  const wire = view === 'saved' ? wireAll.filter(inTrack) : balance(wireAll.filter(inTrack));
   $('#wire-label').textContent = view === 'saved' ? 'Saved stories' : ISSUE ? 'The wire' : "Today's wire";
   // On a desktop screen the front page is one screen tall: show as many stories as fit, then page.
   const fit = foldMode();
@@ -603,13 +628,20 @@ function render(){
   const on = store.get('notify', false);
   ['#alerts', '#alerts2'].filter(s => $(s)).forEach(s => { $(s).textContent = on ? 'Alerts on ✓' : 'Turn on alerts'; $(s).classList.toggle('on', on); });
   // Leaders' desk: concrete updates from tech leaders and company heads (no hype; Claude filters those out)
-  const leaders = items.filter(i => isLeader(i))
-    .sort((a,b) => (b.published||b.found||'').localeCompare(a.published||a.found||'') || b.score - a.score).slice(0, 3);
-  $('#leaders').innerHTML = leaders.length ? leaders.map(i => `<div class="ld"><a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.why_it_matters)}">${esc(i.title)}</a><span class="ld-meta mono"><span class="src">${esc(i.source)}</span><span>${ago(i.published || i.found)}</span></span></div>`).join('')
-    : `<p class="empty-ld">Nothing from tech leaders yet. What they say about AI, ML, cloud and security shows up here.</p>`;
-  const ld = $('#leaders');   // show only whole entries: drop any that would be cut off
-  while (ld.children.length > 1 && ld.scrollHeight > ld.clientHeight + 1) ld.lastElementChild.remove();
+  drawLeaders();
   fitText();   // last, once every card has its final text and height
+}
+
+// Leaders' desk: one statement at a time, newest first, with Prev / Next / Shuffle text links
+function drawLeaders(){
+  const L = items.filter(isLeader).sort((a,b) => (b.published||b.found||'').localeCompare(a.published||a.found||''));
+  if (!L.length){ $('#leaders').innerHTML = `<p class="empty-ld">Nothing from tech leaders yet. What they say about AI, ML, cloud and security shows up here.</p>`; return; }
+  ldIdx = ((ldIdx % L.length) + L.length) % L.length;
+  const i = L[ldIdx], nav = L.length > 1;
+  $('#leaders').innerHTML = `<div class="ld"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+      <p class="ld-why">${esc(i.why_it_matters)}</p>
+      <span class="ld-meta mono"><span class="src">${esc(i.source)}</span><span>${ago(i.published || i.found)}</span></span></div>
+    <nav class="ld-nav mono" aria-label="Browse leaders' statements">${nav ? `<a href="#" data-ld="-1">← Prev</a><span>${ldIdx + 1}/${L.length}</span><a href="#" data-ld="1">Next →</a><a href="#" data-ld="shuffle">Shuffle</a>` : `<span>1 / 1</span>`}</nav>`;
 }
 
 function foldMode(){ return matchMedia('(min-width: 981px) and (min-height: 520px)').matches; }
@@ -697,7 +729,13 @@ document.addEventListener('click', async e => {
   const nat = e.target.closest('[data-native]'); if (nat){ const it = items.find(i => i.id === nat.dataset.native); closeShare(); try { await navigator.share({title: it.title, text: it.title, url: it.url}); } catch {} return; }
   if (e.target.closest('#menu a')){ setTimeout(closeShare, 50); return; }
   if (!e.target.closest('#menu')) closeShare();
-  const chip = e.target.closest('[data-cat]'); if (chip){ cat = chip.dataset.cat; wirePage = 0; render(); return; }
+  const ldl = e.target.closest('[data-ld]'); if (ldl){ e.preventDefault();
+    const n = items.filter(isLeader).length, d = ldl.dataset.ld;
+    if (d === 'shuffle'){ if (n > 1){ let r; do { r = Math.floor(Math.random() * n); } while (r === ldIdx); ldIdx = r; } }
+    else ldIdx += +d;
+    drawLeaders(); const a = $(`.ld-nav [data-ld="${d}"]`); if (a){ a.classList.add('pressed'); setTimeout(() => a.classList.remove('pressed'), 700); }
+    return; }
+  if (!e.target.closest('#tracks')) $('#tracks').open = false;
   const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled){
     if (pg.dataset.page === 'wire') wirePage += +pg.dataset.dir; else backPage += +pg.dataset.dir;
     render(); const anchor = pg.dataset.page === 'wire' ? $('#wire') : $('#archive');
@@ -722,6 +760,11 @@ document.addEventListener('click', async e => {
   else if (e.target.closest('[data-open]')){ read.add(id); store.set('read', [...read]); setTimeout(render, 300); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuFor){ const b = menuFor; closeShare(); b.focus(); } });
+document.addEventListener('change', e => {
+  const t = e.target.closest('[data-track]'); if (!t) return;
+  if (!t.dataset.track) cats.clear(); else t.checked ? cats.add(t.dataset.track) : cats.delete(t.dataset.track);
+  store.set('tracks', [...cats]); wirePage = 0; render(); $('#tracks').open = true;
+});
 ['#q','#range'].forEach(s => $(s).addEventListener('input', () => { wirePage = 0; backPage = 0; render(); }));
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
 $('#unread').onclick = () => { wirePage = 0; onlyUnread = !onlyUnread; $('#unread').classList.toggle('on', onlyUnread); render(); };
