@@ -2079,17 +2079,17 @@
    },
    "4": {
     "paper": {
-     "code": "https://github.com/Tulirous/ARC-AGI-3D",
-     "hf": "https://huggingface.co/papers/2612.28817",
+     "code": "https://github.com/DAGroup-PKU/ESPA",
+     "hf": "https://huggingface.co/papers/2612.29160",
      "lines": [
-      "ARC-AGI-3D tests whether agents can carry out tasks from abstract goals in simulated 3D physics scenes, varying instruction abstraction and robot control level.",
-      "The best agent solves 45.8% of variants (44/96) versus 88.1% for humans; emergency tasks are almost never solved (4/240).",
-      "Useful for those building embodied or visual agents: it shows where planning, memory and execution fail, and offers an open robot-control track."
+      "Cloud assistants risk privacy, yet trillion-parameter models don't fit on laptops or phones. ESPA spreads weights across the memory hierarchy, caches experts, and reuses context.",
+      "It runs a 1.6T model on a 24 GB GPU laptop and a 748B model on a 12 GB phone, with up to 15\u00d7 faster decoding than oMLX.",
+      "Useful for engineers building private on-device agents: follow-up time-to-first-token drops from 3 s to under 0.1 s, and retrieved text shrinks 6.3\u00d7."
      ],
-     "paper": "https://arxiv.org/abs/2612.28817",
-     "project": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
-     "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-     "upvotes": 80
+     "paper": "https://arxiv.org/abs/2612.29160",
+     "project": "https://dagroup-pku.github.io/ESPAxLUMI.github.io/",
+     "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+     "upvotes": 64
     },
     "tldr": [],
     "tool": {
@@ -2106,23 +2106,24 @@
   },
   "issue": 4,
   "paper": {
-   "code": "https://github.com/Tulirous/ARC-AGI-3D",
-   "hf": "https://huggingface.co/papers/2612.28817",
+   "code": "https://github.com/DAGroup-PKU/ESPA",
+   "hf": "https://huggingface.co/papers/2612.29160",
    "lines": [
-    "ARC-AGI-3D tests whether agents can carry out tasks from abstract goals in simulated 3D physics scenes, varying instruction abstraction and robot control level.",
-    "The best agent solves 45.8% of variants (44/96) versus 88.1% for humans; emergency tasks are almost never solved (4/240).",
-    "Useful for those building embodied or visual agents: it shows where planning, memory and execution fail, and offers an open robot-control track."
+    "Cloud assistants risk privacy, yet trillion-parameter models don't fit on laptops or phones. ESPA spreads weights across the memory hierarchy, caches experts, and reuses context.",
+    "It runs a 1.6T model on a 24 GB GPU laptop and a 748B model on a 12 GB phone, with up to 15\u00d7 faster decoding than oMLX.",
+    "Useful for engineers building private on-device agents: follow-up time-to-first-token drops from 3 s to under 0.1 s, and retrieved text shrinks 6.3\u00d7."
    ],
-   "paper": "https://arxiv.org/abs/2612.28817",
-   "project": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
-   "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-   "upvotes": 80
+   "paper": "https://arxiv.org/abs/2612.29160",
+   "project": "https://dagroup-pku.github.io/ESPAxLUMI.github.io/",
+   "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+   "upvotes": 64
   },
   "papers_done": [
    "2612.27404",
    "2612.29238",
    "2612.23279",
-   "2612.28817"
+   "2612.28817",
+   "2612.29160"
   ],
   "tldr": [],
   "tldr_key": "",
@@ -3182,6 +3183,7 @@
   "98efa7fa75310a4f": "2026-12-17T07:02:25.150330+00:00",
   "98f0cf338d98fe51": "2026-12-18T19:10:54.598758+00:00",
   "993bf72a48714466": "2026-12-17T07:02:25.150330+00:00",
+  "993d1850642eb6f6": "2026-12-19T19:20:46.444889+00:00",
   "9968a5d17583ac5d": "2026-12-17T09:08:48.879987+00:00",
   "9980d11b0a8888a2": "2026-12-18T19:10:54.598758+00:00",
   "99986a82560856b8": "2026-12-19T08:17:09.990121+00:00",
@@ -3373,6 +3375,7 @@
   "b477619c4926c72e": "2026-12-18T08:35:59.059653+00:00",
   "b4a6c9c1b298cac2": "2026-12-18T08:35:59.338871+00:00",
   "b4b49563850f34cf": "2026-12-18T04:44:44.528159+00:00",
+  "b4b78727b61dc37c": "2026-12-19T19:20:48.399724+00:00",
   "b50e3245caf23f64": "2026-12-17T07:02:25.150330+00:00",
   "b50ee1c35847d0c5": "2026-12-17T07:02:25.150330+00:00",
   "b527b6f0ddceafec": "2026-12-17T07:02:25.150330+00:00",
@@ -43784,6 +43787,65 @@
     ]
    },
    "ts": "2026-12-19T18:42:15.199434+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bhadauria",
+     "build",
+     "chief",
+     "ex-iaf",
+     "fifth-generation",
+     "fighter",
+     "import",
+     "india",
+     "must",
+     "own",
+     "rks",
+     "say"
+    ],
+    "title": [
+     "bhadauria",
+     "build",
+     "chief",
+     "ex-iaf",
+     "fifth-generation",
+     "fighter",
+     "import",
+     "india",
+     "must",
+     "own",
+     "rks",
+     "say"
+    ]
+   },
+   "ts": "2026-12-19T19:20:46.444889+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "0533e972b824e6154297c51dea6951bb626a748b",
+     "address",
+     "avx2",
+     "cast",
+     "inductor",
+     "int8",
+     "msvc",
+     "prefetch",
+     "pytorch",
+     "trunk",
+     "window",
+     "woq"
+    ],
+    "title": [
+     "0533e972b824e6154297c51dea6951bb626a748b",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T19:20:48.399724+00:00"
   }
  ],
  "titles": {
@@ -44988,6 +45050,7 @@
   "putting earth work geospatial agents for our planet biggest challenges": "2026-12-17T07:02:25.150330+00:00",
   "putting sign language into users hands": "2026-12-17T07:02:25.150330+00:00",
   "pytorch trunk 036087ff18d0b2367f159bd21a0eae66baeb5364": "2026-12-18T04:44:44.492470+00:00",
+  "pytorch trunk 0533e972b824e6154297c51dea6951bb626a748b": "2026-12-19T19:20:48.399724+00:00",
   "pytorch trunk 088c1ca875a454f1bb67985feed5d0bd8b765034": "2026-12-17T09:09:33.758764+00:00",
   "pytorch trunk 0f6296d23c0b9d9320db9e26a57b7136f4c15445 clean cmake config warnin": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 102bcc973406d05776314c3f051eaeceafe89cdc": "2026-12-18T05:08:38.744371+00:00",
@@ -45123,6 +45186,7 @@
   "sanctioned exchange cryptomus rebrands embraces botnet model": "2026-12-17T07:02:25.150330+00:00",
   "sandboxes under seconds scaling agent substrate gke for": "2026-12-18T04:45:13.912608+00:00",
   "savitar raises million eyes india workforce expansion 000": "2026-12-18T15:22:46.840466+00:00",
+  "say imports iaf chief rks bhadauria why india must build its own fifth generatio": "2026-12-19T19:20:46.444889+00:00",
   "scale agentic coding workflows with meta muse spark open nvidia gb300 nvl72": "2026-12-17T07:02:25.150330+00:00",
   "scale coding agents with amazon ergo nvidia vera rubin and nvidia blackwell": "2026-12-17T07:02:25.150330+00:00",
   "scale invariant optimal sampling for rare events data with sparse models": "2026-12-18T08:37:22.519869+00:00",
