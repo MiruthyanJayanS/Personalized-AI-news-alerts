@@ -3420,6 +3420,7 @@
   "c25210c46c99a388": "2026-12-17T09:09:33.758764+00:00",
   "c2855615ec11e2e3": "2026-12-17T07:02:25.150330+00:00",
   "c2d84007833d23a2": "2026-12-17T07:03:04.595038+00:00",
+  "c313548be3e21ddb": "2026-12-19T09:41:07.982266+00:00",
   "c36d7b0e99efeb5c": "2026-12-17T07:02:25.150330+00:00",
   "c38f99124ec2f5e3": "2026-12-18T08:37:22.519869+00:00",
   "c3ab90fb3a92f57c": "2026-12-17T07:02:25.150330+00:00",
@@ -3764,6 +3765,7 @@
   "f63f4939ea9c5b46": "2026-12-17T07:02:25.150330+00:00",
   "f689168723dc030d": "2026-12-17T07:02:25.150330+00:00",
   "f692041222c47564": "2026-12-18T08:35:58.939945+00:00",
+  "f69a6892d9de25a8": "2026-12-19T09:41:07.982266+00:00",
   "f6b26e55a4899220": "2026-12-17T07:02:25.150330+00:00",
   "f71a79de0ac7158f": "2026-12-17T09:08:48.879987+00:00",
   "f79dc7a5da3acac8": "2026-12-17T09:08:48.707863+00:00",
@@ -42802,6 +42804,70 @@
     ]
    },
    "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "airtel",
+     "asian",
+     "bharti",
+     "future",
+     "idea",
+     "news",
+     "nmdc",
+     "paint",
+     "stock",
+     "supply",
+     "today",
+     "vodafone"
+    ],
+    "title": [
+     "airtel",
+     "asian",
+     "bharti",
+     "future",
+     "idea",
+     "news",
+     "nmdc",
+     "paint",
+     "stock",
+     "supply",
+     "today",
+     "vodafone"
+    ]
+   },
+   "ts": "2026-12-19T09:41:07.982266+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "changed",
+     "chip",
+     "electricity",
+     "grad",
+     "iit",
+     "jack",
+     "sold",
+     "uses",
+     "welch",
+     "world"
+    ],
+    "title": [
+     "changed",
+     "chip",
+     "electricity",
+     "grad",
+     "iit",
+     "jack",
+     "sold",
+     "uses",
+     "welch",
+     "world"
+    ]
+   },
+   "ts": "2026-12-19T09:41:07.982266+00:00"
   }
  ],
  "titles": {
@@ -44233,6 +44299,7 @@
   "stock futures slip micron earnings pull nasdaq lower": "2026-12-18T10:08:05.589342+00:00",
   "stock market highlights sensex ends flat nifty 660 trent itc gain infosys wipro ": "2026-12-18T06:07:29.551526+00:00",
   "stock price market indices price stock performance comparison": "2026-12-19T08:20:38.268973+00:00",
+  "stocks news today asian paints bharti airtel nmdc future supply vodafone idea": "2026-12-19T09:41:07.982266+00:00",
   "stocks surge nasdaq leaps more than tech powers rally": "2026-12-18T06:07:29.551526+00:00",
   "stop sparse task orthogonal projections for controlled sharing multi task recomm": "2026-12-18T08:37:22.519869+00:00",
   "streaming contextual biasing for device speech llms": "2026-12-18T08:37:22.519869+00:00",
@@ -44302,6 +44369,7 @@
   "the gentle singularity": "2026-12-17T09:08:48.879987+00:00",
   "the godmother weeks into chip job amd she says the still can check the frontier ": "2026-12-18T05:25:14.099151+00:00",
   "the identifiability regime switching models with multi lag dependencies": "2026-12-18T08:37:22.519869+00:00",
+  "the iit grad who sold jack welch chip that changed how the world uses electricit": "2026-12-19T09:41:07.982266+00:00",
   "the jacobian energy deficit generative modeling": "2026-12-18T08:37:22.519869+00:00",
   "the judgement bubble": "2026-12-17T07:02:25.150330+00:00",
   "the king trust and openai launch partnership": "2026-12-17T07:02:25.150330+00:00",
