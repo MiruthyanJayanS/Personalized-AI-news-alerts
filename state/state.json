@@ -1713,508 +1713,37 @@
    "title": "100 Nvidia chips stolen from Taiwan\u2019s Foxconn, smuggled to China, Hong Kong",
    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaV9CUjMxT3JWb1FBN1FqYnZiTEVBdF9HdmNleGtDQmt3cmJXSXNiemFpdkhhWUlzTk15akJGWkxzRm1BdTEyWkZzbDlSdmM4X1ZiV0k3ajhOdVRGQXhMc24yVjZuVEhKQi1GLVZZWTdLNGJ2b2hnTUp4TDJHNFBJLUFQRFZ3TzE4NmZETWVQSk1UQndUVjdjR1ZqVGVZcTNCSm9kdzJ4U3V1a0EtVGVjLWRuSUVyNGk2U1BLaHZ5eWFpSF9OTzNSZkUtYTAxLWlRdWVF0gHaAUFVX3lxTFBTejJMTkdpcmdGTkRMNGo0Q19IeUwweWo1WFBxUU8zbDF2cklWaGl6b1JTeEh2QWtxeEduaUpnUGV5aXY4UTRzVTBCZlhBbF9YaTVTUGZ1aDJJNnpCemd5S00zcTVCWkxHZEwteVBocUNSbVlFZDR5UnB5dElOSWVvX2Y5a3pNUFlrR0YxZHdGeTBfZkIyamJIR0R5UF9jWDR3cEp6WmdOUWhKR0pndEhKVjNpUDZTOG90Q3ktMzN5R0pwei1UMm5GVkp5REVXaVJCRXZDUHNIU1FR?oc=5",
    "why_it_matters": "About 100 Nvidia chips stolen from Foxconn and smuggled to China show the weak points in the AI-chip supply chain and export controls, but they change nothing in what you build."
+  },
+  {
+   "category": "Cyber Security",
+   "details": "SonicWall says attackers are attempting to exploit CVE-2026-152654, a critical authentication bypass in the management console REST API of SMA 1000 Series appliances (6210, 7210, 8200v). A remote, unprivileged attacker could take over the operating system if SSH and the management interface are reachable. SonicWall calls exploitation attempts suspected but unconfirmed on customer systems. A fix was released Thursday.",
+   "extra": {},
+   "found": "2026-12-19T08:17:17.799963+00:00",
+   "hype": false,
+   "id": "e169d7d43b4eec02",
+   "points": [
+    "Affected: SMA 1000 running 12.4.3-03670 (platform-hotfix) and older 12.4.* versions; upgrade to 12.4.3-04052 or higher.",
+    "If you can't patch yet, restrict management interface access and block inbound SSH.",
+    "Check for odd management API requests, root SSH logins from unfamiliar IPs, unknown authorized keys, and new accounts or tasks.",
+    "Shadowserver tracks nearly 400 SMA1000 appliances exposed online; some may already be patched."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T09:16:32+00:00",
+   "score": 6,
+   "source": "BleepingComputer",
+   "summary": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday. [...]",
+   "tier": "daily",
+   "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+   "why_it_matters": "A critical SonicWall SMA1000 authentication bypass is under active attack, so patch it now if you run these appliances."
   }
  ],
  "arxiv_scored": {
-  "2026-12-18": 57
+  "2026-12-18": 57,
+  "2026-12-19": 0
  },
  "bootstrapped": true,
- "digest_queue": [
-  {
-   "alerted": false,
-   "category": "Markets",
-   "details": "Reuters reports that the Nasdaq gained 4% as shares linked to artificial intelligence rallied. The euro also rose after the European Central Bank raised interest rates. The full article text was not available, so further details such as index levels, specific stocks and the size of the ECB hike are not given here.",
-   "extra": {
-    "category": "Markets",
-    "outlet": "reuters.com",
-    "via": "Google News"
-   },
-   "found": "2026-12-18T09:35:43.972982+00:00",
-   "hype": false,
-   "id": "9315e8a8a99b91f9",
-   "points": [
-    "Nasdaq rose 4% on an rally in AI-linked shares.",
-    "Euro strengthened after the ECB raised rates.",
-    "Editor's note: the move may affect Indian IT and semiconductor sentiment and FII flows.",
-    "Full article not available; check Reuters for index levels and rate details."
-   ],
-   "points_tried": true,
-   "published": "2026-12-17T22:29:27+00:00",
-   "score": 6,
-   "source": "Reuters",
-   "summary": "",
-   "tier": "fast",
-   "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5",
-   "why_it_matters": "A 4% Nasdaq jump on an AI-stock rally is a big global tech move. It likely lifts Indian IT and semiconductor sentiment and FII flows."
-  },
-  {
-   "alerted": false,
-   "category": "India Special",
-   "details": "The Indian Air Force has cleared the Tejas Mk1A light combat aircraft for induction into service. According to the report, the first five jets are likely to be delivered by the end of December. The aircraft is built by HAL. The editor notes this is a milestone for India's indigenous defence, aerospace and avionics ecosystem. The full article text was not available.",
-   "extra": {
-    "category": "India Special",
-    "outlet": "firstpost.com",
-    "via": "Google News"
-   },
-   "found": "2026-12-18T10:17:54.397866+00:00",
-   "hype": false,
-   "id": "9310a63c3b79266f",
-   "points": [
-    "IAF has cleared the Tejas Mk1A for induction.",
-    "First five jets are likely by December-end.",
-    "HAL is the manufacturer of the aircraft.",
-    "Details beyond the headline were not available; check the Firstpost report."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T10:09:46+00:00",
-   "score": 6,
-   "source": "Firstpost",
-   "summary": "",
-   "tier": "fast",
-   "title": "IAF clears Tejas Mk1A for induction, first five jets likely by December-end",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZERzRmQxUGtiSDdmNWxxV2tlRlNXcjgtRS0zSG5wdU9hNVIwWVlaZVhzQlc2bVNhWTE5d2R5ZDhvRDNIQTdVcTVKLTlxanUxSG9FWEpaWFA4T3NseFBHbDY2cTQwSkdXZFpab3J2ZVhnRG10SkF5VkpsR0s3dG13UU5LOEJyYTQ5RENPSjB6cUtHdlQyMUlKNTVhSTEzY1RrMmN3WDZqNlN4RHFSN2RvbWRYSC1UVnBCSFhndGhYONIBxAFBVV95cUxObmdqLTN1VDRHSUFYUGRDYWZFaVVuX004YjZsU2VnUFpQVExqX3Rwa0ZVQkFNTXJibVJBNVNObzFZUl9XZFpDOUYxLVp4UE1SVG9Kdm8zdTRYYlp4dDd5Sy14bmpkS0p6a1hUcVllNXF2LXVuSXpHT2JfQ3hTZTQyVEhLbUtxd1NsRHFrZENvTm13SnFULTlJQWZiaHZTeVJkakNJZ2YtNUF5NXc2NHRUTVc4VmdiNVdMWDBXOHNQd3hDd2cz?oc=5",
-   "why_it_matters": "IAF clearance of Tejas Mk1A for induction, with first jets expected by December-end, is a real indigenous defence milestone for HAL and India's aerospace and avionics ecosystem."
-  },
-  {
-   "alerted": true,
-   "category": "AI Security",
-   "details": "LiteLLM's maintainers disclosed five security advisories for the open-source AI gateway proxy. A caller holding any valid virtual key could take admin control and read secrets, including provider API keys and the master key. Two advisories are critical, rated 9.9 and 9.8. Fixes are in four releases. One route needed no key on older versions and was closed earlier.",
-   "extra": {},
-   "found": "2026-12-18T15:22:46.839750+00:00",
-   "hype": false,
-   "id": "3ae866dfddc080fb",
-   "points": [
-    "Fixed releases: 1.108.33, 1.112.9, 1.113.7 and 1.114.1; unauthenticated route closed earlier in 1.108.21 and 1.111.1.",
-    "The 9.9 flaw lets any virtual key redirect a provider request and expose provider keys and environment variables.",
-    "A spend-log injection (rated 8.8) can create a proxy_admin user and lead to command execution in the container.",
-    "Two other advisories are rated high, including 8.2 spend forgery on failed requests."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T12:02:23+00:00",
-   "score": 9,
-   "source": "The Hacker News",
-   "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five security advisories. LiteLLM is an open-source AI gateway that sits between a company's applications and its AI model providers, holding the keys for those",
-   "tier": "fast",
-   "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-   "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
-   "why_it_matters": "Critical LiteLLM proxy flaws let any valid key holder take over the gateway and steal provider API keys and the master key. Patch and rotate keys now."
-  },
-  {
-   "alerted": false,
-   "category": "Markets",
-   "details": "Micron reported a jump in first-quarter revenue, which the headline attributes to AI demand. It also forecast about $68 billion in revenue for its second quarter. The material provided has no further figures, such as the Q1 revenue amount, margins or segment details.",
-   "extra": {
-    "category": "Markets",
-    "outlet": "manufacturing.economictimes.indiatimes.com",
-    "via": "Google News"
-   },
-   "found": "2026-12-18T15:22:46.839750+00:00",
-   "hype": false,
-   "id": "741ff29441c5a100",
-   "points": [
-    "Micron's Q2 revenue forecast is about $68 billion.",
-    "Q1 revenue rose, attributed to AI demand.",
-    "No full article text was available, so other figures are unverified."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T09:37:59+00:00",
-   "score": 6,
-   "source": "ET Manufacturing",
-   "summary": "",
-   "tier": "fast",
-   "title": "Micron's Q1 revenue jumps on AI boom, forecasts $68 billion revenue for Q2",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPenM2Sl9OVmtoTVAyVm5CWkxPOHp1WVFsQURlYUl4dEw4elJPNjM3QVpoUDlINXkyVWJFSkU1UWo4UDloanhDSW9Xa0U0Z0pYcDBUdHVUQzI0eVdTdmV5ZVBHeUY3TWNhdHVBeGVVcnNmVUVpVkY4b2VWYmpHdTVtWWRRbTFISDBZNnBQRGNTOXlDd2d6WG85S1VyaEI3c1BFZmhFMm53R1V1SVdyN0NGQlp4THBvakNyWlhOSUNoOFhsRDNINXpZZEZQUHBOX1JLUS1ITjBQbDhCa0QxTnfSAeMBQVVfeXFMT0xtcTBFa0Y4TWt3b3VxSnNwS09jdU5rNFdFLVM0bmtUWFZxejlFanFaZ25XM0VsUWZMemRXM3BadlJTUGtRbGM0Y3JYVEFyT0pRcjhGa29velczLTlZcF93X2F3WFJfdjdIelBQSEhYdzlQUl9DSm9BVE8tZVg4VEVaRFVaMmZaSU5RdDFWV0Q5anQ3Y0Y1bV9EMUF1Znp1dWpsMnpoOVNrbk50c1hZd2VSYTJ3LURZTzRmaEVkSk1HamF3ZWtsZUkxM2loZ3IwQlpRT0doNG9YWDNQMkhtOHJ3YTg?oc=5",
-   "why_it_matters": "Micron's Q1 revenue jump and $68B Q2 forecast confirm continued AI memory demand, a signal for global chip supply, HBM pricing and Indian tech exposure."
-  },
-  {
-   "alerted": false,
-   "category": "Tools & Releases",
-   "desc_tried": true,
-   "details": "Hugging Face published a blog post on a LoRA adapter called Qwen4-35B-A3B-pi-adapted. It is a harness adapter, a small set of weights trained with reinforcement learning inside an agent harness while the base model stays frozen. The post covers GRPO training at a single reasoning level, and compares accuracy and token use across low, high and xhigh settings.",
-   "extra": {},
-   "found": "2026-12-18T15:22:46.839750+00:00",
-   "hype": false,
-   "id": "2bce7c1a02278a90",
-   "points": [
-    "Published December 18, 2026; the adapter is trained with LoRA and GRPO.",
-    "The post says it chose checkpoint step 140.",
-    "A merged GGUF can be run locally with llama.cpp.",
-    "Check the model card for the base-model comparison."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T00:00:00+00:00",
-   "score": 6,
-   "source": "Hugging Face Blog",
-   "summary": "We\u2019re on a journey to advance and democratize artificial intelligence through open source and open science.",
-   "tier": "fast",
-   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-   "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-   "why_it_matters": "A single LoRA adapter for agentic coding across reasoning levels could cut serving cost for Qwen-based coding agents, but the summary has no details to verify."
-  },
-  {
-   "alerted": false,
-   "category": "Research",
-   "details": "AutoCV-Bench is a new benchmark of 46 application-level computer vision problems across six domains. It tests whether frontier models can build deployable vision systems, rather than act as direct predictors. Each problem has a human expert reference and a compute budget. Four frontier models were tested, either as an independent agent or as an expert guiding a fixed coding agent.",
-   "extra": {
-    "code": "https://github.com/mbzuai-oryx/autocv-bench",
-    "paper_id": "2612.29408",
-    "project": "https://mbzuai-oryx.github.io/autocv-bench/",
-    "upvotes": 32
-   },
-   "found": "2026-12-18T15:22:46.839750+00:00",
-   "hype": false,
-   "id": "63971af433a6b897",
-   "points": [
-    "Models surpass the coding-agent baseline and reach human references on average.",
-    "Claude Fable 5.2 leads as Independent CV Agent; Gemini 4 Neon leads as CV Expert.",
-    "Delegation lifts scores from 68.9 to 69.5 at 59% lower token cost.",
-    "Hidden shifts, noisy labels and trained multi-model pipelines remain hard."
-   ],
-   "points_tried": true,
-   "published": "2026-12-17T13:54:49.000Z",
-   "score": 6,
-   "source": "HF Daily Papers",
-   "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
-   "tier": "fast",
-   "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
-   "url": "https://arxiv.org/abs/2612.29408",
-   "why_it_matters": "A benchmark of 46 CV problems with code tests whether frontier models can build deployable vision systems, which is useful for judging agentic CV engineering."
-  },
-  {
-   "alerted": false,
-   "category": "Research",
-   "details": "ESPA is an on-device personal assistant system for running very large models locally while keeping data private. It chunks input tokens and spreads model weights across the whole memory hierarchy. It combines an expert caching engine called LUMI, Log-Structured Context and FusedSearch, and uses sandboxed execution to limit access to personal data. The paper was submitted to arXiv on December 17, 2026.",
-   "extra": {
-    "code": "https://github.com/DAGroup-PKU/ESPA",
-    "paper_id": "2612.29160",
-    "project": "https://dagroup-pku.github.io/ESPAxLUMI.github.io/",
-    "upvotes": 56
-   },
-   "found": "2026-12-18T15:22:46.839750+00:00",
-   "hype": false,
-   "id": "9a3a7634c66588b6",
-   "points": [
-    "Runs a 1.6T-parameter model on a laptop with a 24 GB GPU.",
-    "Runs a 748B-parameter model on a phone with 12 GB of memory.",
-    "Up to 15x faster decoding than oMLX; follow-up time-to-first-token drops from 3 s to below 0.1 s.",
-    "Retrieved text returned to the model is reduced 6.3x."
-   ],
-   "points_tried": true,
-   "published": "2026-12-17T12:08:15.000Z",
-   "score": 6,
-   "source": "HF Daily Papers",
-   "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1times and 16times larger than prior local systems, respectively. It achieves up to 15times faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3times. These results show that large-scale personal AI can run locally while users retain control of their data.",
-   "tier": "fast",
-   "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
-   "url": "https://arxiv.org/abs/2612.29160",
-   "why_it_matters": "Chunked tokens and weights spread across the memory hierarchy could make trillion-parameter models run locally on consumer devices, with code released."
-  },
-  {
-   "alerted": false,
-   "category": "Leaders & Strategy",
-   "details": "Reuters published a chart-based look back at Nvidia's 2026, describing a shift from AI euphoria to anxiety among investors. The article text was not available, so the specific charts, figures and dates are not known from the material provided.",
-   "extra": {
-    "category": "Leaders & Strategy",
-    "outlet": "reuters.com",
-    "via": "Google News"
-   },
-   "found": "2026-12-18T15:22:46.839750+00:00",
-   "hype": false,
-   "id": "1ae9bf83a083bb45",
-   "points": [
-    "Format: five charts on Nvidia's 2026.",
-    "Article text unavailable; no figures can be confirmed."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T11:34:51+00:00",
-   "score": 3,
-   "source": "Reuters",
-   "summary": "",
-   "tier": "fast",
-   "title": "From AI euphoria to anxiety: Nvidia's turbulent 2026 in five charts",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDd2clp3bTJiVklmbFJJOFppeHBTekEyNkFOcDVJUXdudURSLUt2akJneGVfMlZHR0hkaFVuVmlYU1ZwRHMwV3Zzc2Z4WHpOTF9lUFp5ZTMwbUxYWEtaZi13WVlid1Exbk1PaDc5Z2ZyLTRUa2o2WHdqVXRtY3lFeFF5QXk4Y0Z6SEh2Sk9aQmxNSkNPZjVTVnYzTTE3dndWM3o1blhadlp3SkE?oc=5",
-   "why_it_matters": "Retrospective on Nvidia's 2026 sentiment swings; useful context on AI-chip demand but no concrete news."
-  },
-  {
-   "alerted": false,
-   "category": "Research",
-   "details": "A new paper introduces ARC-AGI-3D, a physics-based benchmark for testing how well agents carry out tasks from abstract goals in simulated 3D scenes. It has 12 scenes, five domains and 48 tasks, each with a standard and an abstract prompt (96 variants). The best agent solved 45.8% of variants, while humans solved 88.1%.",
-   "extra": {
-    "code": "https://github.com/Tulirous/ARC-AGI-3D",
-    "paper_id": "2612.28817",
-    "project": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
-    "upvotes": 33
-   },
-   "found": "2026-12-18T15:58:34.526411+00:00",
-   "hype": false,
-   "id": "d7ca280d46347854",
-   "points": [
-    "High-Level evaluation: top agent solved 44/96 variants (45.8%); 20 humans solved 846/960 (88.1%).",
-    "Emergency tasks remain largely unsolved, at 4/240.",
-    "Native track covers five simulated robots; privileged-state replay confirmed 48/48 tasks solvable. Autonomous visuomotor benchmarking is left open.",
-    "Paper submitted 17 Dec 2026 under cs.RO; the page lists code links."
-   ],
-   "points_tried": true,
-   "published": "2026-12-17T09:40:56.000Z",
-   "score": 6,
-   "source": "HF Daily Papers",
-   "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
-   "tier": "fast",
-   "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-   "url": "https://arxiv.org/abs/2612.28817",
-   "why_it_matters": "A new open 3D physics benchmark with code tests agents on abstract-goal task execution, rule discovery, planning and memory, which is useful for evaluating embodied agents."
-  },
-  {
-   "alerted": false,
-   "category": "Cloud",
-   "details": "Amazon SageMaker AI inference recommendations now accept numeric performance targets. You no longer have to pick a direction such as lowest cost or lowest latency. You can set the exact latency, throughput or cost your application needs. The service returns ranked, deployment-ready recommendations, each marked MET or NOT_MET against your target.",
-   "extra": {},
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "f297deb1ca68aec8",
-   "points": [
-    "Targets can be set for latency, throughput or cost.",
-    "Recommendations are ranked and marked MET or NOT_MET.",
-    "The full article was not available, so regions and pricing are unconfirmed."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T18:44:55+00:00",
-   "score": 6,
-   "source": "AWS ML Blog",
-   "summary": "Amazon SageMaker AI inference recommendations now support numeric performance targets. Instead of optimizing toward a direction such as lowest cost or lowest latency, you set the exact latency, throughput, or cost number your application needs, and get ranked, deployment-ready recommendations marked MET or NOT_MET against it.",
-   "tier": "fast",
-   "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
-   "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
-   "why_it_matters": "SageMaker inference recommendations now accept exact latency, throughput or cost targets and return ranked configs marked MET/NOT_MET, simplifying endpoint sizing for ML deployments."
-  },
-  {
-   "alerted": false,
-   "category": "Tools & Releases",
-   "details": "NVIDIA Dynamo 1.8.0 adds a sidecar deployment option. The inference engine (vLLM, SGLang or TensorRT-LLM) runs unmodified in its own Kubernetes container. A Rust sidecar registers it with Dynamo and forwards requests over a versioned gRPC API. It sits alongside the existing in-process backend.",
-   "extra": {},
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "d956c71f85e932c7",
-   "points": [
-    "Dynamo 1.8.0 is available now.",
-    "On GB200 NVL72 in an AgentX benchmark, it gave 20% more tokens at high concurrency.",
-    "It adds about 2 ms of unique latency per request.",
-    "NVIDIA provides a transition guide and sample deployments for each engine."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T17:00:00+00:00",
-   "score": 6,
-   "source": "NVIDIA Technical Blog",
-   "summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
-   "tier": "fast",
-   "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
-   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
-   "why_it_matters": "NVIDIA Dynamo can now run vLLM, SGLang or TensorRT-LLM each in its own container, which eases engine upgrades and dependency isolation in LLM serving."
-  },
-  {
-   "alerted": false,
-   "category": "AI/LLM",
-   "details": "Google introduced Gemini Helium, a new model built for speed, efficiency and high-volume tasks. Google says it gives stronger performance at lower latency and cost for coding, multi-step workflows and everyday questions. It is available now to developers and consumers.",
-   "extra": {
-    "comments": 291,
-    "discussion": "https://news.ycombinator.com/item?id=50953587",
-    "points": 335
-   },
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "fb9ba942e81c1ff6",
-   "points": [
-    "Available in the Gemini API and Google AI Studio.",
-    "Also available in the Gemini app and Google Search.",
-    "Aimed at coding, multi-step workflows and high-volume tasks.",
-    "The material gives no benchmark numbers or prices."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T16:33:12Z",
-   "score": 7,
-   "source": "Hacker News",
-   "summary": "Google introduces Gemini Helium to power high-volume workflows and coding tasks with lower latency and costs. See what's new.",
-   "tier": "fast",
-   "title": "Gemini Helium",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-   "why_it_matters": "Google's new Gemini Helium model targets high-volume and coding workloads at lower latency and cost, so it is worth benchmarking against your current model choices."
-  },
-  {
-   "alerted": false,
-   "category": "AI/LLM",
-   "details": "Google Cloud and Ai2 co-designed and trained the next Olmo model from scratch on Cloud TPUs. It is a 72.6B-parameter hybrid Mixture-of-Experts model with 4.1B active parameters, pretrained on 14 trillion tokens. Google says it uses about 70% less pretraining compute than dense Olmo 3 32B. Reinforcement learning is still underway.",
-   "extra": {},
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "f397a16b6d772b2d",
-   "points": [
-    "OlmoBaseEval before mid-training: 69.1, against 61.4 for Olmo 3 32B.",
-    "Trained with open-source MaxText, including SFT; RL is in progress.",
-    "Non-commercial research preview open for applications now.",
-    "Full open release is planned for early 2027."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T16:30:00+00:00",
-   "score": 7,
-   "source": "Google Cloud Blog",
-   "summary": "Google Cloud and the Seattle-based Ai2 ( Allen Institute for AI ) co-designed and trained the next version of Olmo from scratch on Cloud TPUs. Starting before step zero, we ran architecture co-design, custom kernels, 14-trillion-token pretraining with Cloud Pathways, long-context and multimodal mid-training, and supervised fine-tuning (SFT) in open-source MaxText , with reinforcement learning now underway across the open-source TPU stack. This U.S.-based 72.6B-parameter (4.1B active) hybrid Mixture-of-Experts (MoE) model uses roughly 70% less pretraining compute than dense Olmo 3 32B while sco",
-   "tier": "fast",
-   "title": "How we co-designed and trained the next fully open Olmo on Google Cloud TPUs",
-   "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
-   "why_it_matters": "Ai2's fully open 72.6B (4.1B active) hybrid MoE Olmo was trained on TPUs with MaxText, so the open recipe and stack can inform your own training and fine-tuning."
-  },
-  {
-   "alerted": false,
-   "category": "Tools & Releases",
-   "details": "Anthropic published Rattle on GitHub. It is a Rust-like, dependently typed language for high-performance programs with strong correctness guarantees and a small trusted codebase. Functions carry requires and ensures contracts, so callers prove conditions such as index bounds. Anthropic says formal verification matters as LLMs write more code.",
-   "extra": {
-    "comments": 225,
-    "discussion": "https://news.ycombinator.com/item?id=50953345",
-    "points": 304
-   },
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "5a77f8cdd42ca010",
-   "points": [
-    "Rattle has not been security audited.",
-    "Do not use it to deploy or verify untrusted or malicious code.",
-    "Contracts are written in AnTT."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T16:15:01Z",
-   "score": 6,
-   "source": "Hacker News",
-   "summary": "Contribute to anthropics/rattle development by creating an account on GitHub.",
-   "tier": "fast",
-   "title": "Anthropic's Rattle Language",
-   "url": "https://github.com/anthropics/rattle",
-   "why_it_matters": "Anthropic has open-sourced a language called Rattle, and its design may affect how agents or tooling are built, so it is worth a quick look."
-  },
-  {
-   "alerted": false,
-   "category": "AI/LLM",
-   "details": "OpenAI describes how it built Intelligent UI, which lets ChatGPT answer with an interface designed for each answer instead of plain Markdown. The system has a new response format, a server-side compiler that builds a program per response, a client runtime for state and interaction, and platform-native renderers. OpenAI calls it among the largest updates to the response system since launch.",
-   "extra": {},
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "d7e1ba763c15f50e",
-   "points": [
-    "Components: response format, server-side compiler, client runtime, native renderers.",
-    "Format is designed so answers can be useful while incomplete.",
-    "HTML is available as an escape hatch for the model.",
-    "Published December 18, 2026."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T08:00:00+00:00",
-   "score": 6,
-   "source": "OpenAI News",
-   "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
-   "tier": "fast",
-   "title": "How we built Intelligent UI in ChatGPT",
-   "url": "https://openai.com/index/how-we-built-intelligent-ui",
-   "why_it_matters": "Describes an architecture (response format, server-side compiler, client runtime, native renderers) for model-generated UI, useful as a design reference for building agent interfaces."
-  },
-  {
-   "alerted": true,
-   "category": "AI/LLM",
-   "details": "OpenAI released GPT-Live-1.2, a voice model that can listen, speak and see at the same time through full-duplex video. It is the default voice model for Plus, Pro, Business and Enterprise users in ChatGPT, with live video and screen sharing on iOS and Android. Developers can use it in the OpenAI API, which also gets 10 new voices.",
-   "extra": {},
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "3aeade938fbaf241",
-   "points": [
-    "Default for Plus, Pro, Business and Enterprise; Free and Go users get GPT-Live-1.2 Quip.",
-    "API gains full-duplex video and 10 new voices, for 40 API voices in total.",
-    "ChatGPT adds 15 new voices, for 41 voices across 11 languages.",
-    "Camera is active only when the user turns on live video."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T08:00:00+00:00",
-   "score": 8,
-   "source": "OpenAI News",
-   "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
-   "tier": "fast",
-   "title": "Introducing GPT-Live-1.2 with full-duplex video",
-   "url": "https://openai.com/index/introducing-gpt-live-1-2",
-   "why_it_matters": "GPT-Live-1.2 adds full-duplex video to the OpenAI API, so you can build real-time multimodal assistants that see and respond while listening."
-  },
-  {
-   "alerted": false,
-   "category": "Research",
-   "details": "Apple researchers studied how speech-only language models scale with compute. They used an IsoFLOP approach over more than 50 model configurations trained from scratch on a 7M-hour speech corpus. They found validation loss tracks linguistic, vocal and acoustic quality. Spoken models follow different scaling trajectories from text models and need far more compute for comparable linguistic accuracy.",
-   "extra": {},
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "d0dae09765d6dea1",
-   "points": [
-    "Scaling fits: N* \u221d C^0.70 and D* \u221d C^0.34.",
-    "Compute-optimal models up to 7B parameters predicted loss within 0.25% error.",
-    "Spoken LMs matched or beat text-initialised spoken LMs.",
-    "Spoken LMs need orders of magnitude more compute than text LMs."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T00:00:00+00:00",
-   "score": 6,
-   "source": "Apple ML Research",
-   "summary": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remains unclear how spoken LMs scale with compute or compare with text LMs. Following an IsoFLOP approach across over 50 model configurations trained from scratch on speech drawn from a 7M-hour corpus, we\u2026",
-   "tier": "fast",
-   "title": "Scaling Laws for Speech-Only Language Models",
-   "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
-   "why_it_matters": "IsoFLOP scaling-law analysis of speech-only LMs shows how they scale with compute compared with text LMs, which informs compute budgeting for spoken LMs."
-  },
-  {
-   "alerted": false,
-   "category": "Machine Learning",
-   "details": "Google's BigQuery and Tunix teams used reinforcement learning with GRPO to fine-tune Gemma 4 31B for Conversational Analytics, which turns questions into SQL. The aim was to cut verbose reasoning, latency and serving cost without losing accuracy. Training ran on Cloud TPU v6e (Trillium) through three GKE JobSets. They share an open proxy workload.",
-   "extra": {},
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "f36ac60bb0992999",
-   "points": [
-    "Mean thinking tokens fell 44.4%; multi-turn latency fell 26.4%.",
-    "Execution accuracy improved over untuned Gemma 4 31B.",
-    "A two-pool GRPO reward was used because naive length penalties cost accuracy.",
-    "Open proxy workload fine-tunes google/gemma-4-31B-it with Tunix."
-   ],
-   "points_tried": true,
-   "published": "",
-   "score": 7,
-   "source": "Google Developers Blog",
-   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage this reusable architecture blueprint and reward design strategy to optimize their own multi-turn tool-using agents.",
-   "tier": "fast",
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
-   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
-   "why_it_matters": "A GRPO recipe on Tunix and TPU v6e cut thinking tokens 44% and latency 26% for Gemma 4 31B, and the reward design can be reused for tool-using agents."
-  },
-  {
-   "alerted": false,
-   "category": "Leaders & Strategy",
-   "details": "The Indian Express reports that about 100 Nvidia chips were stolen from Taiwan's Foxconn and smuggled to China and Hong Kong. The material available gives no further details on how, when or by whom. The report points to weak spots in AI-chip supply chains and export controls.",
-   "extra": {
-    "category": "Leaders & Strategy",
-    "outlet": "indianexpress.com",
-    "via": "Google News"
-   },
-   "found": "2026-12-18T19:10:54.598235+00:00",
-   "hype": false,
-   "id": "98f0cf338d98fe51",
-   "points": [
-    "About 100 Nvidia chips were involved.",
-    "Destinations named: China and Hong Kong.",
-    "The full article was not available, so details are unconfirmed."
-   ],
-   "points_tried": true,
-   "published": "2026-12-18T13:23:51+00:00",
-   "score": 4,
-   "source": "The Indian Express",
-   "summary": "",
-   "tier": "fast",
-   "title": "100 Nvidia chips stolen from Taiwan\u2019s Foxconn, smuggled to China, Hong Kong",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaV9CUjMxT3JWb1FBN1FqYnZiTEVBdF9HdmNleGtDQmt3cmJXSXNiemFpdkhhWUlzTk15akJGWkxzRm1BdTEyWkZzbDlSdmM4X1ZiV0k3ajhOdVRGQXhMc24yVjZuVEhKQi1GLVZZWTdLNGJ2b2hnTUp4TDJHNFBJLUFQRFZ3TzE4NmZETWVQSk1UQndUVjdjR1ZqVGVZcTNCSm9kdzJ4U3V1a0EtVGVjLWRuSUVyNGk2U1BLaHZ5eWFpSF9OTzNSZkUtYTAxLWlRdWVF0gHaAUFVX3lxTFBTejJMTkdpcmdGTkRMNGo0Q19IeUwweWo1WFBxUU8zbDF2cklWaGl6b1JTeEh2QWtxeEduaUpnUGV5aXY4UTRzVTBCZlhBbF9YaTVTUGZ1aDJJNnpCemd5S00zcTVCWkxHZEwteVBocUNSbVlFZDR5UnB5dElOSWVvX2Y5a3pNUFlrR0YxZHdGeTBfZkIyamJIR0R5UF9jWDR3cEp6WmdOUWhKR0pndEhKVjNpUDZTOG90Q3ktMzN5R0pwei1UMm5GVkp5REVXaVJCRXZDUHNIU1FR?oc=5",
-   "why_it_matters": "About 100 Nvidia chips stolen from Foxconn and smuggled to China show the weak points in the AI-chip supply chain and export controls, but they change nothing in what you build."
-  }
- ],
+ "digest_queue": [],
  "picks": {
   "history": {
    "2": {
@@ -2407,6 +1936,7 @@
   "0a69ad392dcb4c7c": "2026-12-18T06:07:29.551526+00:00",
   "0ad8df1b25df5466": "2026-12-17T09:08:48.745731+00:00",
   "0b45e1f95ce7d1d2": "2026-12-18T04:44:44.561702+00:00",
+  "0bfffd35ff325e25": "2026-12-19T08:17:17.800264+00:00",
   "0c187169e607f20b": "2026-12-18T15:22:46.840466+00:00",
   "0c22c6a7ccf1b19f": "2026-12-18T08:37:22.519869+00:00",
   "0c4016648d8053a9": "2026-12-17T07:03:04.595038+00:00",
@@ -2426,6 +1956,7 @@
   "0ec7b7a90b0186e7": "2026-12-17T07:03:04.595038+00:00",
   "0eed3d618a97cbf6": "2026-12-17T07:02:25.150330+00:00",
   "0f05fd4155a46f47": "2026-12-17T07:02:25.150330+00:00",
+  "0f0f66251b997e17": "2026-12-19T08:17:10.028083+00:00",
   "0f2ed5b9666dd614": "2026-12-18T04:44:44.559076+00:00",
   "0f731787a29b1fff": "2026-12-17T07:02:25.150330+00:00",
   "0fa1d5748c694c16": "2026-12-17T07:02:25.150330+00:00",
@@ -2486,6 +2017,7 @@
   "1a7155e62889a2db": "2026-12-17T09:08:48.879987+00:00",
   "1a7fbab3248b29ab": "2026-12-18T05:25:20.953732+00:00",
   "1a84fda568160878": "2026-12-17T07:02:25.150330+00:00",
+  "1a8665176f57f06d": "2026-12-19T08:17:17.800264+00:00",
   "1acced75487b5ba9": "2026-12-17T07:02:25.150330+00:00",
   "1ae9b4efe7bd57a7": "2026-12-17T09:08:48.879987+00:00",
   "1ae9bf83a083bb45": "2026-12-18T15:22:46.840466+00:00",
@@ -2599,6 +2131,7 @@
   "2cf5f02862c112da": "2026-12-17T07:02:25.150330+00:00",
   "2d5c812283ea6460": "2026-12-17T09:09:33.758764+00:00",
   "2d7f8b4f8454af31": "2026-12-17T07:02:25.150330+00:00",
+  "2d9de40b59387e5c": "2026-12-19T08:17:10.016175+00:00",
   "2db200bbeb4345d2": "2026-12-18T06:07:29.551526+00:00",
   "2df25c7e91d9527a": "2026-12-17T07:02:25.150330+00:00",
   "2e0612d18143103c": "2026-12-17T07:02:25.150330+00:00",
@@ -2655,6 +2188,7 @@
   "34aa5b1d1b261a3e": "2026-12-17T07:02:25.150330+00:00",
   "34b0bf3f94c3851e": "2026-12-17T07:02:25.150330+00:00",
   "34b468ae51dc8c18": "2026-12-18T15:58:31.342756+00:00",
+  "34e9712265e8e459": "2026-12-19T08:17:17.800264+00:00",
   "354f89a6c7dbf10c": "2026-12-17T07:02:25.150330+00:00",
   "35717aeeb710d1d7": "2026-12-17T07:02:25.150330+00:00",
   "3588ceed41552e46": "2026-12-17T07:02:25.150330+00:00",
@@ -2737,6 +2271,7 @@
   "432f3e16e1d69cc8": "2026-12-18T08:37:22.519869+00:00",
   "4355db63ce5c03c4": "2026-12-17T09:09:33.758764+00:00",
   "43a66fb75b74fa4c": "2026-12-17T07:02:25.150330+00:00",
+  "43f92c0cf6b91738": "2026-12-19T08:17:17.800264+00:00",
   "440f8bb34963a54a": "2026-12-17T09:09:33.758764+00:00",
   "444dbc38deb8ceee": "2026-12-18T15:22:31.128828+00:00",
   "4473b5ef98e68907": "2026-12-17T09:40:33.071385+00:00",
@@ -2911,6 +2446,7 @@
   "5b132fba12b8380b": "2026-12-17T07:02:25.150330+00:00",
   "5b20defc070c0cf9": "2026-12-17T07:02:25.150330+00:00",
   "5b296b8f3a9b4468": "2026-12-18T08:37:22.519869+00:00",
+  "5b31c2475b3feb6a": "2026-12-19T08:17:17.800264+00:00",
   "5b37e56ce0437042": "2026-12-17T07:02:25.150330+00:00",
   "5bd7598fafbdec31": "2026-12-17T07:02:25.150330+00:00",
   "5bdd54ba688651ec": "2026-12-17T07:02:25.150330+00:00",
@@ -2928,6 +2464,7 @@
   "5d98f51fd5afd420": "2026-12-17T07:02:25.150330+00:00",
   "5de27bd0cf9d50a9": "2026-12-17T09:08:48.879987+00:00",
   "5dea721207c01d98": "2026-12-17T09:08:48.879987+00:00",
+  "5df4b0c540fc4402": "2026-12-19T08:17:17.800264+00:00",
   "5e65c3e89f652651": "2026-12-18T08:37:22.519869+00:00",
   "5e79a69eb14c1c0c": "2026-12-18T08:37:22.519869+00:00",
   "5eaf66682b8f40c5": "2026-12-18T15:58:31.332382+00:00",
@@ -3138,6 +2675,7 @@
   "7f97220b93e464e8": "2026-12-17T09:08:48.879987+00:00",
   "7fdb365732680a92": "2026-12-18T08:37:22.519869+00:00",
   "8010d5a46d165ac2": "2026-12-18T15:22:31.128828+00:00",
+  "8018b86e3472bf07": "2026-12-19T08:17:17.800264+00:00",
   "8024999d41d015ed": "2026-12-17T09:09:33.758764+00:00",
   "803369133f8d519d": "2026-12-18T05:25:14.076129+00:00",
   "803b9f5d4a97bf4f": "2026-12-18T08:37:22.519869+00:00",
@@ -3286,7 +2824,9 @@
   "93c26dc23014d8e8": "2026-12-17T07:02:25.150330+00:00",
   "94006e77970772e7": "2026-12-17T09:08:48.744617+00:00",
   "945658d8b671c301": "2026-12-17T09:08:48.727590+00:00",
+  "9465fc4f3ffa6fb8": "2026-12-19T08:17:17.800264+00:00",
   "949d587e2fd8f214": "2026-12-18T08:35:58.968386+00:00",
+  "94a68ac84cf8da08": "2026-12-19T08:17:17.800264+00:00",
   "94b1141652fe6ba1": "2026-12-18T06:07:29.551526+00:00",
   "94c6ece20b88a5a5": "2026-12-17T09:09:33.758764+00:00",
   "94e1925493f4c6d4": "2026-12-17T07:02:25.150330+00:00",
@@ -3316,6 +2856,7 @@
   "993bf72a48714466": "2026-12-17T07:02:25.150330+00:00",
   "9968a5d17583ac5d": "2026-12-17T09:08:48.879987+00:00",
   "9980d11b0a8888a2": "2026-12-18T19:10:54.598758+00:00",
+  "99986a82560856b8": "2026-12-19T08:17:09.990121+00:00",
   "99a6213b21928bfd": "2026-12-17T07:02:25.150330+00:00",
   "99b17cfa7554db6b": "2026-12-18T06:07:29.551526+00:00",
   "99b93f3e10984935": "2026-12-17T07:02:25.150330+00:00",
@@ -3409,6 +2950,7 @@
   "a662887afb92b227": "2026-12-18T15:22:46.840466+00:00",
   "a666044cfe05df2d": "2026-12-18T05:25:14.099151+00:00",
   "a6dff007c9efe4e6": "2026-12-17T07:02:25.150330+00:00",
+  "a7160b5a42b4bdb1": "2026-12-19T08:17:17.800264+00:00",
   "a71bd5054116df99": "2026-12-17T07:03:04.595038+00:00",
   "a71e34be1e81ace6": "2026-12-17T07:02:25.150330+00:00",
   "a7a57e128edf6834": "2026-12-17T07:02:25.150330+00:00",
@@ -3418,6 +2960,7 @@
   "a885ed61f54a415a": "2026-12-17T07:02:25.150330+00:00",
   "a88bddb17214a029": "2026-12-17T07:02:25.150330+00:00",
   "a8d5fa7d24b3647f": "2026-12-17T07:02:25.150330+00:00",
+  "a8faa656489fd7a6": "2026-12-19T08:17:10.001928+00:00",
   "a914997cff1f97cb": "2026-12-17T07:02:25.150330+00:00",
   "a9216dee046c5ad7": "2026-12-18T07:25:10.996527+00:00",
   "a93eb8df02babe00": "2026-12-17T07:02:25.150330+00:00",
@@ -3453,11 +2996,13 @@
   "adf8d4fa7cbafe10": "2026-12-17T07:02:25.150330+00:00",
   "ae1f19fee7e5223a": "2026-12-17T09:08:48.879987+00:00",
   "ae32fbd774cb5e7f": "2026-12-17T07:02:25.150330+00:00",
+  "ae637387f92d064c": "2026-12-19T08:17:10.025256+00:00",
   "ae8372a9c3c19778": "2026-12-17T07:02:25.150330+00:00",
   "ae8ae64b3d29d0d3": "2026-12-17T09:09:33.758764+00:00",
   "af1207ad2425b45f": "2026-12-17T07:02:25.150330+00:00",
   "af1852b4c46dc30e": "2026-12-17T07:02:25.150330+00:00",
   "af9ed4a517ae460a": "2026-12-18T04:45:13.912608+00:00",
+  "afe857d90ebd04a0": "2026-12-19T08:17:17.800264+00:00",
   "b06379671ede1f62": "2026-12-17T07:02:25.150330+00:00",
   "b080b2e5393598bf": "2026-12-17T07:02:25.150330+00:00",
   "b0b2c2da12a5bc45": "2026-12-17T07:02:25.150330+00:00",
@@ -3510,6 +3055,7 @@
   "b80d4aead4dab305": "2026-12-18T08:37:22.519869+00:00",
   "b83c49a1e9bb1ed2": "2026-12-17T07:02:25.150330+00:00",
   "b844bdeeb825fb68": "2026-12-17T07:02:25.150330+00:00",
+  "b8787c0e050263c4": "2026-12-19T08:17:17.800264+00:00",
   "b898a1b2127c5756": "2026-12-17T07:02:25.150330+00:00",
   "b8d2019336fb97bc": "2026-12-17T07:02:25.150330+00:00",
   "b8d5063b7e6dabf2": "2026-12-17T09:08:48.879987+00:00",
@@ -3544,6 +3090,7 @@
   "bd65a0cba885228e": "2026-12-18T04:45:13.912608+00:00",
   "bd66057341a35e3f": "2026-12-17T09:08:48.705395+00:00",
   "bda5de5f5ee664c9": "2026-12-17T07:02:25.150330+00:00",
+  "bdd8d8fa8379632c": "2026-12-19T08:17:17.800264+00:00",
   "be013e536936bd10": "2026-12-17T07:02:25.150330+00:00",
   "be0f8a79232d6c01": "2026-12-18T04:45:13.912608+00:00",
   "be81354d8a302a35": "2026-12-17T07:02:25.150330+00:00",
@@ -3734,6 +3281,7 @@
   "e093bb0035b60f22": "2026-12-17T07:02:25.150330+00:00",
   "e099ad1c47af89a1": "2026-12-18T08:37:22.519869+00:00",
   "e0e7f5d6759ea0af": "2026-12-18T05:25:20.953732+00:00",
+  "e169d7d43b4eec02": "2026-12-19T08:17:17.800264+00:00",
   "e17ded7d12d8067f": "2026-12-18T08:37:22.519869+00:00",
   "e18a82f42cdeef0f": "2026-12-18T05:25:14.042148+00:00",
   "e1c113cf7eac76ad": "2026-12-17T07:02:25.150330+00:00",
@@ -3837,6 +3385,7 @@
   "ef819e996850bc11": "2026-12-17T07:02:25.150330+00:00",
   "efd7fb78908fdd68": "2026-12-17T09:08:48.879987+00:00",
   "f0125ef202cb9e95": "2026-12-17T07:02:25.150330+00:00",
+  "f02ddadc8bef5843": "2026-12-19T08:17:17.800264+00:00",
   "f04fb5d1978c8c37": "2026-12-17T07:02:25.150330+00:00",
   "f054a54f8228cfac": "2026-12-17T07:02:25.150330+00:00",
   "f0a9d3635134bac0": "2026-12-18T05:25:14.099151+00:00",
@@ -39670,6 +39219,714 @@
     ]
    },
    "ts": "2026-12-18T19:10:54.598758+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "34671",
+     "83771194",
+     "add",
+     "apple",
+     "arm64",
+     "attestation",
+     "b13492",
+     "bf16",
+     "co-authored-by",
+     "example.com",
+     "fp16",
+     "gemv",
+     "ggml-org",
+     "github.com",
+     "http",
+     "ios",
+     "kleid",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "neo",
+     "permuted",
+     "silicon",
+     "support",
+     "sycl",
+     "tensor",
+     "website"
+    ],
+    "title": [
+     "b13492",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-19T08:17:09.990121+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2.45",
+     "approximately",
+     "breach",
+     "clinical",
+     "confirmed",
+     "data",
+     "diagnostic",
+     "disclosed",
+     "expose",
+     "exposed",
+     "giant",
+     "health",
+     "individual",
+     "information",
+     "laboratory",
+     "medical",
+     "million",
+     "october",
+     "patient",
+     "personal",
+     "quest"
+    ],
+    "title": [
+     "2.45",
+     "breach",
+     "data",
+     "diagnostic",
+     "expose",
+     "health",
+     "million",
+     "patient",
+     "quest"
+    ]
+   },
+   "ts": "2026-12-19T08:17:10.001928+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "barracuda",
+     "command",
+     "email",
+     "esg",
+     "fix",
+     "gateway",
+     "injection",
+     "network",
+     "zero-day"
+    ],
+    "title": [
+     "barracuda",
+     "esg",
+     "zero-day"
+    ]
+   },
+   "ts": "2026-12-19T08:17:10.016175+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "allow",
+     "average",
+     "better",
+     "convex",
+     "decentralized",
+     "dependence",
+     "differen",
+     "each",
+     "efficient",
+     "finite",
+     "finite-sum",
+     "first-order",
+     "function",
+     "local",
+     "method",
+     "node",
+     "nonsmooth",
+     "optimization",
+     "paper",
+     "possibly",
+     "problem",
+     "propose",
+     "proximal",
+     "reduced",
+     "regularizer",
+     "set",
+     "smooth",
+     "smoothness",
+     "stochastic",
+     "studie",
+     "variance",
+     "where"
+    ],
+    "title": [
+     "better",
+     "convex",
+     "decentralized",
+     "dependence",
+     "finite-sum",
+     "optimization",
+     "smoothness"
+    ]
+   },
+   "ts": "2026-12-19T08:17:10.025256+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "acyclic",
+     "approache",
+     "bayesian",
+     "both",
+     "causal",
+     "cyclic",
+     "cyclinbaye",
+     "dags",
+     "dcgs",
+     "directed",
+     "discovering",
+     "discovery",
+     "employ",
+     "graph",
+     "graphical",
+     "introduce",
+     "learn",
+     "linear",
+     "model",
+     "non-gau",
+     "non-gaussian",
+     "open-source",
+     "package",
+     "prior",
+     "relationship",
+     "scalable",
+     "spike-and-slab",
+     "structure"
+    ],
+    "title": [
+     "acyclic",
+     "bayesian",
+     "causal",
+     "cyclic",
+     "cyclinbaye",
+     "directed",
+     "discovery",
+     "graphical",
+     "linear",
+     "model",
+     "non-gaussian"
+    ]
+   },
+   "ts": "2026-12-19T08:17:10.028083+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "128gb",
+     "32gb",
+     "35193",
+     "5090",
+     "assisted-by",
+     "b13501",
+     "ddr5",
+     "dsh",
+     "ggml-org",
+     "initialize",
+     "llama.cpp",
+     "match",
+     "nemochonk-nano-95b-a7b-preview-gguf",
+     "output",
+     "regex",
+     "rtx",
+     "vocab"
+    ],
+    "title": [
+     "35193",
+     "b13501",
+     "initialize",
+     "llama.cpp",
+     "match",
+     "output",
+     "regex",
+     "vocab"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "apply",
+     "attention",
+     "b13499",
+     "drop",
+     "gate",
+     "llama.cpp",
+     "model",
+     "output",
+     "strided",
+     "view"
+    ],
+    "title": [
+     "b13499",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "34199",
+     "anything",
+     "b13496",
+     "buffer",
+     "chunk",
+     "cover",
+     "empty",
+     "fail",
+     "ffmpeg",
+     "ffprobe",
+     "fwrite",
+     "gib",
+     "got",
+     "llama.cpp",
+     "loaded",
+     "mib",
+     "mtmd",
+     "sent",
+     "short",
+     "single",
+     "stop",
+     "stream",
+     "video",
+     "which",
+     "window",
+     "without",
+     "write",
+     "writing"
+    ],
+    "title": [
+     "34199",
+     "b13496",
+     "buffer",
+     "chunk",
+     "ffmpeg",
+     "llama.cpp",
+     "mtmd",
+     "video",
+     "write"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "b13495",
+     "dedicated",
+     "engin",
+     "llama.cpp",
+     "pre-tokenizer",
+     "regex",
+     "replace",
+     "std",
+     "vocab"
+    ],
+    "title": [
+     "b13495",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "33423",
+     "83779821",
+     "apple",
+     "arm64",
+     "attestation",
+     "b13494",
+     "cpu",
+     "disabled",
+     "enable",
+     "enabled",
+     "ggml-org",
+     "github.com",
+     "http",
+     "ios",
+     "kleidiai",
+     "linux",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "mmvq",
+     "path",
+     "silicon",
+     "size",
+     "tuning",
+     "ubuntu",
+     "webgpu",
+     "website",
+     "x64",
+     "xcframework"
+    ],
+    "title": [
+     "b13494",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "34567",
+     "add",
+     "b13493",
+     "co-authored-by",
+     "crash",
+     "example.com",
+     "f16",
+     "fix",
+     "fp32",
+     "llama.cpp",
+     "neo",
+     "support",
+     "sycl"
+    ],
+    "title": [
+     "34567",
+     "add",
+     "b13493",
+     "crash",
+     "f16",
+     "fix",
+     "fp32",
+     "llama.cpp",
+     "support",
+     "sycl"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "33609",
+     "83768044",
+     "add",
+     "apple",
+     "arm",
+     "arm64",
+     "attestation",
+     "b13491",
+     "case",
+     "co-authored-by",
+     "commu",
+     "debug",
+     "disable",
+     "enable",
+     "example.com",
+     "fast",
+     "ggml",
+     "ggml-org",
+     "github.com",
+     "http",
+     "ios",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "method",
+     "neo",
+     "silicon",
+     "sycl",
+     "tensor",
+     "var",
+     "website"
+    ],
+    "title": [
+     "b13491",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "b13490",
+     "dp4a",
+     "enhancement",
+     "gemm",
+     "llama.cpp",
+     "moe",
+     "opencl",
+     "optimization"
+    ],
+    "title": [
+     "b13490",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1.5",
+     "35153",
+     "adds",
+     "average",
+     "b13489",
+     "converter",
+     "embd.weight",
+     "embd.weight.1",
+     "embedding",
+     "encoding",
+     "exact",
+     "glimmer",
+     "image",
+     "llama.cpp",
+     "model",
+     "mtmd",
+     "muse-glimmer-1.5",
+     "plus",
+     "pooling",
+     "position",
+     "pre-shuffle",
+     "projector",
+     "row-major",
+     "support",
+     "temporal",
+     "type",
+     "v.patch",
+     "video",
+     "vision"
+    ],
+    "title": [
+     "b13489",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "access",
+     "account",
+     "accounting",
+     "cloud-based",
+     "customer",
+     "detecting",
+     "freshbook",
+     "hour",
+     "invoicing",
+     "leaving",
+     "offline",
+     "platform",
+     "system",
+     "take",
+     "thursday",
+     "took",
+     "unable"
+    ],
+    "title": [
+     "accounting",
+     "freshbook",
+     "offline",
+     "platform",
+     "take"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "compromised",
+     "cyberattack",
+     "data",
+     "disrupted",
+     "disrupting",
+     "energy",
+     "firm",
+     "gas",
+     "giant",
+     "hit",
+     "major",
+     "operation",
+     "orlen",
+     "polish",
+     "sale",
+     "station",
+     "tauron",
+     "two"
+    ],
+    "title": [
+     "cyberattack",
+     "disrupting",
+     "energy",
+     "gas",
+     "giant",
+     "hit",
+     "polish",
+     "sale",
+     "station"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1password",
+     "addresse",
+     "browser",
+     "card",
+     "configuration",
+     "credit",
+     "data",
+     "default",
+     "email",
+     "extension",
+     "leak",
+     "name",
+     "password",
+     "side-channel",
+     "site",
+     "unlocked",
+     "vault",
+     "visit",
+     "website"
+    ],
+    "title": [
+     "1password",
+     "data",
+     "leak",
+     "side-channel",
+     "site",
+     "vault"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "anaconda",
+     "automated",
+     "behavior",
+     "biggest",
+     "chatbot",
+     "company",
+     "continuously",
+     "create",
+     "disclose",
+     "even",
+     "explain",
+     "frontline",
+     "govern",
+     "guardrail",
+     "information",
+     "interacting",
+     "need",
+     "organization",
+     "policie",
+     "regulatory",
+     "risk",
+     "sensitive",
+     "testing",
+     "updated",
+     "violate",
+     "well-intentioned"
+    ],
+    "title": [
+     "biggest",
+     "chatbot",
+     "frontline",
+     "risk"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "000",
+     "390",
+     "accounting",
+     "breach",
+     "data",
+     "deloitte",
+     "earlier",
+     "employee",
+     "exposed",
+     "firm",
+     "hack",
+     "info",
+     "largest",
+     "nearly",
+     "one",
+     "payroll",
+     "revealed",
+     "september",
+     "stole",
+     "week",
+     "world"
+    ],
+    "title": [
+     "000",
+     "390",
+     "breach",
+     "data",
+     "deloitte",
+     "employee",
+     "exposed",
+     "info",
+     "nearly"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "authentication",
+     "bypass",
+     "customer",
+     "sma1000",
+     "sonicwall",
+     "targeted",
+     "targeting",
+     "thursday",
+     "warned"
+    ],
+    "title": [
+     "sma1000",
+     "sonicwall",
+     "targeted"
+    ]
+   },
+   "ts": "2026-12-19T08:17:17.800264+00:00"
   }
  ],
  "titles": {
@@ -39910,6 +40167,7 @@
   "challenges and solutions scaling llm native generative retrieval large scale fee": "2026-12-18T08:37:22.519869+00:00",
   "chandigarh university collaboration with isro launches satellite technology boot": "2026-12-18T07:25:10.996527+00:00",
   "characterization and greedy learning gaussian structural causal models under unk": "2026-12-18T08:37:22.519869+00:00",
+  "chatbots are your frontline and your biggest risk": "2026-12-19T08:17:17.800264+00:00",
   "chatgpt ads increases its market presence countries": "2026-12-17T07:02:25.150330+00:00",
   "chatgpt enterprise now available aws marketplace": "2026-12-17T07:02:25.150330+00:00",
   "chatgpt plus for veterans and servicemembers": "2026-12-17T07:02:25.150330+00:00",
@@ -39985,6 +40243,7 @@
   "cyberpower systems powerpanel business edition ppbe": "2026-12-17T07:02:25.150330+00:00",
   "cybersecurity working group statement strengthening small and medium sized enter": "2026-12-17T07:02:25.150330+00:00",
   "cycle lower crude prices could support global growth india gdp seen near fy28": "2026-12-18T06:07:29.551526+00:00",
+  "cyclinbayes bayesian causal discovery with linear non gaussian directed acyclic ": "2026-12-19T08:17:10.028083+00:00",
   "daisyrose 27b pushing the frontier post training efficiency": "2026-12-17T07:02:25.150330+00:00",
   "dall": "2026-12-17T09:08:48.879987+00:00",
   "dario amodei keeps saying doesn know how really works not the only ceo saying": "2026-12-18T05:25:14.099151+00:00",
@@ -40006,12 +40265,14 @@
   "datasette paper collaborative markdown documents inside datasette datasette adve": "2026-12-18T04:44:44.515993+00:00",
   "datasette secrets 3a1": "2026-12-17T09:09:33.758764+00:00",
   "dbshare town publishes sqlite databases via protocol and bluesky": "2026-12-17T09:08:48.879987+00:00",
+  "decentralized convex finite sum optimization with better smoothness dependence": "2026-12-19T08:17:10.025256+00:00",
   "decision dependent stochastic optimization the role distribution dynamics": "2026-12-18T08:37:22.519869+00:00",
   "decision models hugging face": "2026-12-17T07:02:25.150330+00:00",
   "declare agent workloads once and run them from your laptop kubernetes with": "2026-12-17T09:09:33.758764+00:00",
   "decoupled diloco new frontier for resilient distributed training": "2026-12-17T07:02:25.150330+00:00",
   "deep neural network for estimating general risk scores with right censored data": "2026-12-18T08:37:22.519869+00:00",
   "delete the paper beat the authors introducing frontiercs": "2026-12-17T09:08:48.879987+00:00",
+  "deloitte data breach exposed info nearly 390 000 employees": "2026-12-19T08:17:17.800264+00:00",
   "demand secret scanning expands code chat": "2026-12-17T09:08:48.721266+00:00",
   "demo blocking silent safety regressions prompt optimization for health": "2026-12-18T08:37:22.519869+00:00",
   "department space year end review 2026": "2026-12-18T06:07:29.551526+00:00",
@@ -40128,6 +40389,7 @@
   "four continents four new aws heroes closing out 2026": "2026-12-17T09:08:48.879987+00:00",
   "four critical vmware flaws could enable escape and arbitrary code execution host": "2026-12-18T06:07:05.488330+00:00",
   "four ways google research scientists have been using empirical research assistan": "2026-12-17T07:02:25.150330+00:00",
+  "freshbooks takes accounting platform offline after security threat": "2026-12-19T08:17:17.800264+00:00",
   "from ambition business impact": "2026-12-17T09:08:48.879987+00:00",
   "from approval enforcement how hyland and aws built agent governance with agentco": "2026-12-17T07:02:25.150330+00:00",
   "from assistants coworkers agents the enterprise": "2026-12-18T08:37:22.519869+00:00",
@@ -40533,6 +40795,16 @@
   "llama cpp b13454 vulkan disable shader compiler consistency checks 35014": "2026-12-18T08:37:22.519869+00:00",
   "llama cpp b13455": "2026-12-18T08:37:22.519869+00:00",
   "llama cpp b13456": "2026-12-18T08:37:22.519869+00:00",
+  "llama cpp b13489": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13490": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13491": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13492": "2026-12-19T08:17:09.990121+00:00",
+  "llama cpp b13493 sycl support add for f16 fp32 fix the crash 34567": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13494": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13495": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13496 mtmd write the video buffer ffmpeg chunks 34199": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13499": "2026-12-19T08:17:17.800264+00:00",
+  "llama cpp b13501 vocab initialize regex match outputs 35193": "2026-12-19T08:17:17.800264+00:00",
   "llm judges agree with experts llm judge audit medical agent benchmarks": "2026-12-18T08:35:59.163432+00:00",
   "llm openai via codex 1a1": "2026-12-18T09:35:43.973325+00:00",
   "llmon llm native markup language now granite and": "2026-12-17T07:02:25.150330+00:00",
@@ -40647,6 +40919,7 @@
   "netis systems mw5360": "2026-12-18T04:44:44.559076+00:00",
   "netomi unlocks the agentic web for the enterprise": "2026-12-17T07:02:25.150330+00:00",
   "neural scaling laws deep relu and deep operator network theoretical study": "2026-12-18T08:37:22.519869+00:00",
+  "new barracuda esg vulnerability exploited zero day attacks": "2026-12-19T08:17:10.016175+00:00",
   "new era discovery google research 2026": "2026-12-17T07:02:25.150330+00:00",
   "new family poisson non negative matrix factorization methods using the shifted l": "2026-12-18T08:37:22.519869+00:00",
   "new framework for auditing machine unlearning": "2026-12-17T07:02:25.150330+00:00",
@@ -40760,6 +41033,7 @@
   "please fund more science": "2026-12-17T09:08:48.879987+00:00",
   "pointwise confidence estimation the non linear ell regularized least squares": "2026-12-18T08:37:22.519869+00:00",
   "police seize over 300 servers and domains million akira ransomware takedown": "2026-12-17T07:02:25.150330+00:00",
+  "polish energy giants hit cyberattacks disrupting gas station sales": "2026-12-19T08:17:17.800264+00:00",
   "post hoc source agnostic image watermarking robust against next frame prediction": "2026-12-18T08:37:22.519869+00:00",
   "post quantum ssh the hub": "2026-12-17T07:02:25.150330+00:00",
   "post train nvidia nemotron super for specialized computer use agents": "2026-12-17T07:02:25.150330+00:00",
@@ -40823,6 +41097,7 @@
   "pytorch viable strict 1797609016": "2026-12-18T15:58:31.332382+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
   "query google maps platform geospatial analytics bigquery with agents and skills": "2026-12-17T09:09:33.758764+00:00",
+  "quest diagnostics breach exposes health data million patients": "2026-12-19T08:17:10.001928+00:00",
   "quote the day nvidia ceo jensen huang you are not going lose your job but you ar": "2026-12-18T05:25:14.060763+00:00",
   "quoting claude model": "2026-12-17T09:08:48.879987+00:00",
   "quoting gilad edelman": "2026-12-18T04:45:13.912608+00:00",
@@ -40963,6 +41238,7 @@
   "shield helps technicians hand off legacy portal work with openai": "2026-12-17T07:02:25.150330+00:00",
   "shot scraper video help agents make videos their work datasette advent day": "2026-12-17T09:08:48.726729+00:00",
   "show and built wisdom playground with": "2026-12-17T07:03:04.595038+00:00",
+  "side channel attack could leak 1password vault data any site": "2026-12-19T08:17:17.800264+00:00",
   "siemens building access for android ios": "2026-12-17T07:02:25.150330+00:00",
   "siemens comos": "2026-12-17T07:02:25.150330+00:00",
   "siemens debsbom": "2026-12-17T07:02:25.150330+00:00",
@@ -40993,6 +41269,7 @@
   "solve nccl communication issues faster with runtime diagnostics": "2026-12-17T07:02:25.150330+00:00",
   "solving nonlinear pdes with sparse radial basis function networks": "2026-12-18T08:37:22.519869+00:00",
   "solving the inverse problem for the bloch mcconnell equations quantitative cest ": "2026-12-18T08:37:22.519869+00:00",
+  "sonicwall warns critical sma1000 flaw targeted attacks": "2026-12-19T08:17:17.800264+00:00",
   "sonicwall warns suspected exploitation attempts targeting critical sma 1000 vuln": "2026-12-18T06:07:29.551526+00:00",
   "sora": "2026-12-17T09:08:48.879987+00:00",
   "sora update": "2026-12-17T09:08:48.879987+00:00",
