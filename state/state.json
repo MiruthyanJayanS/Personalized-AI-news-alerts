@@ -2076,55 +2076,70 @@
      "what": "Major vLLM release: 10 new models, extensible KV cache on by default, Model Runner V2 as the only GPU runner, and faster Blackwell and MI355X decoding.",
      "why": "Dropping gpu_memory_utilization can give a bigger KV cache and more throughput with no other changes, so it's worth a quick benchmark."
     }
+   },
+   "4": {
+    "paper": {
+     "code": "https://github.com/Tulirous/ARC-AGI-3D",
+     "hf": "https://huggingface.co/papers/2612.28817",
+     "lines": [
+      "ARC-AGI-3D tests whether agents can carry out tasks from abstract goals in simulated 3D physics scenes, varying instruction abstraction and robot control level.",
+      "The best agent solves 45.8% of variants (44/96) versus 88.1% for humans; emergency tasks are almost never solved (4/240).",
+      "Useful for those building embodied or visual agents: it shows where planning, memory and execution fail, and offers an open robot-control track."
+     ],
+     "paper": "https://arxiv.org/abs/2612.28817",
+     "project": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
+     "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+     "upvotes": 80
+    },
+    "tldr": [],
+    "tool": {
+     "id": "2955448204d96171",
+     "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+     "name": "LiteRT desktop accelerators for Gemma 4",
+     "source": "Google Developers Blog",
+     "story_url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+     "try_it": "Open the blog post, then download the pre-converted Gemma 4 models from Hugging Face and follow the quickstart for your GPU or NPU backend.",
+     "what": "LiteRT adds NVIDIA TensorRT RTX, Apple Core AI and OpenVINO backends for Gemma 4 on desktops. Google reports up to 1.6x faster prefill than llama.cpp at 64k context.",
+     "why": "Run Gemma 4 26B-A4B locally with faster long-context inference on RTX, Apple or Intel hardware, with no vendor-specific code."
+    }
    }
   },
-  "issue": 3,
+  "issue": 4,
   "paper": {
-   "code": "https://github.com/lab260ai/AASIST4",
-   "hf": "https://huggingface.co/papers/2612.23279",
+   "code": "https://github.com/Tulirous/ARC-AGI-3D",
+   "hf": "https://huggingface.co/papers/2612.28817",
    "lines": [
-    "Speech deepfake detectors fail on new generators, languages and channels; AASIST4 pairs a W2V-BERT 2.0 front-end with a deeper AASIST back-end, trained on 26,000 hours.",
-    "Pooled EER is 4.05% across 15 benchmarks, versus 16.3% for the best released detector, and it is best on 16 of 20 test sets.",
-    "Front-end and training data matter most, not architecture. Anyone building or evaluating anti-spoofing systems gets an open model, new benchmarks and a 76-system leaderboard."
+    "ARC-AGI-3D tests whether agents can carry out tasks from abstract goals in simulated 3D physics scenes, varying instruction abstraction and robot control level.",
+    "The best agent solves 45.8% of variants (44/96) versus 88.1% for humans; emergency tasks are almost never solved (4/240).",
+    "Useful for those building embodied or visual agents: it shows where planning, memory and execution fail, and offers an open robot-control track."
    ],
-   "paper": "https://arxiv.org/abs/2612.23279",
-   "project": "https://bitmanagerai-speech-lab.github.io/aasist4_release/",
-   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
-   "upvotes": 321
+   "paper": "https://arxiv.org/abs/2612.28817",
+   "project": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
+   "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+   "upvotes": 80
   },
   "papers_done": [
    "2612.27404",
    "2612.29238",
-   "2612.23279"
+   "2612.23279",
+   "2612.28817"
   ],
-  "tldr": [
-   {
-    "id": "f36ac60bb0992999",
-    "text": "GRPO fine-tuning Gemma 4 31B on TPU v6e cut thinking tokens 44% and latency 26%."
-   },
-   {
-    "id": "d956c71f85e932c7",
-    "text": "NVIDIA Dynamo now runs vLLM, SGLang or TensorRT-LLM in separate containers, easing upgrades and dependency isolation."
-   },
-   {
-    "id": "f297deb1ca68aec8",
-    "text": "SageMaker inference recommendations accept exact latency, throughput or cost targets and return configurations ranked MET or NOT_MET."
-   }
-  ],
-  "tldr_key": "1e81f7a864f175c4,3aeade938fbaf241,a325a7c33da245ba,d956c71f85e932c7,f297deb1ca68aec8,f36ac60bb0992999,f397a16b6d772b2d,fb9ba942e81c1ff6",
+  "tldr": [],
+  "tldr_key": "",
   "tool": {
-   "id": "6d3739127e37d025",
-   "link": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-   "name": "vLLM v0.34.0",
-   "source": "vLLM releases",
-   "story_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-   "try_it": "Upgrade with pip install -U vllm, then remove gpu_memory_utilization from your configs so the new KV cache sizing applies.",
-   "what": "Major vLLM release: 10 new models, extensible KV cache on by default, Model Runner V2 as the only GPU runner, and faster Blackwell and MI355X decoding.",
-   "why": "Dropping gpu_memory_utilization can give a bigger KV cache and more throughput with no other changes, so it's worth a quick benchmark."
+   "id": "2955448204d96171",
+   "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+   "name": "LiteRT desktop accelerators for Gemma 4",
+   "source": "Google Developers Blog",
+   "story_url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+   "try_it": "Open the blog post, then download the pre-converted Gemma 4 models from Hugging Face and follow the quickstart for your GPU or NPU backend.",
+   "what": "LiteRT adds NVIDIA TensorRT RTX, Apple Core AI and OpenVINO backends for Gemma 4 on desktops. Google reports up to 1.6x faster prefill than llama.cpp at 64k context.",
+   "why": "Run Gemma 4 26B-A4B locally with faster long-context inference on RTX, Apple or Intel hardware, with no vendor-specific code."
   },
   "tools_done": [
    "41ac156a3a67f40f",
-   "6d3739127e37d025"
+   "6d3739127e37d025",
+   "2955448204d96171"
   ]
  },
  "podcast": {
@@ -2391,6 +2406,7 @@
   "2c56d76a1b0a57c6": "2026-12-17T09:08:48.879987+00:00",
   "2ccfb694c884fa13": "2026-12-18T07:25:06.183289+00:00",
   "2cd0c96efad0acc8": "2026-12-17T07:02:25.150330+00:00",
+  "2cd6dc41f13ae0c3": "2026-12-19T18:42:15.199434+00:00",
   "2cf5f02862c112da": "2026-12-17T07:02:25.150330+00:00",
   "2d45cb4228140f28": "2026-12-19T08:20:08.266596+00:00",
   "2d5c812283ea6460": "2026-12-17T09:09:33.758764+00:00",
@@ -2630,6 +2646,7 @@
   "4e3e5904c85ae763": "2026-12-17T07:02:25.150330+00:00",
   "4ec6aff1f831cc8e": "2026-12-18T08:37:22.519869+00:00",
   "4ed35e5c009bfc63": "2026-12-18T04:45:13.912608+00:00",
+  "4edbaebd69b39e20": "2026-12-19T18:42:15.199434+00:00",
   "4edf7329845b92da": "2026-12-17T07:02:25.150330+00:00",
   "4eff6133e8389c3b": "2026-12-17T07:02:25.150330+00:00",
   "4f13f237045cbbe8": "2026-12-17T09:08:48.879987+00:00",
@@ -2690,6 +2707,7 @@
   "5699739de2726f27": "2026-12-17T07:03:04.595038+00:00",
   "56a03da12c0bbf17": "2026-12-17T07:02:25.150330+00:00",
   "56a924eb7a65c88e": "2026-12-17T07:02:25.150330+00:00",
+  "56c6024783ae8f97": "2026-12-19T18:42:10.301511+00:00",
   "56dac742ff29ffe2": "2026-12-17T07:02:25.150330+00:00",
   "56e2b20eecfdfd27": "2026-12-17T09:08:48.879987+00:00",
   "56e7a2b1e50209e1": "2026-12-18T04:45:13.912608+00:00",
@@ -2818,6 +2836,7 @@
   "679cee5ea1466f1f": "2026-12-17T07:02:25.150330+00:00",
   "67b002383a05ea9a": "2026-12-18T04:45:13.912608+00:00",
   "680b35173b971311": "2026-12-17T07:02:25.150330+00:00",
+  "681bd171c336c48c": "2026-12-19T18:42:10.264047+00:00",
   "68616f3660cd09d0": "2026-12-17T07:02:25.150330+00:00",
   "6889123e11b67c72": "2026-12-17T07:02:25.150330+00:00",
   "68e3de130cf5b6d1": "2026-12-17T07:02:25.150330+00:00",
@@ -2907,6 +2926,7 @@
   "768d5f00e8c0ce21": "2026-12-18T06:07:05.447416+00:00",
   "76c423b706ee145e": "2026-12-19T08:20:38.268973+00:00",
   "7714e7d0c7d7793c": "2026-12-18T19:10:38.570870+00:00",
+  "7724b7b14936e5cf": "2026-12-19T18:42:10.265392+00:00",
   "774d78458bc0ee79": "2026-12-18T04:45:13.912608+00:00",
   "774e15234cf9fea4": "2026-12-18T08:37:22.519869+00:00",
   "774f7412d1a369d1": "2026-12-18T05:08:29.112937+00:00",
@@ -3358,6 +3378,7 @@
   "b527b6f0ddceafec": "2026-12-17T07:02:25.150330+00:00",
   "b53bed4f06448b29": "2026-12-18T06:07:29.551526+00:00",
   "b597a3d03ee72b44": "2026-12-17T07:02:25.150330+00:00",
+  "b599ac40f805bbfc": "2026-12-19T18:42:15.199434+00:00",
   "b5bae7cb95f2a324": "2026-12-18T08:37:22.519869+00:00",
   "b5bd2734bcbd8d3c": "2026-12-17T07:02:25.150330+00:00",
   "b5bd8a025f35173b": "2026-12-17T07:03:04.595038+00:00",
@@ -3383,6 +3404,7 @@
   "b96021df18b7123d": "2026-12-19T08:20:38.268973+00:00",
   "b998739adf02806a": "2026-12-17T07:02:25.150330+00:00",
   "b9c32196a1211cd6": "2026-12-18T08:37:22.519869+00:00",
+  "b9f9b06e696b23bc": "2026-12-19T18:42:10.301511+00:00",
   "ba2aeecae33d96a7": "2026-12-17T07:02:25.150330+00:00",
   "ba3f53ba5ba504f6": "2026-12-17T07:02:25.150330+00:00",
   "baa8b775c7662d6d": "2026-12-17T07:02:25.150330+00:00",
@@ -3461,6 +3483,7 @@
   "c8f1d9d1eb0b1c5c": "2026-12-18T06:07:29.551526+00:00",
   "c9299e788ee63bf8": "2026-12-17T09:09:33.758764+00:00",
   "c9c4b8be87120e1e": "2026-12-18T06:07:29.551526+00:00",
+  "cab141daaa19989f": "2026-12-19T18:42:15.199434+00:00",
   "cb4e0ca2258bcee4": "2026-12-18T08:37:22.519869+00:00",
   "cb50b0c3c8564548": "2026-12-17T07:02:25.150330+00:00",
   "cb517d005a384349": "2026-12-17T07:02:25.150330+00:00",
@@ -3529,6 +3552,7 @@
   "d3ead8a0043909a6": "2026-12-18T08:37:22.519869+00:00",
   "d3ee9129ce770d50": "2026-12-18T05:25:14.099151+00:00",
   "d4124553ab7690c4": "2026-12-17T07:02:25.150330+00:00",
+  "d42c1890cd9cc018": "2026-12-19T18:42:15.199434+00:00",
   "d45fb2306d7b8de8": "2026-12-18T19:10:54.598758+00:00",
   "d46bf1f101ad4943": "2026-12-17T07:03:04.595038+00:00",
   "d477ee79a8a9d96e": "2026-12-17T07:02:25.150330+00:00",
@@ -3541,6 +3565,7 @@
   "d590afea36e0b9e5": "2026-12-18T05:25:14.045126+00:00",
   "d5942b39bff049f3": "2026-12-17T15:17:45.199169+00:00",
   "d5ab9c7de92bd687": "2026-12-18T08:37:22.519869+00:00",
+  "d608a5b0482f64b6": "2026-12-19T18:42:15.199434+00:00",
   "d60ff530563c5412": "2026-12-17T07:02:25.150330+00:00",
   "d6163a6a77f09ad2": "2026-12-17T09:08:48.879987+00:00",
   "d66f33865d6b2e6b": "2026-12-18T08:37:22.519869+00:00",
@@ -3575,6 +3600,7 @@
   "dae8af6d855396c0": "2026-12-17T07:02:25.150330+00:00",
   "db193f2836584f6b": "2026-12-17T09:08:48.879987+00:00",
   "db32ce5658d47300": "2026-12-17T09:09:33.758764+00:00",
+  "db42df33f783d3c7": "2026-12-19T18:42:10.277267+00:00",
   "db675675bb07b06f": "2026-12-17T09:08:48.879987+00:00",
   "db8d7c5777fb030e": "2026-12-18T06:07:05.442414+00:00",
   "db98bf59a6c7e420": "2026-12-17T07:02:25.150330+00:00",
@@ -3824,6 +3850,7 @@
   "fc6b6a56df7b3650": "2026-12-17T07:02:25.150330+00:00",
   "fcfc1b4ea8da8411": "2026-12-17T07:02:25.150330+00:00",
   "fcfd6740eb17fc15": "2026-12-17T07:02:25.150330+00:00",
+  "fd1a9eb7b44c5228": "2026-12-19T18:42:15.199434+00:00",
   "fd5ac397417faa43": "2026-12-18T08:37:22.519869+00:00",
   "fe44bb74545b425f": "2026-12-17T07:02:25.150330+00:00",
   "fe4e479b6e382fba": "2026-12-18T10:17:54.398003+00:00",
@@ -43379,6 +43406,384 @@
     ]
    },
    "ts": "2026-12-19T15:13:17.062040+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1.8",
+     "139500",
+     "202584",
+     "377532c0ebb719b67a4d439fa78afc7d48a41ac7",
+     "5.3",
+     "adinplaceorview",
+     "agent",
+     "applicable",
+     "args",
+     "argument",
+     "authored",
+     "bc-breaking",
+     "bump",
+     "call",
+     "change",
+     "counter",
+     "custom",
+     "detail",
+     "hel",
+     "human",
+     "instead",
+     "issue",
+     "kernel",
+     "linked",
+     "maintainer",
+     "mutate",
+     "mutated",
+     "one",
+     "only",
+     "ops",
+     "part",
+     "per",
+     "python",
+     "pytorch",
+     "summary",
+     "supporting",
+     "trunk",
+     "version",
+     "written"
+    ],
+    "title": [
+     "202584",
+     "377532c0ebb719b67a4d439fa78afc7d48a41ac7",
+     "argument",
+     "bump",
+     "custom",
+     "mutated",
+     "pytorch",
+     "trunk",
+     "version"
+    ]
+   },
+   "ts": "2026-12-19T18:42:10.264047+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "10b92fa5809ca8754c5f483df01cca31a5206151",
+     "correct",
+     "cuda",
+     "keep",
+     "max",
+     "oom",
+     "oversize",
+     "pytorch",
+     "revert",
+     "spli",
+     "stat",
+     "trunk"
+    ],
+    "title": [
+     "10b92fa5809ca8754c5f483df01cca31a5206151",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T18:42:10.265392+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "aero",
+     "big",
+     "engine",
+     "extreme",
+     "india",
+     "indigenou",
+     "machine",
+     "material",
+     "push",
+     "temperature",
+     "test"
+    ],
+    "title": [
+     "aero",
+     "big",
+     "engine",
+     "extreme",
+     "india",
+     "indigenou",
+     "machine",
+     "material",
+     "push",
+     "temperature",
+     "test"
+    ]
+   },
+   "ts": "2026-12-19T18:42:10.277267+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "agree",
+     "anthropic",
+     "christma",
+     "cofounder",
+     "elon",
+     "get",
+     "musk",
+     "ride",
+     "sleep",
+     "some",
+     "wild"
+    ],
+    "title": [
+     "2027",
+     "agree",
+     "anthropic",
+     "christma",
+     "cofounder",
+     "elon",
+     "get",
+     "musk",
+     "ride",
+     "sleep",
+     "some",
+     "wild"
+    ]
+   },
+   "ts": "2026-12-19T18:42:10.301511+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "andrew",
+     "backed",
+     "kira",
+     "learning",
+     "operating",
+     "school",
+     "system"
+    ],
+    "title": [
+     "andrew",
+     "backed",
+     "kira",
+     "learning",
+     "operating",
+     "school",
+     "system"
+    ]
+   },
+   "ts": "2026-12-19T18:42:10.301511+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "anthropic",
+     "claude",
+     "everyone",
+     "except",
+     "license",
+     "mit",
+     "mit-style",
+     "mitnc",
+     "mitnc-1.0",
+     "pbc",
+     "permissive",
+     "term",
+     "the-shop"
+    ],
+    "title": [
+     "anthropic",
+     "everyone",
+     "except",
+     "license",
+     "mit",
+     "mitnc"
+    ]
+   },
+   "ts": "2026-12-19T18:42:15.199434+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "14-19",
+     "2026",
+     "campu",
+     "csir-hrdc",
+     "december",
+     "ghaziabad",
+     "induction",
+     "newly",
+     "programme",
+     "recruited",
+     "scientist"
+    ],
+    "title": [
+     "14-19",
+     "2026",
+     "campu",
+     "csir-hrdc",
+     "december",
+     "ghaziabad",
+     "induction",
+     "newly",
+     "programme",
+     "recruited",
+     "scientist"
+    ]
+   },
+   "ts": "2026-12-19T18:42:15.199434+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "close",
+     "know",
+     "level",
+     "lowest",
+     "month",
+     "nearly",
+     "nifty",
+     "sensex",
+     "thing"
+    ],
+    "title": [
+     "close",
+     "know",
+     "level",
+     "lowest",
+     "month",
+     "nearly",
+     "nifty",
+     "sensex",
+     "thing"
+    ]
+   },
+   "ts": "2026-12-19T18:42:15.199434+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "3rd",
+     "amd",
+     "crash",
+     "day",
+     "extend",
+     "market",
+     "micron",
+     "nvidia",
+     "performed",
+     "post",
+     "rally",
+     "result",
+     "share",
+     "today",
+     "wall"
+    ],
+    "title": [
+     "3rd",
+     "amd",
+     "crash",
+     "day",
+     "extend",
+     "market",
+     "micron",
+     "nvidia",
+     "performed",
+     "post",
+     "rally",
+     "result",
+     "share",
+     "today",
+     "wall"
+    ]
+   },
+   "ts": "2026-12-19T18:42:15.199434+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "current",
+     "exposure",
+     "franklin",
+     "good",
+     "long-term",
+     "market",
+     "templeton"
+    ],
+    "title": [
+     "current",
+     "exposure",
+     "franklin",
+     "good",
+     "long-term",
+     "market",
+     "templeton"
+    ]
+   },
+   "ts": "2026-12-19T18:42:15.199434+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "going",
+     "june",
+     "know",
+     "market",
+     "need",
+     "stock",
+     "today",
+     "trade"
+    ],
+    "title": [
+     "going",
+     "june",
+     "know",
+     "market",
+     "need",
+     "stock",
+     "today",
+     "trade"
+    ]
+   },
+   "ts": "2026-12-19T18:42:15.199434+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "acquisition",
+     "complete",
+     "ford",
+     "india",
+     "january",
+     "motor",
+     "plant",
+     "tata"
+    ],
+    "title": [
+     "acquisition",
+     "complete",
+     "ford",
+     "india",
+     "january",
+     "motor",
+     "plant",
+     "tata"
+    ]
+   },
+   "ts": "2026-12-19T18:42:15.199434+00:00"
   }
  ],
  "titles": {
@@ -43503,6 +43908,7 @@
   "analyzing technical documents with deep review": "2026-12-17T07:02:25.150330+00:00",
   "and jessica": "2026-12-17T09:08:48.879987+00:00",
   "anderson mixing bures wasserstein space gaussian measures": "2026-12-18T08:37:22.519869+00:00",
+  "andrew backed kira learning the operating system for schools": "2026-12-19T18:42:10.301511+00:00",
   "announcing adk for java graph based workflows for production jvm agents": "2026-12-17T09:09:33.758764+00:00",
   "announcing adk for kotlin graph based workflows and production ready agents for ": "2026-12-17T09:08:48.707863+00:00",
   "announcing aws lambda web functions": "2026-12-17T09:08:48.746269+00:00",
@@ -43704,6 +44110,7 @@
   "csir niscpr organises skill training programme basics dspace software": "2026-12-18T15:22:46.840466+00:00",
   "cto ransomwarehelp indicted for wire fraud": "2026-12-17T07:02:25.150330+00:00",
   "cumulative agentic skill creation through autonomous development and evolution": "2026-12-18T08:37:22.519869+00:00",
+  "current market good for long term exposure franklin templeton": "2026-12-19T18:42:15.199434+00:00",
   "customize github copilot the cloud with dotfiles": "2026-12-18T04:44:44.510865+00:00",
   "cut diffusion model latency rtx gpus with torch tensorrt rtx": "2026-12-18T04:44:44.482750+00:00",
   "cve 2026 128988 php shell escaping bypass legacy charsets command injection": "2026-12-18T04:45:13.912608+00:00",
@@ -43940,6 +44347,7 @@
   "genie now available": "2026-12-17T07:02:25.150330+00:00",
   "germany sends android device alerts keenadu malware victims": "2026-12-18T08:37:22.519869+00:00",
   "germany sends security alerts keenadu infected android devices using the backdoo": "2026-12-17T07:03:04.595038+00:00",
+  "get some sleep over christmas anthropic cofounder warns wild ride 2027 and elon ": "2026-12-19T18:42:10.301511+00:00",
   "get started with daybreak blue": "2026-12-17T07:02:25.150330+00:00",
   "get started with gpu accelerated duckdb analytics using the sirius core extensio": "2026-12-17T07:02:25.150330+00:00",
   "getting the source right not just the fact source aware verification for mcp age": "2026-12-17T07:02:25.150330+00:00",
@@ -44123,6 +44531,7 @@
   "improving forecasts through bias correction application heatwaves": "2026-12-18T08:37:22.519869+00:00",
   "improving the academic workflow introducing two agents for better figures and pe": "2026-12-17T07:02:25.150330+00:00",
   "india accepted tariffs trade deal piyush goyal explains why": "2026-12-19T08:20:38.268973+00:00",
+  "india big push for indigenous aero engines machines test materials extreme tempe": "2026-12-19T18:42:10.277267+00:00",
   "india bonds india bonds slip crude spike liquidity shortfall": "2026-12-18T06:07:29.551526+00:00",
   "india defence startups indigenous tech aatmanirbhar defence within reach": "2026-12-18T15:22:46.840466+00:00",
   "india defence strength powering national security through self reliance": "2026-12-18T06:07:29.551526+00:00",
@@ -44142,6 +44551,7 @@
   "indian scientists develop self cleaning smart glass with potential reduce depend": "2026-12-18T06:07:05.442414+00:00",
   "indian scientists invent smart window that can reduce bills save power": "2026-12-18T06:07:29.551526+00:00",
   "indian shares likely open higher elevated crude prices weigh": "2026-12-18T06:07:29.551526+00:00",
+  "induction programme for newly recruited scientists december 2026 csir hrdc campu": "2026-12-19T18:42:15.199434+00:00",
   "inductive automation ignition": "2026-12-18T04:45:13.912608+00:00",
   "inference scaling": "2026-12-18T08:37:22.519869+00:00",
   "inside nvidia sentry secure agents runtime": "2026-12-17T07:02:25.150330+00:00",
@@ -44337,6 +44747,7 @@
   "mark zuckerberg passes larry page become the world third richest person worth 23": "2026-12-18T05:25:20.953732+00:00",
   "markdiffusion open source toolkit for generative watermarking latent diffusion m": "2026-12-18T08:37:22.519869+00:00",
   "market beyond your means": "2026-12-18T19:10:54.598758+00:00",
+  "market today micron shares crash post results but wall rally extends 3rd day how": "2026-12-19T18:42:15.199434+00:00",
   "markets end higher buying psu banks healthcare stocks fii inflows": "2026-12-18T15:22:31.092733+00:00",
   "markets snap two week winning streak financial stocks drag": "2026-12-19T08:20:38.268973+00:00",
   "mathbf corex rdnn unified framework for stable balanced and structured shallow e": "2026-12-18T08:35:58.973145+00:00",
@@ -44390,6 +44801,7 @@
   "miro predicted covariates internal reference for forecast revision time series w": "2026-12-18T08:35:58.968386+00:00",
   "mistral nano and flash": "2026-12-18T04:45:13.912608+00:00",
   "mitel issues revised micollab hardening script for actively exploited flaws ahea": "2026-12-17T07:02:25.150330+00:00",
+  "mitnc mit for everyone except anthropic license": "2026-12-19T18:42:15.199434+00:00",
   "mitsubishi electric works3": "2026-12-17T07:02:25.150330+00:00",
   "mlsysbook principles and practices machine learning systems engineering": "2026-12-17T09:08:48.879987+00:00",
   "mobilizing patient outcome analysis small language models": "2026-12-18T08:35:59.059653+00:00",
@@ -44580,6 +44992,7 @@
   "pytorch trunk 0f6296d23c0b9d9320db9e26a57b7136f4c15445 clean cmake config warnin": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 102bcc973406d05776314c3f051eaeceafe89cdc": "2026-12-18T05:08:38.744371+00:00",
   "pytorch trunk 105cd3017cea06449ffefb3f430514c17d407ea4": "2026-12-19T08:20:08.223806+00:00",
+  "pytorch trunk 10b92fa5809ca8754c5f483df01cca31a5206151": "2026-12-19T18:42:10.265392+00:00",
   "pytorch trunk 1228aed680bd6ff6acc1d426b6d5911664d19e90": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 21ff1c792988a8a6a1e008435515126708cd8190": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 23a2e68c567321787a1560d4663d5818c2acbf1b": "2026-12-19T08:20:08.228526+00:00",
@@ -44590,6 +45003,7 @@
   "pytorch trunk 300532a83ff00cb2d138f6c8ecdb219e8f52b282 inductor track symbols us": "2026-12-18T04:44:44.491510+00:00",
   "pytorch trunk 3068a991d07c696b4daeeef221a7314d7e8dfe17": "2026-12-18T05:08:29.106681+00:00",
   "pytorch trunk 3309e780d696446615644ed02d32dcbda654aeab replace cudaipctypes with": "2026-12-18T04:45:13.912608+00:00",
+  "pytorch trunk 377532c0ebb719b67a4d439fa78afc7d48a41ac7 custom bump mutated argum": "2026-12-19T18:42:10.264047+00:00",
   "pytorch trunk 4255d0856895abd2da05f42ed7047179783fb703": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 594bbb75759ceb2778fd5f660d803c5e2cc8f41e": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 6081d7800aa068966ebe92ea40b84513a7f0ad6f add gb300 distributed tes": "2026-12-18T19:10:38.569644+00:00",
@@ -44748,6 +45162,7 @@
   "self evolving practice six emerging enterprise patterns": "2026-12-18T15:22:46.840466+00:00",
   "self spreading worm exploits critical asp net rce flaw infect microsoft iis serv": "2026-12-17T07:02:25.150330+00:00",
   "semidefinite programming relaxations and debiasing for maxcut based clustering": "2026-12-18T08:37:22.519869+00:00",
+  "sensex nifty close lowest levels nearly months things know": "2026-12-19T18:42:15.199434+00:00",
   "sensex nifty end higher psu banks rally stocks snap six day losing streak": "2026-12-18T10:30:11.685055+00:00",
   "sensex nifty end marginally higher psu bank pharma stocks lead sectoral gains": "2026-12-19T08:20:08.314260+00:00",
   "sensex nifty end volatile session with marginal gains": "2026-12-18T15:22:46.840466+00:00",
@@ -44820,6 +45235,7 @@
   "stochastic bilevel optimization with heavy tailed noise": "2026-12-18T08:37:22.519869+00:00",
   "stock futures slip micron earnings pull nasdaq lower": "2026-12-18T10:08:05.589342+00:00",
   "stock market highlights sensex ends flat nifty 660 trent itc gain infosys wipro ": "2026-12-18T06:07:29.551526+00:00",
+  "stock market today all you need know going into trade june": "2026-12-19T18:42:15.199434+00:00",
   "stock price market indices price stock performance comparison": "2026-12-19T08:20:38.268973+00:00",
   "stocks news today asian paints bharti airtel nmdc future supply vodafone idea": "2026-12-19T09:41:07.982266+00:00",
   "stocks surge nasdaq leaps more than tech powers rally": "2026-12-18T06:07:29.551526+00:00",
@@ -45062,6 +45478,7 @@
   "why europe search data sharing mandate puts users privacy risk": "2026-12-19T08:20:38.268973+00:00",
   "why kubernetes job still pending tracing kueue admission with headlamp": "2026-12-17T09:08:48.879987+00:00",
   "why your fine tuning job takes longer than the flops say": "2026-12-17T07:02:25.150330+00:00",
+  "will complete acquisition ford india plant january tata motors": "2026-12-19T18:42:15.199434+00:00",
   "windscribe leaving canada": "2026-12-17T07:03:04.595038+00:00",
   "wire run deploy workflows gradio": "2026-12-17T07:02:25.150330+00:00",
   "work the frontier effect freelance work": "2026-12-17T07:02:25.150330+00:00",
