@@ -1736,6 +1736,132 @@
    "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
    "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
    "why_it_matters": "A critical SonicWall SMA1000 authentication bypass is under active attack, so patch it now if you run these appliances."
+  },
+  {
+   "alerted": false,
+   "category": "Cyber Security",
+   "details": "Google Project Zero researcher Jann Horn published a lab test showing that the critical Linux kernel TCP flaw CVE-2026-98432 can be triggered over one ordinary IPv4 TCP connection, so disabling Multipath TCP does not protect a server. The bug is a use-after-free race in connection setup. A kernel fix has existed since October. Horn used a modified kernel and does not claim real-world practicality.",
+   "extra": {},
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "a325a7c33da245ba",
+   "points": [
+    "CVE-2026-98432 is rated 9.8 out of 10 on CVSS and has existed since kernel 4.4.",
+    "Red Hat says RHEL is still vulnerable even though it ships with MPTCP disabled.",
+    "Horn's test used fragmented packets on a Broadcom card with two receive queues.",
+    "Check that servers accepting inbound IPv4 TCP have the October kernel fix."
+   ],
+   "points_tried": true,
+   "published": "2026-12-19T07:23:54+00:00",
+   "score": 7,
+   "source": "The Hacker News",
+   "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the",
+   "tier": "fast",
+   "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+   "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+   "why_it_matters": "Critical Linux kernel TCP flaw is reachable over ordinary TCP without Multipath TCP; a public lab PoC from Project Zero makes patching servers and cloud hosts urgent."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "Anthropic's Responsible Scaling Officer, Sam McCandlish, announced wider safeguards on using Claude for AI research. Starting with the next Opus model, Claude will block pretraining research. Since Claude Fable 5.2 launched, Anthropic has also changed how it trains public models to slow their gains at LLM research and development. The aim is to keep them from going well beyond Claude Opus 5.5 in this area.",
+   "extra": {
+    "comments": 474,
+    "discussion": "https://news.ycombinator.com/item?id=50960304",
+    "points": 474
+   },
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "1e81f7a864f175c4",
+   "points": [
+    "Applies from the next Opus model; published December 18, 2026.",
+    "Other work, such as non-LLM machine-learning and coding, is not targeted.",
+    "Blocks may wrongly flag some LLM training work. They are visible to users.",
+    "Users can continue blocked work on an earlier Claude model."
+   ],
+   "points_tried": true,
+   "published": "2026-12-19T01:45:19Z",
+   "score": 7,
+   "source": "Hacker News",
+   "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+   "tier": "fast",
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "why_it_matters": "Anthropic is blocking pretraining research on its next Opus model and slowing Claude's LLM R&D ability, which signals model capability limits and policy direction that could affect what you can build."
+  },
+  {
+   "alerted": false,
+   "category": "Cloud",
+   "details": "Google Cloud introduced Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. It builds code graphs of repositories on Spanner so coding agents can navigate code and analyse impact through deterministic search and graph traversal. This replaces repeated multi-turn file scanning. Google says benchmarks on large multi-file repositories show lower token use and fewer tool calls.",
+   "extra": {},
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "51792dbb71571bf7",
+   "points": [
+    "Up to 50% fewer tokens and up to 65% fewer tool calls in Google's benchmarks.",
+    "Connects over MCP to Claude Code, Google Antigravity and OpenAI Codex.",
+    "Source files stay in your environment. Graph metadata is stored in your private Spanner instance.",
+    "The graph is set up once and shared by every developer on the team."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T21:30:00+00:00",
+   "score": 6,
+   "source": "Google Cloud Blog",
+   "summary": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren\u2019t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address this, we are introducing Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. SpannerCG builds code ",
+   "tier": "fast",
+   "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+   "why_it_matters": "Open-source SpannerCG code-graph indexer and MCP tool aims to cut token costs of coding agents on large repos, so it's worth trying if you build agents."
+  },
+  {
+   "alerted": false,
+   "category": "Tools & Releases",
+   "details": "A GitHub project called chonk.cpp, from V3sr, offers CUDA extensions for llama.cpp that run sparse mixture-of-experts models whose weights exceed GPU memory. It caches frequently used experts in VRAM and overlaps PCIe transfers with inference. On an RTX 3090 with 24 GB, it runs the 95B NemoChonk-Nano model at about 108 tokens per second.",
+   "extra": {
+    "comments": 90,
+    "discussion": "https://news.ycombinator.com/item?id=50956530",
+    "points": 289
+   },
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "4dd9438ca9419504",
+   "points": [
+    "108.2 tok/s on 4,096-token prose prompts; 119.3 tok/s on warm short-code prompts.",
+    "The model is 49.7 GiB on disk, on a 24 GB RTX 3090.",
+    "MIT licence; 142 stars and 18 commits at the time of writing."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T19:57:18Z",
+   "score": 6,
+   "source": "Hacker News",
+   "summary": "CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference. - V3sr/chonk.cpp",
+   "tier": "fast",
+   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+   "url": "https://github.com/V3sr/chonk.cpp",
+   "why_it_matters": "llama.cpp CUDA extensions caching MoE experts in VRAM make a 95B MoE run at about 108 tok/s on one consumer GPU, which is useful for local inference."
+  },
+  {
+   "alerted": false,
+   "category": "Cloud",
+   "details": "Z.ai's latest flagship model, GLM 5.4, is now available on Amazon Bedrock. An AWS ML Blog post walks through trying it in the Bedrock console, calling it through APIs from Python, and connecting it to OpenCode for AI-assisted coding. The full article text was not available, so pricing, regions and specifications are not covered here.",
+   "extra": {},
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "e8a3a402c6ac52f2",
+   "points": [
+    "Available on Amazon Bedrock now.",
+    "Access options: Bedrock console, Python API calls, and OpenCode integration.",
+    "Check the AWS post for pricing and regional availability."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T19:10:24+00:00",
+   "score": 6,
+   "source": "AWS ML Blog",
+   "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI-assisted coding.",
+   "tier": "fast",
+   "title": "Introducing GLM 5.4 on Amazon Bedrock",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+   "why_it_matters": "GLM 5.4 is now on Bedrock with Python API and OpenCode integration, adding another flagship model option for coding workloads on AWS."
   }
  ],
  "arxiv_scored": {
@@ -1743,7 +1869,134 @@
   "2026-12-19": 0
  },
  "bootstrapped": true,
- "digest_queue": [],
+ "digest_queue": [
+  {
+   "alerted": false,
+   "category": "Cyber Security",
+   "details": "Google Project Zero researcher Jann Horn published a lab test showing that the critical Linux kernel TCP flaw CVE-2026-98432 can be triggered over one ordinary IPv4 TCP connection, so disabling Multipath TCP does not protect a server. The bug is a use-after-free race in connection setup. A kernel fix has existed since October. Horn used a modified kernel and does not claim real-world practicality.",
+   "extra": {},
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "a325a7c33da245ba",
+   "points": [
+    "CVE-2026-98432 is rated 9.8 out of 10 on CVSS and has existed since kernel 4.4.",
+    "Red Hat says RHEL is still vulnerable even though it ships with MPTCP disabled.",
+    "Horn's test used fragmented packets on a Broadcom card with two receive queues.",
+    "Check that servers accepting inbound IPv4 TCP have the October kernel fix."
+   ],
+   "points_tried": true,
+   "published": "2026-12-19T07:23:54+00:00",
+   "score": 7,
+   "source": "The Hacker News",
+   "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the",
+   "tier": "fast",
+   "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+   "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+   "why_it_matters": "Critical Linux kernel TCP flaw is reachable over ordinary TCP without Multipath TCP; a public lab PoC from Project Zero makes patching servers and cloud hosts urgent."
+  },
+  {
+   "alerted": false,
+   "category": "AI/LLM",
+   "details": "Anthropic's Responsible Scaling Officer, Sam McCandlish, announced wider safeguards on using Claude for AI research. Starting with the next Opus model, Claude will block pretraining research. Since Claude Fable 5.2 launched, Anthropic has also changed how it trains public models to slow their gains at LLM research and development. The aim is to keep them from going well beyond Claude Opus 5.5 in this area.",
+   "extra": {
+    "comments": 474,
+    "discussion": "https://news.ycombinator.com/item?id=50960304",
+    "points": 474
+   },
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "1e81f7a864f175c4",
+   "points": [
+    "Applies from the next Opus model; published December 18, 2026.",
+    "Other work, such as non-LLM machine-learning and coding, is not targeted.",
+    "Blocks may wrongly flag some LLM training work. They are visible to users.",
+    "Users can continue blocked work on an earlier Claude model."
+   ],
+   "points_tried": true,
+   "published": "2026-12-19T01:45:19Z",
+   "score": 7,
+   "source": "Hacker News",
+   "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+   "tier": "fast",
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "why_it_matters": "Anthropic is blocking pretraining research on its next Opus model and slowing Claude's LLM R&D ability, which signals model capability limits and policy direction that could affect what you can build."
+  },
+  {
+   "alerted": false,
+   "category": "Cloud",
+   "details": "Google Cloud introduced Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. It builds code graphs of repositories on Spanner so coding agents can navigate code and analyse impact through deterministic search and graph traversal. This replaces repeated multi-turn file scanning. Google says benchmarks on large multi-file repositories show lower token use and fewer tool calls.",
+   "extra": {},
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "51792dbb71571bf7",
+   "points": [
+    "Up to 50% fewer tokens and up to 65% fewer tool calls in Google's benchmarks.",
+    "Connects over MCP to Claude Code, Google Antigravity and OpenAI Codex.",
+    "Source files stay in your environment. Graph metadata is stored in your private Spanner instance.",
+    "The graph is set up once and shared by every developer on the team."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T21:30:00+00:00",
+   "score": 6,
+   "source": "Google Cloud Blog",
+   "summary": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren\u2019t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address this, we are introducing Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. SpannerCG builds code ",
+   "tier": "fast",
+   "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+   "why_it_matters": "Open-source SpannerCG code-graph indexer and MCP tool aims to cut token costs of coding agents on large repos, so it's worth trying if you build agents."
+  },
+  {
+   "alerted": false,
+   "category": "Tools & Releases",
+   "details": "A GitHub project called chonk.cpp, from V3sr, offers CUDA extensions for llama.cpp that run sparse mixture-of-experts models whose weights exceed GPU memory. It caches frequently used experts in VRAM and overlaps PCIe transfers with inference. On an RTX 3090 with 24 GB, it runs the 95B NemoChonk-Nano model at about 108 tokens per second.",
+   "extra": {
+    "comments": 90,
+    "discussion": "https://news.ycombinator.com/item?id=50956530",
+    "points": 289
+   },
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "4dd9438ca9419504",
+   "points": [
+    "108.2 tok/s on 4,096-token prose prompts; 119.3 tok/s on warm short-code prompts.",
+    "The model is 49.7 GiB on disk, on a 24 GB RTX 3090.",
+    "MIT licence; 142 stars and 18 commits at the time of writing."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T19:57:18Z",
+   "score": 6,
+   "source": "Hacker News",
+   "summary": "CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference. - V3sr/chonk.cpp",
+   "tier": "fast",
+   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+   "url": "https://github.com/V3sr/chonk.cpp",
+   "why_it_matters": "llama.cpp CUDA extensions caching MoE experts in VRAM make a 95B MoE run at about 108 tok/s on one consumer GPU, which is useful for local inference."
+  },
+  {
+   "alerted": false,
+   "category": "Cloud",
+   "details": "Z.ai's latest flagship model, GLM 5.4, is now available on Amazon Bedrock. An AWS ML Blog post walks through trying it in the Bedrock console, calling it through APIs from Python, and connecting it to OpenCode for AI-assisted coding. The full article text was not available, so pricing, regions and specifications are not covered here.",
+   "extra": {},
+   "found": "2026-12-19T08:20:38.268313+00:00",
+   "hype": false,
+   "id": "e8a3a402c6ac52f2",
+   "points": [
+    "Available on Amazon Bedrock now.",
+    "Access options: Bedrock console, Python API calls, and OpenCode integration.",
+    "Check the AWS post for pricing and regional availability."
+   ],
+   "points_tried": true,
+   "published": "2026-12-18T19:10:24+00:00",
+   "score": 6,
+   "source": "AWS ML Blog",
+   "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI-assisted coding.",
+   "tier": "fast",
+   "title": "Introducing GLM 5.4 on Amazon Bedrock",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+   "why_it_matters": "GLM 5.4 is now on Bedrock with Python API and OpenCode integration, adding another flagship model option for coding workloads on AWS."
+  }
+ ],
  "picks": {
   "history": {
    "2": {
@@ -1802,15 +2055,15 @@
     "tldr": [
      {
       "id": "f36ac60bb0992999",
-      "text": "GRPO on Tunix and TPU v6e cut Gemma 4 31B thinking tokens 44% and latency 26%."
+      "text": "GRPO fine-tuning Gemma 4 31B on TPU v6e cut thinking tokens 44% and latency 26%."
      },
      {
       "id": "d956c71f85e932c7",
-      "text": "NVIDIA Dynamo now runs vLLM, SGLang or TensorRT-LLM each in its own container, easing upgrades."
+      "text": "NVIDIA Dynamo now runs vLLM, SGLang or TensorRT-LLM in separate containers, easing upgrades and dependency isolation."
      },
      {
       "id": "f297deb1ca68aec8",
-      "text": "SageMaker inference recommendations accept exact latency, throughput or cost targets and return configs ranked MET or NOT_MET."
+      "text": "SageMaker inference recommendations accept exact latency, throughput or cost targets and return configurations ranked MET or NOT_MET."
      }
     ],
     "tool": {
@@ -1847,18 +2100,18 @@
   "tldr": [
    {
     "id": "f36ac60bb0992999",
-    "text": "GRPO on Tunix and TPU v6e cut Gemma 4 31B thinking tokens 44% and latency 26%."
+    "text": "GRPO fine-tuning Gemma 4 31B on TPU v6e cut thinking tokens 44% and latency 26%."
    },
    {
     "id": "d956c71f85e932c7",
-    "text": "NVIDIA Dynamo now runs vLLM, SGLang or TensorRT-LLM each in its own container, easing upgrades."
+    "text": "NVIDIA Dynamo now runs vLLM, SGLang or TensorRT-LLM in separate containers, easing upgrades and dependency isolation."
    },
    {
     "id": "f297deb1ca68aec8",
-    "text": "SageMaker inference recommendations accept exact latency, throughput or cost targets and return configs ranked MET or NOT_MET."
+    "text": "SageMaker inference recommendations accept exact latency, throughput or cost targets and return configurations ranked MET or NOT_MET."
    }
   ],
-  "tldr_key": "3aeade938fbaf241,5a77f8cdd42ca010,d7e1ba763c15f50e,d956c71f85e932c7,f297deb1ca68aec8,f36ac60bb0992999,f397a16b6d772b2d,fb9ba942e81c1ff6",
+  "tldr_key": "1e81f7a864f175c4,3aeade938fbaf241,a325a7c33da245ba,d956c71f85e932c7,f297deb1ca68aec8,f36ac60bb0992999,f397a16b6d772b2d,fb9ba942e81c1ff6",
   "tool": {
    "id": "6d3739127e37d025",
    "link": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
@@ -1897,6 +2150,7 @@
   "02f7f33807bddaed": "2026-12-18T08:35:59.102361+00:00",
   "031eefe15b9edafc": "2026-12-18T04:45:13.912608+00:00",
   "032a0433c18b46d0": "2026-12-18T04:44:44.495453+00:00",
+  "0350c66104f844c9": "2026-12-19T08:20:08.223806+00:00",
   "03db5f82486dd4e0": "2026-12-17T07:02:25.150330+00:00",
   "04a7cf3ac94ce53e": "2026-12-17T07:02:25.150330+00:00",
   "04c40eb676449052": "2026-12-18T06:07:29.551526+00:00",
@@ -1999,6 +2253,7 @@
   "169ee59c52b5a785": "2026-12-18T08:37:22.519869+00:00",
   "16a7b27ed0ae9a75": "2026-12-17T07:02:25.150330+00:00",
   "16cdedc1bf5df620": "2026-12-17T07:02:25.150330+00:00",
+  "17040312902b4d06": "2026-12-19T08:20:38.268973+00:00",
   "175c6ba53705d9e3": "2026-12-17T07:02:25.150330+00:00",
   "1768695a9eb51506": "2026-12-17T07:03:04.595038+00:00",
   "17808eda7307df18": "2026-12-17T07:02:25.150330+00:00",
@@ -2025,8 +2280,10 @@
   "1b82d0361638d9b4": "2026-12-17T07:03:04.595038+00:00",
   "1b9dbba48a4b3cbe": "2026-12-17T07:02:25.150330+00:00",
   "1baf47a062de0a7d": "2026-12-17T09:08:48.879987+00:00",
+  "1bb04a7650f0d6e2": "2026-12-19T08:20:38.268973+00:00",
   "1bb838b3befa3587": "2026-12-17T07:02:25.150330+00:00",
   "1bba11146d55c33d": "2026-12-18T08:37:22.519869+00:00",
+  "1bf9e8884adcd131": "2026-12-19T08:20:38.268973+00:00",
   "1c1029e3ac6adc66": "2026-12-17T07:02:25.150330+00:00",
   "1c3019c9b4857107": "2026-12-17T07:02:25.150330+00:00",
   "1c4c0084581c1d51": "2026-12-18T08:37:22.519869+00:00",
@@ -2039,6 +2296,7 @@
   "1dee270ca712a07d": "2026-12-18T04:44:44.553604+00:00",
   "1e2d13c9faf453dd": "2026-12-17T09:08:48.879987+00:00",
   "1e40720a2a4bc0d1": "2026-12-17T09:08:48.879987+00:00",
+  "1e81f7a864f175c4": "2026-12-19T08:20:38.268973+00:00",
   "1e933dd5a3b736cc": "2026-12-17T09:09:33.758764+00:00",
   "1e9b46e5dbea90ed": "2026-12-18T08:37:22.519869+00:00",
   "1ea828d9cbeb2842": "2026-12-17T07:02:25.150330+00:00",
@@ -2064,12 +2322,14 @@
   "2181f5b22a9f498d": "2026-12-17T09:08:48.879987+00:00",
   "21de374900bd55c2": "2026-12-18T08:37:22.519869+00:00",
   "2204c015d7a73e8b": "2026-12-17T07:02:25.150330+00:00",
+  "220555393866cb50": "2026-12-19T08:20:08.231685+00:00",
   "223a0e827130a81e": "2026-12-18T08:37:22.519869+00:00",
   "224080d5625f3e12": "2026-12-18T04:45:13.912608+00:00",
   "225e0b0a3596056c": "2026-12-17T07:03:04.595038+00:00",
   "22f1fb48afa09503": "2026-12-17T09:09:33.758764+00:00",
   "2354fcc71475046f": "2026-12-18T08:37:22.519869+00:00",
   "23695ecd0b830734": "2026-12-17T07:03:04.595038+00:00",
+  "23b5e4c34e0402db": "2026-12-19T08:20:38.268973+00:00",
   "23bdbfdbd061867c": "2026-12-17T07:02:25.150330+00:00",
   "23c143d82b12b743": "2026-12-17T07:02:25.150330+00:00",
   "23df97db4f4b6367": "2026-12-18T08:37:22.519869+00:00",
@@ -2105,6 +2365,7 @@
   "27b40a2bc0be73ba": "2026-12-17T09:09:33.758764+00:00",
   "2819570a3e9b5d62": "2026-12-17T07:02:25.150330+00:00",
   "282e68915abbeb76": "2026-12-18T08:37:22.519869+00:00",
+  "2865f0bf5356cdd1": "2026-12-19T08:20:08.241968+00:00",
   "286a77655b836531": "2026-12-18T04:45:13.912608+00:00",
   "2871dee3b19355ff": "2026-12-17T07:02:25.150330+00:00",
   "28889080a825c0e6": "2026-12-17T09:08:48.879987+00:00",
@@ -2124,11 +2385,13 @@
   "2b180420f9a848e4": "2026-12-17T07:02:25.150330+00:00",
   "2b882e1b8e7677a3": "2026-12-17T07:02:25.150330+00:00",
   "2b93b1077e797484": "2026-12-18T08:37:22.519869+00:00",
+  "2bccd793874989e3": "2026-12-19T08:20:38.268973+00:00",
   "2bce7c1a02278a90": "2026-12-18T15:22:46.840466+00:00",
   "2c56d76a1b0a57c6": "2026-12-17T09:08:48.879987+00:00",
   "2ccfb694c884fa13": "2026-12-18T07:25:06.183289+00:00",
   "2cd0c96efad0acc8": "2026-12-17T07:02:25.150330+00:00",
   "2cf5f02862c112da": "2026-12-17T07:02:25.150330+00:00",
+  "2d45cb4228140f28": "2026-12-19T08:20:08.266596+00:00",
   "2d5c812283ea6460": "2026-12-17T09:09:33.758764+00:00",
   "2d7f8b4f8454af31": "2026-12-17T07:02:25.150330+00:00",
   "2d9de40b59387e5c": "2026-12-19T08:17:10.016175+00:00",
@@ -2139,6 +2402,7 @@
   "2e4e0e7733c5d12f": "2026-12-17T07:02:25.150330+00:00",
   "2e70e72ab54e165e": "2026-12-18T05:25:20.953732+00:00",
   "2e80f13493668de0": "2026-12-17T07:02:25.150330+00:00",
+  "2e9f30197152c889": "2026-12-19T08:20:38.268973+00:00",
   "2ec195861d314385": "2026-12-17T07:03:04.595038+00:00",
   "2ec9060bd9533f2e": "2026-12-17T07:02:25.150330+00:00",
   "2ed2a27ed757f9e4": "2026-12-18T07:25:06.192350+00:00",
@@ -2167,6 +2431,7 @@
   "319aa9fcfb037876": "2026-12-18T05:25:14.071447+00:00",
   "31e7723102c3b79e": "2026-12-17T09:08:48.879987+00:00",
   "31ea145f99d5d159": "2026-12-18T08:37:22.519869+00:00",
+  "31f53144efefb1cc": "2026-12-19T08:20:38.268973+00:00",
   "31f725a54c4ade97": "2026-12-18T08:37:22.519869+00:00",
   "3229de0d919212c3": "2026-12-17T07:02:25.150330+00:00",
   "3234257a61f6ade9": "2026-12-17T07:02:25.150330+00:00",
@@ -2213,6 +2478,7 @@
   "396b95f3429cd00b": "2026-12-17T07:02:25.150330+00:00",
   "3981d5143fdfa805": "2026-12-17T09:09:33.758764+00:00",
   "3992292084d6774e": "2026-12-17T07:02:25.150330+00:00",
+  "39da3d145e8e39bd": "2026-12-19T08:20:08.284615+00:00",
   "39e0e25f6b9c4880": "2026-12-17T09:08:48.879987+00:00",
   "3a055b6a54e16430": "2026-12-17T09:08:48.879987+00:00",
   "3a06a68efb85305e": "2026-12-18T08:37:22.519869+00:00",
@@ -2225,6 +2491,7 @@
   "3acf438b9d3d1f0d": "2026-12-17T07:03:04.595038+00:00",
   "3ad739e51bb4bdbb": "2026-12-17T07:02:25.150330+00:00",
   "3ad8ec5b42b0a8a3": "2026-12-18T08:37:22.519869+00:00",
+  "3adca69965003672": "2026-12-19T08:20:08.307975+00:00",
   "3ae866dfddc080fb": "2026-12-18T15:22:46.840466+00:00",
   "3aeade938fbaf241": "2026-12-18T19:10:38.645928+00:00",
   "3afba27d1479dc32": "2026-12-18T08:37:22.519869+00:00",
@@ -2259,6 +2526,7 @@
   "40c794d129c76d7c": "2026-12-17T09:08:48.879987+00:00",
   "40fef03a112b3345": "2026-12-17T07:02:25.150330+00:00",
   "411d65f4fcaf6f8a": "2026-12-18T10:08:05.589342+00:00",
+  "412f0570f58ab55f": "2026-12-19T08:20:08.228526+00:00",
   "416b0e09baceca40": "2026-12-17T09:08:48.879987+00:00",
   "4192ebce5b9e4117": "2026-12-18T08:37:22.519869+00:00",
   "41ac156a3a67f40f": "2026-12-17T09:09:33.758764+00:00",
@@ -2323,14 +2591,20 @@
   "4a32f1d4667c8e4b": "2026-12-18T15:22:31.128828+00:00",
   "4a68b438cdc86eb6": "2026-12-17T07:03:04.595038+00:00",
   "4a9de01c0fe148a5": "2026-12-17T09:08:48.879987+00:00",
+  "4aba4d47b5fac391": "2026-12-19T08:20:08.237714+00:00",
   "4b08ec50268e04a4": "2026-12-17T07:02:25.150330+00:00",
   "4b0fc5b701ffd77d": "2026-12-17T07:02:25.150330+00:00",
   "4b18ae45d7617064": "2026-12-18T08:37:22.519869+00:00",
+  "4b399dbff893a883": "2026-12-19T08:20:08.347567+00:00",
   "4b9ad4180246a1db": "2026-12-17T09:08:48.839642+00:00",
+  "4bad382dd354a7ee": "2026-12-19T08:20:38.268973+00:00",
   "4bc02c9a07a9b05d": "2026-12-18T08:37:22.519869+00:00",
+  "4bca30114f4b6e22": "2026-12-19T08:20:08.314260+00:00",
   "4bf6c152c4f03e3a": "2026-12-18T05:25:14.099151+00:00",
   "4c0d339112d7d2ba": "2026-12-17T09:08:48.879987+00:00",
+  "4c2a22c78e2da3e4": "2026-12-19T08:20:08.274432+00:00",
   "4c590f212c33cc92": "2026-12-18T08:37:22.519869+00:00",
+  "4c6312377439fb9d": "2026-12-19T08:20:08.344795+00:00",
   "4c652b4198480763": "2026-12-17T07:02:25.150330+00:00",
   "4ca163533bb906aa": "2026-12-18T08:37:22.519869+00:00",
   "4ca305deafd761e5": "2026-12-17T09:08:48.879987+00:00",
@@ -2345,6 +2619,7 @@
   "4d98497ab5b683ed": "2026-12-17T09:08:48.879987+00:00",
   "4db0ca600afa599e": "2026-12-17T07:02:25.150330+00:00",
   "4dd0bef92e537791": "2026-12-18T08:37:22.519869+00:00",
+  "4dd9438ca9419504": "2026-12-19T08:20:38.268973+00:00",
   "4ddacefd5fe7628a": "2026-12-17T09:09:33.758764+00:00",
   "4e1daa73dcd5fd1a": "2026-12-18T05:25:14.099151+00:00",
   "4e228e6ed12de8df": "2026-12-18T09:35:36.844573+00:00",
@@ -2364,8 +2639,10 @@
   "5004236b2894c2ae": "2026-12-18T04:44:44.536963+00:00",
   "5093b88f534dd6f4": "2026-12-17T07:02:25.150330+00:00",
   "50e3ea47cbae988d": "2026-12-17T07:02:25.150330+00:00",
+  "512229f96ba17a29": "2026-12-19T08:20:08.300777+00:00",
   "513b8a967fa29782": "2026-12-18T04:45:13.912608+00:00",
   "5176fac2155586b6": "2026-12-17T09:09:33.758764+00:00",
+  "51792dbb71571bf7": "2026-12-19T08:20:38.268973+00:00",
   "51b0beea4559b4ea": "2026-12-18T05:25:14.099151+00:00",
   "51baf75a6f4f838a": "2026-12-18T15:22:31.022904+00:00",
   "51d561a13efec1d1": "2026-12-18T08:37:22.519869+00:00",
@@ -2378,15 +2655,18 @@
   "527a810ad3e03a3b": "2026-12-17T09:09:33.758764+00:00",
   "52ca01fdc2172dc9": "2026-12-17T09:08:48.879987+00:00",
   "52dedc30355aed7e": "2026-12-17T07:02:25.150330+00:00",
+  "52f3f43fcbf1de4d": "2026-12-19T08:20:08.358494+00:00",
   "5309d96554639301": "2026-12-17T07:02:25.150330+00:00",
   "5315fd38f9158b30": "2026-12-17T09:09:33.758764+00:00",
   "5325968aaefd9891": "2026-12-18T08:37:22.519869+00:00",
   "53777930c58a18b7": "2026-12-17T07:02:25.150330+00:00",
   "537d2632a42d2cda": "2026-12-18T05:25:14.099151+00:00",
   "53f2a14376dda94d": "2026-12-17T07:02:25.150330+00:00",
+  "54092eafef1c44ac": "2026-12-19T08:20:38.268973+00:00",
   "5427cf537344fb9a": "2026-12-17T07:02:25.150330+00:00",
   "54370ad8e2906af2": "2026-12-18T08:37:22.519869+00:00",
   "544fa0474d955171": "2026-12-17T07:03:04.595038+00:00",
+  "545cacf34dc7e4c1": "2026-12-19T08:20:38.268973+00:00",
   "547eb3e54a832c10": "2026-12-17T07:02:25.150330+00:00",
   "54849bd4a7308b62": "2026-12-17T07:02:25.150330+00:00",
   "549a77347d5e1e5f": "2026-12-17T07:02:25.150330+00:00",
@@ -2397,6 +2677,7 @@
   "550e879ddd76b94f": "2026-12-17T07:02:25.150330+00:00",
   "55338a2f5e2cb58f": "2026-12-17T07:02:25.150330+00:00",
   "55459963f8483756": "2026-12-18T08:37:22.519869+00:00",
+  "557b52738726e58c": "2026-12-19T08:20:08.350365+00:00",
   "559a1aa04ff3deee": "2026-12-18T06:07:05.488330+00:00",
   "5601a9575d4ff936": "2026-12-18T05:25:14.088968+00:00",
   "560e1fb4857a1590": "2026-12-18T08:37:22.519869+00:00",
@@ -2412,6 +2693,7 @@
   "574d73863e278ecf": "2026-12-17T07:02:25.150330+00:00",
   "57752613ef62bb56": "2026-12-17T07:03:04.595038+00:00",
   "5795dbd7d4ce606f": "2026-12-18T06:07:29.551526+00:00",
+  "57d3bcb9e7470ef0": "2026-12-19T08:20:38.268973+00:00",
   "57d8d33a750212f9": "2026-12-17T09:08:48.879987+00:00",
   "58095e93604c0a25": "2026-12-18T08:37:22.519869+00:00",
   "581ab3112c302ffe": "2026-12-17T07:02:25.150330+00:00",
@@ -2551,6 +2833,7 @@
   "6b766faffb0f2d36": "2026-12-17T15:17:36.797318+00:00",
   "6b90cd2731c497c6": "2026-12-18T08:37:22.519869+00:00",
   "6baf91180854b316": "2026-12-17T09:08:48.879987+00:00",
+  "6bce76f2428a65a8": "2026-12-19T08:20:08.266030+00:00",
   "6be4bceedcce7e7f": "2026-12-17T09:08:48.879987+00:00",
   "6bfe8dfb4e397151": "2026-12-17T07:02:25.150330+00:00",
   "6c1f442dff00b5bf": "2026-12-17T07:02:25.150330+00:00",
@@ -2609,11 +2892,13 @@
   "74ce1881f8945030": "2026-12-17T07:02:25.150330+00:00",
   "75623b38e68bd27d": "2026-12-17T07:02:25.150330+00:00",
   "756416c6127d1eeb": "2026-12-17T07:03:04.595038+00:00",
+  "75a9bf7d0639e169": "2026-12-19T08:20:08.241340+00:00",
   "75cdef5e58da9703": "2026-12-17T09:08:48.879987+00:00",
   "75dcf071e3ca634a": "2026-12-18T15:22:46.840466+00:00",
   "763f7b94f11864e5": "2026-12-17T07:02:25.150330+00:00",
   "76687b0fff96a887": "2026-12-18T19:10:54.598758+00:00",
   "768d5f00e8c0ce21": "2026-12-18T06:07:05.447416+00:00",
+  "76c423b706ee145e": "2026-12-19T08:20:38.268973+00:00",
   "7714e7d0c7d7793c": "2026-12-18T19:10:38.570870+00:00",
   "774d78458bc0ee79": "2026-12-18T04:45:13.912608+00:00",
   "774e15234cf9fea4": "2026-12-18T08:37:22.519869+00:00",
@@ -2637,6 +2922,9 @@
   "790284fb87468776": "2026-12-17T09:08:48.879987+00:00",
   "7915f2f3fe5d338e": "2026-12-17T09:08:48.879987+00:00",
   "7919b1be5c5fcc03": "2026-12-17T09:08:48.879987+00:00",
+  "7937d54a3be5daec": "2026-12-19T08:20:38.268973+00:00",
+  "79661c01de9464c0": "2026-12-19T08:20:08.336966+00:00",
+  "79e4d099ebaa956a": "2026-12-19T08:20:08.366888+00:00",
   "79ed1707e5c7391b": "2026-12-17T07:03:04.595038+00:00",
   "7a2c7fe020c7b7e6": "2026-12-17T07:02:25.150330+00:00",
   "7a6462e387eb267a": "2026-12-17T07:02:25.150330+00:00",
@@ -2648,6 +2936,7 @@
   "7b1a45eb0a6a905c": "2026-12-17T07:02:25.150330+00:00",
   "7b716b1d146e1894": "2026-12-17T09:09:33.758764+00:00",
   "7c0546592b7ab868": "2026-12-17T07:02:25.150330+00:00",
+  "7c069b2a8415008f": "2026-12-19T08:20:08.223122+00:00",
   "7c0adb547ae2a28e": "2026-12-18T08:35:59.013505+00:00",
   "7c0e1a787e8d3e71": "2026-12-18T08:37:22.519869+00:00",
   "7c18efcaa2167bed": "2026-12-18T15:22:46.840466+00:00",
@@ -2658,6 +2947,7 @@
   "7c83b0e0c02e06da": "2026-12-18T15:58:34.526556+00:00",
   "7c9c93e7a4bcfe57": "2026-12-18T08:37:22.519869+00:00",
   "7ce265f64ba8f49c": "2026-12-17T09:08:48.879987+00:00",
+  "7cff0df916e5d987": "2026-12-19T08:20:38.268973+00:00",
   "7d075d34b6327c7d": "2026-12-18T09:35:43.973325+00:00",
   "7d178e69df61c35b": "2026-12-17T07:02:25.150330+00:00",
   "7d3070a693a60870": "2026-12-17T09:08:48.721266+00:00",
@@ -2668,10 +2958,12 @@
   "7dc972cddad8363d": "2026-12-17T07:02:25.150330+00:00",
   "7df030751b5ec488": "2026-12-17T15:17:45.199169+00:00",
   "7df39fc3e3d4530b": "2026-12-18T19:10:38.623449+00:00",
+  "7dff58e606bf1a44": "2026-12-19T08:20:38.268973+00:00",
   "7e031119252ec2f6": "2026-12-18T06:07:29.551526+00:00",
   "7e369abf00d9d609": "2026-12-17T09:08:48.879987+00:00",
   "7ee359f67cdcaaf3": "2026-12-18T08:37:22.519869+00:00",
   "7f05432d1620715c": "2026-12-17T07:02:25.150330+00:00",
+  "7f856eb4606febfa": "2026-12-19T08:20:38.268973+00:00",
   "7f97220b93e464e8": "2026-12-17T09:08:48.879987+00:00",
   "7fdb365732680a92": "2026-12-18T08:37:22.519869+00:00",
   "8010d5a46d165ac2": "2026-12-18T15:22:31.128828+00:00",
@@ -2688,6 +2980,7 @@
   "812f978215b26b7d": "2026-12-17T09:08:48.764228+00:00",
   "81449b9f004d2c6d": "2026-12-17T09:08:48.879987+00:00",
   "814537fb560926b1": "2026-12-17T07:02:25.150330+00:00",
+  "815de9216eea6164": "2026-12-19T08:20:08.355739+00:00",
   "819f28e69b8a52d5": "2026-12-17T07:02:25.150330+00:00",
   "81b48d94e3779bbe": "2026-12-18T08:37:22.519869+00:00",
   "82196d4ece0a644e": "2026-12-17T07:02:25.150330+00:00",
@@ -2699,6 +2992,7 @@
   "82c2a5cb1208ca69": "2026-12-17T07:02:25.150330+00:00",
   "82c50b68cd11c9c4": "2026-12-17T07:03:04.595038+00:00",
   "82c79cea4cb3dc05": "2026-12-17T07:02:25.150330+00:00",
+  "82e2ef08ecd121b5": "2026-12-19T08:20:38.268973+00:00",
   "82f664b27af25157": "2026-12-18T06:07:05.488553+00:00",
   "83019e2e573ba1c8": "2026-12-17T07:02:25.150330+00:00",
   "830fd45b9e6bf897": "2026-12-17T09:08:48.879987+00:00",
@@ -2765,6 +3059,7 @@
   "8a9baaa4fa1d2a66": "2026-12-18T08:35:58.973145+00:00",
   "8ad8dfacc57cb261": "2026-12-18T06:07:29.551526+00:00",
   "8adcd2e986e110ca": "2026-12-18T08:37:22.519869+00:00",
+  "8ae672d949cebd10": "2026-12-19T08:20:38.268973+00:00",
   "8b0463614a7b86fd": "2026-12-17T07:02:25.150330+00:00",
   "8b24ff48fbf9f2f8": "2026-12-18T08:37:22.519869+00:00",
   "8b3524de354e016a": "2026-12-18T08:37:22.519869+00:00",
@@ -2799,6 +3094,7 @@
   "8f8e5ac8ddc625a9": "2026-12-17T09:08:48.879987+00:00",
   "8fd26268787563a1": "2026-12-17T07:02:25.150330+00:00",
   "90cb7274ef7bf3c0": "2026-12-18T08:37:22.519869+00:00",
+  "90cd0543c30b905a": "2026-12-19T08:20:08.280788+00:00",
   "90d79223706ea3ab": "2026-12-17T07:02:25.150330+00:00",
   "90df6875c331f8fe": "2026-12-18T06:07:29.551526+00:00",
   "90f58829dc8e99b0": "2026-12-18T08:35:59.342676+00:00",
@@ -2807,12 +3103,14 @@
   "915aeeb7b9518e50": "2026-12-17T09:08:48.879987+00:00",
   "91625e27c986178e": "2026-12-17T07:02:25.150330+00:00",
   "91e58e2ea930c2fa": "2026-12-17T07:02:25.150330+00:00",
+  "91ecd8a200abad72": "2026-12-19T08:20:38.268973+00:00",
   "91ed3eb235f3237f": "2026-12-17T07:02:25.150330+00:00",
   "91f75fb6b479d4fd": "2026-12-18T08:37:22.519869+00:00",
   "91fae2cb0a63160d": "2026-12-17T09:08:48.879987+00:00",
   "9225170b8e4b3397": "2026-12-17T09:09:33.758764+00:00",
   "922a96d774dee0bf": "2026-12-18T15:22:31.048137+00:00",
   "922dc12d3fd315cb": "2026-12-18T08:37:22.519869+00:00",
+  "92bed7a24ef9455d": "2026-12-19T08:20:38.268973+00:00",
   "92f026c94226e21a": "2026-12-18T06:07:29.551526+00:00",
   "9310a63c3b79266f": "2026-12-18T10:17:54.398003+00:00",
   "9315e8a8a99b91f9": "2026-12-18T09:35:43.973325+00:00",
@@ -2831,6 +3129,7 @@
   "94c6ece20b88a5a5": "2026-12-17T09:09:33.758764+00:00",
   "94e1925493f4c6d4": "2026-12-17T07:02:25.150330+00:00",
   "9552195c964ddb7b": "2026-12-17T07:02:25.150330+00:00",
+  "95af12d77dc94b42": "2026-12-19T08:20:08.289496+00:00",
   "95eb6975ad245049": "2026-12-17T07:02:25.150330+00:00",
   "96462f2fb346e74a": "2026-12-18T05:25:20.953732+00:00",
   "964f2f499f7ec701": "2026-12-17T07:02:25.150330+00:00",
@@ -2915,14 +3214,17 @@
   "a19e11d8a29ba400": "2026-12-18T06:23:51.611746+00:00",
   "a1bae5baed158a01": "2026-12-17T07:02:25.150330+00:00",
   "a2265e885a707b4f": "2026-12-17T07:02:25.150330+00:00",
+  "a228ddf7f38658b5": "2026-12-19T08:20:08.339505+00:00",
   "a23d0fd29f3078f1": "2026-12-17T09:08:48.879987+00:00",
   "a248a1e9d1bf56a6": "2026-12-18T08:37:22.519869+00:00",
   "a248d9f05fd70f8f": "2026-12-17T07:02:25.150330+00:00",
   "a283ca869f875377": "2026-12-17T07:02:25.150330+00:00",
   "a284d13f774c84f5": "2026-12-18T08:37:22.519869+00:00",
+  "a2c40dd824dcfd66": "2026-12-19T08:20:38.268973+00:00",
   "a2eb43635465566b": "2026-12-17T07:02:25.150330+00:00",
   "a2fb00344062975f": "2026-12-17T07:02:25.150330+00:00",
   "a30a6af008def6d3": "2026-12-17T07:02:25.150330+00:00",
+  "a325a7c33da245ba": "2026-12-19T08:20:38.268973+00:00",
   "a33af097430b2ebc": "2026-12-18T08:35:59.289403+00:00",
   "a35bf4da1730a0d6": "2026-12-17T07:02:25.150330+00:00",
   "a38bdb93a1758027": "2026-12-17T07:02:25.150330+00:00",
@@ -2943,6 +3245,7 @@
   "a5a98fc05f216bbe": "2026-12-18T09:35:43.973325+00:00",
   "a5c92397d92cec39": "2026-12-18T08:35:58.937789+00:00",
   "a5cb5e940bbc2d0c": "2026-12-17T07:02:25.150330+00:00",
+  "a5dfd73aa99d8aec": "2026-12-19T08:20:38.268973+00:00",
   "a62d6f0e830e4ad0": "2026-12-17T07:02:25.150330+00:00",
   "a634a8b87791fc6e": "2026-12-17T07:03:04.595038+00:00",
   "a647222026309ecf": "2026-12-17T07:02:25.150330+00:00",
@@ -2987,6 +3290,7 @@
   "ac6a14e8955762e2": "2026-12-17T07:02:25.150330+00:00",
   "ac86c55af77c564b": "2026-12-18T06:07:05.448726+00:00",
   "ac968c903ccd3145": "2026-12-18T04:45:13.912608+00:00",
+  "acb691f532d071f9": "2026-12-19T08:20:38.268973+00:00",
   "acb8aa587192bf80": "2026-12-17T07:02:25.150330+00:00",
   "ad7a81eb399fac32": "2026-12-18T08:37:22.519869+00:00",
   "ad86e5730a777ff4": "2026-12-17T07:02:25.150330+00:00",
@@ -3001,6 +3305,7 @@
   "ae8ae64b3d29d0d3": "2026-12-17T09:09:33.758764+00:00",
   "af1207ad2425b45f": "2026-12-17T07:02:25.150330+00:00",
   "af1852b4c46dc30e": "2026-12-17T07:02:25.150330+00:00",
+  "af1e84f0772488e7": "2026-12-19T08:20:38.268973+00:00",
   "af9ed4a517ae460a": "2026-12-18T04:45:13.912608+00:00",
   "afe857d90ebd04a0": "2026-12-19T08:17:17.800264+00:00",
   "b06379671ede1f62": "2026-12-17T07:02:25.150330+00:00",
@@ -3044,6 +3349,7 @@
   "b5bd8a025f35173b": "2026-12-17T07:03:04.595038+00:00",
   "b5f559eb588ef91f": "2026-12-18T05:25:14.099151+00:00",
   "b68f8150c5fbb370": "2026-12-17T09:09:33.758764+00:00",
+  "b77585980ae779d2": "2026-12-19T08:20:38.268973+00:00",
   "b777b0d768a5a040": "2026-12-17T09:08:48.879987+00:00",
   "b782186650d270d4": "2026-12-17T09:08:48.879987+00:00",
   "b7826f13629e1ba7": "2026-12-18T08:35:59.173840+00:00",
@@ -3060,6 +3366,7 @@
   "b8d2019336fb97bc": "2026-12-17T07:02:25.150330+00:00",
   "b8d5063b7e6dabf2": "2026-12-17T09:08:48.879987+00:00",
   "b9352a732319cd1c": "2026-12-17T07:02:25.150330+00:00",
+  "b96021df18b7123d": "2026-12-19T08:20:38.268973+00:00",
   "b998739adf02806a": "2026-12-17T07:02:25.150330+00:00",
   "b9c32196a1211cd6": "2026-12-18T08:37:22.519869+00:00",
   "ba2aeecae33d96a7": "2026-12-17T07:02:25.150330+00:00",
@@ -3089,6 +3396,7 @@
   "bd32339b925dad5b": "2026-12-17T09:08:48.879987+00:00",
   "bd65a0cba885228e": "2026-12-18T04:45:13.912608+00:00",
   "bd66057341a35e3f": "2026-12-17T09:08:48.705395+00:00",
+  "bda47d5a48db379b": "2026-12-19T08:20:38.268973+00:00",
   "bda5de5f5ee664c9": "2026-12-17T07:02:25.150330+00:00",
   "bdd8d8fa8379632c": "2026-12-19T08:17:17.800264+00:00",
   "be013e536936bd10": "2026-12-17T07:02:25.150330+00:00",
@@ -3103,6 +3411,7 @@
   "c01600d4160315a4": "2026-12-17T07:02:25.150330+00:00",
   "c04126a69788601a": "2026-12-17T09:08:48.879987+00:00",
   "c064ec7bcbb77124": "2026-12-17T07:02:25.150330+00:00",
+  "c07c7ad7a3f6c6bb": "2026-12-19T08:20:08.353165+00:00",
   "c0a99f31e4d22055": "2026-12-17T07:02:25.150330+00:00",
   "c0c6a768336802f1": "2026-12-17T07:03:04.595038+00:00",
   "c1c7392f6975ca2c": "2026-12-17T09:08:48.704034+00:00",
@@ -3142,6 +3451,7 @@
   "cb517d005a384349": "2026-12-17T07:02:25.150330+00:00",
   "cb99e2baa62e7866": "2026-12-17T07:02:25.150330+00:00",
   "cbab35d39eb2c23c": "2026-12-17T09:09:33.758764+00:00",
+  "cbbb3abade0a497e": "2026-12-19T08:20:38.268973+00:00",
   "cbc030a4d45ad567": "2026-12-17T07:03:04.595038+00:00",
   "cbc26c00e41a1c54": "2026-12-18T04:44:44.560418+00:00",
   "cbc6891148753711": "2026-12-17T07:02:25.150330+00:00",
@@ -3152,6 +3462,7 @@
   "cd12b8096c67e3e3": "2026-12-18T08:37:22.519869+00:00",
   "cd35cf22ff8dab83": "2026-12-18T08:37:22.519869+00:00",
   "cd4ffc3bdb09e18b": "2026-12-18T05:25:20.953732+00:00",
+  "cd6ee4f63cb4a145": "2026-12-19T08:20:08.335329+00:00",
   "cd8117c6d35f983b": "2026-12-17T07:02:25.150330+00:00",
   "cd88f6cf71e07eac": "2026-12-17T07:02:25.150330+00:00",
   "cda098d8df1b247a": "2026-12-18T08:37:22.519869+00:00",
@@ -3172,6 +3483,7 @@
   "d0233605c78a4ce5": "2026-12-17T07:02:25.150330+00:00",
   "d0a3e94ae3f57210": "2026-12-18T10:30:13.896251+00:00",
   "d0b6930b6246aa5a": "2026-12-17T07:03:04.595038+00:00",
+  "d0c14dbf5a76a849": "2026-12-19T08:20:38.268973+00:00",
   "d0dae09765d6dea1": "2026-12-18T19:10:54.598758+00:00",
   "d1318183fe172893": "2026-12-17T07:02:25.150330+00:00",
   "d1430a2ee2f7ff45": "2026-12-18T08:37:22.519869+00:00",
@@ -3179,6 +3491,7 @@
   "d15c45643214b444": "2026-12-17T07:02:25.150330+00:00",
   "d17ebbb24a70934c": "2026-12-18T06:07:29.551526+00:00",
   "d1914c6140c3ffe0": "2026-12-18T04:44:44.482750+00:00",
+  "d1d4bdd72b07c773": "2026-12-19T08:20:38.268973+00:00",
   "d1e5c84e59e957fe": "2026-12-17T09:08:48.879987+00:00",
   "d1fe99877d8e0d23": "2026-12-17T07:02:25.150330+00:00",
   "d2296a64c0dc3b89": "2026-12-17T07:02:25.150330+00:00",
@@ -3190,6 +3503,7 @@
   "d2de5fd19c4fbb17": "2026-12-18T08:37:22.519869+00:00",
   "d2e5e381a1adf89c": "2026-12-17T09:09:33.758764+00:00",
   "d304b035c868e58d": "2026-12-17T07:02:25.150330+00:00",
+  "d353065de815558d": "2026-12-19T08:20:38.268973+00:00",
   "d35aa0de54f9fe65": "2026-12-17T09:08:48.879987+00:00",
   "d37e35cb71f6d957": "2026-12-18T04:44:44.528410+00:00",
   "d3852991427f6d1d": "2026-12-18T08:37:22.519869+00:00",
@@ -3220,6 +3534,7 @@
   "d776f2ca5405fee8": "2026-12-18T06:07:29.551526+00:00",
   "d77e515deef82e75": "2026-12-17T07:02:25.150330+00:00",
   "d7812f0ce4864c25": "2026-12-18T09:35:36.871546+00:00",
+  "d78bbcf7d262fa9b": "2026-12-19T08:20:38.268973+00:00",
   "d7a371224cc51aa9": "2026-12-17T07:02:25.150330+00:00",
   "d7ca280d46347854": "2026-12-18T15:58:34.526556+00:00",
   "d7e1ba763c15f50e": "2026-12-18T19:10:54.598758+00:00",
@@ -3227,6 +3542,7 @@
   "d819af4ebaa04a75": "2026-12-18T08:37:22.519869+00:00",
   "d823f0eb647dbd65": "2026-12-18T08:35:59.163432+00:00",
   "d8320cc8fccaf298": "2026-12-17T09:09:33.758764+00:00",
+  "d89c0cd582d77935": "2026-12-19T08:20:38.268973+00:00",
   "d8d6777ecf090783": "2026-12-17T07:02:25.150330+00:00",
   "d8fa341b96c36837": "2026-12-17T07:02:25.150330+00:00",
   "d940332c486d45e4": "2026-12-18T06:07:05.488553+00:00",
@@ -3264,6 +3580,7 @@
   "de31bed9cf0077cc": "2026-12-18T10:08:02.334704+00:00",
   "de4a7eab036dbcf0": "2026-12-17T09:08:48.879987+00:00",
   "de5cd1a6d51dc917": "2026-12-17T07:02:25.150330+00:00",
+  "dedf51da6d129ac0": "2026-12-19T08:20:08.267906+00:00",
   "def54c97ba9e3192": "2026-12-17T07:02:25.150330+00:00",
   "defbe132317c549f": "2026-12-18T06:07:29.551526+00:00",
   "defcb5345b206818": "2026-12-17T09:08:48.783037+00:00",
@@ -3341,6 +3658,8 @@
   "e86c773126ef292a": "2026-12-18T05:08:38.744371+00:00",
   "e875584a2c413c3b": "2026-12-18T04:44:44.489261+00:00",
   "e879c6fc35d4933f": "2026-12-17T07:02:25.150330+00:00",
+  "e8a3a402c6ac52f2": "2026-12-19T08:20:38.268973+00:00",
+  "e8be404c71f0a63a": "2026-12-19T08:20:08.242687+00:00",
   "e8c8cfa376379650": "2026-12-18T08:37:22.519869+00:00",
   "e8fe24fe37bf5532": "2026-12-18T04:45:13.912608+00:00",
   "e9ab975cabb2c84e": "2026-12-18T08:37:22.519869+00:00",
@@ -3349,6 +3668,7 @@
   "e9e709dd7903baff": "2026-12-17T07:02:25.150330+00:00",
   "ea5b4978a794cbec": "2026-12-18T04:45:13.912608+00:00",
   "ea66f5a34808c903": "2026-12-17T07:02:25.150330+00:00",
+  "eab0fadfac5655d0": "2026-12-19T08:20:08.272858+00:00",
   "eab9090ccc5cd6fa": "2026-12-17T09:08:48.879987+00:00",
   "eb05ed311a74e114": "2026-12-17T09:08:48.879987+00:00",
   "eb0a3fbf4a0876a9": "2026-12-17T07:03:04.595038+00:00",
@@ -3376,6 +3696,8 @@
   "ed65c23e137f6ad2": "2026-12-17T09:09:33.758764+00:00",
   "ed6724cffe9371f6": "2026-12-17T07:03:04.595038+00:00",
   "eda0c62df63a4f1e": "2026-12-18T15:22:31.128828+00:00",
+  "edc90b566cc1f5d5": "2026-12-19T08:20:38.268973+00:00",
+  "edcd80cad689037e": "2026-12-19T08:20:38.268973+00:00",
   "ee907a5cebfa9526": "2026-12-18T15:58:34.526556+00:00",
   "ee9a46c1cdcaac1c": "2026-12-17T09:08:48.879987+00:00",
   "eeaae76fda2ea576": "2026-12-17T09:08:48.879987+00:00",
@@ -3417,7 +3739,9 @@
   "f36ac60bb0992999": "2026-12-18T19:10:54.598758+00:00",
   "f36e2492b6228b4e": "2026-12-17T07:02:25.150330+00:00",
   "f397a16b6d772b2d": "2026-12-18T19:10:54.598758+00:00",
+  "f3a3fa97a48c331a": "2026-12-19T08:20:08.241709+00:00",
   "f3aa9260f1094b37": "2026-12-17T07:02:25.150330+00:00",
+  "f406b33203480c30": "2026-12-19T08:20:08.294362+00:00",
   "f4110be563fa6a85": "2026-12-18T04:45:13.912608+00:00",
   "f444edec838cebc3": "2026-12-17T07:02:25.150330+00:00",
   "f4784c30400364a2": "2026-12-17T07:02:25.150330+00:00",
@@ -3425,6 +3749,7 @@
   "f4a6f6d2b3925084": "2026-12-17T07:02:25.150330+00:00",
   "f4bb15de2c0c87fa": "2026-12-17T09:08:48.879987+00:00",
   "f4c21858b7194a04": "2026-12-18T04:45:13.912608+00:00",
+  "f4d3a5e10339ee22": "2026-12-19T08:20:08.241509+00:00",
   "f4e7bfce10d680c6": "2026-12-17T07:02:25.150330+00:00",
   "f5158196084b6aae": "2026-12-17T07:02:25.150330+00:00",
   "f51a2634204f48ee": "2026-12-18T15:58:31.339993+00:00",
@@ -3446,6 +3771,7 @@
   "f84813837de693ea": "2026-12-17T07:02:25.150330+00:00",
   "f856727966c13712": "2026-12-18T08:37:22.519869+00:00",
   "f8573be0429f4370": "2026-12-18T04:44:44.500408+00:00",
+  "f8600e70c73f2bb9": "2026-12-19T08:20:38.268973+00:00",
   "f891bd93f3d21469": "2026-12-17T07:02:25.150330+00:00",
   "f8a4e02f42124693": "2026-12-17T07:02:25.150330+00:00",
   "f8c0cbef5e2e5bd2": "2026-12-17T07:02:25.150330+00:00",
@@ -3470,6 +3796,7 @@
   "fb0b67d2a82f5ae6": "2026-12-17T07:02:25.150330+00:00",
   "fb25bcca443dcf75": "2026-12-18T05:08:38.744371+00:00",
   "fb4b6e85afe4e153": "2026-12-17T09:08:48.879987+00:00",
+  "fb7a1aeafc6003be": "2026-12-19T08:20:08.366633+00:00",
   "fb8ad85c459c0cb6": "2026-12-17T07:02:25.150330+00:00",
   "fb9ba942e81c1ff6": "2026-12-18T19:10:54.598758+00:00",
   "fbf9cb8d3dc8a3f9": "2026-12-17T09:08:48.879987+00:00",
@@ -39927,6 +40254,2554 @@
     ]
    },
    "ts": "2026-12-19T08:17:17.800264+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "202579",
+     "202582",
+     "270d13e8c3b266bc56893f30e4b9000761888b95",
+     "custom",
+     "dispatch",
+     "follow-up",
+     "pyobject",
+     "pytorch",
+     "review",
+     "trunk"
+    ],
+    "title": [
+     "270d13e8c3b266bc56893f30e4b9000761888b95",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.223122+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "105cd3017cea06449ffefb3f430514c17d407ea4",
+     "expectedfailure",
+     "fix",
+     "max",
+     "min",
+     "promotion",
+     "pytorch",
+     "remove",
+     "test",
+     "trunk",
+     "type",
+     "xpu"
+    ],
+    "title": [
+     "105cd3017cea06449ffefb3f430514c17d407ea4",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.223806+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "209",
+     "23a2e68c567321787a1560d4663d5818c2acbf1b",
+     "allocator",
+     "c10",
+     "cuda",
+     "dict",
+     "get",
+     "mps",
+     "option",
+     "pytorch",
+     "set",
+     "trunk",
+     "typed"
+    ],
+    "title": [
+     "23a2e68c567321787a1560d4663d5818c2acbf1b",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.228526+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "210317",
+     "9d0fc4608fe29356e1d64707c6340fb4282ff9f5",
+     "action",
+     "active",
+     "approved",
+     "auto-generated",
+     "github.com",
+     "http",
+     "member",
+     "merge",
+     "metamate",
+     "nightly",
+     "pull",
+     "pytorch",
+     "pytorchbot",
+     "request",
+     "resolved",
+     "rule",
+     "team",
+     "trunk"
+    ],
+    "title": [
+     "210317",
+     "9d0fc4608fe29356e1d64707c6340fb4282ff9f5",
+     "merge",
+     "metamate",
+     "pytorch",
+     "rule",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.231685+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "209202",
+     "accept",
+     "agent",
+     "allocator",
+     "bc-breaking",
+     "behave",
+     "c10",
+     "c902ab56f93a4e8372fcde8b94ae7d036c6ebf4c",
+     "check",
+     "collection",
+     "config",
+     "defaul",
+     "dict",
+     "division",
+     "each",
+     "env",
+     "error",
+     "except",
+     "garbage",
+     "get",
+     "getallocatorsetting",
+     "note",
+     "option",
+     "path",
+     "power2",
+     "pytorch",
+     "roundup",
+     "set",
+     "setallocatorsetting",
+     "share",
+     "shared",
+     "string",
+     "threshold",
+     "trunk",
+     "typed",
+     "valid"
+    ],
+    "title": [
+     "209202",
+     "allocator",
+     "c10",
+     "c902ab56f93a4e8372fcde8b94ae7d036c6ebf4c",
+     "dict",
+     "get",
+     "option",
+     "pytorch",
+     "set",
+     "shared",
+     "trunk",
+     "typed"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.237714+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "across",
+     "agent",
+     "appeared",
+     "ask",
+     "blog",
+     "chat",
+     "code",
+     "completion",
+     "copilot",
+     "december",
+     "deprecated",
+     "edit",
+     "experience",
+     "first",
+     "following",
+     "github",
+     "including",
+     "inline",
+     "mode",
+     "model",
+     "post",
+     "today"
+    ],
+    "title": [
+     "2026",
+     "copilot",
+     "december",
+     "deprecated",
+     "github",
+     "model"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.241340+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "action",
+     "appeared",
+     "apps",
+     "blog",
+     "continued",
+     "credential",
+     "effort",
+     "federation",
+     "first",
+     "github",
+     "introduced",
+     "part",
+     "post",
+     "preview",
+     "public",
+     "strengthen",
+     "support",
+     "trust",
+     "trusted",
+     "workflow",
+     "workload"
+    ],
+    "title": [
+     "action",
+     "apps",
+     "credential",
+     "github",
+     "trust",
+     "workflow"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.241509+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "advent",
+     "csv",
+     "dat",
+     "data",
+     "datasette",
+     "datasette-import-from-url",
+     "datasette-open-data-search",
+     "day",
+     "import",
+     "json",
+     "open",
+     "pasting",
+     "plugin",
+     "portal",
+     "provide",
+     "search",
+     "searche",
+     "socrata",
+     "table",
+     "today",
+     "tsv",
+     "two",
+     "url"
+    ],
+    "title": [
+     "advent",
+     "data",
+     "datasette",
+     "day",
+     "import",
+     "open",
+     "portal",
+     "search"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.241709+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "0.1a1",
+     "advent",
+     "datasette",
+     "datasette-import-from-url",
+     "demonstrated",
+     "other",
+     "plugin",
+     "tags",
+     "today",
+     "two",
+     "video"
+    ],
+    "title": [
+     "0.1a1",
+     "datasette-import-from-url"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.241968+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "0.1a0",
+     "advent",
+     "datasette",
+     "datasette-open-data-search",
+     "demonstrated",
+     "one",
+     "plugin",
+     "tags",
+     "today",
+     "two",
+     "video"
+    ],
+    "title": [
+     "0.1a0",
+     "datasette-open-data-search"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.242687+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "agentic",
+     "breakthrough",
+     "collage",
+     "era",
+     "gemini",
+     "gemma",
+     "google",
+     "hummingbird",
+     "including",
+     "kitchen",
+     "neon",
+     "research",
+     "review",
+     "robot",
+     "tile",
+     "visual",
+     "year"
+    ],
+    "title": [
+     "2026",
+     "agentic",
+     "breakthrough",
+     "era",
+     "google",
+     "research",
+     "review",
+     "year"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.266030+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "across",
+     "advance",
+     "agent",
+     "available",
+     "building",
+     "capabilitie",
+     "continued",
+     "embedded",
+     "everyone",
+     "first",
+     "future",
+     "glasse",
+     "highlight",
+     "increased",
+     "introduced",
+     "launched",
+     "meta",
+     "much",
+     "muse",
+     "personal",
+     "positive",
+     "power",
+     "protection",
+     "superintelligence",
+     "teen",
+     "today",
+     "world",
+     "year"
+    ],
+    "title": [
+     "2026",
+     "building",
+     "future",
+     "glasse",
+     "highlight",
+     "meta",
+     "muse",
+     "positive"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.266596+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ceo",
+     "cnbc",
+     "full",
+     "interview",
+     "mehrotra",
+     "micron",
+     "sanjay",
+     "watch"
+    ],
+    "title": [
+     "ceo",
+     "cnbc",
+     "full",
+     "interview",
+     "mehrotra",
+     "micron",
+     "sanjay",
+     "watch"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.267906+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "aws",
+     "become",
+     "ceo",
+     "cloud",
+     "customer",
+     "exclusive",
+     "garman",
+     "matt",
+     "next",
+     "platform",
+     "reveal",
+     "shift"
+    ],
+    "title": [
+     "agent",
+     "aws",
+     "become",
+     "ceo",
+     "cloud",
+     "customer",
+     "exclusive",
+     "garman",
+     "matt",
+     "next",
+     "platform",
+     "reveal",
+     "shift"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.272858+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "build",
+     "drdo",
+     "engine",
+     "india",
+     "jet",
+     "machine",
+     "material",
+     "order",
+     "race",
+     "test"
+    ],
+    "title": [
+     "build",
+     "drdo",
+     "engine",
+     "india",
+     "jet",
+     "machine",
+     "material",
+     "order",
+     "race",
+     "test"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.274432+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "aboard",
+     "beer",
+     "brewed",
+     "japan",
+     "out-of-this-world",
+     "prep",
+     "space",
+     "station"
+    ],
+    "title": [
+     "aboard",
+     "beer",
+     "brewed",
+     "japan",
+     "out-of-this-world",
+     "prep",
+     "space",
+     "station"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.280788+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1999",
+     "27-year",
+     "day",
+     "dec",
+     "earth-watching",
+     "home",
+     "mission",
+     "nasa",
+     "planet",
+     "satellite",
+     "space",
+     "study",
+     "terra"
+    ],
+    "title": [
+     "1999",
+     "27-year",
+     "day",
+     "dec",
+     "earth-watching",
+     "home",
+     "mission",
+     "nasa",
+     "planet",
+     "satellite",
+     "space",
+     "study",
+     "terra"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.284615+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "accept",
+     "air",
+     "airframe",
+     "concession",
+     "force",
+     "hal",
+     "indian",
+     "jets",
+     "lca",
+     "mk1a",
+     "ready",
+     "set",
+     "teja"
+    ],
+    "title": [
+     "accept",
+     "air",
+     "airframe",
+     "concession",
+     "force",
+     "hal",
+     "indian",
+     "jets",
+     "lca",
+     "mk1a",
+     "ready",
+     "set",
+     "teja"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.289496+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "250",
+     "billion",
+     "canadian",
+     "commitment",
+     "deal",
+     "india",
+     "investment",
+     "leader",
+     "opposition",
+     "question"
+    ],
+    "title": [
+     "250",
+     "billion",
+     "canadian",
+     "commitment",
+     "deal",
+     "india",
+     "investment",
+     "leader",
+     "opposition",
+     "question"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.294362+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "100",
+     "2027",
+     "against",
+     "bank",
+     "diverge",
+     "dollar",
+     "forecast",
+     "rupee",
+     "seen",
+     "sharply",
+     "weakening"
+    ],
+    "title": [
+     "100",
+     "2027",
+     "against",
+     "bank",
+     "diverge",
+     "dollar",
+     "forecast",
+     "rupee",
+     "seen",
+     "sharply",
+     "weakening"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.300777+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "cuts",
+     "following",
+     "fta",
+     "imported",
+     "india",
+     "india-eu",
+     "lakh",
+     "mercedes-benz",
+     "model",
+     "price"
+    ],
+    "title": [
+     "cuts",
+     "following",
+     "fta",
+     "imported",
+     "india",
+     "india-eu",
+     "lakh",
+     "mercedes-benz",
+     "model",
+     "price"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.307975+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bank",
+     "end",
+     "gain",
+     "higher",
+     "lead",
+     "marginally",
+     "nifty",
+     "pharma",
+     "psu",
+     "sectoral",
+     "sensex",
+     "stock"
+    ],
+    "title": [
+     "bank",
+     "end",
+     "gain",
+     "higher",
+     "lead",
+     "marginally",
+     "nifty",
+     "pharma",
+     "psu",
+     "sectoral",
+     "sensex",
+     "stock"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.314260+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-152070"
+    ],
+    "full": [
+     "accordance",
+     "acroni",
+     "action",
+     "allow",
+     "apply",
+     "authorization",
+     "backup",
+     "collectioon",
+     "contain",
+     "cpanel",
+     "cve-2026-152070",
+     "ensuring",
+     "escalation",
+     "improper",
+     "instruction",
+     "local",
+     "log",
+     "mitigation",
+     "plugin",
+     "privilege",
+     "required",
+     "system",
+     "vendor",
+     "whm"
+    ],
+    "title": [
+     "acroni",
+     "backup",
+     "cve-2026-152070"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.335329+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-152079"
+    ],
+    "full": [
+     "26-04",
+     "accordance",
+     "acroni",
+     "action",
+     "allow",
+     "apply",
+     "backup",
+     "bod",
+     "command",
+     "compliance",
+     "contain",
+     "cpanel",
+     "cve-2026-152079",
+     "ensuring",
+     "escalation",
+     "injection",
+     "instruction",
+     "local",
+     "mitigation",
+     "plugin",
+     "privilege",
+     "required",
+     "vendor",
+     "whm"
+    ],
+    "title": [
+     "acroni",
+     "backup",
+     "cve-2026-152079"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.336966+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-146888"
+    ],
+    "full": [
+     "action",
+     "affected",
+     "allow",
+     "appl",
+     "arbitrary",
+     "attacker-controlled",
+     "command",
+     "contain",
+     "cve-2026-146888",
+     "due",
+     "execute",
+     "injection",
+     "input",
+     "insufficient",
+     "micollab",
+     "mitel",
+     "remote",
+     "required",
+     "system",
+     "unauthenticated",
+     "validation"
+    ],
+    "title": [
+     "cve-2026-146888",
+     "micollab",
+     "mitel"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.339505+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-146868"
+    ],
+    "full": [
+     "allow",
+     "aut",
+     "business",
+     "client",
+     "component",
+     "contain",
+     "cve-2026-146868",
+     "dangerou",
+     "file",
+     "instance",
+     "micollab",
+     "mitel",
+     "mivb",
+     "mivoice",
+     "service",
+     "solution",
+     "svi",
+     "type",
+     "unrestricted",
+     "upload",
+     "virtual"
+    ],
+    "title": [
+     "cve-2026-146868",
+     "micollab",
+     "mitel",
+     "mivoice"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.344795+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-146859"
+    ],
+    "full": [
+     "administrative",
+     "allow",
+     "arbitrary",
+     "audio",
+     "authenticated",
+     "awv",
+     "command",
+     "component",
+     "conferencing",
+     "contain",
+     "context",
+     "cve-2026-146859",
+     "execute",
+     "injection",
+     "micollab",
+     "mitel",
+     "privilege",
+     "remote",
+     "video",
+     "web",
+     "within"
+    ],
+    "title": [
+     "cve-2026-146859",
+     "micollab",
+     "mitel"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.347567+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-146857"
+    ],
+    "full": [
+     "administrative",
+     "allow",
+     "audio",
+     "authenticated",
+     "awv",
+     "component",
+     "conduct",
+     "conferencing",
+     "contain",
+     "cve-2026-146857",
+     "due",
+     "injection",
+     "input",
+     "insufficient",
+     "micollab",
+     "mitel",
+     "privilege",
+     "remote",
+     "sql",
+     "vali",
+     "video",
+     "web"
+    ],
+    "title": [
+     "cve-2026-146857",
+     "micollab",
+     "mitel"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.350365+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-155117"
+    ],
+    "full": [
+     "allow",
+     "arbitrary",
+     "authenticated",
+     "command",
+     "component",
+     "contain",
+     "cve-2026-155117",
+     "due",
+     "elevated",
+     "execute",
+     "improper",
+     "local",
+     "messaging",
+     "micollab",
+     "mitel",
+     "npm",
+     "nupoint",
+     "path",
+     "privilege",
+     "search",
+     "unified",
+     "untrusted",
+     "validation"
+    ],
+    "title": [
+     "cve-2026-155117",
+     "micollab",
+     "mitel"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.353165+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-155111"
+    ],
+    "full": [
+     "allow",
+     "audio",
+     "awv",
+     "component",
+     "conferencing",
+     "contain",
+     "cve-2026-155111",
+     "default",
+     "execute",
+     "initialization",
+     "insecure",
+     "micollab",
+     "mitel",
+     "pre-stag",
+     "resource",
+     "unauthenticated",
+     "video",
+     "web"
+    ],
+    "title": [
+     "cve-2026-155111",
+     "micollab",
+     "mitel"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.355739+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-155112"
+    ],
+    "full": [
+     "allow",
+     "arbitrary",
+     "audio",
+     "authenticated",
+     "awv",
+     "command",
+     "component",
+     "conferencing",
+     "contain",
+     "context",
+     "cve-2026-155112",
+     "due",
+     "execute",
+     "injection",
+     "insufficient",
+     "micollab",
+     "mitel",
+     "para",
+     "system",
+     "video",
+     "web",
+     "within"
+    ],
+    "title": [
+     "cve-2026-155112",
+     "micollab",
+     "mitel"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.358494+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "acroni",
+     "active",
+     "added",
+     "backup",
+     "catalog",
+     "cpanel",
+     "exploitation",
+     "following",
+     "friday",
+     "high-severity",
+     "hosting",
+     "impacting",
+     "kev",
+     "known",
+     "linux",
+     "manager",
+     "plugin",
+     "server",
+     "threatening",
+     "two",
+     "webhost",
+     "whm"
+    ],
+    "title": [
+     "acroni",
+     "backup",
+     "hosting",
+     "linux",
+     "plugin",
+     "server",
+     "threatening",
+     "two"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.366633+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "agentic",
+     "autonomy",
+     "count",
+     "data",
+     "decide",
+     "design",
+     "discovery",
+     "equipment",
+     "exam",
+     "experiment",
+     "failed",
+     "feal",
+     "first",
+     "generate",
+     "helping",
+     "hypothese",
+     "interpret",
+     "laboratorie",
+     "measure",
+     "measurement",
+     "next",
+     "operate",
+     "recognize",
+     "require",
+     "reshaping",
+     "scientific",
+     "scientist",
+     "some"
+    ],
+    "title": [
+     "agentic",
+     "exam",
+     "feal",
+     "first",
+     "laboratorie"
+    ]
+   },
+   "ts": "2026-12-19T08:20:08.366888+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "drag",
+     "financial",
+     "market",
+     "snap",
+     "stock",
+     "streak",
+     "two-week",
+     "winning"
+    ],
+    "title": [
+     "drag",
+     "financial",
+     "market",
+     "snap",
+     "stock",
+     "streak",
+     "two-week",
+     "winning"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "90d27a71a448fc2790b4cdae028a64ba5da70e56",
+     "backward",
+     "cuda",
+     "explicit",
+     "fma",
+     "invariance",
+     "layout",
+     "pytorch",
+     "std",
+     "tanh",
+     "trunk"
+    ],
+    "title": [
+     "90d27a71a448fc2790b4cdae028a64ba5da70e56",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1.5",
+     "20680",
+     "add",
+     "budget",
+     "checkpoint",
+     "embedding",
+     "face",
+     "flag",
+     "flat",
+     "glimmer",
+     "histor",
+     "hugging",
+     "indexing",
+     "layout",
+     "lookup",
+     "mlxrunner",
+     "muse",
+     "muse-glimmer-1.5",
+     "normalize",
+     "numeric",
+     "ollama",
+     "original",
+     "position",
+     "reasoning",
+     "renderer",
+     "respect",
+     "retaining",
+     "rope",
+     "select",
+     "split-half",
+     "support",
+     "text",
+     "tool",
+     "v0.40.25-rc0",
+     "vision",
+     "while"
+    ],
+    "title": [
+     "20680",
+     "add",
+     "muse-glimmer-1.5",
+     "ollama",
+     "v0.40.25-rc0"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "because",
+     "code",
+     "connection",
+     "find",
+     "google",
+     "horn",
+     "jann",
+     "kernel",
+     "lab",
+     "linux",
+     "multipath",
+     "off",
+     "ordinary",
+     "out",
+     "project",
+     "published",
+     "reach",
+     "researcher",
+     "result",
+     "server",
+     "show",
+     "single",
+     "switched",
+     "tcp",
+     "test",
+     "trigger",
+     "triggered",
+     "way",
+     "without",
+     "yesterday",
+     "zero"
+    ],
+    "title": [
+     "find",
+     "google",
+     "kernel",
+     "linux",
+     "multipath",
+     "tcp",
+     "trigger",
+     "way",
+     "without"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2fa",
+     "account",
+     "ads",
+     "agent",
+     "app",
+     "apple",
+     "apps",
+     "artificial",
+     "better",
+     "called",
+     "content",
+     "despite",
+     "experience",
+     "facebook",
+     "fake",
+     "feature",
+     "five",
+     "help",
+     "hijack",
+     "including",
+     "instagram",
+     "intelligence",
+     "interest",
+     "meta",
+     "muse",
+     "optional",
+     "personalise",
+     "preference",
+     "relevant",
+     "share",
+     "shopping",
+     "show",
+     "store"
+    ],
+    "title": [
+     "2fa",
+     "account",
+     "app",
+     "apple",
+     "apps",
+     "despite",
+     "facebook",
+     "fake",
+     "five",
+     "hijack",
+     "meta",
+     "muse",
+     "store"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "400",
+     "india",
+     "navic",
+     "off",
+     "private",
+     "revived",
+     "rocket",
+     "sector",
+     "space",
+     "start-up",
+     "took"
+    ],
+    "title": [
+     "2026",
+     "400",
+     "india",
+     "navic",
+     "off",
+     "private",
+     "revived",
+     "rocket",
+     "sector",
+     "space",
+     "start-up",
+     "took"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "applied",
+     "computation",
+     "drive",
+     "innovation",
+     "isro",
+     "mathematic",
+     "scientist",
+     "technological"
+    ],
+    "title": [
+     "applied",
+     "computation",
+     "drive",
+     "innovation",
+     "isro",
+     "mathematic",
+     "scientist",
+     "technological"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "4255d0856895abd2da05f42ed7047179783fb703",
+     "accelerator",
+     "add",
+     "allocator",
+     "get",
+     "pytorch",
+     "set",
+     "setting",
+     "trunk"
+    ],
+    "title": [
+     "4255d0856895abd2da05f42ed7047179783fb703",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "209",
+     "21ff1c792988a8a6a1e008435515126708cd8190",
+     "allocator",
+     "c10",
+     "config",
+     "device",
+     "entrie",
+     "key",
+     "keys",
+     "parse",
+     "pytorch",
+     "trunk",
+     "value"
+    ],
+    "title": [
+     "21ff1c792988a8a6a1e008435515126708cd8190",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "0f6296d23c0b9d9320db9e26a57b7136f4c15445",
+     "206568",
+     "378",
+     "block",
+     "building",
+     "clean",
+     "close",
+     "cmake",
+     "codegen.cmake",
+     "config",
+     "dev",
+     "fix",
+     "header",
+     "line",
+     "log",
+     "logical",
+     "motivation",
+     "opening",
+     "output",
+     "pytorch",
+     "raise",
+     "see",
+     "source",
+     "trunk",
+     "warning",
+     "without"
+    ],
+    "title": [
+     "0f6296d23c0b9d9320db9e26a57b7136f4c15445",
+     "206568",
+     "clean",
+     "cmake",
+     "config",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "closer",
+     "gaganyaan",
+     "isro",
+     "milestone",
+     "move",
+     "navic",
+     "restored"
+    ],
+    "title": [
+     "2026",
+     "closer",
+     "gaganyaan",
+     "isro",
+     "milestone",
+     "move",
+     "navic",
+     "restored"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "12.37",
+     "2026",
+     "centre",
+     "data",
+     "draw",
+     "during",
+     "investment",
+     "proposed",
+     "trillion"
+    ],
+    "title": [
+     "12.37",
+     "2026",
+     "centre",
+     "data",
+     "draw",
+     "during",
+     "investment",
+     "proposed",
+     "trillion"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "cheong",
+     "global",
+     "growth",
+     "investor",
+     "look",
+     "moody",
+     "only",
+     "prospect",
+     "wendy"
+    ],
+    "title": [
+     "cheong",
+     "global",
+     "growth",
+     "investor",
+     "look",
+     "moody",
+     "only",
+     "prospect",
+     "wendy"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "anthropic",
+     "block",
+     "claude",
+     "development",
+     "expanding",
+     "explain",
+     "improve",
+     "llm",
+     "mccandlish",
+     "model",
+     "next",
+     "officer",
+     "opus",
+     "pretraining",
+     "quickly",
+     "research",
+     "responsible",
+     "safeguard",
+     "sam",
+     "scaling",
+     "slow"
+    ],
+    "title": [
+     "expanding",
+     "research",
+     "safeguard"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "best",
+     "bets",
+     "beyond",
+     "big",
+     "friend",
+     "india",
+     "market",
+     "one",
+     "week"
+    ],
+    "title": [
+     "best",
+     "bets",
+     "beyond",
+     "big",
+     "friend",
+     "india",
+     "market",
+     "one",
+     "week"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1228aed680bd6ff6acc1d426b6d5911664d19e90",
+     "call",
+     "directl",
+     "dispatch",
+     "function",
+     "hand",
+     "handler",
+     "pyobject",
+     "pytorch",
+     "torch",
+     "trunk"
+    ],
+    "title": [
+     "1228aed680bd6ff6acc1d426b6d5911664d19e90",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bet",
+     "beyond",
+     "fund",
+     "global",
+     "growth",
+     "india",
+     "search"
+    ],
+    "title": [
+     "bet",
+     "beyond",
+     "fund",
+     "global",
+     "growth",
+     "india",
+     "search"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "data",
+     "europe",
+     "intelligence",
+     "machine",
+     "mandate",
+     "privacy",
+     "puts",
+     "risk",
+     "search",
+     "sharing"
+    ],
+    "title": [
+     "data",
+     "europe",
+     "mandate",
+     "privacy",
+     "puts",
+     "risk",
+     "search",
+     "sharing"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "accelerate",
+     "across",
+     "agent",
+     "alway",
+     "aren",
+     "become",
+     "central",
+     "codebase",
+     "coding",
+     "cost",
+     "development",
+     "enterprise",
+     "face",
+     "file",
+     "find",
+     "graph",
+     "inefficient",
+     "large",
+     "multi-turn",
+     "often",
+     "reduce",
+     "right",
+     "rising",
+     "scaling",
+     "scanning",
+     "software",
+     "spanner",
+     "spend",
+     "spending",
+     "team",
+     "them",
+     "token",
+     "too",
+     "valuable",
+     "work"
+    ],
+    "title": [
+     "accelerate",
+     "agent",
+     "coding",
+     "development",
+     "graph",
+     "reduce",
+     "spanner",
+     "spend"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "comparison",
+     "indice",
+     "market",
+     "performance",
+     "price",
+     "stock"
+    ],
+    "title": [
+     "comparison",
+     "indice",
+     "market",
+     "performance",
+     "price",
+     "stock"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "across",
+     "act",
+     "adopting",
+     "agent",
+     "architecture",
+     "autonomou",
+     "business",
+     "cloud",
+     "competition",
+     "defense",
+     "differentiator",
+     "dynamic",
+     "engine",
+     "enterprise",
+     "every",
+     "foundational",
+     "growth",
+     "however",
+     "innovation",
+     "modern",
+     "organization",
+     "outpace",
+     "proactive",
+     "rapidly",
+     "sector",
+     "sof",
+     "speed",
+     "startup",
+     "turning",
+     "ultimate",
+     "without",
+     "workflow"
+    ],
+    "title": [
+     "autonomou",
+     "defense",
+     "engine",
+     "growth",
+     "startup",
+     "turning"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "answer",
+     "brand",
+     "conflict",
+     "continuou",
+     "conversational",
+     "deploying",
+     "drift",
+     "engineer",
+     "evaluation",
+     "external",
+     "fact",
+     "faster",
+     "field",
+     "fixed",
+     "guideline",
+     "incorrect",
+     "interact",
+     "issue",
+     "model",
+     "multi-step",
+     "once",
+     "only",
+     "parameter",
+     "part",
+     "pass",
+     "preparing",
+     "production",
+     "real",
+     "real-time",
+     "retrieved",
+     "return",
+     "system",
+     "tool",
+     "without"
+    ],
+    "title": [
+     "agent",
+     "engineer",
+     "evaluation",
+     "faster",
+     "field",
+     "fixed",
+     "issue",
+     "production",
+     "real-time"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "107.9",
+     "3090",
+     "95b",
+     "cache",
+     "chonk.cpp",
+     "cuda",
+     "expert",
+     "extension",
+     "inference",
+     "llama.cpp",
+     "mistral",
+     "moe",
+     "nano",
+     "one",
+     "overlap",
+     "pcie",
+     "rtx",
+     "show",
+     "tok",
+     "transfer",
+     "v3sr",
+     "vram"
+    ],
+    "title": [
+     "107.9",
+     "3090",
+     "95b",
+     "mistral",
+     "nano",
+     "one",
+     "rtx",
+     "show",
+     "tok"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "algorithm",
+     "discovery",
+     "gemini",
+     "mathematical",
+     "proof",
+     "theory"
+    ],
+    "title": [
+     "discovery",
+     "gemini",
+     "mathematical",
+     "proof"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "centre",
+     "data",
+     "giant",
+     "looking",
+     "orbit",
+     "power",
+     "space",
+     "tech"
+    ],
+    "title": [
+     "centre",
+     "data",
+     "giant",
+     "looking",
+     "orbit",
+     "power",
+     "space",
+     "tech"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "5.4",
+     "ai-assisted",
+     "amazon",
+     "apis",
+     "available",
+     "bedrock",
+     "call",
+     "coding",
+     "connect",
+     "console",
+     "flagship",
+     "glm",
+     "latest",
+     "model",
+     "opencode",
+     "post",
+     "python",
+     "show",
+     "through",
+     "try",
+     "z.ai"
+    ],
+    "title": [
+     "5.4",
+     "amazon",
+     "bedrock",
+     "glm"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "atomicwritevolumeuserfield",
+     "beta",
+     "better",
+     "configmap",
+     "configure",
+     "default",
+     "downwardapi",
+     "enabled",
+     "feature",
+     "field",
+     "file",
+     "gate",
+     "kubernete",
+     "many",
+     "own",
+     "owner",
+     "ownership",
+     "popular",
+     "problem",
+     "projected",
+     "promoted",
+     "recent",
+     "require",
+     "secret",
+     "software",
+     "strict",
+     "uid",
+     "v1.38",
+     "volume",
+     "way"
+    ],
+    "title": [
+     "better",
+     "configure",
+     "file",
+     "kubernete",
+     "owner",
+     "v1.38",
+     "volume",
+     "way"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "anna",
+     "archive",
+     "book",
+     "browser",
+     "build",
+     "catalog",
+     "contain",
+     "database",
+     "dump",
+     "engine",
+     "fetch",
+     "file",
+     "indexe",
+     "local",
+     "look",
+     "need",
+     "offline",
+     "other",
+     "paper",
+     "pick",
+     "piece",
+     "search",
+     "sqlite",
+     "swarmholler",
+     "terminal",
+     "them",
+     "torrent",
+     "which"
+    ],
+    "title": [
+     "anna",
+     "archive",
+     "book",
+     "catalog",
+     "offline",
+     "other",
+     "paper",
+     "search",
+     "swarmholler"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "3.6.0.post1",
+     "alse",
+     "day",
+     "dependencie",
+     "doesn",
+     "ijson",
+     "ijson-pyodide",
+     "json",
+     "library",
+     "like",
+     "one",
+     "other",
+     "own",
+     "parser",
+     "published",
+     "pyodide",
+     "pypi",
+     "pyproject.toml",
+     "python",
+     "re2-pyodide",
+     "see",
+     "stop-gap",
+     "streaming",
+     "until",
+     "webassembly",
+     "wheel",
+     "yet"
+    ],
+    "title": [
+     "3.6.0.post1",
+     "ijson-pyodide"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "accelerating",
+     "across",
+     "appeared",
+     "azure",
+     "blog",
+     "cryptography",
+     "first",
+     "industry",
+     "microsoft",
+     "modernization",
+     "post",
+     "post-quantum",
+     "pqc",
+     "product",
+     "protect",
+     "service",
+     "standard",
+     "strengthening",
+     "through",
+     "transition",
+     "working"
+    ],
+    "title": [
+     "modernization",
+     "strengthening",
+     "through"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "0.1a0",
+     "datasette",
+     "datasette-unsafe-root-for-all",
+     "def",
+     "development",
+     "found",
+     "full",
+     "get",
+     "here",
+     "hookimpl",
+     "implementation",
+     "import",
+     "local",
+     "myself",
+     "plugin",
+     "really",
+     "request",
+     "return",
+     "root",
+     "running",
+     "server",
+     "sess",
+     "simple",
+     "wanting"
+    ],
+    "title": [
+     "0.1a0",
+     "datasette-unsafe-root-for-all"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "discretionary",
+     "gradual",
+     "indian",
+     "point",
+     "recovery",
+     "spending",
+     "weak"
+    ],
+    "title": [
+     "discretionary",
+     "gradual",
+     "indian",
+     "point",
+     "recovery",
+     "spending",
+     "weak"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "10x",
+     "false",
+     "future",
+     "grant",
+     "increased",
+     "least",
+     "libjpeg-turbo",
+     "lot",
+     "lower",
+     "mince",
+     "pace",
+     "positive",
+     "rate",
+     "uncertain",
+     "very",
+     "won",
+     "word"
+    ],
+    "title": [
+     "future",
+     "libjpeg-turbo"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "call",
+     "chief",
+     "coercive",
+     "counter",
+     "deeper",
+     "defence",
+     "eu-india",
+     "foreign",
+     "kalla",
+     "policy",
+     "politic",
+     "power",
+     "ties"
+    ],
+    "title": [
+     "call",
+     "chief",
+     "coercive",
+     "counter",
+     "deeper",
+     "defence",
+     "eu-india",
+     "foreign",
+     "kalla",
+     "policy",
+     "politic",
+     "power",
+     "ties"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent-mediated",
+     "codex",
+     "decision",
+     "designing",
+     "experiment",
+     "human",
+     "identify",
+     "loop",
+     "make",
+     "measure",
+     "measuring",
+     "often",
+     "openai",
+     "oversight",
+     "research",
+     "staying",
+     "them",
+     "tracking"
+    ],
+    "title": [
+     "agent-mediated",
+     "human",
+     "loop",
+     "measuring",
+     "oversight",
+     "research",
+     "staying"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "accepted",
+     "deal",
+     "explain",
+     "goyal",
+     "india",
+     "piyush",
+     "tariff",
+     "trade"
+    ],
+    "title": [
+     "accepted",
+     "deal",
+     "explain",
+     "goyal",
+     "india",
+     "piyush",
+     "tariff",
+     "trade"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "abundance",
+     "automate",
+     "become",
+     "build",
+     "catch",
+     "chatgpt",
+     "codex",
+     "counselor",
+     "custom",
+     "dots",
+     "firm",
+     "issue",
+     "leverage",
+     "paperwork",
+     "problem",
+     "puts",
+     "small",
+     "tool",
+     "wealth",
+     "work"
+    ],
+    "title": [
+     "chatgpt",
+     "codex",
+     "dots",
+     "firm",
+     "puts",
+     "small",
+     "wealth",
+     "work"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1.5x",
+     "act",
+     "code",
+     "compared",
+     "cuts",
+     "fast",
+     "fewer",
+     "finding",
+     "gpt-5.5",
+     "gpt-5.6",
+     "gpt-6",
+     "qodo",
+     "raise",
+     "review",
+     "share",
+     "speed",
+     "token",
+     "while"
+    ],
+    "title": [
+     "1.5x",
+     "code",
+     "fast",
+     "fewer",
+     "qodo",
+     "review",
+     "token"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "better",
+     "built",
+     "ceiling",
+     "chip",
+     "estimated",
+     "etched",
+     "faster",
+     "hour",
+     "inference",
+     "kernel",
+     "kimi-k3",
+     "model",
+     "openai",
+     "optimized",
+     "performance",
+     "reach",
+     "sped"
+    ],
+    "title": [
+     "better",
+     "etched",
+     "faster",
+     "inference",
+     "model"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-146879"
+    ],
+    "full": [
+     "access",
+     "allow",
+     "audio",
+     "awv",
+     "component",
+     "conferencing",
+     "contain",
+     "credential",
+     "cve-2026-146879",
+     "due",
+     "functionality",
+     "gain",
+     "hard-coded",
+     "micollab",
+     "mitel",
+     "remote",
+     "unauthenticated",
+     "unauthorized",
+     "video",
+     "web"
+    ],
+    "title": [
+     "cve-2026-146879",
+     "micollab",
+     "mitel"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "anyone",
+     "betray",
+     "building",
+     "competitor",
+     "didn",
+     "hollywood",
+     "mira",
+     "murati",
+     "openai",
+     "portrayal"
+    ],
+    "title": [
+     "anyone",
+     "betray",
+     "building",
+     "competitor",
+     "didn",
+     "hollywood",
+     "mira",
+     "murati",
+     "openai",
+     "portrayal"
+    ]
+   },
+   "ts": "2026-12-19T08:20:38.268973+00:00"
   }
  ],
  "titles": {
@@ -39984,9 +42859,19 @@
   "actively exploited cve 2026 142119 onlyoffice workspace": "2026-12-17T07:02:25.150330+00:00",
   "actively exploited cve 2026 142383 fortinet fortiweb": "2026-12-17T07:02:25.150330+00:00",
   "actively exploited cve 2026 145705 microsoft windows": "2026-12-17T07:02:25.150330+00:00",
+  "actively exploited cve 2026 146857 mitel micollab": "2026-12-19T08:20:08.350365+00:00",
+  "actively exploited cve 2026 146859 mitel micollab": "2026-12-19T08:20:08.347567+00:00",
+  "actively exploited cve 2026 146868 mitel micollab and mivoice": "2026-12-19T08:20:08.344795+00:00",
+  "actively exploited cve 2026 146879 mitel micollab": "2026-12-19T08:20:38.268973+00:00",
+  "actively exploited cve 2026 146888 mitel micollab": "2026-12-19T08:20:08.339505+00:00",
   "actively exploited cve 2026 147577 fortinet fortianalyzer and fortimanager": "2026-12-17T07:02:25.150330+00:00",
   "actively exploited cve 2026 151754 barracuda networks email security gateway esg": "2026-12-18T04:44:44.544759+00:00",
+  "actively exploited cve 2026 152070 acronis acronis backup": "2026-12-19T08:20:08.335329+00:00",
+  "actively exploited cve 2026 152079 acronis acronis backup": "2026-12-19T08:20:08.336966+00:00",
   "actively exploited cve 2026 154269 drupal core": "2026-12-18T04:45:13.912608+00:00",
+  "actively exploited cve 2026 155111 mitel micollab": "2026-12-19T08:20:08.355739+00:00",
+  "actively exploited cve 2026 155112 mitel micollab": "2026-12-19T08:20:08.358494+00:00",
+  "actively exploited cve 2026 155117 mitel micollab": "2026-12-19T08:20:08.353165+00:00",
   "actively exploited cve 2026 23871 meta platforms whatsapp": "2026-12-17T07:02:25.150330+00:00",
   "actively exploited cve 2026 41225 big": "2026-12-17T07:02:25.150330+00:00",
   "actively exploited cve 2026 58072 veeam service provider console": "2026-12-17T07:02:25.150330+00:00",
@@ -40056,6 +42941,7 @@
   "apache traffic server patches vulnerabilities including two cvss flaws scoring": "2026-12-18T15:22:31.128548+00:00",
   "apertus release notes": "2026-12-17T07:02:25.150330+00:00",
   "apple ios brings back icloud private relay bug exposing real addresses": "2026-12-17T07:02:25.150330+00:00",
+  "applied mathematics and computation drive technological innovation says isro sci": "2026-12-19T08:20:38.268973+00:00",
   "approximate posterior calibration": "2026-12-18T08:37:22.519869+00:00",
   "arabic asr with nvidia nemotron transcribe why the prompt language matters": "2026-12-18T05:08:38.744371+00:00",
   "arc agi benchmarking task execution from abstract goals simulated environments": "2026-12-18T15:58:34.526556+00:00",
@@ -40110,6 +42996,7 @@
   "benchmirt what are llm benchmarks actually measuring": "2026-12-17T07:02:25.150330+00:00",
   "benign overfitting and the geometry the ridge regression solution binary classif": "2026-12-18T08:37:22.519869+00:00",
   "bernstein warns risks that could test india stock market 2027": "2026-12-18T10:17:54.398003+00:00",
+  "best the week india bets big friends beyond one market": "2026-12-19T08:20:38.268973+00:00",
   "bex supply chain attack dumps production secrets into public github actions logs": "2026-12-17T07:02:25.150330+00:00",
   "beyond cpu utilization using psi diagnose kubernetes resource contention": "2026-12-17T09:08:48.879987+00:00",
   "beyond cross validation adaptive parameter selection for kernel based gradient d": "2026-12-18T08:37:22.519869+00:00",
@@ -40127,6 +43014,7 @@
   "botpsy device personal assistant with sub billion parameter agentic language mod": "2026-12-17T07:02:25.150330+00:00",
   "breaking seats security analysis commercial attendance system": "2026-12-18T08:37:22.519869+00:00",
   "breaking the curse dimensionality diffusion models efficiently learn low dimensi": "2026-12-18T08:37:22.519869+00:00",
+  "brewed space japan preps out this world beer aboard the space station": "2026-12-19T08:20:08.280788+00:00",
   "bringing climate risk into focus with genfocal": "2026-12-17T07:02:25.150330+00:00",
   "bringing dots more people chatgpt": "2026-12-17T07:02:25.150330+00:00",
   "bringing foundational models the front lines screening": "2026-12-17T07:02:25.150330+00:00",
@@ -40159,6 +43047,7 @@
   "can help scientists identify promising drug candidates": "2026-12-17T07:02:25.150330+00:00",
   "can your agent memory find the answer introducing recall eval": "2026-12-17T07:02:25.150330+00:00",
   "canada has pledged 250 billion investment india goyal says": "2026-12-18T15:22:46.840466+00:00",
+  "canadian opposition leaders question 250 billion investment commitment under ind": "2026-12-19T08:20:08.294362+00:00",
   "candiru linked wechat exploit enabled zero click code execution android via frie": "2026-12-17T15:17:45.199169+00:00",
   "catalyzing scientific impact through global partnerships and open resources": "2026-12-17T07:02:25.150330+00:00",
   "catch token misuse with agent anomaly detection": "2026-12-17T09:09:33.758764+00:00",
@@ -40249,6 +43138,8 @@
   "dario amodei keeps saying doesn know how really works not the only ceo saying": "2026-12-18T05:25:14.099151+00:00",
   "dario amodei questions zuckerberg and jensen huang over safety": "2026-12-18T05:25:14.068359+00:00",
   "dario amodei took another shot his fellow tech bosses and the cult the indispens": "2026-12-18T15:22:46.840466+00:00",
+  "data centres draw trillion proposed investments during 2026": "2026-12-19T08:20:38.268973+00:00",
+  "data centres space why tech giants are looking orbit power": "2026-12-19T08:20:38.268973+00:00",
   "data driven stochastic optimization with dependent data multiple optimality guar": "2026-12-18T08:37:22.519869+00:00",
   "databricks ceo ali ghodsi weighs potential ipo will public": "2026-12-18T05:25:20.953732+00:00",
   "databricks new agent tells ceo ali ghodsi the unvarnished truth": "2026-12-18T15:22:31.030199+00:00",
@@ -40260,10 +43151,13 @@
   "datasette enrichments datasette advent day": "2026-12-17T09:09:33.758764+00:00",
   "datasette enrichments re2 2a0": "2026-12-18T04:45:13.912608+00:00",
   "datasette graphql 2a0": "2026-12-17T09:08:48.879987+00:00",
+  "datasette import from url 1a1": "2026-12-19T08:20:08.241968+00:00",
   "datasette llama server 1a0": "2026-12-17T09:08:48.879987+00:00",
   "datasette llama server mac 1a0": "2026-12-17T09:08:48.879987+00:00",
+  "datasette open data search 1a0": "2026-12-19T08:20:08.242687+00:00",
   "datasette paper collaborative markdown documents inside datasette datasette adve": "2026-12-18T04:44:44.515993+00:00",
   "datasette secrets 3a1": "2026-12-17T09:09:33.758764+00:00",
+  "datasette unsafe root for all 1a0": "2026-12-19T08:20:38.268973+00:00",
   "dbshare town publishes sqlite databases via protocol and bluesky": "2026-12-17T09:08:48.879987+00:00",
   "decentralized convex finite sum optimization with better smoothness dependence": "2026-12-19T08:17:10.025256+00:00",
   "decision dependent stochastic optimization the role distribution dynamics": "2026-12-18T08:37:22.519869+00:00",
@@ -40292,6 +43186,7 @@
   "diagnose distributed workload failures with nvidia attribution": "2026-12-17T07:02:25.150330+00:00",
   "did agent email the right person auditing recipients redacted agent logs": "2026-12-18T08:37:22.519869+00:00",
   "did the user ask for this securing agents against intent hijacking with semantic": "2026-12-17T09:09:33.758764+00:00",
+  "didn betray anyone mira murati building openai competitor and her hollywood port": "2026-12-19T08:20:38.268973+00:00",
   "diffusiongemma faster text generation": "2026-12-17T07:02:25.150330+00:00",
   "digital currency": "2026-12-17T09:08:48.879987+00:00",
   "dimension reduction for derivative informed operator learning analysis approxima": "2026-12-18T08:35:59.455394+00:00",
@@ -40346,8 +43241,10 @@
   "evaluating alignment behavioral dispositions llms": "2026-12-17T07:02:25.150330+00:00",
   "evaluating gpu node health factories with nvidia health validation": "2026-12-17T07:02:25.150330+00:00",
   "evaluating sandbox agents with harbor gemini platform": "2026-12-17T09:09:33.758764+00:00",
+  "exclusive aws ceo matt garman reveals the next cloud platform shift agents becom": "2026-12-19T08:20:08.272858+00:00",
   "expanding access for california public servants": "2026-12-17T07:02:25.150330+00:00",
   "expanding our heat resilience data global cities": "2026-12-17T07:02:25.150330+00:00",
+  "expanding our safeguards research": "2026-12-19T08:20:38.268973+00:00",
   "experience not evidence toward evidence governed memory for clinical diagnostic ": "2026-12-18T08:37:22.519869+00:00",
   "explained for gaganyaan isro tests india 1st two stage reefing parachute": "2026-12-18T07:25:06.181224+00:00",
   "explore the codex security plugin": "2026-12-17T07:02:25.150330+00:00",
@@ -40361,6 +43258,7 @@
   "faster inference with lfm2 dspark": "2026-12-17T07:02:25.150330+00:00",
   "faster scientific simulations with new fp64 algorithms nvidia cublas": "2026-12-17T07:02:25.150330+00:00",
   "fastframes video generation interactive latency": "2026-12-17T09:08:48.879987+00:00",
+  "feal the first exam for agentic laboratories": "2026-12-19T08:20:08.366888+00:00",
   "federated learning point clouds for geometric qualification gears": "2026-12-18T08:37:22.519869+00:00",
   "feedback enhanced online multiple testing with applications conformal selection": "2026-12-18T08:37:22.519869+00:00",
   "fei fei settling into amd and helping lisa turn the chipmaker into platform comp": "2026-12-18T05:25:14.099151+00:00",
@@ -40374,6 +43272,7 @@
   "fine tuning nvidia nemotron decision for model handoff agents": "2026-12-18T04:45:13.912608+00:00",
   "fine tuning nvidia nemotron know local rules not just local languages": "2026-12-17T07:02:25.150330+00:00",
   "finite difference flow optimization post training for flow based image generator": "2026-12-17T09:08:48.879987+00:00",
+  "five fake meta muse apps apple app store hijack facebook accounts despite 2fa": "2026-12-19T08:20:38.268973+00:00",
   "five ways nvidia design maximizes the value every byte the factory": "2026-12-17T07:02:25.150330+00:00",
   "flawed signatures let researchers recover 678 bitcoin taproot private keys that ": "2026-12-17T07:02:25.150330+00:00",
   "flexible floating point precision and analysis cccl": "2026-12-18T04:45:13.912608+00:00",
@@ -40381,6 +43280,7 @@
   "flowguide future motion aware attention with hazard anticipation for monocular e": "2026-12-18T08:37:22.519869+00:00",
   "fluid natural voice translation with gemini live translate": "2026-12-17T07:02:25.150330+00:00",
   "foreign investors are not india economic report card": "2026-12-18T09:35:43.973325+00:00",
+  "foreign policy chief kallas calls for deeper india defence ties counter coercive": "2026-12-19T08:20:38.268973+00:00",
   "forget sending agents off errands the next big shift working side side": "2026-12-18T15:58:34.526556+00:00",
   "forgotten just hidden stress testing how models unlearn": "2026-12-17T07:02:25.150330+00:00",
   "formally verifying agent written full stack web apps with pdd kit": "2026-12-17T07:02:25.150330+00:00",
@@ -40395,6 +43295,7 @@
   "from assistants coworkers agents the enterprise": "2026-12-18T08:37:22.519869+00:00",
   "from atari eve online building years research games": "2026-12-17T07:02:25.150330+00:00",
   "from baseline best model customizing and hosting models with sagemaker optimizer": "2026-12-18T04:45:13.912608+00:00",
+  "from better models faster inference with etched": "2026-12-19T08:20:38.268973+00:00",
   "from claims context holistic information verification requires contextual signal": "2026-12-18T08:37:22.519869+00:00",
   "from coarse grids sparse chambers simulation observation integrated learning for": "2026-12-18T08:37:22.519869+00:00",
   "from cuda mlx how search brings decades kernel expertise apple silicon": "2026-12-17T09:08:48.879987+00:00",
@@ -40461,15 +43362,19 @@
   "get started with gpu accelerated duckdb analytics using the sirius core extensio": "2026-12-17T07:02:25.150330+00:00",
   "getting the source right not just the fact source aware verification for mcp age": "2026-12-17T07:02:25.150330+00:00",
   "gilbert tobin rethinks the business law with": "2026-12-17T07:02:25.150330+00:00",
+  "github apps now trust actions workflows credentials": "2026-12-19T08:20:08.241509+00:00",
   "github cli expiring tokens default for new sign ins": "2026-12-17T09:09:33.758764+00:00",
   "github code quality checks billing before you enable": "2026-12-18T04:45:13.912608+00:00",
   "github confirms enterprise customer data exposure breach about 300 internal repo": "2026-12-17T07:02:25.150330+00:00",
   "github copilot app versions now available the usage metrics api": "2026-12-18T04:44:44.509457+00:00",
+  "github copilot models deprecated december 2026": "2026-12-19T08:20:08.241340+00:00",
   "github copilot now generally available xcode": "2026-12-17T09:09:33.758764+00:00",
   "gitlab patches critical exiftool flaw that could enable code execution via craft": "2026-12-17T07:03:04.595038+00:00",
   "gitlab quietly shipped hidden instructions for agents pointing them file control": "2026-12-17T07:02:25.150330+00:00",
   "give your coding agents memory you own": "2026-12-17T07:02:25.150330+00:00",
   "gke granular nat predictable egress ips for every namespace with proxy fleets": "2026-12-17T09:09:33.758764+00:00",
+  "global funds bet new india search growth beyond": "2026-12-19T08:20:38.268973+00:00",
+  "global investors not look growth prospects only wendy cheong moody": "2026-12-19T08:20:38.268973+00:00",
   "global models local rivers our flood forecasting pilot with the wmo": "2026-12-17T07:02:25.150330+00:00",
   "global post election report": "2026-12-18T04:45:13.912608+00:00",
   "glucofm foundation model for continuous glucose monitoring": "2026-12-17T07:02:25.150330+00:00",
@@ -40478,9 +43383,11 @@
   "godfather yann lecun torches anthropic ceo over gatekeeping": "2026-12-18T15:22:31.128828+00:00",
   "gold poised for second weekly fall fed rate concerns loom": "2026-12-18T06:07:29.551526+00:00",
   "gondola doubles revenue its team builds more with codex": "2026-12-17T07:02:25.150330+00:00",
+  "google 2026 year review research breakthroughs for the agentic era": "2026-12-19T08:20:08.266030+00:00",
   "google agrees record billion ftc settlement over gemini child privacy violations": "2026-12-17T15:17:45.199169+00:00",
   "google deepmind and a24 announce first its kind research partnership": "2026-12-17T07:02:25.150330+00:00",
   "google deepmind and singapore government collaborate build fine tuned model for ": "2026-12-17T07:02:25.150330+00:00",
+  "google finds new way trigger critical linux kernel flaw without multipath tcp": "2026-12-19T08:20:38.268973+00:00",
   "google org supports pediatric literacy georgia": "2026-12-18T04:45:13.912608+00:00",
   "google play introduced more ways reach build and grow 2026": "2026-12-18T04:45:13.912608+00:00",
   "google research 2026 asking bold questions accelerating breakthroughs": "2026-12-17T07:02:25.150330+00:00",
@@ -40516,6 +43423,7 @@
   "hackers exploit critical vite flaw deploy havoc via shellcode hidden battery che": "2026-12-17T07:02:25.150330+00:00",
   "hackers exploit cvss sap netweaver flaw target privileged accounts": "2026-12-17T07:03:04.595038+00:00",
   "hackers exploit eight mitel micollab and mivoice flaws including critical rce bu": "2026-12-18T19:10:54.598758+00:00",
+  "hackers exploit two acronis backup plugin flaws threatening linux hosting server": "2026-12-19T08:20:08.366633+00:00",
   "hackers exploit two more acronis backup flaws cpanel privilege escalation attack": "2026-12-18T07:25:10.996527+00:00",
   "hackers now exploit max severity sap netweaver flaw attacks": "2026-12-18T08:35:58.939945+00:00",
   "hackers use malicious chrome extension hijack bank transfers and hide payment fr": "2026-12-17T07:02:25.150330+00:00",
@@ -40550,6 +43458,7 @@
   "how built intelligent chatgpt": "2026-12-18T19:10:54.598758+00:00",
   "how check and configure nvidia gpudirect storage for your platform": "2026-12-17T07:02:25.150330+00:00",
   "how churchill downs prepared paddock pro for derby scale amazon bedrock": "2026-12-17T07:02:25.150330+00:00",
+  "how cybersecurity startups are turning autonomous defense into growth engine": "2026-12-19T08:20:38.268973+00:00",
   "how databox built personalization into genie with amazon bedrock agentcore memor": "2026-12-17T07:02:25.150330+00:00",
   "how designed and trained the next fully open olmo google cloud tpus": "2026-12-18T19:10:54.598758+00:00",
   "how deutsche telekom turns conversation into connection": "2026-12-17T07:02:25.150330+00:00",
@@ -40585,6 +43494,7 @@
   "how openai performance factory keeps chatgpt fast": "2026-12-17T07:02:25.150330+00:00",
   "how operations teams use aws quick achieve operational excellence": "2026-12-18T04:45:13.912608+00:00",
   "how optimize nvfp4 attention nvidia rtx blackwell through register recycling": "2026-12-17T07:02:25.150330+00:00",
+  "how our field engineers fixed production issues faster with real time agent eval": "2026-12-19T08:20:38.268973+00:00",
   "how payermax lifted checkout conversion and payment success rate with the dynami": "2026-12-17T09:09:33.758764+00:00",
   "how peel with knife aligning fine grained manipulation with human preference": "2026-12-17T09:08:48.879987+00:00",
   "how pretty print your kubernetes yaml kyaml and why you want": "2026-12-17T09:08:48.879987+00:00",
@@ -40597,6 +43507,7 @@
   "how run nvidia cosmos local devices using hugging face diffusers": "2026-12-17T07:02:25.150330+00:00",
   "how scientists really use according new data": "2026-12-17T09:09:33.758764+00:00",
   "how sevii builds autonomous cyber defense agents with amazon bedrock": "2026-12-17T07:03:04.595038+00:00",
+  "how small wealth firm puts chatgpt codex and dots work": "2026-12-19T08:20:38.268973+00:00",
   "how snap cut reinforcement learning time gke with the same gpus": "2026-12-17T09:09:33.758764+00:00",
   "how specializing the vocabulary slms can cut inference cost real applications": "2026-12-17T07:02:25.150330+00:00",
   "how successful": "2026-12-17T09:08:48.879987+00:00",
@@ -40623,10 +43534,12 @@
   "iit bombay rosatom announce winners atomic hack india 2026 team nucleus gets mos": "2026-12-18T06:07:29.551526+00:00",
   "iit kanpur new military drone hub wants reduce india import dependence": "2026-12-18T06:07:29.551526+00:00",
   "iit madras students interact with pralhad joshi minister urges young innovators ": "2026-12-18T15:58:34.526556+00:00",
+  "ijson pyodide post1": "2026-12-19T08:20:38.268973+00:00",
   "implicit manifold reconstruction potential learning with diffusion score functio": "2026-12-18T08:35:59.122312+00:00",
   "improving breast cancer screening workflows with machine learning": "2026-12-17T07:02:25.150330+00:00",
   "improving forecasts through bias correction application heatwaves": "2026-12-18T08:37:22.519869+00:00",
   "improving the academic workflow introducing two agents for better figures and pe": "2026-12-17T07:02:25.150330+00:00",
+  "india accepted tariffs trade deal piyush goyal explains why": "2026-12-19T08:20:38.268973+00:00",
   "india bonds india bonds slip crude spike liquidity shortfall": "2026-12-18T06:07:29.551526+00:00",
   "india defence startups indigenous tech aatmanirbhar defence within reach": "2026-12-18T15:22:46.840466+00:00",
   "india defence strength powering national security through self reliance": "2026-12-18T06:07:29.551526+00:00",
@@ -40636,8 +43549,11 @@
   "india must secure critical infrastructure against cyberattacks says zscaler foun": "2026-12-18T05:25:14.099151+00:00",
   "india orders whatsapp telegram and signal bind accounts sims from january 2027": "2026-12-17T07:02:25.150330+00:00",
   "india propose raising fii limit psbs through bill winter session": "2026-12-18T06:07:29.551526+00:00",
+  "india races build jet engines drdo orders machines test materials": "2026-12-19T08:20:08.274432+00:00",
   "india rupee oil surge trade rally cloud rupee outlook": "2026-12-18T07:25:06.183289+00:00",
+  "india space sector took off 2026 private rockets revived navic and 400 start ups": "2026-12-19T08:20:38.268973+00:00",
   "indian air force aces gaganyaan parachute test india moves step closer safe astr": "2026-12-18T06:33:30.552861+00:00",
+  "indian air force set accept lca tejas mk1a jets with concessions hal has airfram": "2026-12-19T08:20:08.289496+00:00",
   "indian rupee holds near per dollar oil gains and year end caution weigh": "2026-12-18T19:10:54.598758+00:00",
   "indian rupee united states dollar inr usd exchange rate": "2026-12-18T19:10:54.598758+00:00",
   "indian scientists develop self cleaning smart glass with potential reduce depend": "2026-12-18T06:07:05.442414+00:00",
@@ -40684,6 +43600,7 @@
   "introducing gemini omni": "2026-12-17T07:02:25.150330+00:00",
   "introducing gemma 12b unified encoder free multimodal model": "2026-12-17T07:02:25.150330+00:00",
   "introducing gist the next stage smart sampling": "2026-12-17T07:02:25.150330+00:00",
+  "introducing glm amazon bedrock": "2026-12-19T08:20:38.268973+00:00",
   "introducing google antigravity": "2026-12-17T07:02:25.150330+00:00",
   "introducing gpt astra": "2026-12-17T07:02:25.150330+00:00",
   "introducing gpt astra and sol": "2026-12-17T07:02:25.150330+00:00",
@@ -40713,6 +43630,7 @@
   "investing multi agent safety research": "2026-12-17T07:02:25.150330+00:00",
   "investing san francisco": "2026-12-17T07:02:25.150330+00:00",
   "isoexec eliminating training inference mismatch llm reinforcement learning syste": "2026-12-18T08:37:22.519869+00:00",
+  "isro 2026 milestones navic restored gaganyaan moves closer launch": "2026-12-19T08:20:38.268973+00:00",
   "isro conducts key parachute tests for gaganyaan mission 1st flight likely 2027": "2026-12-18T06:07:29.551526+00:00",
   "isro tests first two stage reefing parachute system for safer gaganyaan crew mod": "2026-12-18T06:07:05.453599+00:00",
   "jakub and szymon": "2026-12-17T09:08:48.879987+00:00",
@@ -40734,6 +43652,7 @@
   "keycloak authentication bypass account takeover vulnerability": "2026-12-18T04:45:13.912608+00:00",
   "knack sample efficient the job learning for fixed option and ranking tasks": "2026-12-17T09:08:48.879987+00:00",
   "kubernetes advancing workload aware scheduling": "2026-12-17T09:08:48.879987+00:00",
+  "kubernetes better way configure file owner volume files": "2026-12-19T08:20:38.268973+00:00",
   "kubernetes changed block tracking api beta differences": "2026-12-17T09:08:48.879987+00:00",
   "kubernetes dashboard headlamp step step guide": "2026-12-17T09:08:48.879987+00:00",
   "kubernetes deprecation and removal service externalips": "2026-12-17T09:08:48.879987+00:00",
@@ -40835,7 +43754,9 @@
   "markdiffusion open source toolkit for generative watermarking latent diffusion m": "2026-12-18T08:37:22.519869+00:00",
   "market beyond your means": "2026-12-18T19:10:54.598758+00:00",
   "markets end higher buying psu banks healthcare stocks fii inflows": "2026-12-18T15:22:31.092733+00:00",
+  "markets snap two week winning streak financial stocks drag": "2026-12-19T08:20:38.268973+00:00",
   "mathbf corex rdnn unified framework for stable balanced and structured shallow e": "2026-12-18T08:35:58.973145+00:00",
+  "mathematical proof discovery with gemini": "2026-12-19T08:20:38.268973+00:00",
   "mcp apps the github copilot app": "2026-12-17T09:08:48.719434+00:00",
   "mdobench coding benchmark for multidisciplinary design optimization": "2026-12-18T08:37:22.519869+00:00",
   "measure gpu compute efficiency scale with nvidia tensor flop utilization": "2026-12-17T07:02:25.150330+00:00",
@@ -40847,6 +43768,8 @@
   "meet skydive": "2026-12-17T07:02:25.150330+00:00",
   "meet the new gemini agent built stay steps ahead": "2026-12-17T09:09:33.758764+00:00",
   "memory enforced gpu sharing kubernetes with nvidia cuda": "2026-12-17T07:02:25.150330+00:00",
+  "mercedes benz india cuts prices lakh imported models following india fta": "2026-12-19T08:20:08.307975+00:00",
+  "meta 2026 highlights muse glasses and building positive future": "2026-12-19T08:20:08.266596+00:00",
   "meta scam bacho goes musical adnan sami takes adnan scammy": "2026-12-17T09:09:33.758764+00:00",
   "methodological guidelines for reproducible empirical research with large languag": "2026-12-18T08:37:22.519869+00:00",
   "micron and apple expand partnership with american made memory": "2026-12-17T07:03:04.595038+00:00",
@@ -40966,6 +43889,7 @@
   "oil surge trade rally cloud rupee outlook": "2026-12-18T06:07:29.551526+00:00",
   "ollama": "2026-12-17T09:09:33.758764+00:00",
   "ollama rc0": "2026-12-17T09:08:48.879987+00:00",
+  "ollama rc0 add muse glimmer 20680": "2026-12-19T08:20:38.268973+00:00",
   "ollama rc0 model renderers support molmoweb2 browser actions 20604": "2026-12-18T04:45:13.912608+00:00",
   "ollama rc1 server abort interrupted cloud responses after gin recovery 20566": "2026-12-18T04:45:13.912608+00:00",
   "ollama rc2": "2026-12-18T06:23:51.611746+00:00",
@@ -41068,13 +43992,20 @@
   "putting sign language into users hands": "2026-12-17T07:02:25.150330+00:00",
   "pytorch trunk 036087ff18d0b2367f159bd21a0eae66baeb5364": "2026-12-18T04:44:44.492470+00:00",
   "pytorch trunk 088c1ca875a454f1bb67985feed5d0bd8b765034": "2026-12-17T09:09:33.758764+00:00",
+  "pytorch trunk 0f6296d23c0b9d9320db9e26a57b7136f4c15445 clean cmake config warnin": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 102bcc973406d05776314c3f051eaeceafe89cdc": "2026-12-18T05:08:38.744371+00:00",
+  "pytorch trunk 105cd3017cea06449ffefb3f430514c17d407ea4": "2026-12-19T08:20:08.223806+00:00",
+  "pytorch trunk 1228aed680bd6ff6acc1d426b6d5911664d19e90": "2026-12-19T08:20:38.268973+00:00",
+  "pytorch trunk 21ff1c792988a8a6a1e008435515126708cd8190": "2026-12-19T08:20:38.268973+00:00",
+  "pytorch trunk 23a2e68c567321787a1560d4663d5818c2acbf1b": "2026-12-19T08:20:08.228526+00:00",
   "pytorch trunk 25dbd267c2f32327f76763e4ffc9b8e9e8589d14": "2026-12-18T04:44:44.497330+00:00",
   "pytorch trunk 269b809161dab9237a6be60c018094132f1c890d triton hash update update": "2026-12-18T04:44:44.495453+00:00",
+  "pytorch trunk 270d13e8c3b266bc56893f30e4b9000761888b95": "2026-12-19T08:20:08.223122+00:00",
   "pytorch trunk 275a53c5bd89d216fda12e8477f3e637b25b1065 test xpu enable xpu for t": "2026-12-17T09:09:33.758764+00:00",
   "pytorch trunk 300532a83ff00cb2d138f6c8ecdb219e8f52b282 inductor track symbols us": "2026-12-18T04:44:44.491510+00:00",
   "pytorch trunk 3068a991d07c696b4daeeef221a7314d7e8dfe17": "2026-12-18T05:08:29.106681+00:00",
   "pytorch trunk 3309e780d696446615644ed02d32dcbda654aeab replace cudaipctypes with": "2026-12-18T04:45:13.912608+00:00",
+  "pytorch trunk 4255d0856895abd2da05f42ed7047179783fb703": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 594bbb75759ceb2778fd5f660d803c5e2cc8f41e": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 6081d7800aa068966ebe92ea40b84513a7f0ad6f add gb300 distributed tes": "2026-12-18T19:10:38.569644+00:00",
   "pytorch trunk 61eae8a1a4ec7b4b7784f3911227ef6f7a004b99": "2026-12-18T04:45:13.912608+00:00",
@@ -41085,7 +44016,10 @@
   "pytorch trunk 7fff217b6cda86a1daaaa50e69e08c3c3343119d": "2026-12-18T04:44:44.500408+00:00",
   "pytorch trunk 8a82e3fc85a38e8cbf4b967f287acc7d31ec49db update dynamic cpu amp fr": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 8e1542dbf592635f3d8e559d5db599c0073cd11e enable tensor ipc support": "2026-12-18T04:44:44.498173+00:00",
+  "pytorch trunk 90d27a71a448fc2790b4cdae028a64ba5da70e56": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 98992b77032b8a7d2168a2da47595c48da80faa7": "2026-12-18T09:35:43.973325+00:00",
+  "pytorch trunk 9d0fc4608fe29356e1d64707c6340fb4282ff9f5 update metamates merge ru": "2026-12-19T08:20:08.231685+00:00",
+  "pytorch trunk c902ab56f93a4e8372fcde8b94ae7d036c6ebf4c c10 typed dict get set fo": "2026-12-19T08:20:08.237714+00:00",
   "pytorch viable strict 1797501006 cuda graphs add rewrite d2d memcpys capture end": "2026-12-17T15:17:45.199169+00:00",
   "pytorch viable strict 1797502841 name the gb300 smoke test config smoke gb300 20": "2026-12-17T15:17:45.199169+00:00",
   "pytorch viable strict 1797506432 xpu enable intel sycl tla inductor 204028": "2026-12-17T15:17:36.797318+00:00",
@@ -41095,6 +44029,7 @@
   "pytorch viable strict 1797585693": "2026-12-18T09:35:36.844573+00:00",
   "pytorch viable strict 1797590999": "2026-12-18T15:22:31.008293+00:00",
   "pytorch viable strict 1797609016": "2026-12-18T15:58:31.332382+00:00",
+  "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
   "query google maps platform geospatial analytics bigquery with agents and skills": "2026-12-17T09:09:33.758764+00:00",
   "quest diagnostics breach exposes health data million patients": "2026-12-19T08:17:10.001928+00:00",
@@ -41126,6 +44061,7 @@
   "redis suffers security breach exposing customer database backups": "2026-12-18T08:35:58.933131+00:00",
   "reduce decision model latency for agent security with nvidia groq lpx": "2026-12-17T07:02:25.150330+00:00",
   "reduce reference bias and improve splice junction detection with nvidia parabric": "2026-12-17T07:02:25.150330+00:00",
+  "reduce your spend and accelerate coding agent development with spanner graph": "2026-12-19T08:20:38.268973+00:00",
   "reducing rollout bottlenecks reinforcement learning with nvidia dynamo": "2026-12-17T07:02:25.150330+00:00",
   "refactoring tables datasette with extract columns datasette advent day": "2026-12-17T09:08:48.725398+00:00",
   "refit llm driven adaptation mapf algorithms new agent models": "2026-12-18T08:37:22.519869+00:00",
@@ -41171,6 +44107,7 @@
   "running local llms like qwen inside datasette analyze data and build custom apps": "2026-12-17T09:08:48.731436+00:00",
   "running reasoning models within onboard compute and latency limits": "2026-12-17T07:02:25.150330+00:00",
   "rupee against dollar key factors watch oil prices recover": "2026-12-18T06:07:29.551526+00:00",
+  "rupee seen weakening 100 against dollar 2027 but bank forecasts diverge sharply": "2026-12-19T08:20:08.300777+00:00",
   "saearth interpreting earth embeddings with sparse representations and llm agents": "2026-12-18T08:37:22.519869+00:00",
   "safe learning under irreversible dynamics via asking for help": "2026-12-18T08:37:22.519869+00:00",
   "safe outputs gateway for fast online analysis sensitive data": "2026-12-18T08:37:22.519869+00:00",
@@ -41209,6 +44146,7 @@
   "scikit learn release": "2026-12-17T09:08:48.879987+00:00",
   "score accuracy and the query complexity diffusion sampling": "2026-12-18T08:37:22.519869+00:00",
   "sdr32 modern rtl sdr alternative": "2026-12-17T07:03:04.595038+00:00",
+  "search open data portals and import data into datasette datasette advent day": "2026-12-19T08:20:08.241709+00:00",
   "searching for distant planets with astra": "2026-12-17T07:02:25.150330+00:00",
   "secant guided counterfactual evolution dynamical systems via physics informed in": "2026-12-18T08:37:22.519869+00:00",
   "secret risk assessments now show enterprise public leaks": "2026-12-18T04:45:13.912608+00:00",
@@ -41223,6 +44161,7 @@
   "self spreading worm exploits critical asp net rce flaw infect microsoft iis serv": "2026-12-17T07:02:25.150330+00:00",
   "semidefinite programming relaxations and debiasing for maxcut based clustering": "2026-12-18T08:37:22.519869+00:00",
   "sensex nifty end higher psu banks rally stocks snap six day losing streak": "2026-12-18T10:30:11.685055+00:00",
+  "sensex nifty end marginally higher psu bank pharma stocks lead sectoral gains": "2026-12-19T08:20:08.314260+00:00",
   "sensex nifty end volatile session with marginal gains": "2026-12-18T15:22:46.840466+00:00",
   "sensex rises 750 pts from day low nifty reclaims 750 key reasons behind sharp ma": "2026-12-18T09:35:43.973325+00:00",
   "sensex slips over 350 pts early trade nifty below 600": "2026-12-18T06:23:51.611746+00:00",
@@ -41237,6 +44176,7 @@
   "sharp generalization for nonparametric regression interpolation space over param": "2026-12-18T08:37:22.519869+00:00",
   "shield helps technicians hand off legacy portal work with openai": "2026-12-17T07:02:25.150330+00:00",
   "shot scraper video help agents make videos their work datasette advent day": "2026-12-17T09:08:48.726729+00:00",
+  "show 107 tok one rtx 3090 with mistral nano 95b": "2026-12-19T08:20:38.268973+00:00",
   "show and built wisdom playground with": "2026-12-17T07:03:04.595038+00:00",
   "side channel attack could leak 1password vault data any site": "2026-12-19T08:17:17.800264+00:00",
   "siemens building access for android ios": "2026-12-17T07:02:25.150330+00:00",
@@ -41286,17 +44226,20 @@
   "start building with nano banana lite and gemini omni flash": "2026-12-17T07:02:25.150330+00:00",
   "state open source hugging face fall 2026": "2026-12-17T07:02:25.150330+00:00",
   "statistically optimal and near linear time hypothesis selection": "2026-12-17T09:08:48.879987+00:00",
+  "staying the loop measuring human oversight agent mediated research": "2026-12-19T08:20:38.268973+00:00",
   "stem fission source separation using pre learned embeddings": "2026-12-18T08:37:22.519869+00:00",
   "step toward defining the standard model lattice": "2026-12-17T07:02:25.150330+00:00",
   "stochastic bilevel optimization with heavy tailed noise": "2026-12-18T08:37:22.519869+00:00",
   "stock futures slip micron earnings pull nasdaq lower": "2026-12-18T10:08:05.589342+00:00",
   "stock market highlights sensex ends flat nifty 660 trent itc gain infosys wipro ": "2026-12-18T06:07:29.551526+00:00",
+  "stock price market indices price stock performance comparison": "2026-12-19T08:20:38.268973+00:00",
   "stocks surge nasdaq leaps more than tech powers rally": "2026-12-18T06:07:29.551526+00:00",
   "stop sparse task orthogonal projections for controlled sharing multi task recomm": "2026-12-18T08:37:22.519869+00:00",
   "streaming contextual biasing for device speech llms": "2026-12-18T08:37:22.519869+00:00",
   "streaming market data scale with nvidia holoscan finance": "2026-12-17T07:03:04.595038+00:00",
   "strengthening india space sovereignty": "2026-12-18T06:07:29.551526+00:00",
   "strengthening nato and allied cyber defenses with": "2026-12-17T07:02:25.150330+00:00",
+  "strengthening security through modernization": "2026-12-19T08:20:38.268973+00:00",
   "strengthening singapore future new national partnership": "2026-12-17T07:02:25.150330+00:00",
   "strengthening the fight against online child sexual abuse with new tools and sup": "2026-12-17T07:02:25.150330+00:00",
   "structure before scale exploratory evidence formatting user interaction historie": "2026-12-18T08:35:59.102361+00:00",
@@ -41314,6 +44257,7 @@
   "suspected hack for hire group targets gulf strategic sectors with targeted crede": "2026-12-17T09:40:33.071385+00:00",
   "suspected iranian hackers use fake atlantic council and cbs news sites deliver b": "2026-12-18T15:22:46.840466+00:00",
   "svarm linear support varifold machines for classification and regression geometr": "2026-12-18T08:37:22.519869+00:00",
+  "swarmholler search anna archive and other book and paper catalogs offline": "2026-12-19T08:20:38.268973+00:00",
   "swarms flocks gangs how build train and evaluate multi agent systems": "2026-12-17T07:02:25.150330+00:00",
   "swarms solos messageboards and artifactory when does help let swarm talk": "2026-12-17T07:02:25.150330+00:00",
   "symmetric rank methods": "2026-12-18T08:37:22.519869+00:00",
@@ -41353,6 +44297,7 @@
   "the effectiveness the transform method quadratic optimization": "2026-12-18T08:37:22.519869+00:00",
   "the end anna archive": "2026-12-17T07:03:04.595038+00:00",
   "the finest qwen4 harness adapters single lora adapter for efficient agentic codi": "2026-12-18T15:22:46.840466+00:00",
+  "the future libjpeg turbo": "2026-12-19T08:20:38.268973+00:00",
   "the future practice enabling teachers create learning interactives with generati": "2026-12-17T07:02:25.150330+00:00",
   "the gentle singularity": "2026-12-17T09:08:48.879987+00:00",
   "the godmother weeks into chip job amd she says the still can check the frontier ": "2026-12-18T05:25:14.099151+00:00",
@@ -41381,6 +44326,7 @@
   "thinking less answering faster fine tuning gemma for bigquery conversational ana": "2026-12-18T19:10:54.598758+00:00",
   "thinking recall how reasoning unlocks parametric knowledge llms": "2026-12-17T07:02:25.150330+00:00",
   "this day space dec 1962 nasa launches explorer spacecraft hunt micrometeoroids n": "2026-12-18T06:07:05.447416+00:00",
+  "this day space dec 1999 nasa launches terra earth watching satellite year missio": "2026-12-19T08:20:08.284615+00:00",
   "this day space dec 2012 nasa twin grail spacecraft crash into the moon after run": "2026-12-18T06:07:29.551526+00:00",
   "threatsday nvidia zero click rce linux backdoor returns antivirus killing driver": "2026-12-17T07:02:25.150330+00:00",
   "threatsday second account hijack powered bank hacks 100 critical flaws and more ": "2026-12-18T04:45:13.912608+00:00",
@@ -41471,9 +44417,11 @@
   "voice code bench joins the open asr leaderboard": "2026-12-17T07:02:25.150330+00:00",
   "want rent internet address the white house": "2026-12-17T07:02:25.150330+00:00",
   "watch cnbc full interview with ibm ceo arvind krishna": "2026-12-18T05:25:14.099151+00:00",
+  "watch cnbc full interview with micron ceo sanjay mehrotra": "2026-12-19T08:20:08.267906+00:00",
   "watch rally accelerates chip stocks stage historic comeback": "2026-12-18T06:07:29.551526+00:00",
   "waxal large scale open resource for african language speech technology": "2026-12-17T07:02:25.150330+00:00",
   "ways boost moe inference nvidia dgx spark": "2026-12-17T07:02:25.150330+00:00",
+  "weak discretionary spending points gradual recovery for indian": "2026-12-19T08:20:38.268973+00:00",
   "weathernext model achieves breakthrough forecasting cyclones": "2026-12-17T07:02:25.150330+00:00",
   "webinar how browser based attacks bypass traditional security defenses": "2026-12-17T07:03:04.595038+00:00",
   "weekly scheduled scans for repositories": "2026-12-17T09:09:33.758764+00:00",
@@ -41516,6 +44464,7 @@
   "who runs the ransomware group qilin": "2026-12-17T07:02:25.150330+00:00",
   "who satheesh reddy former drdo chief behind mission shakti elected aiaa fellow o": "2026-12-18T06:07:29.551526+00:00",
   "who thomas kurian meet the india born tech executive leading google cloud consid": "2026-12-18T15:22:31.128828+00:00",
+  "why europe search data sharing mandate puts users privacy risk": "2026-12-19T08:20:38.268973+00:00",
   "why kubernetes job still pending tracing kueue admission with headlamp": "2026-12-17T09:08:48.879987+00:00",
   "why your fine tuning job takes longer than the flops say": "2026-12-17T07:02:25.150330+00:00",
   "windscribe leaving canada": "2026-12-17T07:03:04.595038+00:00",
