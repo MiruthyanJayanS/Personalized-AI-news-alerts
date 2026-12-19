@@ -3150,6 +3150,7 @@
   "97e64618c0b233d7": "2026-12-17T07:02:25.150330+00:00",
   "97eeb16efc6f3bb5": "2026-12-17T07:02:25.150330+00:00",
   "9805d51c4e0e1bd1": "2026-12-17T07:02:25.150330+00:00",
+  "9805e209c619181c": "2026-12-19T15:13:17.062040+00:00",
   "980f5a5347002d7c": "2026-12-17T09:08:48.879987+00:00",
   "984223f109f3360b": "2026-12-17T07:02:25.150330+00:00",
   "98485e87b11cdb2c": "2026-12-18T04:45:13.912608+00:00",
@@ -3507,6 +3508,7 @@
   "d17ebbb24a70934c": "2026-12-18T06:07:29.551526+00:00",
   "d1914c6140c3ffe0": "2026-12-18T04:44:44.482750+00:00",
   "d1d4bdd72b07c773": "2026-12-19T08:20:38.268973+00:00",
+  "d1e019986aeb822c": "2026-12-19T15:13:17.062040+00:00",
   "d1e5c84e59e957fe": "2026-12-17T09:08:48.879987+00:00",
   "d1fe99877d8e0d23": "2026-12-17T07:02:25.150330+00:00",
   "d2296a64c0dc3b89": "2026-12-17T07:02:25.150330+00:00",
@@ -43309,6 +43311,74 @@
     ]
    },
    "ts": "2026-12-19T14:28:27.111087+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "24-year-old",
+     "assistant",
+     "college",
+     "dropout",
+     "meet",
+     "meta",
+     "muse",
+     "noah",
+     "shinn",
+     "taking",
+     "viral",
+     "whose"
+    ],
+    "title": [
+     "24-year-old",
+     "assistant",
+     "college",
+     "dropout",
+     "meet",
+     "meta",
+     "muse",
+     "noah",
+     "shinn",
+     "taking",
+     "viral",
+     "whose"
+    ]
+   },
+   "ts": "2026-12-19T15:13:17.062040+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "commercial",
+     "component",
+     "factorie",
+     "gets",
+     "india",
+     "industry",
+     "inv",
+     "move",
+     "production",
+     "review",
+     "semiconductor"
+    ],
+    "title": [
+     "2026",
+     "commercial",
+     "component",
+     "factorie",
+     "gets",
+     "india",
+     "industry",
+     "inv",
+     "move",
+     "production",
+     "review",
+     "semiconductor"
+    ]
+   },
+   "ts": "2026-12-19T15:13:17.062040+00:00"
   }
  ],
  "titles": {
@@ -43323,6 +43393,7 @@
   "1password links november security breach fake job interview": "2026-12-18T08:35:58.931070+00:00",
   "1rc0 perf qwen4exp add sm100 and skinny gemm plans 69529": "2026-12-17T07:02:25.150330+00:00",
   "2026 cyber threat trends soc can afford ignore 2027": "2026-12-17T07:02:25.150330+00:00",
+  "2026 review india semiconductor factories move commercial production component i": "2026-12-19T15:13:17.062040+00:00",
   "aasist4 large scale study speech deepfake detection across foundation models dat": "2026-12-18T10:08:02.334704+00:00",
   "abundant intelligence": "2026-12-17T09:08:48.879987+00:00",
   "accelerate data preparation with the amazon sagemaker optimizer": "2026-12-17T07:02:25.150330+00:00",
@@ -44277,6 +44348,7 @@
   "measuring progress toward agi cognitive framework": "2026-12-17T07:02:25.150330+00:00",
   "measuring the impact learning with sierra leone and beyond": "2026-12-17T07:02:25.150330+00:00",
   "mech compact multimodal wearable representations for participant independent act": "2026-12-18T08:37:22.519869+00:00",
+  "meet noah shinn the year old college dropout whose viral assistant taking meta m": "2026-12-19T15:13:17.062040+00:00",
   "meet pawan kumar chandana the former isro engineer who left secure career build ": "2026-12-18T10:08:05.589342+00:00",
   "meet skydive": "2026-12-17T07:02:25.150330+00:00",
   "meet the new gemini agent built stay steps ahead": "2026-12-17T09:09:33.758764+00:00",
