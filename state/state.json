@@ -2900,6 +2900,7 @@
   "669b0798240609c7": "2026-12-17T07:02:25.150330+00:00",
   "66a1f3636f1f68aa": "2026-12-17T09:08:48.879987+00:00",
   "66a22631f3539625": "2026-12-17T07:02:25.150330+00:00",
+  "66c09840c921aad4": "2026-12-20T19:37:15.372959+00:00",
   "66f9073e55af8d21": "2026-12-17T07:02:25.150330+00:00",
   "67201bfd1bac3549": "2026-12-18T04:44:44.491510+00:00",
   "672a064d08386d3d": "2026-12-18T05:08:38.744371+00:00",
@@ -3038,6 +3039,7 @@
   "7b1451fc786c34f9": "2026-12-17T07:02:25.150330+00:00",
   "7b1a45eb0a6a905c": "2026-12-17T07:02:25.150330+00:00",
   "7b716b1d146e1894": "2026-12-17T09:09:33.758764+00:00",
+  "7bbd4c596994aabf": "2026-12-20T19:37:15.362981+00:00",
   "7c0546592b7ab868": "2026-12-17T07:02:25.150330+00:00",
   "7c069b2a8415008f": "2026-12-19T08:20:08.223122+00:00",
   "7c0adb547ae2a28e": "2026-12-18T08:35:59.013505+00:00",
@@ -3945,6 +3947,7 @@
   "f79dc7a5da3acac8": "2026-12-17T09:08:48.707863+00:00",
   "f7c130ca5a5543b1": "2026-12-20T08:36:12.492222+00:00",
   "f7dd334d631adf7d": "2026-12-17T07:02:25.150330+00:00",
+  "f80b68f25dd7bfe6": "2026-12-20T19:37:15.367222+00:00",
   "f8307bcee8f92642": "2026-12-20T08:32:06.166941+00:00",
   "f84813837de693ea": "2026-12-17T07:02:25.150330+00:00",
   "f856727966c13712": "2026-12-18T08:37:22.519869+00:00",
@@ -47016,6 +47019,115 @@
     ]
    },
    "ts": "2026-12-20T18:44:11.772112+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1797792782",
+     "210001",
+     "210004",
+     "backward",
+     "character-by-character",
+     "closure",
+     "crashing",
+     "deque",
+     "digraph.forward",
+     "first",
+     "fix",
+     "fixe",
+     "iterating",
+     "lookup",
+     "module",
+     "module-name",
+     "multi-character",
+     "name",
+     "packageexporter.all",
+     "path",
+     "pytorch",
+     "seed",
+     "seeded",
+     "set",
+     "sets",
+     "single-element",
+     "src",
+     "strict",
+     "string",
+     "successor",
+     "transitive",
+     "viable",
+     "working"
+    ],
+    "title": [
+     "1797792782",
+     "210004",
+     "fix",
+     "module",
+     "multi-character",
+     "name",
+     "packageexporter.all",
+     "path",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-20T19:37:15.362981+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "202",
+     "4102f7764062da2e3b052c6627969a5104716419",
+     "autograd.function.apply",
+     "custom",
+     "don",
+     "metadata",
+     "pass",
+     "pytorch",
+     "through",
+     "trunk"
+    ],
+    "title": [
+     "4102f7764062da2e3b052c6627969a5104716419",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-20T19:37:15.367222+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "andhra",
+     "announce",
+     "chip",
+     "europe",
+     "export",
+     "first",
+     "india",
+     "indigenou",
+     "pradesh",
+     "quantum",
+     "unveil"
+    ],
+    "title": [
+     "andhra",
+     "announce",
+     "chip",
+     "europe",
+     "export",
+     "first",
+     "india",
+     "indigenou",
+     "pradesh",
+     "quantum",
+     "unveil"
+    ]
+   },
+   "ts": "2026-12-20T19:37:15.372959+00:00"
   }
  ],
  "titles": {
@@ -47142,6 +47254,7 @@
   "analyzing technical documents with deep review": "2026-12-17T07:02:25.150330+00:00",
   "and jessica": "2026-12-17T09:08:48.879987+00:00",
   "anderson mixing bures wasserstein space gaussian measures": "2026-12-18T08:37:22.519869+00:00",
+  "andhra pradesh unveil india indigenous quantum chip announce first exports and e": "2026-12-20T19:37:15.372959+00:00",
   "andrew backed kira learning the operating system for schools": "2026-12-19T18:42:10.301511+00:00",
   "announcing adk for java graph based workflows for production jvm agents": "2026-12-17T09:09:33.758764+00:00",
   "announcing adk for kotlin graph based workflows and production ready agents for ": "2026-12-17T09:08:48.707863+00:00",
@@ -48299,6 +48412,7 @@
   "pytorch trunk 3068a991d07c696b4daeeef221a7314d7e8dfe17": "2026-12-18T05:08:29.106681+00:00",
   "pytorch trunk 3309e780d696446615644ed02d32dcbda654aeab replace cudaipctypes with": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 377532c0ebb719b67a4d439fa78afc7d48a41ac7 custom bump mutated argum": "2026-12-19T18:42:10.264047+00:00",
+  "pytorch trunk 4102f7764062da2e3b052c6627969a5104716419": "2026-12-20T19:37:15.367222+00:00",
   "pytorch trunk 4255d0856895abd2da05f42ed7047179783fb703": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 43085962b96497c21abfec267375777c49ba5f85": "2026-12-20T15:28:35.608188+00:00",
   "pytorch trunk 48626706d05ee2583f04bafe7aa271ccceef27d0 dynamo support bytearray ": "2026-12-20T08:36:12.492222+00:00",
@@ -48339,6 +48453,7 @@
   "pytorch viable strict 1797753027": "2026-12-20T08:36:12.490862+00:00",
   "pytorch viable strict 1797758428 torchtitan hash update update the pinned torcht": "2026-12-20T09:46:37.109980+00:00",
   "pytorch viable strict 1797774621": "2026-12-20T15:28:29.890850+00:00",
+  "pytorch viable strict 1797792782 fix packageexporter all paths multi character m": "2026-12-20T19:37:15.362981+00:00",
   "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "qualcomm ceo cristiano amon weighs data center demand": "2026-12-20T09:46:37.126315+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
