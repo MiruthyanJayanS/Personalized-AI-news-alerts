@@ -4535,6 +4535,7 @@
   "59b73359242c586e": "2026-12-17T07:02:25.150330+00:00",
   "59ea06c82b03e46b": "2026-12-17T07:03:04.595038+00:00",
   "59f1bf3e6f68d026": "2026-12-18T04:45:13.912608+00:00",
+  "5a081d278a9d11aa": "2026-12-22T21:04:31.397790+00:00",
   "5a277f4c60f04580": "2026-12-18T05:25:14.099151+00:00",
   "5a3bc6c31305c86a": "2026-12-19T14:28:27.111087+00:00",
   "5a77f8cdd42ca010": "2026-12-18T19:10:54.598758+00:00",
@@ -5021,6 +5022,7 @@
   "90ad6989589c4af7": "2026-12-22T09:19:36.416934+00:00",
   "90cb7274ef7bf3c0": "2026-12-18T08:37:22.519869+00:00",
   "90cd0543c30b905a": "2026-12-19T08:20:08.280788+00:00",
+  "90cd1b17d5f8dc25": "2026-12-22T21:04:31.397790+00:00",
   "90d79223706ea3ab": "2026-12-17T07:02:25.150330+00:00",
   "90df6875c331f8fe": "2026-12-18T06:07:29.551526+00:00",
   "90f58829dc8e99b0": "2026-12-18T08:35:59.342676+00:00",
@@ -65113,6 +65115,70 @@
     ]
    },
    "ts": "2026-12-22T20:31:02.998681+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ceo",
+     "investor",
+     "leadership",
+     "nvidia",
+     "research",
+     "show",
+     "slump",
+     "still",
+     "worried"
+    ],
+    "title": [
+     "ceo",
+     "investor",
+     "leadership",
+     "nvidia",
+     "research",
+     "show",
+     "slump",
+     "still",
+     "worried"
+    ]
+   },
+   "ts": "2026-12-22T21:04:31.397790+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bank",
+     "candlestick",
+     "chart",
+     "closed",
+     "daily",
+     "doji",
+     "forming",
+     "investor",
+     "mean",
+     "next",
+     "nifty",
+     "pattern",
+     "shop"
+    ],
+    "title": [
+     "bank",
+     "candlestick",
+     "chart",
+     "closed",
+     "daily",
+     "doji",
+     "forming",
+     "investor",
+     "mean",
+     "next",
+     "nifty",
+     "pattern",
+     "shop"
+    ]
+   },
+   "ts": "2026-12-22T21:04:31.397790+00:00"
   }
  ],
  "titles": {
@@ -65325,6 +65391,7 @@
   "bair corl 2026": "2026-12-17T09:08:48.716928+00:00",
   "bair neurips 2026": "2026-12-17T09:08:48.715841+00:00",
   "balance lead volume and lead quality your google ads campaigns": "2026-12-17T09:09:33.758764+00:00",
+  "bank nifty closed shop after forming doji candlestick pattern daily chart what m": "2026-12-22T21:04:31.397790+00:00",
   "bayesian estimation causal effects using proxies latent interference network": "2026-12-18T08:37:22.519869+00:00",
   "bayesian predictive inference beyond martingales": "2026-12-18T08:37:22.519869+00:00",
   "bayesian transfer learning for artificially intelligent geospatial systems predi": "2026-12-18T08:37:22.519869+00:00",
@@ -66512,6 +66579,7 @@
   "nvidia rtx spark powers neural rendering and characters games": "2026-12-17T07:02:25.150330+00:00",
   "nvidia run now open source part nvidia dsx factory platform": "2026-12-17T07:02:25.150330+00:00",
   "nvidia sam stanwyck super intelligence simulation and error correction breakthro": "2026-12-17T09:08:48.879987+00:00",
+  "nvidia slump shows investors still worried about leadership research ceo says": "2026-12-22T21:04:31.397790+00:00",
   "nvidia space computing platform expands computing orbit and accelerates geospati": "2026-12-17T07:02:25.150330+00:00",
   "nvidia stock lutnick rally looks like desperation": "2026-12-18T19:10:38.623449+00:00",
   "nvidia tensorrt llm delivers fastest mlperf training nvidia vera rubin": "2026-12-17T07:02:25.150330+00:00",
