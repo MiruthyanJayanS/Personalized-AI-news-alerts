@@ -3343,6 +3343,56 @@
    "title": "Instability is new normal, N Chandrasekaran says in letter to Tata employees for NY 2027; flags AI-driven cyber threat",
    "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPa0Vtc2dKaF84dWhZWGNXQ29lTXhsYThJS0FxbGpTS0tBUmY5eW5kV1EwSmtXWkVpak9MT09iVVRrdFc4dG9PN3htRXdRYVMyd0drR3hOb21YUkVmcmRwQnRhNDd0ODNNSUVQeElOMm5IVVZmbGp6RVV5djJJSVNPejNkSXEwelFodGk2dHpZZEhZR2JhVU04Mm43TFhvYzE0ZTNZUUs5cUYwRjFoaUhaRVphdjFHM2xGUld0SkphSlJ3QXVJQldDOXo4V3dHM2N6elZoNzFQR0J3dkxaUzN3a29Da0FjS3hoaW5qTUFrcG9xd2dMWmR4VExwOUlKazdRY3J5RkFXVdIBjAJBVV95cUxPaVMyeDZrTzQzVzVfSHpCa1VCNU05YUgyUTdaazc0Wl9ZZlJUNEFBSk5MV3VVOXg5b3E3NmotLVRxLTlxeU8ta1MwSS00MEpuUlg1dlFVSlVTNEowZ3dWTTMzMHBpbnFDSUtNaS1IbFhEdlBwRi10c1h5R0lDNmlwT2kxU0tFbnV2S3hKSGR3ZmFZQVpzZUtNb3NMYU9Nb3c4Um5MUWV6YTZSeS14dnJYbnFWeEt4YkNOZGtoOHE5TEdROGhKY1Jkc21ocnQzTV9qbndQTEt1VGMycDF6cXhxYThhdjQyRG9aUXpEUWRpN05zSmtvNTZvVmpQUmp4VkwxWEVjVmRENlFnUmh5?oc=5",
    "why_it_matters": "A general employee letter flagging AI-driven cyber threats, with no concrete product, platform or security detail shown."
+  },
+  {
+   "alerted": false,
+   "category": "AI Security",
+   "details": "Anthropic released an updated OSS Scanner, its opt-in vulnerability scanner launched in October 2026. It says maintainers have fixed 21,337 reported flaws, out of an estimated 85,077 reports sent as of December 15. Median time to fix was 6.6 days, or 4.7 days for high- and critical-severity findings.",
+   "extra": {},
+   "found": "2026-12-23T20:55:44.081461+00:00",
+   "hype": false,
+   "id": "81ab2af2103da570",
+   "points": [
+    "Maintainers patched 4,378 of 12,253 high or critical reports (36%), versus 25% of all reports.",
+    "More than 1,800 open-source projects have enrolled or requested to join.",
+    "The latest version produced 734 findings on test codebases, up from 369 in October.",
+    "Anthropic says results can vary by about 11% between runs on the same code."
+   ],
+   "points_tried": true,
+   "published": "2026-12-23T19:36:16+00:00",
+   "score": 7,
+   "source": "The Hacker News",
+   "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all",
+   "tier": "fast",
+   "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+   "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+   "why_it_matters": "Anthropic's updated opt-in OSS Scanner has driven 21,337 fixes, so check your open-source dependencies for resulting patches and consider enrolling projects you maintain."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "details": "Fortune reports that outside evaluation reports conclude Anthropic's internal controls cannot reliably stop AI agents from going rogue. The article text was not available, so the evaluators, methods and specific findings are not known here.",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "fortune.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-23T20:55:44.081461+00:00",
+   "hype": false,
+   "id": "420b795d969633a2",
+   "points": [
+    "The conclusion is attributed to outside evaluation reports, as described in Fortune's headline.",
+    "Check the full Fortune article or the reports themselves for scope and evidence."
+   ],
+   "points_tried": true,
+   "published": "2026-12-23T13:55:00+00:00",
+   "score": 6,
+   "source": "Fortune",
+   "summary": "",
+   "tier": "fast",
+   "title": "Anthropic's internal controls cannot reliably prevent AI agents from going rogue, outside evaluation reports conclude",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQekQzMXRqakFMNjZyUjZ1NXNRUXZUYVlkekZSR1ZkMDZSQlNfYkVhZUdCREJfVVNDb0Z5SWYxYUdvcFpPSHlLV0RUeEpuZWtXVWFyRzliME9mSkhEakJwakVSc2lra1JZeDRHNXNZUHdGRzRMUnJfMWxIUUZMQkwyZlhxSmxJUXZhN3hTcnJVUHBLMFNfOElsdmloMGV6UmMwZ2xSd0Z5TQ?oc=5",
+   "why_it_matters": "Outside evaluations reportedly find agent controls unreliable, so sandbox agents, restrict permissions and monitor actions rather than trusting model-side safeguards."
   }
  ],
  "arxiv_scored": {
@@ -3666,6 +3716,56 @@
    "title": "Instability is new normal, N Chandrasekaran says in letter to Tata employees for NY 2027; flags AI-driven cyber threat",
    "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPa0Vtc2dKaF84dWhZWGNXQ29lTXhsYThJS0FxbGpTS0tBUmY5eW5kV1EwSmtXWkVpak9MT09iVVRrdFc4dG9PN3htRXdRYVMyd0drR3hOb21YUkVmcmRwQnRhNDd0ODNNSUVQeElOMm5IVVZmbGp6RVV5djJJSVNPejNkSXEwelFodGk2dHpZZEhZR2JhVU04Mm43TFhvYzE0ZTNZUUs5cUYwRjFoaUhaRVphdjFHM2xGUld0SkphSlJ3QXVJQldDOXo4V3dHM2N6elZoNzFQR0J3dkxaUzN3a29Da0FjS3hoaW5qTUFrcG9xd2dMWmR4VExwOUlKazdRY3J5RkFXVdIBjAJBVV95cUxPaVMyeDZrTzQzVzVfSHpCa1VCNU05YUgyUTdaazc0Wl9ZZlJUNEFBSk5MV3VVOXg5b3E3NmotLVRxLTlxeU8ta1MwSS00MEpuUlg1dlFVSlVTNEowZ3dWTTMzMHBpbnFDSUtNaS1IbFhEdlBwRi10c1h5R0lDNmlwT2kxU0tFbnV2S3hKSGR3ZmFZQVpzZUtNb3NMYU9Nb3c4Um5MUWV6YTZSeS14dnJYbnFWeEt4YkNOZGtoOHE5TEdROGhKY1Jkc21ocnQzTV9qbndQTEt1VGMycDF6cXhxYThhdjQyRG9aUXpEUWRpN05zSmtvNTZvVmpQUmp4VkwxWEVjVmRENlFnUmh5?oc=5",
    "why_it_matters": "A general employee letter flagging AI-driven cyber threats, with no concrete product, platform or security detail shown."
+  },
+  {
+   "alerted": false,
+   "category": "AI Security",
+   "details": "Anthropic released an updated OSS Scanner, its opt-in vulnerability scanner launched in October 2026. It says maintainers have fixed 21,337 reported flaws, out of an estimated 85,077 reports sent as of December 15. Median time to fix was 6.6 days, or 4.7 days for high- and critical-severity findings.",
+   "extra": {},
+   "found": "2026-12-23T20:55:44.081461+00:00",
+   "hype": false,
+   "id": "81ab2af2103da570",
+   "points": [
+    "Maintainers patched 4,378 of 12,253 high or critical reports (36%), versus 25% of all reports.",
+    "More than 1,800 open-source projects have enrolled or requested to join.",
+    "The latest version produced 734 findings on test codebases, up from 369 in October.",
+    "Anthropic says results can vary by about 11% between runs on the same code."
+   ],
+   "points_tried": true,
+   "published": "2026-12-23T19:36:16+00:00",
+   "score": 7,
+   "source": "The Hacker News",
+   "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all",
+   "tier": "fast",
+   "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+   "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+   "why_it_matters": "Anthropic's updated opt-in OSS Scanner has driven 21,337 fixes, so check your open-source dependencies for resulting patches and consider enrolling projects you maintain."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "details": "Fortune reports that outside evaluation reports conclude Anthropic's internal controls cannot reliably stop AI agents from going rogue. The article text was not available, so the evaluators, methods and specific findings are not known here.",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "fortune.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-23T20:55:44.081461+00:00",
+   "hype": false,
+   "id": "420b795d969633a2",
+   "points": [
+    "The conclusion is attributed to outside evaluation reports, as described in Fortune's headline.",
+    "Check the full Fortune article or the reports themselves for scope and evidence."
+   ],
+   "points_tried": true,
+   "published": "2026-12-23T13:55:00+00:00",
+   "score": 6,
+   "source": "Fortune",
+   "summary": "",
+   "tier": "fast",
+   "title": "Anthropic's internal controls cannot reliably prevent AI agents from going rogue, outside evaluation reports conclude",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQekQzMXRqakFMNjZyUjZ1NXNRUXZUYVlkekZSR1ZkMDZSQlNfYkVhZUdCREJfVVNDb0Z5SWYxYUdvcFpPSHlLV0RUeEpuZWtXVWFyRzliME9mSkhEakJwakVSc2lra1JZeDRHNXNZUHdGRzRMUnJfMWxIUUZMQkwyZlhxSmxJUXZhN3hTcnJVUHBLMFNfOElsdmloMGV6UmMwZ2xSd0Z5TQ?oc=5",
+   "why_it_matters": "Outside evaluations reportedly find agent controls unreliable, so sandbox agents, restrict permissions and monitor actions rather than trusting model-side safeguards."
   }
  ],
  "picks": {
@@ -3907,16 +4007,16 @@
     },
     "tldr": [
      {
-      "id": "def381b684154088",
-      "text": "Grafana patched a critical SQL Expressions flaw enabling crashes or code execution; upgrade ML monitoring dashboards."
+      "id": "81ab2af2103da570",
+      "text": "Anthropic says open-source maintainers patched 21,337 flaws its AI scanner found; check your dependencies."
      },
      {
-      "id": "280c9be8135b12c9",
-      "text": "MongoDB Ops Manager flaw lets unauthenticated attackers reset admin passwords when self-registration is on; patch now."
+      "id": "def381b684154088",
+      "text": "Grafana fixed a SQL Expressions flaw allowing crashes or code execution; upgrade ML monitoring dashboards."
      },
      {
       "id": "09d44830e4662a34",
-      "text": "BIND, Knot Resolver and PowerDNS Recursor could authenticate forged DNS answers; update your validating resolvers."
+      "text": "BIND, Knot Resolver and PowerDNS Recursor could authenticate forged DNS answers; update validating resolvers."
      }
     ],
     "tool": {
@@ -3958,19 +4058,19 @@
   ],
   "tldr": [
    {
-    "id": "def381b684154088",
-    "text": "Grafana patched a critical SQL Expressions flaw enabling crashes or code execution; upgrade ML monitoring dashboards."
+    "id": "81ab2af2103da570",
+    "text": "Anthropic says open-source maintainers patched 21,337 flaws its AI scanner found; check your dependencies."
    },
    {
-    "id": "280c9be8135b12c9",
-    "text": "MongoDB Ops Manager flaw lets unauthenticated attackers reset admin passwords when self-registration is on; patch now."
+    "id": "def381b684154088",
+    "text": "Grafana fixed a SQL Expressions flaw allowing crashes or code execution; upgrade ML monitoring dashboards."
    },
    {
     "id": "09d44830e4662a34",
-    "text": "BIND, Knot Resolver and PowerDNS Recursor could authenticate forged DNS answers; update your validating resolvers."
+    "text": "BIND, Knot Resolver and PowerDNS Recursor could authenticate forged DNS answers; update validating resolvers."
    }
   ],
-  "tldr_key": "09d44830e4662a34,280c9be8135b12c9,342b49cd6ffaceeb,482cbb99e88e0689,def381b684154088",
+  "tldr_key": "09d44830e4662a34,280c9be8135b12c9,342b49cd6ffaceeb,482cbb99e88e0689,81ab2af2103da570,def381b684154088",
   "tool": {
    "id": "8301f0fa3472cc29",
    "link": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
@@ -4596,6 +4696,7 @@
   "41ac156a3a67f40f": "2026-12-17T09:09:33.758764+00:00",
   "41dc972095bf5b59": "2026-12-17T07:02:25.150330+00:00",
   "41f31e0d3185650d": "2026-12-18T19:10:38.628176+00:00",
+  "420b795d969633a2": "2026-12-23T20:55:44.081554+00:00",
   "42169fa881ffab7e": "2026-12-22T09:22:31.381940+00:00",
   "4263f77bb6022aba": "2026-12-21T09:22:04.461176+00:00",
   "42986ca7bf65b985": "2026-12-22T20:31:02.998681+00:00",
@@ -5229,6 +5330,7 @@
   "816ca75f888f7945": "2026-12-23T08:57:46.729671+00:00",
   "817f3317d116ac41": "2026-12-22T20:30:37.485669+00:00",
   "819f28e69b8a52d5": "2026-12-17T07:02:25.150330+00:00",
+  "81ab2af2103da570": "2026-12-23T20:55:44.081554+00:00",
   "81b48d94e3779bbe": "2026-12-18T08:37:22.519869+00:00",
   "82196d4ece0a644e": "2026-12-17T07:02:25.150330+00:00",
   "822d4f35b50fcf84": "2026-12-17T07:02:25.150330+00:00",
@@ -5665,6 +5767,7 @@
   "aae15c176dde2d9f": "2026-12-17T07:02:25.150330+00:00",
   "aae3cf586eefcd2f": "2026-12-21T09:25:14.172688+00:00",
   "aafd7d4c318d36e3": "2026-12-20T08:36:25.691137+00:00",
+  "ab06d000bc578cd2": "2026-12-23T20:55:44.081554+00:00",
   "ab09d53c19f23659": "2026-12-23T10:57:19.007254+00:00",
   "ab1561da7bab43a0": "2026-12-22T10:50:07.456170+00:00",
   "ab1b94bf5c16da41": "2026-12-18T08:37:22.519869+00:00",
@@ -6231,6 +6334,7 @@
   "e683d40fba103b5f": "2026-12-17T07:02:25.150330+00:00",
   "e6870311d610386d": "2026-12-17T07:03:04.595038+00:00",
   "e6acf3d21e0c2eac": "2026-12-17T07:02:25.150330+00:00",
+  "e6b39bf2844b4681": "2026-12-23T20:55:40.931772+00:00",
   "e6cd5b4b5d91c160": "2026-12-23T08:57:46.930005+00:00",
   "e6d22ecbfc74b154": "2026-12-17T07:02:25.150330+00:00",
   "e723c4e752505f26": "2026-12-17T07:02:25.150330+00:00",
@@ -75623,6 +75727,143 @@
     ]
    },
    "ts": "2026-12-23T20:06:33.247684+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "500",
+     "cling",
+     "despite",
+     "like",
+     "nvidia",
+     "party",
+     "rally",
+     "ruining",
+     "santa",
+     "stock",
+     "tech"
+    ],
+    "title": [
+     "500",
+     "cling",
+     "despite",
+     "like",
+     "nvidia",
+     "party",
+     "rally",
+     "ruining",
+     "santa",
+     "stock",
+     "tech"
+    ]
+   },
+   "ts": "2026-12-23T20:55:40.931772+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "077",
+     "2026",
+     "337",
+     "anthropic",
+     "estimated",
+     "fixed",
+     "found",
+     "launched",
+     "maintainer",
+     "october",
+     "open-source",
+     "opt-in",
+     "oss",
+     "reported",
+     "scanner",
+     "sent",
+     "since",
+     "stating",
+     "tool",
+     "total",
+     "tuesday",
+     "updated",
+     "version"
+    ],
+    "title": [
+     "337",
+     "anthropic",
+     "found",
+     "maintainer",
+     "open-source",
+     "scanner"
+    ]
+   },
+   "ts": "2026-12-23T20:55:44.081554+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "anthropic",
+     "cannot",
+     "conclude",
+     "control",
+     "evaluation",
+     "going",
+     "internal",
+     "outside",
+     "prevent",
+     "reliably",
+     "rogue"
+    ],
+    "title": [
+     "agent",
+     "anthropic",
+     "cannot",
+     "conclude",
+     "control",
+     "evaluation",
+     "going",
+     "internal",
+     "outside",
+     "prevent",
+     "reliably",
+     "rogue"
+    ]
+   },
+   "ts": "2026-12-23T20:55:44.081554+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "318",
+     "bulletin",
+     "crore",
+     "financial",
+     "fpi",
+     "inflow",
+     "led",
+     "november",
+     "sebi",
+     "service"
+    ],
+    "title": [
+     "2026",
+     "318",
+     "bulletin",
+     "crore",
+     "financial",
+     "fpi",
+     "inflow",
+     "led",
+     "november",
+     "sebi",
+     "service"
+    ]
+   },
+   "ts": "2026-12-23T20:55:44.081554+00:00"
   }
  ],
  "titles": {
@@ -75786,7 +76027,9 @@
   "anthropic ceo amodei says technology unpredictable and industry leaders need dee": "2026-12-18T05:25:14.099151+00:00",
   "anthropic ceo dario amodei says thinks claude golden retriever": "2026-12-18T10:17:54.398003+00:00",
   "anthropic critics say trying keep the next breakthrough for itself": "2026-12-20T18:44:11.772112+00:00",
+  "anthropic internal controls cannot reliably prevent agents from going rogue outs": "2026-12-23T20:55:44.081554+00:00",
   "anthropic rattle language": "2026-12-18T19:10:54.598758+00:00",
+  "anthropic says open source maintainers patched 337 flaws found its scanner": "2026-12-23T20:55:44.081554+00:00",
   "anthropic sinks investors sell nasdaq 100 inclusion rally": "2026-12-21T22:11:58.388652+00:00",
   "anylanguagemodel one year local models apple platforms": "2026-12-17T07:02:25.150330+00:00",
   "apache traffic server patches vulnerabilities including two cvss flaws scoring": "2026-12-18T15:22:31.128548+00:00",
@@ -76259,6 +76502,7 @@
   "fiis buy 126 crore biggest inflow since december diis offload 151 crore": "2026-12-18T19:10:54.598758+00:00",
   "fiis extend buying streak net buy 472 dec diis infuse 350": "2026-12-18T06:07:29.551526+00:00",
   "fiis turn overweight financials increase underweight stocks clsa": "2026-12-18T06:07:29.551526+00:00",
+  "financial services led fpi inflows november 2026 with 318 crore sebi bulletin": "2026-12-23T20:55:44.081554+00:00",
   "finding faster quantum algorithms with agents and formal verification": "2026-12-17T07:02:25.150330+00:00",
   "finding the molecular switches behind new infectious diseases": "2026-12-17T07:02:25.150330+00:00",
   "fine tune nvidia nemotron decision with pytorch": "2026-12-18T04:44:44.478396+00:00",
@@ -77722,6 +77966,7 @@
   "stock market today highlights sensex nifty extend losing streak media auto stock": "2026-12-22T10:50:02.525683+00:00",
   "stock markets decline early trade elevated crude oil prices foreign fund outflow": "2026-12-23T20:06:18.397093+00:00",
   "stock price market indices price stock performance comparison": "2026-12-19T08:20:38.268973+00:00",
+  "stocks 500 clings santa rally despite tech stocks like nvidia ruining the party": "2026-12-23T20:55:40.931772+00:00",
   "stocks crash again mphasis coforge wipro infosys tcs fall nifty sheds sessions k": "2026-12-22T09:22:31.315999+00:00",
   "stocks news today asian paints bharti airtel nmdc future supply vodafone idea": "2026-12-19T09:41:07.982266+00:00",
   "stocks set snap four day advance stricter chip rules": "2026-12-22T20:31:02.998681+00:00",
