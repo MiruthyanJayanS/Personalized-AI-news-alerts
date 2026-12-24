@@ -4885,6 +4885,7 @@
   "30ac74a0e8313969": "2026-12-18T08:37:22.519869+00:00",
   "30d012f4dcbf043e": "2026-12-18T08:37:22.519869+00:00",
   "30de8039d8352415": "2026-12-17T09:08:48.762879+00:00",
+  "30e5b708b8e335d6": "2026-12-24T20:53:38.356990+00:00",
   "30f6bbf3ca5ea09d": "2026-12-18T06:07:29.551526+00:00",
   "3111047d9db6c847": "2026-12-24T09:06:46.377563+00:00",
   "311b29a19d57d388": "2026-12-18T07:25:06.181224+00:00",
@@ -5087,6 +5088,7 @@
   "4547a09866f44f92": "2026-12-21T09:25:30.738775+00:00",
   "45a3131d79f7e820": "2026-12-24T09:09:13.296655+00:00",
   "45e3c8abf00b610f": "2026-12-18T06:07:29.551526+00:00",
+  "45f41ffd670ff6e2": "2026-12-24T20:53:40.619573+00:00",
   "45f55f367efe3bfd": "2026-12-24T09:06:46.183533+00:00",
   "4608deb14bc4ac5f": "2026-12-18T08:37:22.519869+00:00",
   "464d152e82d85721": "2026-12-17T09:08:48.879987+00:00",
@@ -5251,6 +5253,7 @@
   "536c3d55bcd67621": "2026-12-21T09:22:04.461176+00:00",
   "53777930c58a18b7": "2026-12-17T07:02:25.150330+00:00",
   "537d2632a42d2cda": "2026-12-18T05:25:14.099151+00:00",
+  "53acdda3d4742336": "2026-12-24T20:53:38.351928+00:00",
   "53db0d7adddaa286": "2026-12-24T10:57:41.187290+00:00",
   "53f2a14376dda94d": "2026-12-17T07:02:25.150330+00:00",
   "53f9e604c6866d69": "2026-12-22T20:31:02.998681+00:00",
@@ -5492,6 +5495,7 @@
   "69979ea70c415edc": "2026-12-21T09:21:38.391312+00:00",
   "69a698b4515f9445": "2026-12-17T09:09:33.758764+00:00",
   "69a76e5f42ac3e8f": "2026-12-22T20:31:02.998681+00:00",
+  "69a96f4ff4e19c4c": "2026-12-24T20:53:40.619573+00:00",
   "69aa693c4a92cd92": "2026-12-17T07:02:25.150330+00:00",
   "69bfc9f1ee31336d": "2026-12-18T05:25:14.099151+00:00",
   "69f115acb15eaa53": "2026-12-17T07:03:04.595038+00:00",
@@ -6897,6 +6901,7 @@
   "ec18b2820344fd33": "2026-12-18T15:22:31.128828+00:00",
   "ec3ee5eda2a412e4": "2026-12-18T08:35:59.117461+00:00",
   "ec442b764e041cd2": "2026-12-17T07:02:25.150330+00:00",
+  "ec44997c4b82bf86": "2026-12-24T20:53:38.369211+00:00",
   "ec7ab52d85d4e791": "2026-12-17T15:17:45.199169+00:00",
   "ecd973090e9dd6bb": "2026-12-18T05:25:14.084185+00:00",
   "ecf09aee9d40356d": "2026-12-17T07:02:25.150330+00:00",
@@ -71430,6 +71435,194 @@
     ]
    },
    "ts": "2026-12-24T20:09:23.890412+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "210819",
+     "39036ee45f65f7c2676f5908e8c5998439f237f2",
+     "accept",
+     "args",
+     "code",
+     "compile",
+     "def",
+     "dynamic",
+     "fullgraph",
+     "human",
+     "import",
+     "inductor",
+     "issue",
+     "jansel",
+     "linked",
+     "maintainer",
+     "only",
+     "per",
+     "port",
+     "pytorch",
+     "randn",
+     "repro",
+     "return",
+     "shape",
+     "sum",
+     "summary",
+     "supported",
+     "supporting",
+     "sym",
+     "symint",
+     "title",
+     "torch",
+     "true",
+     "trunk",
+     "written"
+    ],
+    "title": [
+     "210819",
+     "39036ee45f65f7c2676f5908e8c5998439f237f2",
+     "accept",
+     "args",
+     "inductor",
+     "port",
+     "pytorch",
+     "sum",
+     "sym",
+     "symint",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-24T20:53:38.351928+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "altman",
+     "call",
+     "chief",
+     "greater",
+     "moment",
+     "openai",
+     "oversight",
+     "sam",
+     "urgent"
+    ],
+    "title": [
+     "altman",
+     "call",
+     "chief",
+     "greater",
+     "moment",
+     "openai",
+     "oversight",
+     "sam",
+     "urgent"
+    ]
+   },
+   "ts": "2026-12-24T20:53:38.356990+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "50990354",
+     "advancing",
+     "another",
+     "apologise",
+     "appearance",
+     "article",
+     "author",
+     "avoid",
+     "back",
+     "blog",
+     "brand",
+     "chose",
+     "comment",
+     "company",
+     "getting",
+     "gist",
+     "here",
+     "http",
+     "item",
+     "link",
+     "model",
+     "news.ycombinator.com",
+     "one",
+     "open",
+     "personal",
+     "rather",
+     "self-promotion",
+     "started",
+     "thread",
+     "tidied-up"
+    ],
+    "title": [
+     "getting",
+     "model",
+     "open",
+     "started"
+    ]
+   },
+   "ts": "2026-12-24T20:53:38.369211+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "aerospace",
+     "city",
+     "etherealx",
+     "foundation",
+     "lay",
+     "naidu",
+     "project",
+     "skyroot",
+     "space",
+     "stone",
+     "tirupati"
+    ],
+    "title": [
+     "aerospace",
+     "city",
+     "etherealx",
+     "foundation",
+     "lay",
+     "naidu",
+     "project",
+     "skyroot",
+     "space",
+     "stone",
+     "tirupati"
+    ]
+   },
+   "ts": "2026-12-24T20:53:40.619573+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "annually",
+     "beat",
+     "benchmark",
+     "generate",
+     "global",
+     "hyderabad",
+     "iit",
+     "research",
+     "spin-off"
+    ],
+    "title": [
+     "annually",
+     "beat",
+     "benchmark",
+     "generate",
+     "global",
+     "hyderabad",
+     "iit",
+     "research",
+     "spin-off"
+    ]
+   },
+   "ts": "2026-12-24T20:53:40.619573+00:00"
   }
  ],
  "titles": {
@@ -72262,6 +72455,7 @@
   "get some sleep over christmas anthropic cofounder warns wild ride 2027 and elon ": "2026-12-19T18:42:10.301511+00:00",
   "get started with daybreak blue": "2026-12-17T07:02:25.150330+00:00",
   "get started with gpu accelerated duckdb analytics using the sirius core extensio": "2026-12-17T07:02:25.150330+00:00",
+  "getting started with open models": "2026-12-24T20:53:38.369211+00:00",
   "getting the source right not just the fact source aware verification for mcp age": "2026-12-17T07:02:25.150330+00:00",
   "gevol graph guided benchmark evolution for terminal agents": "2026-12-21T09:21:38.614932+00:00",
   "ghostmatch validation free online batch selection for llm training via submodula": "2026-12-23T08:57:46.852983+00:00",
@@ -72501,6 +72695,7 @@
   "iit delhi class 2001 pledges crore years after graduation": "2026-12-23T20:06:18.344136+00:00",
   "iit delhi startups raise over 100 crore professors turn founders": "2026-12-22T20:31:02.998681+00:00",
   "iit delhi university queensland invite applications for joint phd programme 2027": "2026-12-20T08:36:25.691137+00:00",
+  "iit hyderabad generates research spin offs annually beats global benchmark": "2026-12-24T20:53:40.619573+00:00",
   "iit indore painless oral cancer screening technique receives patent": "2026-12-23T20:06:33.247684+00:00",
   "iit indore secures indian patent for non invasive oral cancer screening technolo": "2026-12-24T10:57:41.190419+00:00",
   "iit jodhpur study decodes genetic history thar desert communities finds links in": "2026-12-19T14:28:27.111087+00:00",
@@ -73016,6 +73211,7 @@
   "musk grok accused suit coaching user betting suicide": "2026-12-18T05:25:20.953732+00:00",
   "musk plan for data centres space fuels 000 rally german solar stock": "2026-12-21T09:25:30.738775+00:00",
   "musk spacex sued over claims grok advice pushed man into gambling debt suicide": "2026-12-18T05:25:14.042148+00:00",
+  "naidu lay foundation stone for skyroot aerospace and etherealx projects space ci": "2026-12-24T20:53:40.619573+00:00",
   "nano banana brings precise creative control your images": "2026-12-17T07:02:25.150330+00:00",
   "nasa astronaut shows camera flipping repeatedly space warns viewers not watch af": "2026-12-18T06:07:29.551526+00:00",
   "nasa historic imax space camera which was used film life space during the 1980s ": "2026-12-24T20:09:23.890412+00:00",
@@ -73296,6 +73492,7 @@
   "pytorch trunk 307f49bcd83416017581b2a93bbbb60768bed134": "2026-12-22T09:22:45.178466+00:00",
   "pytorch trunk 3309e780d696446615644ed02d32dcbda654aeab replace cudaipctypes with": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 377532c0ebb719b67a4d439fa78afc7d48a41ac7 custom bump mutated argum": "2026-12-19T18:42:10.264047+00:00",
+  "pytorch trunk 39036ee45f65f7c2676f5908e8c5998439f237f2 inductor port sym sum acc": "2026-12-24T20:53:38.351928+00:00",
   "pytorch trunk 3c4f896e98b3c297f15b6ec1eefeaac05044b8fe": "2026-12-21T09:25:30.738775+00:00",
   "pytorch trunk 3c506be5a85915e6aee9fb55c04b1cfa44bf94d2": "2026-12-21T09:25:14.168303+00:00",
   "pytorch trunk 40769101ec3e1170ce9ecbda5a26c64edb2d8823": "2026-12-23T10:57:19.007254+00:00",
@@ -73864,6 +74061,7 @@
   "this day space dec 1999 nasa launches terra earth watching satellite year missio": "2026-12-19T08:20:08.284615+00:00",
   "this day space dec 2012 nasa twin grail spacecraft crash into the moon after run": "2026-12-18T06:07:29.551526+00:00",
   "this urgent moment for sam altman warns models are outsmarting humans": "2026-12-24T20:09:15.388264+00:00",
+  "this urgent moment openai chief sam altman calls for greater oversight": "2026-12-24T20:53:38.356990+00:00",
   "threats there why nasa wants military guards for astronauts space": "2026-12-23T20:06:33.247684+00:00",
   "threatsday nvidia zero click rce linux backdoor returns antivirus killing driver": "2026-12-17T07:02:25.150330+00:00",
   "threatsday second account hijack powered bank hacks 100 critical flaws and more ": "2026-12-18T04:45:13.912608+00:00",
