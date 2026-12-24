@@ -3621,6 +3621,56 @@
    "title": "Sam Altman wants US to cap AI capabilities, proposes new federal regulator",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOTzVEeWJzVnVEaEptdzJGSnhuUUR5TnU4UjZwZTM5c1BFSEt3cWFKZDNRMEIybGs5cGZXNlU3NEYtc0M2OTJRWkpVejNNc0lvR1UtaDEtM2FNbV9VcWl4eFVrbnJMcUJySktjRWI1N3M4eTZoR21ZUHNZVG80SndvNXR3aUlaZ0o0WW0tWXAwcGk5a3ZzYVU1a2dzcXZhYTdvZlBqVkNEYzhualNGbkJmNnhuSUZHMG54bjlIWTdUd0F3NElKUFVVZklB0gHPAUFVX3lxTE13ZTRBRlU4TlFOd3A2bzZJQ2xzQ0pnVmhLWTRjaTh1R2lsNF9jV3ZpZVQ1SWJjaEpGS09EWmZBYWxVc3ZZeDg1ZGVtRjVONUVuOVNUS2FuTHlQWHh4R2s3amVndDMtaXRfekhpd0NpUzZJS2dFUXhnTTlYQVhRNXU5c0NmYWV5di1KM0ZkODhZR0dET29Za1ljX0VleE5QR3ZCU2pzVDRCX1l4NXM0TmtIemZFZm1HOUJIMGpoU0xjbXAtVnZBS29uU3h0TVVPcw?oc=5",
    "why_it_matters": "Repeats the Altman regulator proposal, adding that he wants AI capabilities capped."
+  },
+  {
+   "alerted": true,
+   "category": "AI Security",
+   "details": "JFrog disclosed a coordinated campaign using more than 40 Hugging Face repositories to probe how AI infrastructure downloads and processes LoRA models. Several indicators point to fal.ai as the intended target. The repositories span two accounts, \"reyaelora7976\" and \"introvoyz041\", which both published campaign artifacts on December 20, 2026.",
+   "extra": {},
+   "found": "2026-12-24T10:57:46.235511+00:00",
+   "hype": false,
+   "id": "5d6d007f96a13f71",
+   "points": [
+    "Payloads include malicious pickle files, crafted model files, malformed SafeTensors objects, and SSRF and injection probes.",
+    "A \"brandkit-site\" Space held browser-based scripts targeting internal services and AWS and Google Cloud metadata endpoints.",
+    "One repository alternated .safetensors files between legitimate and malicious content, resembling a time-of-check-to-time-of-use test.",
+    "If you ingest Hugging Face models, check that the file you validate is the one you load."
+   ],
+   "points_tried": true,
+   "published": "2026-12-24T09:24:19+00:00",
+   "score": 8,
+   "source": "The Hacker News",
+   "summary": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for",
+   "tier": "fast",
+   "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+   "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+   "why_it_matters": "Audit Hugging Face model sources: 40+ repositories were testing malicious pickle, crafted model-file and SafeTensors attacks against AI infrastructure."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "details": "Tata Group is developing a platform for cyber defence as threats linked to AI increase, according to N Chandrasekaran. The available material gives no technical details, launch date or pricing.",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "telecom.economictimes.indiatimes.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-24T10:57:46.235511+00:00",
+   "hype": false,
+   "id": "07c8064e947ec914",
+   "points": [
+    "The effort was described by N Chandrasekaran of Tata Group.",
+    "No availability or product specifics are given in the available material."
+   ],
+   "points_tried": true,
+   "published": "2026-12-24T05:41:20+00:00",
+   "score": 5,
+   "source": "ET Telecom",
+   "summary": "",
+   "tier": "fast",
+   "title": "Tata Group is building a cyber defense platform as AI threats increase, says N Chandrasekaran",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNejZKWUpXODF3QzF1NS0zcEtCV09NWkR0VHVTZ0hkWWVpb191azhiRnJrc045YmlOY2g1Y09uaU4tbUFWQVdjbFZVX1VNdTJ2Zy0xN3N3TXZvYUJ3QXU5ekRza3M2TldsLTA5S1dibDFFT2NqVWZVcUhmRUtEeTBJRVhzR3E0Y2dyaWExYk9NNUtHZlZUUWZRQ1BkSUExanF1VjlWZV9ORWh3a3NLaGc3QXQxdEtfdjdfZDI4dzZGLUhCZTRvdm1pbGI2eE53THF5NmNBRkFpZnBrd2N3ZXR3bVdvWnplMmPSAfgBQVVfeXFMTjkyQzNMVTE1RVZqMGJqRmxSNnlUTkNuNGhBbEh4NTNnMVIzelhNa0RiRTJheEtmYXhJOHU1R2JqUDFxcVdtQ3FUZmFhYXlXcEdleTE4NmtkUHdEdmpHaFlKZW9fVjlvdTNodzJpUUlaTzlYWjR5NjN1WW5xdVFkRjlFLWhxQy1jV29iX0trTmpFa2RrUlJxLXFhdTNpSkxJeWlCOUk0azE5NTRlTkpwRGpES3VieHdLZEN6eVR3VllCdW1kVVFIeGkzdjBOQjZiMl85bFFFWmlkbXBnVTA5RmlmRDBPWTVWNWlHWW50RkxnTEJ1SjBkajY?oc=5",
+   "why_it_matters": "Tata says it is building a cyber defence platform against AI threats, but the headline gives no technical details or availability."
   }
  ],
  "arxiv_scored": {
@@ -3839,6 +3889,56 @@
    "title": "Sam Altman wants US to cap AI capabilities, proposes new federal regulator",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOTzVEeWJzVnVEaEptdzJGSnhuUUR5TnU4UjZwZTM5c1BFSEt3cWFKZDNRMEIybGs5cGZXNlU3NEYtc0M2OTJRWkpVejNNc0lvR1UtaDEtM2FNbV9VcWl4eFVrbnJMcUJySktjRWI1N3M4eTZoR21ZUHNZVG80SndvNXR3aUlaZ0o0WW0tWXAwcGk5a3ZzYVU1a2dzcXZhYTdvZlBqVkNEYzhualNGbkJmNnhuSUZHMG54bjlIWTdUd0F3NElKUFVVZklB0gHPAUFVX3lxTE13ZTRBRlU4TlFOd3A2bzZJQ2xzQ0pnVmhLWTRjaTh1R2lsNF9jV3ZpZVQ1SWJjaEpGS09EWmZBYWxVc3ZZeDg1ZGVtRjVONUVuOVNUS2FuTHlQWHh4R2s3amVndDMtaXRfekhpd0NpUzZJS2dFUXhnTTlYQVhRNXU5c0NmYWV5di1KM0ZkODhZR0dET29Za1ljX0VleE5QR3ZCU2pzVDRCX1l4NXM0TmtIemZFZm1HOUJIMGpoU0xjbXAtVnZBS29uU3h0TVVPcw?oc=5",
    "why_it_matters": "Repeats the Altman regulator proposal, adding that he wants AI capabilities capped."
+  },
+  {
+   "alerted": true,
+   "category": "AI Security",
+   "details": "JFrog disclosed a coordinated campaign using more than 40 Hugging Face repositories to probe how AI infrastructure downloads and processes LoRA models. Several indicators point to fal.ai as the intended target. The repositories span two accounts, \"reyaelora7976\" and \"introvoyz041\", which both published campaign artifacts on December 20, 2026.",
+   "extra": {},
+   "found": "2026-12-24T10:57:46.235511+00:00",
+   "hype": false,
+   "id": "5d6d007f96a13f71",
+   "points": [
+    "Payloads include malicious pickle files, crafted model files, malformed SafeTensors objects, and SSRF and injection probes.",
+    "A \"brandkit-site\" Space held browser-based scripts targeting internal services and AWS and Google Cloud metadata endpoints.",
+    "One repository alternated .safetensors files between legitimate and malicious content, resembling a time-of-check-to-time-of-use test.",
+    "If you ingest Hugging Face models, check that the file you validate is the one you load."
+   ],
+   "points_tried": true,
+   "published": "2026-12-24T09:24:19+00:00",
+   "score": 8,
+   "source": "The Hacker News",
+   "summary": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for",
+   "tier": "fast",
+   "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+   "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+   "why_it_matters": "Audit Hugging Face model sources: 40+ repositories were testing malicious pickle, crafted model-file and SafeTensors attacks against AI infrastructure."
+  },
+  {
+   "alerted": false,
+   "category": "Leaders & Strategy",
+   "details": "Tata Group is developing a platform for cyber defence as threats linked to AI increase, according to N Chandrasekaran. The available material gives no technical details, launch date or pricing.",
+   "extra": {
+    "category": "Leaders & Strategy",
+    "outlet": "telecom.economictimes.indiatimes.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-24T10:57:46.235511+00:00",
+   "hype": false,
+   "id": "07c8064e947ec914",
+   "points": [
+    "The effort was described by N Chandrasekaran of Tata Group.",
+    "No availability or product specifics are given in the available material."
+   ],
+   "points_tried": true,
+   "published": "2026-12-24T05:41:20+00:00",
+   "score": 5,
+   "source": "ET Telecom",
+   "summary": "",
+   "tier": "fast",
+   "title": "Tata Group is building a cyber defense platform as AI threats increase, says N Chandrasekaran",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNejZKWUpXODF3QzF1NS0zcEtCV09NWkR0VHVTZ0hkWWVpb191azhiRnJrc045YmlOY2g1Y09uaU4tbUFWQVdjbFZVX1VNdTJ2Zy0xN3N3TXZvYUJ3QXU5ekRza3M2TldsLTA5S1dibDFFT2NqVWZVcUhmRUtEeTBJRVhzR3E0Y2dyaWExYk9NNUtHZlZUUWZRQ1BkSUExanF1VjlWZV9ORWh3a3NLaGc3QXQxdEtfdjdfZDI4dzZGLUhCZTRvdm1pbGI2eE53THF5NmNBRkFpZnBrd2N3ZXR3bVdvWnplMmPSAfgBQVVfeXFMTjkyQzNMVTE1RVZqMGJqRmxSNnlUTkNuNGhBbEh4NTNnMVIzelhNa0RiRTJheEtmYXhJOHU1R2JqUDFxcVdtQ3FUZmFhYXlXcEdleTE4NmtkUHdEdmpHaFlKZW9fVjlvdTNodzJpUUlaTzlYWjR5NjN1WW5xdVFkRjlFLWhxQy1jV29iX0trTmpFa2RrUlJxLXFhdTNpSkxJeWlCOUk0azE5NTRlTkpwRGpES3VieHdLZEN6eVR3VllCdW1kVVFIeGkzdjBOQjZiMl85bFFFWmlkbXBnVTA5RmlmRDBPWTVWNWlHWW50RkxnTEJ1SjBkajY?oc=5",
+   "why_it_matters": "Tata says it is building a cyber defence platform against AI threats, but the headline gives no technical details or availability."
   }
  ],
  "picks": {
@@ -4080,16 +4180,16 @@
     },
     "tldr": [
      {
-      "id": "0b8986bf24eff6eb",
-      "text": "ServiceNow says a critical AI Platform zero-day is being exploited; patch any instances you run."
+      "id": "5d6d007f96a13f71",
+      "text": "Audit Hugging Face model sources: researchers found 40+ repositories testing malicious pickle and model-file attacks."
      },
      {
       "id": "81ab2af2103da570",
-      "text": "Anthropic says its opt-in OSS Scanner has driven 21,337 fixes; check dependencies for patches."
+      "text": "Anthropic says its opt-in OSS Scanner has driven 21,337 open-source fixes; check your dependencies for patches."
      },
      {
-      "id": "32366c815f7c429d",
-      "text": "Agent-Venus offers compact MoE agent models with code, claiming safer execution without heavy over-refusal."
+      "id": "def381b684154088",
+      "text": "Upgrade Grafana: a SQL Expressions flaw could let viewers crash servers or run code."
      }
     ],
     "tool": {
@@ -4131,19 +4231,19 @@
   ],
   "tldr": [
    {
-    "id": "0b8986bf24eff6eb",
-    "text": "ServiceNow says a critical AI Platform zero-day is being exploited; patch any instances you run."
+    "id": "5d6d007f96a13f71",
+    "text": "Audit Hugging Face model sources: researchers found 40+ repositories testing malicious pickle and model-file attacks."
    },
    {
     "id": "81ab2af2103da570",
-    "text": "Anthropic says its opt-in OSS Scanner has driven 21,337 fixes; check dependencies for patches."
+    "text": "Anthropic says its opt-in OSS Scanner has driven 21,337 open-source fixes; check your dependencies for patches."
    },
    {
-    "id": "32366c815f7c429d",
-    "text": "Agent-Venus offers compact MoE agent models with code, claiming safer execution without heavy over-refusal."
+    "id": "def381b684154088",
+    "text": "Upgrade Grafana: a SQL Expressions flaw could let viewers crash servers or run code."
    }
   ],
-  "tldr_key": "09d44830e4662a34,0b8986bf24eff6eb,280c9be8135b12c9,32366c815f7c429d,342b49cd6ffaceeb,482cbb99e88e0689,81ab2af2103da570,def381b684154088",
+  "tldr_key": "09d44830e4662a34,0b8986bf24eff6eb,280c9be8135b12c9,32366c815f7c429d,342b49cd6ffaceeb,5d6d007f96a13f71,81ab2af2103da570,def381b684154088",
   "tool": {
    "id": "8301f0fa3472cc29",
    "link": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
@@ -4235,6 +4335,7 @@
   "074f5a88a4e777a8": "2026-12-20T08:36:12.545003+00:00",
   "077dfd77cb611b27": "2026-12-21T09:25:30.738775+00:00",
   "07b0d8924b6457cb": "2026-12-18T15:22:31.128828+00:00",
+  "07c8064e947ec914": "2026-12-24T10:57:46.235686+00:00",
   "07d9ece68d6061e0": "2026-12-17T07:02:25.150330+00:00",
   "07e12db073c8d79f": "2026-12-21T09:25:30.738775+00:00",
   "07ec9185fdc48dfc": "2026-12-23T10:57:19.007254+00:00",
@@ -4390,6 +4491,7 @@
   "178f4cd53450b80b": "2026-12-21T09:25:30.738775+00:00",
   "17a555419ce7357f": "2026-12-18T04:45:13.912608+00:00",
   "18321dc95cc5a2f1": "2026-12-17T07:02:25.150330+00:00",
+  "18484e1c799b66db": "2026-12-24T10:57:46.235686+00:00",
   "18499ae656f4a98f": "2026-12-22T09:19:36.430721+00:00",
   "18505dc1a4c37430": "2026-12-21T09:22:04.461176+00:00",
   "18647ccd013e6e29": "2026-12-23T08:57:46.903232+00:00",
@@ -4499,6 +4601,7 @@
   "223a0e827130a81e": "2026-12-18T08:37:22.519869+00:00",
   "224080d5625f3e12": "2026-12-18T04:45:13.912608+00:00",
   "225e0b0a3596056c": "2026-12-17T07:03:04.595038+00:00",
+  "228384d8548ed211": "2026-12-24T10:57:46.235686+00:00",
   "22abede5221512a2": "2026-12-23T08:58:09.002489+00:00",
   "22adba54e37c4af2": "2026-12-21T09:22:04.461176+00:00",
   "22b03606636ad63d": "2026-12-23T08:57:46.523070+00:00",
@@ -4770,6 +4873,7 @@
   "3b44607978d25b3b": "2026-12-17T09:08:48.879987+00:00",
   "3b535143f8aa33bc": "2026-12-17T07:02:25.150330+00:00",
   "3b56822db3be2947": "2026-12-17T07:02:25.150330+00:00",
+  "3ba4fe977fa57d7b": "2026-12-24T10:57:41.195092+00:00",
   "3bf7f4bcfffbb288": "2026-12-17T09:40:33.071385+00:00",
   "3c044bdb31d6dc05": "2026-12-17T07:02:25.150330+00:00",
   "3c28ee612373934a": "2026-12-18T08:35:59.122312+00:00",
@@ -5006,6 +5110,7 @@
   "529140d96b07a527": "2026-12-20T08:36:25.691137+00:00",
   "52c26ce0f4baca90": "2026-12-24T09:06:46.319122+00:00",
   "52ca01fdc2172dc9": "2026-12-17T09:08:48.879987+00:00",
+  "52de1a874b876683": "2026-12-24T10:57:41.197504+00:00",
   "52dedc30355aed7e": "2026-12-17T07:02:25.150330+00:00",
   "52f3f43fcbf1de4d": "2026-12-19T08:20:08.358494+00:00",
   "52f7dc40303a3806": "2026-12-23T20:06:18.397093+00:00",
@@ -5017,6 +5122,7 @@
   "536c3d55bcd67621": "2026-12-21T09:22:04.461176+00:00",
   "53777930c58a18b7": "2026-12-17T07:02:25.150330+00:00",
   "537d2632a42d2cda": "2026-12-18T05:25:14.099151+00:00",
+  "53db0d7adddaa286": "2026-12-24T10:57:41.187290+00:00",
   "53f2a14376dda94d": "2026-12-17T07:02:25.150330+00:00",
   "53f9e604c6866d69": "2026-12-22T20:31:02.998681+00:00",
   "54092eafef1c44ac": "2026-12-19T08:20:38.268973+00:00",
@@ -5033,6 +5139,7 @@
   "54f4c34892cac39c": "2026-12-17T07:02:25.150330+00:00",
   "550c4c02e9ff21a9": "2026-12-17T07:02:25.150330+00:00",
   "550e879ddd76b94f": "2026-12-17T07:02:25.150330+00:00",
+  "551088eaeaa06828": "2026-12-24T10:57:41.160891+00:00",
   "551a15a0ecc5bd0c": "2026-12-20T18:44:11.772112+00:00",
   "55338a2f5e2cb58f": "2026-12-17T07:02:25.150330+00:00",
   "55459963f8483756": "2026-12-18T08:37:22.519869+00:00",
@@ -5137,6 +5244,7 @@
   "5d44067f2d19c9de": "2026-12-17T07:02:25.150330+00:00",
   "5d4931ecbdd442f4": "2026-12-24T09:07:04.791911+00:00",
   "5d67ae4cf762a88b": "2026-12-19T14:28:27.111087+00:00",
+  "5d6d007f96a13f71": "2026-12-24T10:57:46.235686+00:00",
   "5d89e57d17fc1573": "2026-12-19T14:28:27.111087+00:00",
   "5d939c8414b6bc3c": "2026-12-17T07:02:25.150330+00:00",
   "5d98f51fd5afd420": "2026-12-17T07:02:25.150330+00:00",
@@ -5302,6 +5410,7 @@
   "6dcd64eb3c0836be": "2026-12-18T08:37:22.519869+00:00",
   "6de728b945e05329": "2026-12-24T09:06:46.417533+00:00",
   "6e120486d8c7ea2e": "2026-12-18T08:37:22.519869+00:00",
+  "6e534094211e108a": "2026-12-24T10:57:41.170060+00:00",
   "6eb6363cb48f699e": "2026-12-23T08:58:09.002489+00:00",
   "6eb8b0cb4113e4cb": "2026-12-18T06:07:05.420897+00:00",
   "6ebe0aa9339189c1": "2026-12-18T08:37:22.519869+00:00",
@@ -5309,6 +5418,7 @@
   "6ece7d97166e5779": "2026-12-17T07:02:25.150330+00:00",
   "6f4d0d05c17db433": "2026-12-17T07:02:25.150330+00:00",
   "6f6aa2c24bcb92c5": "2026-12-17T09:09:33.758764+00:00",
+  "6f87eb25aba1e80b": "2026-12-24T10:57:46.235686+00:00",
   "6f8a89c343ef552f": "2026-12-17T09:08:48.879987+00:00",
   "6fd4c32fe34a4cba": "2026-12-17T07:02:25.150330+00:00",
   "6ff6793d82ffebd3": "2026-12-17T09:08:48.780834+00:00",
@@ -5316,6 +5426,7 @@
   "7007220c7cf3d94b": "2026-12-17T07:02:25.150330+00:00",
   "704c21d6354a100a": "2026-12-17T07:02:25.150330+00:00",
   "705045ad37369644": "2026-12-21T09:21:38.510004+00:00",
+  "706f56d443698a9d": "2026-12-24T10:57:41.200007+00:00",
   "708d63d6d7c24a24": "2026-12-17T09:08:48.870860+00:00",
   "70ed60ffc5e35ea9": "2026-12-17T09:08:48.879987+00:00",
   "71a6b9f27d756ffb": "2026-12-23T08:57:46.710375+00:00",
@@ -5476,6 +5587,7 @@
   "803b9f5d4a97bf4f": "2026-12-18T08:37:22.519869+00:00",
   "8041224253d870d2": "2026-12-23T08:58:09.002489+00:00",
   "8048c6442552f2aa": "2026-12-17T09:08:48.879987+00:00",
+  "80a01b88475d5bd6": "2026-12-24T10:57:46.235686+00:00",
   "80b38ea7da372c49": "2026-12-17T07:02:25.150330+00:00",
   "80cc3e1f9416a70c": "2026-12-18T05:25:14.099151+00:00",
   "80d31a6dee298bbd": "2026-12-17T07:02:25.150330+00:00",
@@ -5596,6 +5708,7 @@
   "8a4b15c66b1180e7": "2026-12-17T07:02:25.150330+00:00",
   "8a6be8a77a605f99": "2026-12-17T09:08:48.746269+00:00",
   "8a6c364b8892b97d": "2026-12-23T20:06:18.252500+00:00",
+  "8a71d37b05ab9848": "2026-12-24T10:57:46.235686+00:00",
   "8a7dc2311511f897": "2026-12-17T15:17:36.796552+00:00",
   "8a9baaa4fa1d2a66": "2026-12-18T08:35:58.973145+00:00",
   "8ad8dfacc57cb261": "2026-12-18T06:07:29.551526+00:00",
@@ -5929,6 +6042,7 @@
   "a71e34be1e81ace6": "2026-12-17T07:02:25.150330+00:00",
   "a7324ae004b2aa4e": "2026-12-20T08:36:12.491563+00:00",
   "a761675228e03c7c": "2026-12-23T08:58:09.002489+00:00",
+  "a7829395d96d529e": "2026-12-24T10:57:41.190419+00:00",
   "a7a57e128edf6834": "2026-12-17T07:02:25.150330+00:00",
   "a7ba952ed867e5a7": "2026-12-17T07:02:25.150330+00:00",
   "a7c7433739fe31d1": "2026-12-17T07:02:25.150330+00:00",
@@ -6295,6 +6409,7 @@
   "cf0ab3901613e285": "2026-12-17T09:08:48.879987+00:00",
   "cf110853a2fa5f53": "2026-12-17T07:02:25.150330+00:00",
   "cf25042f1a52c1aa": "2026-12-18T06:07:29.551526+00:00",
+  "cf42564fd91456b4": "2026-12-24T10:57:46.235686+00:00",
   "cf4c73d79350a6db": "2026-12-17T07:02:25.150330+00:00",
   "cfb2b43f2f1c9a8c": "2026-12-24T09:07:04.791911+00:00",
   "cfcc7acb02e9ca79": "2026-12-17T07:02:25.150330+00:00",
@@ -6403,6 +6518,7 @@
   "d823f0eb647dbd65": "2026-12-18T08:35:59.163432+00:00",
   "d8320cc8fccaf298": "2026-12-17T09:09:33.758764+00:00",
   "d87480a6404f8d39": "2026-12-24T09:09:28.185335+00:00",
+  "d888781c5acce011": "2026-12-24T10:57:46.235686+00:00",
   "d89c0cd582d77935": "2026-12-19T08:20:38.268973+00:00",
   "d8d6777ecf090783": "2026-12-17T07:02:25.150330+00:00",
   "d8f22f254d02e863": "2026-12-23T08:58:09.002489+00:00",
@@ -6741,6 +6857,7 @@
   "f63c4d8b71c53fa6": "2026-12-21T22:12:19.330740+00:00",
   "f63f4939ea9c5b46": "2026-12-17T07:02:25.150330+00:00",
   "f666a4b3519b2689": "2026-12-21T09:21:38.542096+00:00",
+  "f6750f8ea813917c": "2026-12-24T10:57:41.161088+00:00",
   "f689168723dc030d": "2026-12-17T07:02:25.150330+00:00",
   "f68b0fe4bba6c287": "2026-12-21T09:25:14.184527+00:00",
   "f692041222c47564": "2026-12-18T08:35:58.939945+00:00",
@@ -6826,229 +6943,6 @@
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "admin",
-     "advisory",
-     "announcing",
-     "between",
-     "coming",
-     "december",
-     "foundation",
-     "four-week",
-     "get",
-     "issued",
-     "language",
-     "maintainer",
-     "p.m",
-     "part",
-     "per",
-     "php",
-     "programming",
-     "ready",
-     "regular",
-     "relea",
-     "release",
-     "scheduled",
-     "upcoming",
-     "utc",
-     "wednesday"
-    ],
-    "title": [
-     "admin",
-     "coming",
-     "december",
-     "get",
-     "php",
-     "ready"
-    ]
-   },
-   "ts": "2026-12-17T09:40:33.071385+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "access",
-     "appliance",
-     "barracuda",
-     "company",
-     "email",
-     "entrie",
-     "erase",
-     "esg",
-     "file",
-     "filter",
-     "gain",
-     "gateway",
-     "hijack",
-     "install",
-     "log",
-     "logs",
-     "maliciou",
-     "organization",
-     "persistent",
-     "remove",
-     "root",
-     "yesterday"
-    ],
-    "title": [
-     "barracuda",
-     "email",
-     "erase",
-     "gateway",
-     "hijack",
-     "logs"
-    ]
-   },
-   "ts": "2026-12-17T09:40:33.071385+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "advisory",
-     "arab",
-     "arabia",
-     "called",
-     "cluster",
-     "consultancie",
-     "credential",
-     "detail",
-     "disclosed",
-     "emirate",
-     "energy",
-     "espionage-motivated",
-     "firm",
-     "group",
-     "gulf",
-     "hack-for-hire",
-     "institution",
-     "investment",
-     "law",
-     "mainly",
-     "organization",
-     "out",
-     "phishing",
-     "saudi",
-     "sector",
-     "single",
-     "strategic",
-     "suspected",
-     "ta393",
-     "target",
-     "targeted",
-     "united",
-     "well",
-     "work"
-    ],
-    "title": [
-     "credential",
-     "group",
-     "gulf",
-     "hack-for-hire",
-     "phishing",
-     "sector",
-     "strategic",
-     "suspected",
-     "target",
-     "targeted"
-    ]
-   },
-   "ts": "2026-12-17T09:40:33.071385+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "advantage",
-     "api",
-     "automate",
-     "brand",
-     "chatgpt",
-     "codex",
-     "creativity",
-     "discover",
-     "empower",
-     "everyone",
-     "global",
-     "making",
-     "matcha",
-     "openai",
-     "perfectted",
-     "scale",
-     "team",
-     "unlock",
-     "uses",
-     "workflow"
-    ],
-    "title": [
-     "advantage",
-     "everyone",
-     "making",
-     "perfectted"
-    ]
-   },
-   "ts": "2026-12-17T09:40:33.071385+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "answer",
-     "baseline",
-     "budget",
-     "complementary",
-     "compressing",
-     "fixed",
-     "frame",
-     "harmonizing",
-     "historical",
-     "information",
-     "language",
-     "large",
-     "match",
-     "memory",
-     "method",
-     "mllm",
-     "model",
-     "multimodal",
-     "on-policy",
-     "only",
-     "past",
-     "present",
-     "querie",
-     "recent",
-     "rely",
-     "require",
-     "retrieving",
-     "self-distillation",
-     "simple",
-     "stream",
-     "streaming",
-     "svu",
-     "unbounded",
-     "understanding",
-     "video",
-     "while"
-    ],
-    "title": [
-     "complementary",
-     "harmonizing",
-     "on-policy",
-     "past",
-     "present",
-     "self-distillation",
-     "streaming",
-     "understanding",
-     "video"
-    ]
-   },
-   "ts": "2026-12-17T09:40:33.071385+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -70572,6 +70466,594 @@
     ]
    },
    "ts": "2026-12-24T09:09:28.185335+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798107781",
+     "dispatcher",
+     "forward",
+     "gradient",
+     "level",
+     "lookup",
+     "pytorch",
+     "skip",
+     "strict",
+     "viable"
+    ],
+    "title": [
+     "1798107781",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.160891+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "202784",
+     "4694",
+     "added",
+     "applicable",
+     "b31190c6649f7fc4eae319ce660618b44cdeb6b6",
+     "benchmark",
+     "branch",
+     "checklist",
+     "count",
+     "current",
+     "documentation",
+     "fix",
+     "fixlint",
+     "following",
+     "human",
+     "impacting",
+     "included",
+     "issue",
+     "linked",
+     "lint",
+     "maintainer",
+     "master",
+     "ml-explore",
+     "mlx",
+     "mps",
+     "only",
+     "out-of-range",
+     "passe",
+     "perf",
+     "prs",
+     "pytorch",
+     "result",
+     "shift",
+     "spin",
+     "summary",
+     "supporting",
+     "test",
+     "through",
+     "trunk",
+     "updated",
+     "written"
+    ],
+    "title": [
+     "202784",
+     "b31190c6649f7fc4eae319ce660618b44cdeb6b6",
+     "count",
+     "fix",
+     "mps",
+     "out-of-range",
+     "pytorch",
+     "shift",
+     "trunk"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.161088+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "altman",
+     "call",
+     "federal",
+     "oversee",
+     "safety",
+     "sam"
+    ],
+    "title": [
+     "altman",
+     "call",
+     "federal",
+     "oversee",
+     "safety",
+     "sam"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.170060+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "709",
+     "astronaut",
+     "centre",
+     "crore",
+     "far",
+     "gaganyaan",
+     "india",
+     "mission",
+     "reveal",
+     "send",
+     "space",
+     "spent",
+     "timeline"
+    ],
+    "title": [
+     "709",
+     "astronaut",
+     "centre",
+     "crore",
+     "far",
+     "gaganyaan",
+     "india",
+     "mission",
+     "reveal",
+     "send",
+     "space",
+     "spent",
+     "timeline"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.187290+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "cancer",
+     "iit-indore",
+     "indian",
+     "non-invasive",
+     "oral",
+     "patent",
+     "saliva",
+     "screening",
+     "secure",
+     "technology",
+     "uses"
+    ],
+    "title": [
+     "cancer",
+     "iit-indore",
+     "indian",
+     "non-invasive",
+     "oral",
+     "patent",
+     "saliva",
+     "screening",
+     "secure",
+     "technology",
+     "uses"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.190419+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "2028",
+     "crewed",
+     "early",
+     "first",
+     "gaganyaan",
+     "india",
+     "mission",
+     "spaceflight",
+     "targeted",
+     "uncrewed"
+    ],
+    "title": [
+     "2027",
+     "2028",
+     "crewed",
+     "early",
+     "first",
+     "gaganyaan",
+     "india",
+     "mission",
+     "spaceflight",
+     "targeted",
+     "uncrewed"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.195092+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "800",
+     "bleed",
+     "falling",
+     "market",
+     "plunge",
+     "point",
+     "reason",
+     "sensex",
+     "tech",
+     "today"
+    ],
+    "title": [
+     "800",
+     "bleed",
+     "falling",
+     "market",
+     "plunge",
+     "point",
+     "reason",
+     "sensex",
+     "tech",
+     "today"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.197504+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "134",
+     "500",
+     "above",
+     "amid",
+     "cautiou",
+     "gain",
+     "nifty",
+     "point",
+     "sensex",
+     "settle",
+     "trading"
+    ],
+    "title": [
+     "134",
+     "500",
+     "above",
+     "amid",
+     "cautiou",
+     "gain",
+     "nifty",
+     "point",
+     "sensex",
+     "settle",
+     "trading"
+    ]
+   },
+   "ts": "2026-12-24T10:57:41.200007+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "commercial",
+     "convert",
+     "german",
+     "iit",
+     "industrial",
+     "madra",
+     "partner",
+     "product",
+     "universitie",
+     "waste"
+    ],
+    "title": [
+     "commercial",
+     "convert",
+     "german",
+     "iit",
+     "industrial",
+     "madra",
+     "partner",
+     "product",
+     "universitie",
+     "waste"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "access",
+     "adds",
+     "check",
+     "cmat",
+     "csir",
+     "examprepkaro",
+     "free",
+     "mock",
+     "net",
+     "nta",
+     "platform",
+     "practice",
+     "test"
+    ],
+    "title": [
+     "access",
+     "adds",
+     "check",
+     "cmat",
+     "csir",
+     "examprepkaro",
+     "free",
+     "mock",
+     "net",
+     "nta",
+     "platform",
+     "practice",
+     "test"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "abusing",
+     "according",
+     "artificial",
+     "campaign",
+     "coordinated",
+     "detail",
+     "devise",
+     "disclosed",
+     "face",
+     "featuring",
+     "hugging",
+     "intelligence",
+     "involve",
+     "jfrog",
+     "model",
+     "named",
+     "repositorie",
+     "systematically",
+     "target",
+     "test",
+     "uncover",
+     "used",
+     "variou",
+     "ways"
+    ],
+    "title": [
+     "face",
+     "hugging",
+     "repositorie",
+     "test",
+     "uncover",
+     "used"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [
+     "CVE-2026-107101"
+    ],
+    "full": [
+     "10.0",
+     "9.2",
+     "active",
+     "agencie",
+     "appliance",
+     "authentication",
+     "below",
+     "bypass",
+     "come",
+     "command",
+     "critical-severity",
+     "cve-2026-107101",
+     "cvss",
+     "european",
+     "execution",
+     "exploitation",
+     "header",
+     "host",
+     "impacting",
+     "including",
+     "injection",
+     "listed",
+     "multiple",
+     "score",
+     "three",
+     "trellix",
+     "vul",
+     "warned"
+    ],
+    "title": [
+     "10.0",
+     "command",
+     "cvss",
+     "execution",
+     "including",
+     "trellix"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bound",
+     "bugfix",
+     "chunk",
+     "eager",
+     "forward",
+     "minimax-m3",
+     "peak",
+     "tower",
+     "v0.36.0rc2",
+     "vision",
+     "vllm"
+    ],
+    "title": [
+     "v0.36.0rc2",
+     "vllm"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "big",
+     "indian",
+     "out",
+     "skyroot",
+     "space",
+     "startup",
+     "watch",
+     "year"
+    ],
+    "title": [
+     "2027",
+     "big",
+     "indian",
+     "out",
+     "skyroot",
+     "space",
+     "startup",
+     "watch",
+     "year"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "75k",
+     "agent",
+     "court",
+     "dragged",
+     "facebook",
+     "giant",
+     "mark",
+     "media",
+     "meta",
+     "own",
+     "page",
+     "row",
+     "social",
+     "sues",
+     "zuckerberg"
+    ],
+    "title": [
+     "75k",
+     "agent",
+     "court",
+     "dragged",
+     "facebook",
+     "giant",
+     "mark",
+     "media",
+     "meta",
+     "own",
+     "page",
+     "row",
+     "social",
+     "sues",
+     "zuckerberg"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "building",
+     "chandrasekaran",
+     "cyber",
+     "defense",
+     "group",
+     "increase",
+     "platform",
+     "tata",
+     "threat"
+    ],
+    "title": [
+     "building",
+     "chandrasekaran",
+     "cyber",
+     "defense",
+     "group",
+     "increase",
+     "platform",
+     "tata",
+     "threat"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "approach",
+     "capture",
+     "change",
+     "contact",
+     "define",
+     "dexterou",
+     "during",
+     "ego",
+     "egocentric",
+     "geometric",
+     "geometry",
+     "hand",
+     "hand-object",
+     "human",
+     "interface",
+     "joint",
+     "learning",
+     "manipulation",
+     "measured",
+     "modeling",
+     "need",
+     "onset",
+     "response",
+     "robot",
+     "scale",
+     "supervision",
+     "tactile",
+     "touch",
+     "touch-aoe",
+     "unifie",
+     "video"
+    ],
+    "title": [
+     "egocentric",
+     "geometric",
+     "hand",
+     "joint",
+     "manipulation",
+     "modeling",
+     "tactile",
+     "touch-aoe"
+    ]
+   },
+   "ts": "2026-12-24T10:57:46.235686+00:00"
   }
  ],
  "titles": {
@@ -70683,6 +71165,7 @@
   "advancing sovereign hyperscaler innovation germany": "2026-12-17T09:09:33.758764+00:00",
   "aeroace achieves uav control with temporal force gated encoding and expert dicti": "2026-12-18T08:37:22.519869+00:00",
   "after only successful isro launches 2026 gaganyaan mission likely 2027": "2026-12-24T09:09:13.313469+00:00",
+  "after skyroot big year indian space startups watch out for 2027": "2026-12-24T10:57:46.235686+00:00",
   "agent arena large scale randomized controlled trials for evaluation": "2026-12-18T08:37:22.519869+00:00",
   "agent driven mlops caltex with amazon sagemaker part": "2026-12-18T04:45:13.912608+00:00",
   "agent substrate advancing kubernetes for agents scale": "2026-12-17T07:02:25.150330+00:00",
@@ -70781,6 +71264,7 @@
   "atlas practical scaling laws for multilingual models": "2026-12-17T07:02:25.150330+00:00",
   "attack tools are making margin calls tech debt": "2026-12-17T07:02:25.150330+00:00",
   "attacker uses hijack five gaming and software download sites spread windows malw": "2026-12-23T20:06:33.247684+00:00",
+  "attackers exploit critical trellix flaws including cvss command execution flaw": "2026-12-24T10:57:46.235686+00:00",
   "attackers exploit critical vite bug plant backdoor targeting claude code and cod": "2026-12-17T07:02:25.150330+00:00",
   "attackers run malicious code gemini cli and other builds via unmerged pull reque": "2026-12-21T22:12:19.330740+00:00",
   "attackers used optimizely test malware top websites": "2026-12-17T07:02:25.150330+00:00",
@@ -71340,6 +71824,8 @@
   "funds flow but indian voice startups face reliability test": "2026-12-20T15:28:35.608188+00:00",
   "further theorems beyond the dropped alp anon claude": "2026-12-17T07:03:04.595038+00:00",
   "gaganyaan first uncrewed mission targeted for 2027 crewed flight 2028": "2026-12-23T20:06:18.319226+00:00",
+  "gaganyaan india first uncrewed mission targeted for early 2027 crewed spacefligh": "2026-12-24T10:57:41.195092+00:00",
+  "gaganyaan mission 709 crore spent far when will india send astronauts space cent": "2026-12-24T10:57:41.187290+00:00",
   "gaganyaan mission 709 crore spent isro targets 2028 for first crewed flight": "2026-12-24T09:09:13.319534+00:00",
   "gaganyaan mission iaf successfully tests parachute system bring astronauts back ": "2026-12-18T06:07:05.448726+00:00",
   "gaganyaan mission isro completes important milestone ensuring safety crew module": "2026-12-21T22:11:58.379693+00:00",
@@ -71562,6 +72048,7 @@
   "how mazda and openai are rethinking automotive design with astra": "2026-12-17T07:02:25.150330+00:00",
   "how measure alignment": "2026-12-17T07:02:25.150330+00:00",
   "how meesho lets clear low risk pull requests": "2026-12-17T07:02:25.150330+00:00",
+  "how meta own agent dragged social media giant court sues mark zuckerberg for 75k": "2026-12-24T10:57:46.235686+00:00",
   "how mobility gives language models deeper understanding place": "2026-12-17T07:02:25.150330+00:00",
   "how moloco processes trillion bid requests with google cloud borderless lakehous": "2026-12-17T09:09:33.758764+00:00",
   "how mozilla used gpt cyber find 146 firefox bugs": "2026-12-17T07:02:25.150330+00:00",
@@ -71631,8 +72118,10 @@
   "iit delhi startups raise over 100 crore professors turn founders": "2026-12-22T20:31:02.998681+00:00",
   "iit delhi university queensland invite applications for joint phd programme 2027": "2026-12-20T08:36:25.691137+00:00",
   "iit indore painless oral cancer screening technique receives patent": "2026-12-23T20:06:33.247684+00:00",
+  "iit indore secures indian patent for non invasive oral cancer screening technolo": "2026-12-24T10:57:41.190419+00:00",
   "iit jodhpur study decodes genetic history thar desert communities finds links in": "2026-12-19T14:28:27.111087+00:00",
   "iit kanpur new military drone hub wants reduce india import dependence": "2026-12-18T06:07:29.551526+00:00",
+  "iit madras partners with german universities convert industrial waste into comme": "2026-12-24T10:57:46.235686+00:00",
   "iit madras researchers develop desalination system produce high purity freshwate": "2026-12-22T10:50:07.456170+00:00",
   "iit madras students interact with pralhad joshi minister urges young innovators ": "2026-12-18T15:58:34.526556+00:00",
   "iit patents saliva based oral cancer detection tech": "2026-12-24T09:09:28.185335+00:00",
@@ -72190,6 +72679,7 @@
   "nonlinear causal discovery through sequential edge orientation approach": "2026-12-18T08:37:22.519869+00:00",
   "not all safety failures are alike dissecting cross lingual refusal behavior": "2026-12-23T08:57:46.580063+00:00",
   "not just bullying who does what context aware cyberbullying role detection": "2026-12-23T08:58:09.002489+00:00",
+  "nta adds cmat csir net mock tests examprepkaro platform check how access free pr": "2026-12-24T10:57:46.235686+00:00",
   "nullguard null space embedding for driftless invisible image watermarking": "2026-12-24T09:06:46.403453+00:00",
   "nuxs efficient execution adaptive compute moes": "2026-12-18T08:37:22.519869+00:00",
   "nvidia advances wireless networks platforms for physical": "2026-12-17T09:08:48.879987+00:00",
@@ -72461,6 +72951,7 @@
   "pytorch trunk 98992b77032b8a7d2168a2da47595c48da80faa7": "2026-12-18T09:35:43.973325+00:00",
   "pytorch trunk 9d0fc4608fe29356e1d64707c6340fb4282ff9f5 update metamates merge ru": "2026-12-19T08:20:08.231685+00:00",
   "pytorch trunk a7dce8c40b7f152b98ad1bc5de677806eb551662 torchtitan hash update up": "2026-12-20T08:36:12.500213+00:00",
+  "pytorch trunk b31190c6649f7fc4eae319ce660618b44cdeb6b6 fix out range shift count": "2026-12-24T10:57:41.161088+00:00",
   "pytorch trunk c902ab56f93a4e8372fcde8b94ae7d036c6ebf4c c10 typed dict get set fo": "2026-12-19T08:20:08.237714+00:00",
   "pytorch trunk e9a8da1f758e157bbbb32a5f474882819626a0c4": "2026-12-20T08:36:25.691137+00:00",
   "pytorch trunk ebe6272a1b947b14158b75c6ad662c3be82813fd inductor make lowerings a": "2026-12-20T09:46:37.113578+00:00",
@@ -72509,6 +73000,7 @@
   "pytorch viable strict 1798037420": "2026-12-23T20:06:18.246532+00:00",
   "pytorch viable strict 1798039250 inductor fix cudagraph generation during backwa": "2026-12-23T20:06:18.245380+00:00",
   "pytorch viable strict 1798048408": "2026-12-23T20:06:18.243836+00:00",
+  "pytorch viable strict 1798107781": "2026-12-24T10:57:41.160891+00:00",
   "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "qualcomm ceo cristiano amon weighs data center demand": "2026-12-20T09:46:37.126315+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
@@ -72541,6 +73033,7 @@
   "reasoning large language models causes more utilitarian judgments": "2026-12-24T09:06:46.255226+00:00",
   "reasoningbank enabling agents learn from experience": "2026-12-17T07:02:25.150330+00:00",
   "reasons why the market falling today sensex plunges 000 points": "2026-12-22T09:22:45.178466+00:00",
+  "reasons why the market falling today sensex plunges 800 points tech bleeds": "2026-12-24T10:57:41.197504+00:00",
   "rebuild the planet": "2026-12-17T07:03:04.595038+00:00",
   "rebuilding automatic1111 with gradio workflow": "2026-12-17T07:02:25.150330+00:00",
   "recap microsoft iis day iphone spyware crypto wallet implants fake tools and mor": "2026-12-17T07:02:25.150330+00:00",
@@ -72583,6 +73076,7 @@
   "researcher chains rcs attachment flaw zero click code execution google messages": "2026-12-21T22:11:58.431900+00:00",
   "researchers and founders": "2026-12-17T09:08:48.879987+00:00",
   "researchers identify kryptos logic supplier zero days used predator spyware atta": "2026-12-17T07:02:25.150330+00:00",
+  "researchers uncover hugging face repositories used test attacks infrastructure": "2026-12-24T10:57:46.235686+00:00",
   "residual connections provably mitigate oversmoothing graph neural networks": "2026-12-18T08:35:59.342676+00:00",
   "residual stream expansion practice costs trade offs and embedding skip connectio": "2026-12-23T08:58:09.002489+00:00",
   "results preview tcs infosys hcltech techm what does motilal oswal expects amid r": "2026-12-24T09:09:28.185335+00:00",
@@ -72640,6 +73134,7 @@
   "sagar defence ipo company eyes major expansion indigenous defence technology": "2026-12-23T20:06:33.247684+00:00",
   "salesforce benioff buying binge for": "2026-12-18T07:25:06.192350+00:00",
   "sam altman calls for federal limits intelligence after openai own agents rogue": "2026-12-24T09:09:13.302446+00:00",
+  "sam altman calls for new federal agency oversee safety": "2026-12-24T10:57:41.170060+00:00",
   "sam altman openai leaders push for new federal agency regulate powerful systems ": "2026-12-18T05:25:20.953732+00:00",
   "sam altman proposes new federal agency says safety requires the attention the fe": "2026-12-24T09:09:13.312264+00:00",
   "sam altman says now smarter than people key ways urges superintelligence agency": "2026-12-24T09:09:28.185335+00:00",
@@ -72715,6 +73210,7 @@
   "sense passive sensing for dismount localization occluded environments": "2026-12-24T09:07:04.791911+00:00",
   "sensex falls 600 pts nifty near 300 fed rate hike concerns among key factors beh": "2026-12-24T09:09:13.364939+00:00",
   "sensex falls 850 pts nifty below 350 rising crude prices among key reasons behin": "2026-12-22T10:50:02.531127+00:00",
+  "sensex gains 134 points nifty settles above 500 amid cautious trading": "2026-12-24T10:57:41.200007+00:00",
   "sensex nifty close lowest levels nearly months things know": "2026-12-19T18:42:15.199434+00:00",
   "sensex nifty end higher psu banks rally stocks snap six day losing streak": "2026-12-18T10:30:11.685055+00:00",
   "sensex nifty end marginally higher psu bank pharma stocks lead sectoral gains": "2026-12-19T08:20:08.314260+00:00",
@@ -72879,6 +73375,7 @@
   "tapping don allow did not stop app from accessing camera ios": "2026-12-17T07:03:04.595038+00:00",
   "target update schedules learning under independent and markovian sampling": "2026-12-18T08:37:22.519869+00:00",
   "task scalable task aware training set selection with kernels": "2026-12-24T09:06:46.377563+00:00",
+  "tata group building cyber defense platform threats increase says chandrasekaran": "2026-12-24T10:57:46.235686+00:00",
   "tatkal ticket rush ease ashwini vaishnaw reveals indian railways plan add trains": "2026-12-22T20:30:37.536414+00:00",
   "tcs infosys hcltech wipro stocks watch ahead earnings clsa names coforge hexawar": "2026-12-22T09:22:45.178466+00:00",
   "teaching language model dose chemotherapy with reinforcement learning": "2026-12-21T09:21:38.612922+00:00",
@@ -72994,6 +73491,7 @@
   "torchneuron running models aws trainium easier than ever": "2026-12-17T07:02:25.150330+00:00",
   "torchsom the reference pytorch library for self organizing maps": "2026-12-18T08:37:22.519869+00:00",
   "torvic passive dof tracking novel objects under fast motion with rgb and events": "2026-12-18T08:37:22.519869+00:00",
+  "touch aoe joint tactile and geometric modeling egocentric hand manipulation": "2026-12-24T10:57:46.235686+00:00",
   "toward adaptive safety policy enforcement for self harm risk conversations with ": "2026-12-23T08:58:09.002489+00:00",
   "toward living surveys typed relation graph for generating and updating literatur": "2026-12-18T08:37:22.519869+00:00",
   "toward provably private learning from federated data": "2026-12-17T07:02:25.150330+00:00",
@@ -73105,6 +73603,7 @@
   "vivid memories fine grained trajectory memory for policy agent self distillation": "2026-12-24T09:06:46.505098+00:00",
   "vllm 0rc0": "2026-12-17T09:08:48.879987+00:00",
   "vllm 0rc1": "2026-12-18T15:22:46.840466+00:00",
+  "vllm 0rc2": "2026-12-24T10:57:46.235686+00:00",
   "voice code bench joins the open asr leaderboard": "2026-12-17T07:02:25.150330+00:00",
   "w3c resets all account passwords after hackers breach its systems": "2026-12-24T09:06:45.922146+00:00",
   "wall eyes fourth day gains megacaps rally offset chip weakness": "2026-12-21T22:12:19.330740+00:00",
