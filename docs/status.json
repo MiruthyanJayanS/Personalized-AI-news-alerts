@@ -1,8 +1,6 @@
 {
- "last_run": "2026-12-25T09:18:36.064614+00:00",
+ "last_run": "2026-12-25T09:20:52.208638+00:00",
  "backend": "claude-subscription",
- "feed_errors": [
-  "Nature Machine Intelligence: HTTPError: 503 Server Error: Backend is unhealthy for url: https://www.nature.com/natmachintell.rss"
- ],
+ "feed_errors": [],
  "repo": "MiruthyanJayanS/Personalized-AI-news-alerts"
 }
