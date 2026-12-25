@@ -4825,6 +4825,7 @@
   "1040733c3ce59f97": "2026-12-17T09:08:48.736157+00:00",
   "10bf3d22a6ddfc0d": "2026-12-24T09:09:28.185335+00:00",
   "10c802de34b0a577": "2026-12-25T20:01:38.986792+00:00",
+  "10e574f34df8473e": "2026-12-25T20:54:25.717542+00:00",
   "1108d4cb65c7c097": "2026-12-17T07:02:25.150330+00:00",
   "115ef710b605f077": "2026-12-17T07:02:25.150330+00:00",
   "1169b4598673bf59": "2026-12-18T08:37:22.519869+00:00",
@@ -5111,6 +5112,7 @@
   "29773c990f06204c": "2026-12-17T09:08:48.864832+00:00",
   "297a82506d7864ed": "2026-12-18T08:37:22.519869+00:00",
   "2983dbf79834f512": "2026-12-17T07:02:25.150330+00:00",
+  "29860b949a6ebbd3": "2026-12-25T20:54:23.977267+00:00",
   "29900d9c7ea35622": "2026-12-23T20:06:18.248047+00:00",
   "29fa596eb38a4010": "2026-12-20T08:32:13.842134+00:00",
   "2a02a15b304f28e2": "2026-12-17T07:02:25.150330+00:00",
@@ -5384,6 +5386,7 @@
   "43a66fb75b74fa4c": "2026-12-17T07:02:25.150330+00:00",
   "43e03645870ddeed": "2026-12-23T20:06:18.365224+00:00",
   "43f92c0cf6b91738": "2026-12-19T08:17:17.800264+00:00",
+  "440b1bdaf497a6fc": "2026-12-25T20:54:23.983910+00:00",
   "440f8bb34963a54a": "2026-12-17T09:09:33.758764+00:00",
   "444dbc38deb8ceee": "2026-12-18T15:22:31.128828+00:00",
   "4473b5ef98e68907": "2026-12-17T09:40:33.071385+00:00",
@@ -5757,6 +5760,7 @@
   "62a49de440a9f865": "2026-12-17T07:02:25.150330+00:00",
   "62d3a9ee5217b02e": "2026-12-17T07:02:25.150330+00:00",
   "62dca9d8d673c328": "2026-12-17T07:02:25.150330+00:00",
+  "62e7a663775f74b0": "2026-12-25T20:54:23.988660+00:00",
   "62f7dad6a21dc424": "2026-12-20T08:32:13.842134+00:00",
   "632547787a4aca00": "2026-12-25T09:20:31.662523+00:00",
   "6343212a54f99ab7": "2026-12-17T09:08:48.879987+00:00",
@@ -7408,6 +7412,7 @@
   "f196c13b3b0d6fe1": "2026-12-18T08:37:22.519869+00:00",
   "f1b1ba8337daa156": "2026-12-18T06:33:30.552861+00:00",
   "f1de26fb95986842": "2026-12-18T08:37:22.519869+00:00",
+  "f20b0e9d63ee8063": "2026-12-25T20:54:23.988213+00:00",
   "f20bf0126d216fe7": "2026-12-18T08:35:59.057242+00:00",
   "f211e24decbdba53": "2026-12-20T15:28:35.608188+00:00",
   "f213d469e56914e6": "2026-12-17T07:02:25.150330+00:00",
@@ -7560,6 +7565,7 @@
   "ff1dc75163bdd347": "2026-12-25T09:18:11.064173+00:00",
   "ff8ba33099c34d12": "2026-12-20T08:32:13.842134+00:00",
   "ff9f8581ffa8dc44": "2026-12-17T07:02:25.150330+00:00",
+  "ffdbb906121c7865": "2026-12-25T20:54:23.993058+00:00",
   "ffdbc494d3d5c0ac": "2026-12-25T20:01:38.982180+00:00",
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
@@ -58747,6 +58753,226 @@
     ]
    },
    "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798230048",
+     "192575",
+     "204346",
+     "204347",
+     "209393",
+     "cat",
+     "chunk",
+     "comp",
+     "consume",
+     "distinct",
+     "exact",
+     "fixed",
+     "inductor",
+     "input",
+     "integer-valued",
+     "layout",
+     "make",
+     "nested",
+     "order",
+     "padded",
+     "pooling",
+     "pytorch",
+     "read",
+     "regression",
+     "related",
+     "repeated-cat",
+     "repeated-input",
+     "replace",
+     "reproducer",
+     "simplify",
+     "smaller",
+     "strict",
+     "stride",
+     "sum",
+     "summary",
+     "test",
+     "transposed",
+     "value",
+     "viable",
+     "visible",
+     "wrong"
+    ],
+    "title": [
+     "1798230048",
+     "209393",
+     "inductor",
+     "padded",
+     "pytorch",
+     "regression",
+     "repeated-cat",
+     "simplify",
+     "strict",
+     "test",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:54:23.977267+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "arabian",
+     "autopilot",
+     "conduct",
+     "deep",
+     "dive",
+     "drdo",
+     "heauv",
+     "sea",
+     "successful",
+     "trial",
+     "underwater",
+     "vehicle"
+    ],
+    "title": [
+     "arabian",
+     "autopilot",
+     "conduct",
+     "deep",
+     "dive",
+     "drdo",
+     "heauv",
+     "sea",
+     "successful",
+     "trial",
+     "underwater",
+     "vehicle"
+    ]
+   },
+   "ts": "2026-12-25T20:54:23.983910+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "aces",
+     "boost",
+     "capabilitie",
+     "deep-dive",
+     "drdo",
+     "get",
+     "india",
+     "trial",
+     "underwater",
+     "warfare"
+    ],
+    "title": [
+     "aces",
+     "boost",
+     "capabilitie",
+     "deep-dive",
+     "drdo",
+     "get",
+     "india",
+     "trial",
+     "underwater",
+     "warfare"
+    ]
+   },
+   "ts": "2026-12-25T20:54:23.988213+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "amca",
+     "bharat",
+     "bid",
+     "consortium",
+     "fighter",
+     "forge-led",
+     "india",
+     "indigenou",
+     "jet",
+     "programme",
+     "wins"
+    ],
+    "title": [
+     "amca",
+     "bharat",
+     "bid",
+     "consortium",
+     "fighter",
+     "forge-led",
+     "india",
+     "indigenou",
+     "jet",
+     "programme",
+     "wins"
+    ]
+   },
+   "ts": "2026-12-25T20:54:23.988660+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "arabian",
+     "clear",
+     "deep-dive",
+     "detect",
+     "drone",
+     "home-grown",
+     "india",
+     "maps",
+     "sea",
+     "seabed",
+     "target",
+     "trial",
+     "underwater"
+    ],
+    "title": [
+     "arabian",
+     "clear",
+     "deep-dive",
+     "detect",
+     "drone",
+     "home-grown",
+     "india",
+     "maps",
+     "sea",
+     "seabed",
+     "target",
+     "trial",
+     "underwater"
+    ]
+   },
+   "ts": "2026-12-25T20:54:23.993058+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bse",
+     "christma",
+     "closed",
+     "december",
+     "holiday",
+     "market",
+     "nse",
+     "stock"
+    ],
+    "title": [
+     "bse",
+     "christma",
+     "closed",
+     "december",
+     "holiday",
+     "market",
+     "nse",
+     "stock"
+    ]
+   },
+   "ts": "2026-12-25T20:54:25.717542+00:00"
   }
  ],
  "titles": {
@@ -59040,6 +59266,7 @@
   "beyond tree cover mapping the world forest types": "2026-12-17T07:02:25.150330+00:00",
   "beyond trial and error paradigm shift toward reliable omni modal video generatio": "2026-12-17T07:02:25.150330+00:00",
   "beyonddrc stress testing llm agents against human experts analog layout": "2026-12-23T20:06:18.512989+00:00",
+  "bharat forge led consortium wins bid for india indigenous amca fighter jet progr": "2026-12-25T20:54:23.988660+00:00",
   "bharat forge taps hal drdo experts build india fifth generation fighter jet": "2026-12-18T07:25:10.996527+00:00",
   "bias correction decentralized stochastic gradient algorithm with momentum accele": "2026-12-18T08:37:22.519869+00:00",
   "big developments india deep tech and defence sectors": "2026-12-20T15:28:35.608188+00:00",
@@ -59363,6 +59590,7 @@
   "dps telecom netguardian832": "2026-12-18T04:45:13.912608+00:00",
   "draw the moon that looks like boat evaluating visual simile canonicity text imag": "2026-12-25T09:18:11.136606+00:00",
   "drdo conducts successful deep dive trials high endurance autonomous underwater v": "2026-12-25T09:20:42.900707+00:00",
+  "drdo conducts successful deep dive trials underwater autopilot vehicle heauv ara": "2026-12-25T20:54:23.983910+00:00",
   "dreamjepa scaling observation fidelity from traffic maps cameras": "2026-12-24T09:07:04.791911+00:00",
   "drive more roi 2027 with december google marketing platform drop": "2026-12-17T09:09:33.758764+00:00",
   "driven cyber threats open huge opportunity for infosys says ceo salil parekh": "2026-12-18T15:22:31.128828+00:00",
@@ -59917,6 +60145,7 @@
   "india focused becoming application capital the world ashwini vaishnaw": "2026-12-18T15:22:31.128828+00:00",
   "india fta mercedes benz cuts prices nine imported cars lakh from dec check old n": "2026-12-18T15:22:46.840466+00:00",
   "india gold price december mcx gold rate lakh lakh range should you buy rupee tum": "2026-12-23T20:06:18.384680+00:00",
+  "india home grown underwater drone clears deep dive trials arabian sea detects ta": "2026-12-25T20:54:23.993058+00:00",
   "india moots guardrails for puts human safety the core": "2026-12-25T09:20:42.900707+00:00",
   "india must secure critical infrastructure against cyberattacks says zscaler foun": "2026-12-18T05:25:14.099151+00:00",
   "india net fdi inflows rise usd billion april october": "2026-12-25T20:01:51.314198+00:00",
@@ -59939,6 +60168,7 @@
   "india stealth fighter push enters costly race the runway": "2026-12-24T20:09:23.890412+00:00",
   "india tech funding stays flat billion 2026": "2026-12-24T09:09:13.372966+00:00",
   "india tejas mk1a finally gets iaf green light with concessions what makes more l": "2026-12-20T15:28:35.608188+00:00",
+  "india underwater warfare capabilities get boost drdo aces deep dive trials": "2026-12-25T20:54:23.988213+00:00",
   "india weathered the worst 2026 now anti trade could flip the script axis bank ve": "2026-12-23T20:06:33.247684+00:00",
   "indian air force aces gaganyaan parachute test india moves step closer safe astr": "2026-12-18T06:33:30.552861+00:00",
   "indian air force set accept lca tejas mk1a jets with concessions hal has airfram": "2026-12-19T08:20:08.289496+00:00",
@@ -60860,6 +61090,7 @@
   "pytorch viable strict 1798212045": "2026-12-25T20:01:38.951687+00:00",
   "pytorch viable strict 1798213794": "2026-12-25T20:01:38.951651+00:00",
   "pytorch viable strict 1798217428": "2026-12-25T20:01:38.951598+00:00",
+  "pytorch viable strict 1798230048 inductor simplify the padded repeated cat regre": "2026-12-25T20:54:23.977267+00:00",
   "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "qualcomm ceo cristiano amon weighs data center demand": "2026-12-20T09:46:37.126315+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
@@ -61210,6 +61441,7 @@
   "stock futures slip micron earnings pull nasdaq lower": "2026-12-18T10:08:05.589342+00:00",
   "stock market highlights nifty settles above 500 sensex recovers 600 points from ": "2026-12-23T10:57:03.462149+00:00",
   "stock market highlights sensex ends flat nifty 660 trent itc gain infosys wipro ": "2026-12-18T06:07:29.551526+00:00",
+  "stock market holiday are nse bse closed december for christmas": "2026-12-25T20:54:25.717542+00:00",
   "stock market outlook for upcoming week dec inflation data fii flows factors dict": "2026-12-20T08:36:12.528748+00:00",
   "stock market today all you need know going into trade june": "2026-12-19T18:42:15.199434+00:00",
   "stock market today highlights sensex nifty extend losing streak media auto stock": "2026-12-22T10:50:02.525683+00:00",
