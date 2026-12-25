@@ -3934,6 +3934,56 @@
    "title": "India moots guardrails for AI, puts human safety at the core",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVXJFYUZ1YWd1QUcxemM0bFQ3d1I2UDdGd3dvMldaaXVXQXBtNzd5M1lERjdpMEFTa3hqdG9sbWMwZ19qQnpjQmxHdHNHRW1EY0ptYmZQanV5bUFQRkFHdjV4dmJvQ3M1dE5yT2Q0UVY4eEJ6NFNlMm5JYzN2b2p3emRJd3ZVV1FkekpHQkZMNERwUk5yMXJUTFUzc3ViWEFHYlE5YTJzNUhkbC1CSVZVTGE2V0HSAboBQVVfeXFMT1gwZVV2aW8xMWtJdmJrWXBCNFlLM2JkUzh0cU1JT3Y5X2o5NjdENV9QTndRNmNVWkU2anV5b0FoNGM0VDZ2anRRUGxQSUFDcEpXVlhIQWxOUTVpMEZNWG1BNFBKcUZLc2xLdWpfdE5kSzRTcTEyc1pkbVNNbXM4RFg1RlV2dzdlUU5nMGlWMFJMNWtmYi1HRW04aWltTVpTNEszNEhJQXdCM2JzcW1OdkpQRW1pUmFJSDh3?oc=5",
    "why_it_matters": "India is proposing AI guardrails centred on human safety, which could later shape compliance requirements for deployed systems."
+  },
+  {
+   "alerted": false,
+   "category": "Cyber Security",
+   "details": "Security researcher Abhinav Agarwal disclosed three ways to bypass client certificate (mutual TLS) checks in the wolfSSL library. His tests included nginx 1.28.1 built with wolfSSL. Two flaws were fixed in version 5.9.4, dated September 25, and the third in 5.9.6. The Hacker News found no dedicated CVE for any of them.",
+   "extra": {},
+   "found": "2026-12-25T11:08:14.400491+00:00",
+   "hype": false,
+   "id": "97f72a19083b70a4",
+   "points": [
+    "Upgrade to wolfSSL 5.9.6, which includes all three fixes; CVE-based tracking will not flag them.",
+    "Flaws: trust persisting after a failed attempt, server chain certificates trusted, and TLS 1.3 resumption impersonation.",
+    "Security fixes cover the current and prior stable releases; older branches need commercial support.",
+    "No independent confirmation or attacks reported at publication."
+   ],
+   "points_tried": true,
+   "published": "2026-12-25T09:15:38+00:00",
+   "score": 7,
+   "source": "The Hacker News",
+   "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices",
+   "tier": "fast",
+   "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "why_it_matters": "If you use wolfSSL for mutual TLS, including behind nginx, upgrade now: client certificate bypasses are patched but carry no CVEs for scanners to flag."
+  },
+  {
+   "alerted": false,
+   "category": "India Special",
+   "details": "India's HEAUV, an underwater drone, has completed trials in the Arabian Sea, according to a Times of India headline. No further details on the tests, developer or dates were available.",
+   "extra": {
+    "category": "India Special",
+    "outlet": "timesofindia.indiatimes.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-25T11:08:14.400491+00:00",
+   "hype": false,
+   "id": "20442bdb19fec08d",
+   "points": [
+    "The trials took place in the Arabian Sea.",
+    "Full article text was unavailable, so specifications and timelines are not known here."
+   ],
+   "points_tried": true,
+   "published": "2026-12-25T10:30:00+00:00",
+   "score": 6,
+   "source": "The Times of India",
+   "summary": "",
+   "tier": "fast",
+   "title": "Deep-sea breakthrough: India's underwater drone HEAUV aces trials in Arabian Sea",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNZUlrMGVnbEVaTGlaRW5fTnJJeUpTX2l2Z3pVUmZhZjVqYi1ncTktOEVtemc0cmNBeE1KNmhwN21KSDcyTlNzRGNaVXB2YXZqTzFXRFNxX0VQSVNzYjBhcDVzai11VzZJa0dXYl9PM1hMaU9qcEUzMmREY3dPdmVOa19jS0NuVWEtWEhpT2xVUklYT181QU1kNzN0eFFXLU1JRkR0WWxPSzNreHVqajRhUUktQVFXbFVXeC1jbTl4bkdDVHVMdDR5TGE5R0MtRUJRS18xaVNBa3RnOGNNQmt2T0k4eDBNWWlQ0gHuAUFVX3lxTFBJZFpyeXV2TC1yaHRkczFLMU5kNk5EX1Y5NVIwNXl4SFpYY0hpd0hzeEpFQzVmWHJBZlNqVTY0MU9Fc0xrd2pvOUFMZ1FPUVlaWUxlUVpnendVeHpVVjlPZkdwWjdiam8zSVVKUkN6djVYUG5BT1A3RE1VVVdDYmxXRXMwN1h0S3lBNmtCQnRHaXRGMGFORlRzSllXMVh2WlU1RTd0TDBDanloNlRBUVhhd0ptX3ZodmprZjgwUnlFdzB1Rm1tdHg5OHR2dFByc2NIbGdRODdRbV9aWHR6bXFmUm9JaUpRNjhJeXFnQnc?oc=5",
+   "why_it_matters": "India's HEAUV underwater drone passing Arabian Sea trials is a concrete test milestone for indigenous autonomous defence systems."
   }
  ],
  "arxiv_scored": {
@@ -4067,6 +4117,56 @@
    "title": "India moots guardrails for AI, puts human safety at the core",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVXJFYUZ1YWd1QUcxemM0bFQ3d1I2UDdGd3dvMldaaXVXQXBtNzd5M1lERjdpMEFTa3hqdG9sbWMwZ19qQnpjQmxHdHNHRW1EY0ptYmZQanV5bUFQRkFHdjV4dmJvQ3M1dE5yT2Q0UVY4eEJ6NFNlMm5JYzN2b2p3emRJd3ZVV1FkekpHQkZMNERwUk5yMXJUTFUzc3ViWEFHYlE5YTJzNUhkbC1CSVZVTGE2V0HSAboBQVVfeXFMT1gwZVV2aW8xMWtJdmJrWXBCNFlLM2JkUzh0cU1JT3Y5X2o5NjdENV9QTndRNmNVWkU2anV5b0FoNGM0VDZ2anRRUGxQSUFDcEpXVlhIQWxOUTVpMEZNWG1BNFBKcUZLc2xLdWpfdE5kSzRTcTEyc1pkbVNNbXM4RFg1RlV2dzdlUU5nMGlWMFJMNWtmYi1HRW04aWltTVpTNEszNEhJQXdCM2JzcW1OdkpQRW1pUmFJSDh3?oc=5",
    "why_it_matters": "India is proposing AI guardrails centred on human safety, which could later shape compliance requirements for deployed systems."
+  },
+  {
+   "alerted": false,
+   "category": "India Special",
+   "details": "India's HEAUV, an underwater drone, has completed trials in the Arabian Sea, according to a Times of India headline. No further details on the tests, developer or dates were available.",
+   "extra": {
+    "category": "India Special",
+    "outlet": "timesofindia.indiatimes.com",
+    "via": "Google News"
+   },
+   "found": "2026-12-25T11:08:14.400491+00:00",
+   "hype": false,
+   "id": "20442bdb19fec08d",
+   "points": [
+    "The trials took place in the Arabian Sea.",
+    "Full article text was unavailable, so specifications and timelines are not known here."
+   ],
+   "points_tried": true,
+   "published": "2026-12-25T10:30:00+00:00",
+   "score": 6,
+   "source": "The Times of India",
+   "summary": "",
+   "tier": "fast",
+   "title": "Deep-sea breakthrough: India's underwater drone HEAUV aces trials in Arabian Sea",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNZUlrMGVnbEVaTGlaRW5fTnJJeUpTX2l2Z3pVUmZhZjVqYi1ncTktOEVtemc0cmNBeE1KNmhwN21KSDcyTlNzRGNaVXB2YXZqTzFXRFNxX0VQSVNzYjBhcDVzai11VzZJa0dXYl9PM1hMaU9qcEUzMmREY3dPdmVOa19jS0NuVWEtWEhpT2xVUklYT181QU1kNzN0eFFXLU1JRkR0WWxPSzNreHVqajRhUUktQVFXbFVXeC1jbTl4bkdDVHVMdDR5TGE5R0MtRUJRS18xaVNBa3RnOGNNQmt2T0k4eDBNWWlQ0gHuAUFVX3lxTFBJZFpyeXV2TC1yaHRkczFLMU5kNk5EX1Y5NVIwNXl4SFpYY0hpd0hzeEpFQzVmWHJBZlNqVTY0MU9Fc0xrd2pvOUFMZ1FPUVlaWUxlUVpnendVeHpVVjlPZkdwWjdiam8zSVVKUkN6djVYUG5BT1A3RE1VVVdDYmxXRXMwN1h0S3lBNmtCQnRHaXRGMGFORlRzSllXMVh2WlU1RTd0TDBDanloNlRBUVhhd0ptX3ZodmprZjgwUnlFdzB1Rm1tdHg5OHR2dFByc2NIbGdRODdRbV9aWHR6bXFmUm9JaUpRNjhJeXFnQnc?oc=5",
+   "why_it_matters": "India's HEAUV underwater drone passing Arabian Sea trials is a concrete test milestone for indigenous autonomous defence systems."
+  },
+  {
+   "alerted": false,
+   "category": "Cyber Security",
+   "details": "Security researcher Abhinav Agarwal disclosed three ways to bypass client certificate (mutual TLS) checks in the wolfSSL library. His tests included nginx 1.28.1 built with wolfSSL. Two flaws were fixed in version 5.9.4, dated September 25, and the third in 5.9.6. The Hacker News found no dedicated CVE for any of them.",
+   "extra": {},
+   "found": "2026-12-25T11:08:14.400491+00:00",
+   "hype": false,
+   "id": "97f72a19083b70a4",
+   "points": [
+    "Upgrade to wolfSSL 5.9.6, which includes all three fixes; CVE-based tracking will not flag them.",
+    "Flaws: trust persisting after a failed attempt, server chain certificates trusted, and TLS 1.3 resumption impersonation.",
+    "Security fixes cover the current and prior stable releases; older branches need commercial support.",
+    "No independent confirmation or attacks reported at publication."
+   ],
+   "points_tried": true,
+   "published": "2026-12-25T09:15:38+00:00",
+   "score": 7,
+   "source": "The Hacker News",
+   "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices",
+   "tier": "fast",
+   "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "why_it_matters": "If you use wolfSSL for mutual TLS, including behind nginx, upgrade now: client certificate bypasses are patched but carry no CVEs for scanners to flag."
   }
  ],
  "picks": {
@@ -4351,12 +4451,12 @@
       "text": "vLLM v0.36.0 is out; check release notes for breaking changes before upgrading inference deployments."
      },
      {
-      "id": "f23f87c396efe042",
-      "text": "Search agents often put guessed answer numbers into queries, which can bias retrieval; check your evals."
-     },
-     {
       "id": "32df23d98fbfaa4a",
       "text": "WebsiteBench tests coding and browser agents on 70 full-stack sites with 46,916 hidden tests."
+     },
+     {
+      "id": "f23f87c396efe042",
+      "text": "Search agents often put guessed answers in queries, which can bias retrieval; check your evals."
      }
     ],
     "tool": {
@@ -4403,15 +4503,15 @@
     "text": "vLLM v0.36.0 is out; check release notes for breaking changes before upgrading inference deployments."
    },
    {
-    "id": "f23f87c396efe042",
-    "text": "Search agents often put guessed answer numbers into queries, which can bias retrieval; check your evals."
-   },
-   {
     "id": "32df23d98fbfaa4a",
     "text": "WebsiteBench tests coding and browser agents on 70 full-stack sites with 46,916 hidden tests."
+   },
+   {
+    "id": "f23f87c396efe042",
+    "text": "Search agents often put guessed answers in queries, which can bias retrieval; check your evals."
    }
   ],
-  "tldr_key": "32df23d98fbfaa4a,352d4106f9cba2b6,75e94c9f0abb3c0b,973bf1b1b8f37c5b,c56c5ab286a00876,e4f4437aee7c84f6,ed64ef5091a010d5,f23f87c396efe042",
+  "tldr_key": "32df23d98fbfaa4a,352d4106f9cba2b6,75e94c9f0abb3c0b,97f72a19083b70a4,c56c5ab286a00876,e4f4437aee7c84f6,ed64ef5091a010d5,f23f87c396efe042",
   "tool": {
    "id": "7affbb276cc688fb",
    "link": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
@@ -4769,6 +4869,7 @@
   "1ff74ee2cb106637": "2026-12-17T07:02:25.150330+00:00",
   "2025ec4ab52c733a": "2026-12-21T09:22:04.461176+00:00",
   "20366a8571e65177": "2026-12-17T07:02:25.150330+00:00",
+  "20442bdb19fec08d": "2026-12-25T11:08:14.400676+00:00",
   "20617878d5c3a235": "2026-12-18T06:07:05.488553+00:00",
   "20814834fe91bb6a": "2026-12-18T08:37:22.519869+00:00",
   "20954e3ac0ff87f7": "2026-12-17T07:02:25.150330+00:00",
@@ -5683,6 +5784,7 @@
   "726826988ebe53cc": "2026-12-22T09:22:31.310598+00:00",
   "72ccbe884607b381": "2026-12-21T09:22:04.461176+00:00",
   "72db7da9124aff8c": "2026-12-18T08:37:22.519869+00:00",
+  "72ee4fb4d565966a": "2026-12-25T11:08:14.400676+00:00",
   "72fd99be97872cb4": "2026-12-17T09:08:48.879987+00:00",
   "730ac67f8d3d8659": "2026-12-17T07:02:25.150330+00:00",
   "732915675212f432": "2026-12-21T11:15:24.367499+00:00",
@@ -5823,6 +5925,7 @@
   "7e369abf00d9d609": "2026-12-17T09:08:48.879987+00:00",
   "7e3fa059c0da28e3": "2026-12-24T09:06:46.333983+00:00",
   "7e49d2af5ccd35eb": "2026-12-23T20:06:33.247684+00:00",
+  "7e8404112dead2e2": "2026-12-25T11:08:14.400676+00:00",
   "7e8d99c361429b21": "2026-12-23T20:06:18.344136+00:00",
   "7e9668e1b124d640": "2026-12-20T08:36:25.691137+00:00",
   "7e98065778d5919d": "2026-12-24T09:07:04.791911+00:00",
@@ -5942,6 +6045,7 @@
   "87c764ee223f35a8": "2026-12-18T08:37:22.519869+00:00",
   "87d7014c15ee68a3": "2026-12-17T07:02:25.150330+00:00",
   "87e85b57a7393564": "2026-12-17T07:02:25.150330+00:00",
+  "880537dd1ddf9419": "2026-12-25T11:08:10.185614+00:00",
   "8823f98bd34d121b": "2026-12-22T20:31:02.998681+00:00",
   "8827706299f654e2": "2026-12-21T22:11:58.350738+00:00",
   "882de82dcd35197e": "2026-12-17T07:02:25.150330+00:00",
@@ -6121,6 +6225,7 @@
   "97e64618c0b233d7": "2026-12-17T07:02:25.150330+00:00",
   "97eaba10212355cc": "2026-12-21T09:22:04.461176+00:00",
   "97eeb16efc6f3bb5": "2026-12-17T07:02:25.150330+00:00",
+  "97f72a19083b70a4": "2026-12-25T11:08:14.400676+00:00",
   "9805d51c4e0e1bd1": "2026-12-17T07:02:25.150330+00:00",
   "9805e209c619181c": "2026-12-19T15:13:17.062040+00:00",
   "980943415e926967": "2026-12-23T08:57:46.398333+00:00",
@@ -6242,6 +6347,7 @@
   "a07609bf8e486fb9": "2026-12-21T11:15:31.445419+00:00",
   "a090ea6c07506a7a": "2026-12-25T09:18:11.236777+00:00",
   "a0983da677147116": "2026-12-23T08:57:46.400422+00:00",
+  "a09f0048a9ca1fa6": "2026-12-25T11:08:10.185546+00:00",
   "a0beaac744c1327e": "2026-12-17T07:02:25.150330+00:00",
   "a0e008687687715d": "2026-12-23T20:06:18.305813+00:00",
   "a0e69dbaec099417": "2026-12-18T19:10:38.618549+00:00",
@@ -6278,6 +6384,7 @@
   "a38bdb93a1758027": "2026-12-17T07:02:25.150330+00:00",
   "a391821db4b9987d": "2026-12-23T08:58:09.002489+00:00",
   "a391e05654797d30": "2026-12-18T06:07:29.551526+00:00",
+  "a395e83789390ab6": "2026-12-25T11:08:14.400676+00:00",
   "a3b91c8b69bb56fa": "2026-12-18T05:25:14.099151+00:00",
   "a3d134d1bc0435d8": "2026-12-17T07:02:25.150330+00:00",
   "a3e286ad638c5e53": "2026-12-17T15:17:45.199169+00:00",
@@ -6397,6 +6504,7 @@
   "adbe7b1c6753ce36": "2026-12-17T07:02:25.150330+00:00",
   "ade30671d8f6419c": "2026-12-23T08:58:09.002489+00:00",
   "adf8d4fa7cbafe10": "2026-12-17T07:02:25.150330+00:00",
+  "ae09608f5ff70189": "2026-12-25T11:08:14.400676+00:00",
   "ae1f19fee7e5223a": "2026-12-17T09:08:48.879987+00:00",
   "ae32fbd774cb5e7f": "2026-12-17T07:02:25.150330+00:00",
   "ae58422066b66d98": "2026-12-25T09:18:28.000169+00:00",
@@ -6874,6 +6982,7 @@
   "db32ce5658d47300": "2026-12-17T09:09:33.758764+00:00",
   "db417e5f9b1dad7e": "2026-12-21T09:22:04.461176+00:00",
   "db42df33f783d3c7": "2026-12-19T18:42:10.277267+00:00",
+  "db54ba4047858d53": "2026-12-25T11:08:14.400676+00:00",
   "db675675bb07b06f": "2026-12-17T09:08:48.879987+00:00",
   "db8d7c5777fb030e": "2026-12-18T06:07:05.442414+00:00",
   "db98bf59a6c7e420": "2026-12-17T07:02:25.150330+00:00",
@@ -7292,1008 +7401,6 @@
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1797585693",
-     "c10d",
-     "collective",
-     "label",
-     "migrate",
-     "object",
-     "pytorch",
-     "refactoring",
-     "strict",
-     "test",
-     "testcase",
-     "viable"
-    ],
-    "title": [
-     "1797585693",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-18T09:35:36.844573+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "175712",
-     "1797580230",
-     "207183",
-     "action",
-     "all-recv",
-     "all-send",
-     "auxiliary",
-     "batch",
-     "batche",
-     "become",
-     "coalesce",
-     "different",
-     "each",
-     "example",
-     "forward",
-     "group",
-     "hidden",
-     "homogeneou",
-     "issue",
-     "nccl",
-     "one",
-     "ops",
-     "output",
-     "overlap",
-     "p2p",
-     "peer",
-     "pipeline",
-     "plus",
-     "problem",
-     "pytorch",
-     "recv",
-     "residual",
-     "same-peer",
-     "send",
-     "stage",
-     "state",
-     "stream",
-     "strict",
-     "take",
-     "tensor",
-     "time",
-     "two",
-     "viable",
-     "whose"
-    ],
-    "title": [
-     "1797580230",
-     "207183",
-     "coalesce",
-     "group",
-     "nccl",
-     "one",
-     "ops",
-     "p2p",
-     "pytorch",
-     "same-peer",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-18T09:35:36.846167+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aboard",
-     "attempt",
-     "beer",
-     "brew",
-     "cheer",
-     "first",
-     "international",
-     "japan",
-     "space",
-     "station"
-    ],
-    "title": [
-     "aboard",
-     "attempt",
-     "beer",
-     "brew",
-     "cheer",
-     "first",
-     "international",
-     "japan",
-     "space",
-     "station"
-    ]
-   },
-   "ts": "2026-12-18T09:35:36.869434+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "100",
-     "2027",
-     "against",
-     "axis",
-     "bank",
-     "dollar",
-     "drift",
-     "flag",
-     "forecast",
-     "late",
-     "policy",
-     "rate",
-     "rupee"
-    ],
-    "title": [
-     "100",
-     "2027",
-     "against",
-     "axis",
-     "bank",
-     "dollar",
-     "drift",
-     "flag",
-     "forecast",
-     "late",
-     "policy",
-     "rate",
-     "rupee"
-    ]
-   },
-   "ts": "2026-12-18T09:35:36.871546+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-133146"
-    ],
-    "full": [
-     "active",
-     "added",
-     "barracuda",
-     "catalog",
-     "citing",
-     "core",
-     "drupal",
-     "email",
-     "esg",
-     "evidence",
-     "exploitation",
-     "first",
-     "flag",
-     "gateway",
-     "identity",
-     "impacting",
-     "including",
-     "kev",
-     "known",
-     "ping",
-     "pingam",
-     "three",
-     "vulnerabilit"
-    ],
-    "title": [
-     "active",
-     "barracuda",
-     "drupal",
-     "esg",
-     "flag",
-     "including",
-     "pingam"
-    ]
-   },
-   "ts": "2026-12-18T09:35:36.895657+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aws",
-     "ceo",
-     "create",
-     "fast",
-     "garman",
-     "greenlight",
-     "hard",
-     "matt",
-     "model",
-     "rule"
-    ],
-    "title": [
-     "aws",
-     "ceo",
-     "create",
-     "fast",
-     "garman",
-     "greenlight",
-     "hard",
-     "matt",
-     "model",
-     "rule"
-    ]
-   },
-   "ts": "2026-12-18T09:35:36.895934+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ceo",
-     "dead",
-     "former",
-     "gelsinger",
-     "intel",
-     "law",
-     "moore",
-     "pat"
-    ],
-    "title": [
-     "ceo",
-     "dead",
-     "former",
-     "gelsinger",
-     "intel",
-     "law",
-     "moore",
-     "pat"
-    ]
-   },
-   "ts": "2026-12-18T09:35:36.895934+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "one-day",
-     "set",
-     "slide",
-     "stock",
-     "surge",
-     "tech"
-    ],
-    "title": [
-     "one-day",
-     "set",
-     "slide",
-     "stock",
-     "surge",
-     "tech"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "card",
-     "economic",
-     "foreign",
-     "india",
-     "investor"
-    ],
-    "title": [
-     "card",
-     "economic",
-     "foreign",
-     "india",
-     "investor"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1.7",
-     "america",
-     "building",
-     "flute",
-     "giant",
-     "meet",
-     "playing",
-     "richest",
-     "self-made",
-     "trn",
-     "woman"
-    ],
-    "title": [
-     "1.7",
-     "america",
-     "building",
-     "flute",
-     "giant",
-     "meet",
-     "playing",
-     "richest",
-     "self-made",
-     "trn",
-     "woman"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "back",
-     "big",
-     "broad",
-     "build",
-     "building",
-     "complex",
-     "deciding",
-     "decision",
-     "design",
-     "designer",
-     "down",
-     "feature",
-     "first",
-     "generated",
-     "hang",
-     "instead",
-     "make",
-     "method",
-     "mvps",
-     "previou",
-     "product",
-     "quoting",
-     "requiring",
-     "scale",
-     "simple",
-     "thus",
-     "tool",
-     "unlike",
-     "which"
-    ],
-    "title": [
-     "hang",
-     "quoting"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "98992b77032b8a7d2168a2da47595c48da80faa7",
-     "correctly",
-     "fix",
-     "matmul",
-     "matrix",
-     "out",
-     "pytorch",
-     "resizing",
-     "shaped",
-     "trunk",
-     "vector"
-    ],
-    "title": [
-     "98992b77032b8a7d2168a2da47595c48da80faa7",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "back",
-     "desi",
-     "gps",
-     "india",
-     "isro",
-     "keep",
-     "navic",
-     "need",
-     "running",
-     "satellite"
-    ],
-    "title": [
-     "back",
-     "desi",
-     "gps",
-     "india",
-     "isro",
-     "keep",
-     "navic",
-     "need",
-     "running",
-     "satellite"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "0.1a1",
-     "access",
-     "billed",
-     "chatgpt",
-     "codex",
-     "compatibility",
-     "existing",
-     "fixed",
-     "latest",
-     "llm",
-     "llm-openai-via-codex",
-     "model",
-     "openai",
-     "plugin",
-     "provide",
-     "release",
-     "session",
-     "subscription",
-     "tags",
-     "uses"
-    ],
-    "title": [
-     "0.1a1",
-     "llm-openai-via-codex"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "altman",
-     "andrew",
-     "another",
-     "garfield",
-     "glimpse",
-     "got",
-     "quite",
-     "sam",
-     "something",
-     "take"
-    ],
-    "title": [
-     "altman",
-     "andrew",
-     "another",
-     "garfield",
-     "glimpse",
-     "got",
-     "quite",
-     "sam",
-     "something",
-     "take"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2027",
-     "bank",
-     "kochhar",
-     "manufacturing",
-     "mukul",
-     "psu",
-     "share",
-     "solar",
-     "theme",
-     "top"
-    ],
-    "title": [
-     "2027",
-     "bank",
-     "kochhar",
-     "manufacturing",
-     "mukul",
-     "psu",
-     "share",
-     "solar",
-     "theme",
-     "top"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bertelsmann",
-     "funding",
-     "india",
-     "investment",
-     "led",
-     "raise",
-     "serie",
-     "sugar.fit"
-    ],
-    "title": [
-     "bertelsmann",
-     "funding",
-     "india",
-     "investment",
-     "led",
-     "raise",
-     "serie",
-     "sugar.fit"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "become",
-     "card",
-     "cell",
-     "chip",
-     "esp32-s3",
-     "include",
-     "jonathanmuller",
-     "lte",
-     "modem",
-     "nomodem",
-     "phone",
-     "radio",
-     "real",
-     "receive-only",
-     "scanner",
-     "sim",
-     "socket",
-     "softsim",
-     "software-defined",
-     "tcp",
-     "udp",
-     "wi-fi"
-    ],
-    "title": [
-     "card",
-     "chip",
-     "esp32-s3",
-     "lte",
-     "modem",
-     "nomodem",
-     "sim"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "750",
-     "behind",
-     "day",
-     "key",
-     "low",
-     "market",
-     "nifty",
-     "pts",
-     "reason",
-     "reclaim",
-     "reversal",
-     "rise",
-     "sensex",
-     "sharp"
-    ],
-    "title": [
-     "750",
-     "behind",
-     "day",
-     "key",
-     "low",
-     "market",
-     "nifty",
-     "pts",
-     "reason",
-     "reclaim",
-     "reversal",
-     "rise",
-     "sensex",
-     "sharp"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ai-linked",
-     "ecb",
-     "euro",
-     "hike",
-     "nasdaq",
-     "rally",
-     "rise",
-     "share"
-    ],
-    "title": [
-     "ai-linked",
-     "ecb",
-     "euro",
-     "hike",
-     "nasdaq",
-     "rally",
-     "rise",
-     "share"
-    ]
-   },
-   "ts": "2026-12-18T09:35:43.973325+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2.0",
-     "aasist",
-     "aasist4",
-     "across",
-     "audio",
-     "back",
-     "benchmark",
-     "break",
-     "channel",
-     "data",
-     "deeper",
-     "deepfake",
-     "detection",
-     "detector",
-     "down",
-     "exactly",
-     "foundation",
-     "front-end",
-     "generalise",
-     "generator",
-     "graph",
-     "language",
-     "large-scale",
-     "look",
-     "model",
-     "needed",
-     "own",
-     "present",
-     "scaled",
-     "solved",
-     "speech",
-     "study",
-     "w2v-bert",
-     "where",
-     "which"
-    ],
-    "title": [
-     "aasist4",
-     "across",
-     "benchmark",
-     "data",
-     "deepfake",
-     "detection",
-     "foundation",
-     "large-scale",
-     "model",
-     "speech",
-     "study"
-    ]
-   },
-   "ts": "2026-12-18T10:08:02.334704+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "andrej",
-     "anthropic",
-     "civilisation-style",
-     "coding",
-     "coined",
-     "karpathy",
-     "made",
-     "map",
-     "meet",
-     "researcher",
-     "vibe"
-    ],
-    "title": [
-     "andrej",
-     "anthropic",
-     "civilisation-style",
-     "coding",
-     "coined",
-     "karpathy",
-     "made",
-     "map",
-     "meet",
-     "researcher",
-     "vibe"
-    ]
-   },
-   "ts": "2026-12-18T10:08:02.334704+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "build",
-     "career",
-     "chandana",
-     "engineer",
-     "former",
-     "india",
-     "isro",
-     "kumar",
-     "left",
-     "meet",
-     "pawan",
-     "private",
-     "roc",
-     "secure"
-    ],
-    "title": [
-     "build",
-     "career",
-     "chandana",
-     "engineer",
-     "former",
-     "india",
-     "isro",
-     "kumar",
-     "left",
-     "meet",
-     "pawan",
-     "private",
-     "roc",
-     "secure"
-    ]
-   },
-   "ts": "2026-12-18T10:08:05.589342+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "earning",
-     "future",
-     "lower",
-     "micron",
-     "nasdaq",
-     "pull",
-     "slip",
-     "stock"
-    ],
-    "title": [
-     "earning",
-     "future",
-     "lower",
-     "micron",
-     "nasdaq",
-     "pull",
-     "slip",
-     "stock"
-    ]
-   },
-   "ts": "2026-12-18T10:08:05.589342+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "asian",
-     "benchmark",
-     "higher",
-     "mostly",
-     "rally",
-     "rise",
-     "sent",
-     "stock",
-     "street",
-     "wall"
-    ],
-    "title": [
-     "asian",
-     "benchmark",
-     "higher",
-     "mostly",
-     "rally",
-     "rise",
-     "sent",
-     "stock",
-     "street",
-     "wall"
-    ]
-   },
-   "ts": "2026-12-18T10:08:05.589342+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2027",
-     "bernstein",
-     "india",
-     "market",
-     "risk",
-     "stock",
-     "test"
-    ],
-    "title": [
-     "2027",
-     "bernstein",
-     "india",
-     "market",
-     "risk",
-     "stock",
-     "test"
-    ]
-   },
-   "ts": "2026-12-18T10:17:54.398003+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "clear",
-     "december-end",
-     "first",
-     "five",
-     "iaf",
-     "induction",
-     "jets",
-     "likely",
-     "mk1a",
-     "teja"
-    ],
-    "title": [
-     "clear",
-     "december-end",
-     "first",
-     "five",
-     "iaf",
-     "induction",
-     "jets",
-     "likely",
-     "mk1a",
-     "teja"
-    ]
-   },
-   "ts": "2026-12-18T10:17:54.398003+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "amodei",
-     "anthropic",
-     "ceo",
-     "claude",
-     "dario",
-     "golden",
-     "retriever",
-     "think"
-    ],
-    "title": [
-     "amodei",
-     "anthropic",
-     "ceo",
-     "claude",
-     "dario",
-     "golden",
-     "retriever",
-     "think"
-    ]
-   },
-   "ts": "2026-12-18T10:17:54.398003+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bombay",
-     "centre",
-     "engineering",
-     "explore",
-     "hackathon",
-     "iit",
-     "internship",
-     "russia",
-     "top",
-     "visit",
-     "winner"
-    ],
-    "title": [
-     "bombay",
-     "centre",
-     "engineering",
-     "explore",
-     "hackathon",
-     "iit",
-     "internship",
-     "russia",
-     "top",
-     "visit",
-     "winner"
-    ]
-   },
-   "ts": "2026-12-18T10:30:11.683781+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bank",
-     "end",
-     "higher",
-     "losing",
-     "nifty",
-     "psu",
-     "rally",
-     "sensex",
-     "six-day",
-     "snap",
-     "stock",
-     "streak"
-    ],
-    "title": [
-     "bank",
-     "end",
-     "higher",
-     "losing",
-     "nifty",
-     "psu",
-     "rally",
-     "sensex",
-     "six-day",
-     "snap",
-     "stock",
-     "streak"
-    ]
-   },
-   "ts": "2026-12-18T10:30:11.685055+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "abilene",
-     "campu",
-     "cent",
-     "cloud",
-     "complete",
-     "oracle",
-     "per",
-     "revenue",
-     "rise"
-    ],
-    "title": [
-     "abilene",
-     "campu",
-     "cent",
-     "cloud",
-     "complete",
-     "oracle",
-     "per",
-     "revenue",
-     "rise"
-    ]
-   },
-   "ts": "2026-12-18T10:30:13.896251+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -61003,6 +60110,306 @@
     ]
    },
    "ts": "2026-12-25T09:20:42.900707+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798192190",
+     "backend",
+     "capt",
+     "custom",
+     "dynamotracer",
+     "give",
+     "option",
+     "precompile",
+     "pytorch",
+     "strict",
+     "viable"
+    ],
+    "title": [
+     "1798192190",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T11:08:10.185546+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798190510",
+     "add",
+     "autotune",
+     "benchmarking",
+     "inductor",
+     "opt-in",
+     "pre-start",
+     "pytorch",
+     "sleep",
+     "strict",
+     "viable"
+    ],
+    "title": [
+     "1798190510",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T11:08:10.185614+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "aces",
+     "arabian",
+     "breakthrough",
+     "deep-sea",
+     "drone",
+     "heauv",
+     "india",
+     "sea",
+     "trial",
+     "underwater"
+    ],
+    "title": [
+     "aces",
+     "arabian",
+     "breakthrough",
+     "deep-sea",
+     "drone",
+     "heauv",
+     "india",
+     "sea",
+     "trial",
+     "underwater"
+    ]
+   },
+   "ts": "2026-12-25T11:08:14.400676+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "aka",
+     "backdoor",
+     "blindingcan",
+     "build",
+     "called",
+     "chrome",
+     "cobra",
+     "command",
+     "decrypt",
+     "deploy",
+     "earlier",
+     "edge",
+     "format",
+     "generation",
+     "group",
+     "hidden",
+     "identified",
+     "japan",
+     "keep",
+     "korea-linked",
+     "lazaru",
+     "machine",
+     "north",
+     "november",
+     "password",
+     "put",
+     "response",
+     "rewritten",
+     "set",
+     "targeting",
+     "tool"
+    ],
+    "title": [
+     "blindingcan",
+     "chrome",
+     "decrypt",
+     "deploy",
+     "edge",
+     "lazaru",
+     "password",
+     "rewritten",
+     "tool"
+    ]
+   },
+   "ts": "2026-12-25T11:08:14.400676+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "abhinav",
+     "accepted",
+     "agarwal",
+     "attempt",
+     "authoritie",
+     "because",
+     "bypasse",
+     "certificate",
+     "changed",
+     "client",
+     "cves",
+     "disclosed",
+     "failed",
+     "find",
+     "first",
+     "found",
+     "get",
+     "next",
+     "nginx",
+     "one",
+     "rejected",
+     "request",
+     "researcher",
+     "result",
+     "same",
+     "server",
+     "three",
+     "track",
+     "trusted",
+     "ways",
+     "week",
+     "which",
+     "wolfssl"
+    ],
+    "title": [
+     "bypasse",
+     "certificate",
+     "client",
+     "cves",
+     "find",
+     "researcher",
+     "track",
+     "wolfssl"
+    ]
+   },
+   "ts": "2026-12-25T11:08:14.400676+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "850",
+     "bet",
+     "centre",
+     "crore",
+     "data",
+     "fresh",
+     "investment",
+     "step",
+     "tcs",
+     "tpg"
+    ],
+    "title": [
+     "850",
+     "bet",
+     "centre",
+     "crore",
+     "data",
+     "fresh",
+     "investment",
+     "step",
+     "tcs",
+     "tpg"
+    ]
+   },
+   "ts": "2026-12-25T11:08:14.400676+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "asia",
+     "ceo",
+     "indian",
+     "other",
+     "park",
+     "samsung",
+     "southwest",
+     "summonse",
+     "tax"
+    ],
+    "title": [
+     "asia",
+     "ceo",
+     "indian",
+     "other",
+     "park",
+     "samsung",
+     "southwest",
+     "summonse",
+     "tax"
+    ]
+   },
+   "ts": "2026-12-25T11:08:14.400676+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bank",
+     "banker",
+     "billion",
+     "debt",
+     "exim",
+     "india",
+     "january",
+     "mull",
+     "sale",
+     "say"
+    ],
+    "title": [
+     "bank",
+     "banker",
+     "billion",
+     "debt",
+     "exim",
+     "india",
+     "january",
+     "mull",
+     "sale",
+     "say"
+    ]
+   },
+   "ts": "2026-12-25T11:08:14.400676+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bank",
+     "central",
+     "data",
+     "dollar",
+     "indian",
+     "net",
+     "october",
+     "seller",
+     "show",
+     "turned"
+    ],
+    "title": [
+     "bank",
+     "central",
+     "data",
+     "dollar",
+     "indian",
+     "net",
+     "october",
+     "seller",
+     "show",
+     "turned"
+    ]
+   },
+   "ts": "2026-12-25T11:08:14.400676+00:00"
   }
  ],
  "titles": {
@@ -61543,6 +60950,7 @@
   "deconstructing time series foundation model from architecture attribution": "2026-12-23T08:57:46.686612+00:00",
   "decoupled diloco new frontier for resilient distributed training": "2026-12-17T07:02:25.150330+00:00",
   "deep neural network for estimating general risk scores with right censored data": "2026-12-18T08:37:22.519869+00:00",
+  "deep sea breakthrough india underwater drone heauv aces trials arabian sea": "2026-12-25T11:08:14.400676+00:00",
   "defense against latent adversarial behaviors open weight llms": "2026-12-21T09:21:38.528240+00:00",
   "delete the paper beat the authors introducing frontiercs": "2026-12-17T09:08:48.879987+00:00",
   "delhi govt cites 2015 study says vehicular emissions open burning dust major pol": "2026-12-23T20:06:33.247684+00:00",
@@ -62154,6 +61562,7 @@
   "india desi gps back but keep navic running isro needs more satellites": "2026-12-18T09:35:43.973325+00:00",
   "india eases disclosure rules for foreign portfolio investors": "2026-12-23T20:06:18.393306+00:00",
   "india efta trade deal draws billion potential swiss investments says goya": "2026-12-21T11:15:31.445419+00:00",
+  "india exim bank mulls billion debt sale january bankers say": "2026-12-25T11:08:14.400676+00:00",
   "india first human space mission gaganyaan scheduled for 2028 jitendra singh info": "2026-12-23T20:06:18.339080+00:00",
   "india focused becoming application capital the world ashwini vaishnaw": "2026-12-18T15:22:31.128828+00:00",
   "india fta mercedes benz cuts prices nine imported cars lakh from dec check old n": "2026-12-18T15:22:46.840466+00:00",
@@ -62181,6 +61590,7 @@
   "india weathered the worst 2026 now anti trade could flip the script axis bank ve": "2026-12-23T20:06:33.247684+00:00",
   "indian air force aces gaganyaan parachute test india moves step closer safe astr": "2026-12-18T06:33:30.552861+00:00",
   "indian air force set accept lca tejas mk1a jets with concessions hal has airfram": "2026-12-19T08:20:08.289496+00:00",
+  "indian central bank turned net seller dollars october data shows": "2026-12-25T11:08:14.400676+00:00",
   "indian educated founders power startups billion haul": "2026-12-23T10:57:19.007254+00:00",
   "indian fundraising nearly halves billion 2026 investors turn selective": "2026-12-23T10:57:19.007254+00:00",
   "indian infrastructure debt market revives lenders turn long term bonds fund cred": "2026-12-22T20:31:02.998681+00:00",
@@ -62194,6 +61604,7 @@
   "indian scientists develop self cleaning smart glass with potential reduce depend": "2026-12-18T06:07:05.442414+00:00",
   "indian scientists invent smart window that can reduce bills save power": "2026-12-18T06:07:29.551526+00:00",
   "indian shares likely open higher elevated crude prices weigh": "2026-12-18T06:07:29.551526+00:00",
+  "indian tax agency summonses samsung southwest asia ceo park others": "2026-12-25T11:08:14.400676+00:00",
   "indices turn positive for 2026 brent oil holds above pharma stocks focus": "2026-12-21T11:15:31.445419+00:00",
   "induction programme for newly recruited scientists december 2026 csir hrdc campu": "2026-12-19T18:42:15.199434+00:00",
   "inductive automation ignition": "2026-12-18T04:45:13.912608+00:00",
@@ -62382,6 +61793,7 @@
   "launching the google deepmind accelerator program asia pacific tackle environmen": "2026-12-17T07:02:25.150330+00:00",
   "lawmakers probe data security verification firms": "2026-12-17T07:02:25.150330+00:00",
   "lazare veni foras reprogramming dormant neurons backdoor agents": "2026-12-17T07:02:25.150330+00:00",
+  "lazarus deploys rewritten blindingcan with tools decrypt chrome and edge passwor": "2026-12-25T11:08:14.400676+00:00",
   "leaked adoptium key used sign temurin marketplace listing with altered download ": "2026-12-25T09:20:42.900707+00:00",
   "learn the rules the hacker mindset": "2026-12-17T07:02:25.150330+00:00",
   "learning actions from few demonstrations evidence sufficiency prediction certifi": "2026-12-24T09:06:46.457024+00:00",
@@ -63081,6 +62493,8 @@
   "pytorch viable strict 1798107781": "2026-12-24T10:57:41.160891+00:00",
   "pytorch viable strict 1798180128": "2026-12-25T09:20:31.662577+00:00",
   "pytorch viable strict 1798183309": "2026-12-25T09:20:31.662523+00:00",
+  "pytorch viable strict 1798190510": "2026-12-25T11:08:10.185614+00:00",
+  "pytorch viable strict 1798192190": "2026-12-25T11:08:10.185546+00:00",
   "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "qualcomm ceo cristiano amon weighs data center demand": "2026-12-20T09:46:37.126315+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
@@ -63160,6 +62574,7 @@
   "research into how can help users understand skin conditions": "2026-12-17T07:02:25.150330+00:00",
   "research shaping the future microsoft neurips 2026": "2026-12-17T07:02:25.150330+00:00",
   "researcher chains rcs attachment flaw zero click code execution google messages": "2026-12-21T22:11:58.431900+00:00",
+  "researcher finds wolfssl client certificate bypasses all patched with cves track": "2026-12-25T11:08:14.400676+00:00",
   "researchers and founders": "2026-12-17T09:08:48.879987+00:00",
   "researchers identify kryptos logic supplier zero days used predator spyware atta": "2026-12-17T07:02:25.150330+00:00",
   "researchers uncover hugging face repositories used test attacks infrastructure": "2026-12-24T10:57:46.235686+00:00",
@@ -63481,6 +62896,7 @@
   "tatkal ticket rush ease ashwini vaishnaw reveals indian railways plan add trains": "2026-12-22T20:30:37.536414+00:00",
   "tcs infosys hcltech wipro stocks watch ahead earnings clsa names coforge hexawar": "2026-12-22T09:22:45.178466+00:00",
   "tcs infosys wipro rupee gains may test margins cyber attacks offer limited lift": "2026-12-24T20:09:23.890412+00:00",
+  "tcs tpg step data centre bet with fresh 850 crore investment": "2026-12-25T11:08:14.400676+00:00",
   "teaching language model dose chemotherapy with reinforcement learning": "2026-12-21T09:21:38.612922+00:00",
   "teaching llms reason like bayesians": "2026-12-17T07:02:25.150330+00:00",
   "teaching llms update beliefs for efficient long horizon interaction": "2026-12-17T09:08:48.879987+00:00",
