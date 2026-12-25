@@ -3984,6 +3984,59 @@
    "title": "Deep-sea breakthrough: India's underwater drone HEAUV aces trials in Arabian Sea",
    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNZUlrMGVnbEVaTGlaRW5fTnJJeUpTX2l2Z3pVUmZhZjVqYi1ncTktOEVtemc0cmNBeE1KNmhwN21KSDcyTlNzRGNaVXB2YXZqTzFXRFNxX0VQSVNzYjBhcDVzai11VzZJa0dXYl9PM1hMaU9qcEUzMmREY3dPdmVOa19jS0NuVWEtWEhpT2xVUklYT181QU1kNzN0eFFXLU1JRkR0WWxPSzNreHVqajRhUUktQVFXbFVXeC1jbTl4bkdDVHVMdDR5TGE5R0MtRUJRS18xaVNBa3RnOGNNQmt2T0k4eDBNWWlQ0gHuAUFVX3lxTFBJZFpyeXV2TC1yaHRkczFLMU5kNk5EX1Y5NVIwNXl4SFpYY0hpd0hzeEpFQzVmWHJBZlNqVTY0MU9Fc0xrd2pvOUFMZ1FPUVlaWUxlUVpnendVeHpVVjlPZkdwWjdiam8zSVVKUkN6djVYUG5BT1A3RE1VVVdDYmxXRXMwN1h0S3lBNmtCQnRHaXRGMGFORlRzSllXMVh2WlU1RTd0TDBDanloNlRBUVhhd0ptX3ZodmprZjgwUnlFdzB1Rm1tdHg5OHR2dFByc2NIbGdRODdRbV9aWHR6bXFmUm9JaUpRNjhJeXFnQnc?oc=5",
    "why_it_matters": "India's HEAUV underwater drone passing Arabian Sea trials is a concrete test milestone for indigenous autonomous defence systems."
+  },
+  {
+   "alerted": true,
+   "category": "Cyber Security",
+   "details": "A flaw in the database management tool's PostgreSQL connection code let visitors without an account run code through the login page. Version 6.3.4 fixes it, and the maintainer rates it 9.8 out of 10. At publication time, the official Docker image's latest tag still pointed to vulnerable 6.3.2. No real-world attacks had been publicly reported, though the advisory includes a working proof of concept.",
+   "extra": {},
+   "found": "2026-12-25T20:01:51.313883+00:00",
+   "hype": false,
+   "id": "e0673355fb327aed",
+   "points": [
+    "All releases through 6.3.3 are in the affected range; upgrade to 6.3.4.",
+    "Docker users: check the running version, since pulling the latest tag may not have delivered the fix.",
+    "MySQL-only setups may still be exposed if the pdo_pgsql driver is installed.",
+    "Strong passwords do not block it; Adminer connects to the database server before checking the login."
+   ],
+   "points_tried": true,
+   "published": "2026-12-25T15:53:47+00:00",
+   "score": 8,
+   "source": "The Hacker News",
+   "summary": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual",
+   "tier": "fast",
+   "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "why_it_matters": "Critical pre-auth RCE in Adminer: upgrade to 6.3.4 and check Docker deployments, since the official image still ships vulnerable code."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "Researchers introduced RSIBench, which tests whether AI agents can revise their own open-source Pi harness while model weights stay fixed. Seven models were evaluated on 100 tasks, with final harnesses scored on unseen ones. Claude Opus 5 gained 8.33 percentage points across held-out tasks, while GPT-5.5 gained only 0.55 overall.",
+   "extra": {
+    "code": "https://github.com/AgentExams/RSIBench",
+    "paper_id": "2612.41450",
+    "project": "https://rsigym.org/",
+    "upvotes": 72
+   },
+   "found": "2026-12-25T20:01:51.313883+00:00",
+   "hype": false,
+   "id": "b68e38d59dea6d50",
+   "points": [
+    "Tasks span Terminal, Environment Learning, Software Engineering and Science.",
+    "A revised harness replaces the current one only if training-task performance improves.",
+    "GPT-5.5 improved on Science training tasks but lost 8.33 points on held-out tasks.",
+    "Code and data are available at rsigym.org."
+   ],
+   "points_tried": true,
+   "published": "2026-12-23T19:00:00.000Z",
+   "score": 7,
+   "source": "HF Daily Papers",
+   "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+   "tier": "fast",
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "url": "https://arxiv.org/abs/2612.41450",
+   "why_it_matters": "A benchmark with code testing whether agents can improve their own harnesses and generalise, useful for evaluating your agent scaffolding."
   }
  ],
  "arxiv_scored": {
@@ -4167,10 +4220,89 @@
    "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
    "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
    "why_it_matters": "If you use wolfSSL for mutual TLS, including behind nginx, upgrade now: client certificate bypasses are patched but carry no CVEs for scanners to flag."
+  },
+  {
+   "alerted": true,
+   "category": "Cyber Security",
+   "details": "A flaw in the database management tool's PostgreSQL connection code let visitors without an account run code through the login page. Version 6.3.4 fixes it, and the maintainer rates it 9.8 out of 10. At publication time, the official Docker image's latest tag still pointed to vulnerable 6.3.2. No real-world attacks had been publicly reported, though the advisory includes a working proof of concept.",
+   "extra": {},
+   "found": "2026-12-25T20:01:51.313883+00:00",
+   "hype": false,
+   "id": "e0673355fb327aed",
+   "points": [
+    "All releases through 6.3.3 are in the affected range; upgrade to 6.3.4.",
+    "Docker users: check the running version, since pulling the latest tag may not have delivered the fix.",
+    "MySQL-only setups may still be exposed if the pdo_pgsql driver is installed.",
+    "Strong passwords do not block it; Adminer connects to the database server before checking the login."
+   ],
+   "points_tried": true,
+   "published": "2026-12-25T15:53:47+00:00",
+   "score": 8,
+   "source": "The Hacker News",
+   "summary": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual",
+   "tier": "fast",
+   "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "why_it_matters": "Critical pre-auth RCE in Adminer: upgrade to 6.3.4 and check Docker deployments, since the official image still ships vulnerable code."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "Researchers introduced RSIBench, which tests whether AI agents can revise their own open-source Pi harness while model weights stay fixed. Seven models were evaluated on 100 tasks, with final harnesses scored on unseen ones. Claude Opus 5 gained 8.33 percentage points across held-out tasks, while GPT-5.5 gained only 0.55 overall.",
+   "extra": {
+    "code": "https://github.com/AgentExams/RSIBench",
+    "paper_id": "2612.41450",
+    "project": "https://rsigym.org/",
+    "upvotes": 72
+   },
+   "found": "2026-12-25T20:01:51.313883+00:00",
+   "hype": false,
+   "id": "b68e38d59dea6d50",
+   "points": [
+    "Tasks span Terminal, Environment Learning, Software Engineering and Science.",
+    "A revised harness replaces the current one only if training-task performance improves.",
+    "GPT-5.5 improved on Science training tasks but lost 8.33 points on held-out tasks.",
+    "Code and data are available at rsigym.org."
+   ],
+   "points_tried": true,
+   "published": "2026-12-23T19:00:00.000Z",
+   "score": 7,
+   "source": "HF Daily Papers",
+   "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+   "tier": "fast",
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "url": "https://arxiv.org/abs/2612.41450",
+   "why_it_matters": "A benchmark with code testing whether agents can improve their own harnesses and generalise, useful for evaluating your agent scaffolding."
   }
  ],
  "picks": {
   "history": {
+   "10": {
+    "paper": {
+     "code": "https://github.com/suyoumo/3DGameAgentBench",
+     "hf": "https://huggingface.co/papers/2612.41291",
+     "lines": [
+      "Coding agents' 3D games face shifting user requests, so this benchmark picks tests and expected behaviors from each request history.",
+      "Of 53 builds passing every final-turn test, 25 failed at least one earlier test for requirements still in force.",
+      "If you evaluate or ship coding agents over multi-turn sessions, retest earlier requirements; latest-request checks can miss broken features."
+     ],
+     "paper": "https://arxiv.org/abs/2612.41291",
+     "project": "https://3dgameagentbench.github.io/",
+     "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+     "upvotes": 93
+    },
+    "tldr": [],
+    "tool": {
+     "id": "75e94c9f0abb3c0b",
+     "link": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+     "name": "vLLM v0.36.0",
+     "source": "vLLM releases",
+     "story_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+     "try_it": "Open the release notes at https://github.com/vllm-project/vllm/releases/tag/v0.36.0 and check the changes and install options.",
+     "what": "New release of the open-source LLM inference and serving engine. Its build changes include mirroring release images to Hugging Face's container registry.",
+     "why": "It's the one runnable open-source tool among today's candidates, useful for testing local model serving."
+    }
+   },
    "2": {
     "paper": {
      "code": "https://github.com/OpenEnvision/WorldAtlas",
@@ -4471,19 +4603,19 @@
     }
    }
   },
-  "issue": 9,
+  "issue": 10,
   "paper": {
-   "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-   "hf": "https://huggingface.co/papers/2612.39766",
+   "code": "https://github.com/suyoumo/3DGameAgentBench",
+   "hf": "https://huggingface.co/papers/2612.41291",
    "lines": [
-    "Can AI agents rebuild full-stack websites just by browsing them? WebsiteBench tests this on 70 sites with hidden tests.",
-    "Eight frontier models passed only 7.3% to 26.1% of tests; the best handled pages far better than interactive workflows.",
-    "Building web-cloning or coding agents? Watch for shallow exploration, unimplemented observed behavior, and quitting with plenty of time left."
+    "Coding agents' 3D games face shifting user requests, so this benchmark picks tests and expected behaviors from each request history.",
+    "Of 53 builds passing every final-turn test, 25 failed at least one earlier test for requirements still in force.",
+    "If you evaluate or ship coding agents over multi-turn sessions, retest earlier requirements; latest-request checks can miss broken features."
    ],
-   "paper": "https://arxiv.org/abs/2612.39766",
-   "project": "https://website-bench.com/",
-   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-   "upvotes": 190
+   "paper": "https://arxiv.org/abs/2612.41291",
+   "project": "https://3dgameagentbench.github.io/",
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "upvotes": 93
   },
   "papers_done": [
    "2612.27404",
@@ -4495,32 +4627,20 @@
    "2612.12272",
    "2612.34628",
    "2612.36899",
-   "2612.39766"
+   "2612.39766",
+   "2612.41291"
   ],
-  "tldr": [
-   {
-    "id": "75e94c9f0abb3c0b",
-    "text": "vLLM v0.36.0 is out; check release notes for breaking changes before upgrading inference deployments."
-   },
-   {
-    "id": "32df23d98fbfaa4a",
-    "text": "WebsiteBench tests coding and browser agents on 70 full-stack sites with 46,916 hidden tests."
-   },
-   {
-    "id": "f23f87c396efe042",
-    "text": "Search agents often put guessed answers in queries, which can bias retrieval; check your evals."
-   }
-  ],
-  "tldr_key": "32df23d98fbfaa4a,352d4106f9cba2b6,75e94c9f0abb3c0b,97f72a19083b70a4,c56c5ab286a00876,e4f4437aee7c84f6,ed64ef5091a010d5,f23f87c396efe042",
+  "tldr": [],
+  "tldr_key": "",
   "tool": {
-   "id": "7affbb276cc688fb",
-   "link": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
-   "name": "kubectl kuberc (Kubernetes v1.38)",
-   "source": "Kubernetes Blog",
-   "story_url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
-   "try_it": "Open https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/ and follow it to set up your own kuberc preferences.",
-   "what": "Per-user kubectl preferences file, now stable in Kubernetes v1.38, that can help protect against unintentional deletions.",
-   "why": "Open source and local: set safer personal kubectl defaults without breaking kubectl's backwards-compatible behavior for others."
+   "id": "75e94c9f0abb3c0b",
+   "link": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+   "name": "vLLM v0.36.0",
+   "source": "vLLM releases",
+   "story_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+   "try_it": "Open the release notes at https://github.com/vllm-project/vllm/releases/tag/v0.36.0 and check the changes and install options.",
+   "what": "New release of the open-source LLM inference and serving engine. Its build changes include mirroring release images to Hugging Face's container registry.",
+   "why": "It's the one runnable open-source tool among today's candidates, useful for testing local model serving."
   },
   "tools_done": [
    "41ac156a3a67f40f",
@@ -4530,7 +4650,8 @@
    "a1a890e0b687450f",
    "945597f48594e545",
    "8301f0fa3472cc29",
-   "7affbb276cc688fb"
+   "7affbb276cc688fb",
+   "75e94c9f0abb3c0b"
   ]
  },
  "podcast": {
@@ -4562,6 +4683,7 @@
   "024700023d752798": "2026-12-18T08:37:22.519869+00:00",
   "02695a13cdadbe42": "2026-12-22T20:30:37.511308+00:00",
   "026b5dfe9d4f40a2": "2026-12-24T09:07:04.791911+00:00",
+  "026d155ce2dd36a5": "2026-12-25T20:01:38.951718+00:00",
   "027c3eeb2c6eedb9": "2026-12-18T08:37:22.519869+00:00",
   "029c39817a575d90": "2026-12-23T08:57:46.386493+00:00",
   "02a088434703556c": "2026-12-17T07:02:25.150330+00:00",
@@ -4623,6 +4745,7 @@
   "08330f5d354bda9e": "2026-12-18T08:37:22.519869+00:00",
   "085408be3f5a9c69": "2026-12-25T09:18:28.000169+00:00",
   "089844061e017c99": "2026-12-17T09:08:48.879987+00:00",
+  "0899775c27174291": "2026-12-25T20:01:51.314198+00:00",
   "08a4f77dabbde5cc": "2026-12-18T06:07:29.551526+00:00",
   "08b3dadf8e99d3d9": "2026-12-23T08:58:09.002489+00:00",
   "08babe31e8ec1b49": "2026-12-23T20:06:33.247684+00:00",
@@ -4701,6 +4824,7 @@
   "102d858938a7aa4f": "2026-12-24T09:06:45.978034+00:00",
   "1040733c3ce59f97": "2026-12-17T09:08:48.736157+00:00",
   "10bf3d22a6ddfc0d": "2026-12-24T09:09:28.185335+00:00",
+  "10c802de34b0a577": "2026-12-25T20:01:38.986792+00:00",
   "1108d4cb65c7c097": "2026-12-17T07:02:25.150330+00:00",
   "115ef710b605f077": "2026-12-17T07:02:25.150330+00:00",
   "1169b4598673bf59": "2026-12-18T08:37:22.519869+00:00",
@@ -4718,6 +4842,7 @@
   "1283781340592e32": "2026-12-21T09:25:30.738775+00:00",
   "1293596c82dd3cd5": "2026-12-17T09:08:48.879987+00:00",
   "129fd909f8c54f82": "2026-12-24T09:07:04.791911+00:00",
+  "12c1cc13c401ed02": "2026-12-25T20:01:38.951836+00:00",
   "12db1dfe5357769f": "2026-12-18T15:22:46.840466+00:00",
   "12f4fbba9e3c4479": "2026-12-17T09:09:33.758764+00:00",
   "132c9a1e70d0fdd8": "2026-12-23T08:58:09.002489+00:00",
@@ -4774,6 +4899,7 @@
   "17808eda7307df18": "2026-12-17T07:02:25.150330+00:00",
   "178f4cd53450b80b": "2026-12-21T09:25:30.738775+00:00",
   "17a555419ce7357f": "2026-12-18T04:45:13.912608+00:00",
+  "17ad526412744860": "2026-12-25T20:01:51.314198+00:00",
   "17eb4b7ccf77e349": "2026-12-25T09:18:11.073339+00:00",
   "1814f240d8c3d66d": "2026-12-25T09:20:42.900707+00:00",
   "18321dc95cc5a2f1": "2026-12-17T07:02:25.150330+00:00",
@@ -5035,6 +5161,7 @@
   "2ec195861d314385": "2026-12-17T07:03:04.595038+00:00",
   "2ec9060bd9533f2e": "2026-12-17T07:02:25.150330+00:00",
   "2ed2a27ed757f9e4": "2026-12-18T07:25:06.192350+00:00",
+  "2ee76bfb7c4dab23": "2026-12-25T20:01:38.999863+00:00",
   "2ee786b444300e22": "2026-12-24T09:06:46.097544+00:00",
   "2f31c8f065062a20": "2026-12-19T14:28:27.111087+00:00",
   "2f4c9c47f44a3342": "2026-12-17T07:02:25.150330+00:00",
@@ -5385,6 +5512,7 @@
   "4e3d83064b283916": "2026-12-22T20:31:02.998681+00:00",
   "4e3e5904c85ae763": "2026-12-17T07:02:25.150330+00:00",
   "4e6dd84a6c236ae6": "2026-12-21T09:22:04.461176+00:00",
+  "4e9ac3b87a0423c6": "2026-12-25T20:01:51.314198+00:00",
   "4ec6aff1f831cc8e": "2026-12-18T08:37:22.519869+00:00",
   "4ed35e5c009bfc63": "2026-12-18T04:45:13.912608+00:00",
   "4edbaebd69b39e20": "2026-12-19T18:42:15.199434+00:00",
@@ -5404,6 +5532,7 @@
   "5004236b2894c2ae": "2026-12-18T04:44:44.536963+00:00",
   "50122d33948f2c8e": "2026-12-24T09:09:13.359812+00:00",
   "5093b88f534dd6f4": "2026-12-17T07:02:25.150330+00:00",
+  "50b06a486572e832": "2026-12-25T20:01:51.314198+00:00",
   "50b80d64a29d801d": "2026-12-21T09:21:38.410069+00:00",
   "50e3ea47cbae988d": "2026-12-17T07:02:25.150330+00:00",
   "512229f96ba17a29": "2026-12-19T08:20:08.300777+00:00",
@@ -5680,6 +5809,7 @@
   "67b002383a05ea9a": "2026-12-18T04:45:13.912608+00:00",
   "680b35173b971311": "2026-12-17T07:02:25.150330+00:00",
   "681bd171c336c48c": "2026-12-19T18:42:10.264047+00:00",
+  "682eb01255b1abe6": "2026-12-25T20:01:38.974461+00:00",
   "684280305eb3c8f5": "2026-12-21T09:25:30.738775+00:00",
   "68616f3660cd09d0": "2026-12-17T07:02:25.150330+00:00",
   "6889123e11b67c72": "2026-12-17T07:02:25.150330+00:00",
@@ -5728,6 +5858,7 @@
   "6c6bf9729b708b2e": "2026-12-21T22:11:58.417251+00:00",
   "6c6d656a0c080767": "2026-12-18T15:22:31.056440+00:00",
   "6c7d117aaa8ba0fc": "2026-12-17T07:02:25.150330+00:00",
+  "6c88ea77bc745e7c": "2026-12-25T20:01:38.951687+00:00",
   "6ca1d014712bf287": "2026-12-17T09:09:33.758764+00:00",
   "6ca6be12e72724dc": "2026-12-17T09:08:48.720155+00:00",
   "6ca97b3ff583b0e3": "2026-12-18T06:07:29.551526+00:00",
@@ -5787,6 +5918,8 @@
   "72ee4fb4d565966a": "2026-12-25T11:08:14.400676+00:00",
   "72fd99be97872cb4": "2026-12-17T09:08:48.879987+00:00",
   "730ac67f8d3d8659": "2026-12-17T07:02:25.150330+00:00",
+  "73145e4dfd9f4772": "2026-12-25T20:01:39.009893+00:00",
+  "731b51335f59428a": "2026-12-25T20:01:38.971421+00:00",
   "732915675212f432": "2026-12-21T11:15:24.367499+00:00",
   "734fe2f1476572f8": "2026-12-23T08:58:09.002489+00:00",
   "73562f1d93a25fb8": "2026-12-20T08:36:12.554790+00:00",
@@ -5812,6 +5945,7 @@
   "754f73ee8e66678a": "2026-12-20T08:36:25.691137+00:00",
   "75623b38e68bd27d": "2026-12-17T07:02:25.150330+00:00",
   "756416c6127d1eeb": "2026-12-17T07:03:04.595038+00:00",
+  "7595a57682deca7c": "2026-12-25T20:01:51.314198+00:00",
   "75a9bf7d0639e169": "2026-12-19T08:20:08.241340+00:00",
   "75cdef5e58da9703": "2026-12-17T09:08:48.879987+00:00",
   "75dcf071e3ca634a": "2026-12-18T15:22:46.840466+00:00",
@@ -5907,6 +6041,7 @@
   "7cff0df916e5d987": "2026-12-19T08:20:38.268973+00:00",
   "7d075d34b6327c7d": "2026-12-18T09:35:43.973325+00:00",
   "7d178e69df61c35b": "2026-12-17T07:02:25.150330+00:00",
+  "7d2a6535e2996574": "2026-12-25T20:01:51.314198+00:00",
   "7d3070a693a60870": "2026-12-17T09:08:48.721266+00:00",
   "7d4ab3a528d6bb4c": "2026-12-22T20:31:02.998681+00:00",
   "7d6d667caa81a96c": "2026-12-25T09:18:28.000169+00:00",
@@ -6005,6 +6140,7 @@
   "848a8d804db44c03": "2026-12-21T11:15:24.371869+00:00",
   "8493bc3c7034784c": "2026-12-22T09:22:31.324538+00:00",
   "849b423196d125cc": "2026-12-17T07:02:25.150330+00:00",
+  "84a9257e949e6abd": "2026-12-25T20:01:38.951749+00:00",
   "84b608c40dc0423e": "2026-12-25T09:18:28.000169+00:00",
   "84cbc312d5a7f839": "2026-12-17T09:09:33.758764+00:00",
   "84cd8d44e9825e73": "2026-12-17T07:02:25.150330+00:00",
@@ -6068,6 +6204,7 @@
   "899534b01a8746d0": "2026-12-17T09:08:48.781570+00:00",
   "899f1a03a32a8b47": "2026-12-24T09:06:46.279213+00:00",
   "89b016bead5cfdf5": "2026-12-24T09:07:04.791911+00:00",
+  "89c144aa7398d08f": "2026-12-25T20:01:51.314198+00:00",
   "89ef39eb0c8b2861": "2026-12-22T20:31:02.998681+00:00",
   "8a086d7abc3495e4": "2026-12-18T15:22:46.840466+00:00",
   "8a2e1e1c24a9650c": "2026-12-18T08:37:22.519869+00:00",
@@ -6122,6 +6259,7 @@
   "8e8b2e0352ece098": "2026-12-21T09:21:38.544002+00:00",
   "8eb0b20de3aa0744": "2026-12-17T07:03:04.595038+00:00",
   "8ec5900269bf704c": "2026-12-18T08:37:22.519869+00:00",
+  "8ec8e5f6da1a4bbe": "2026-12-25T20:01:38.951598+00:00",
   "8eea5c480691ec30": "2026-12-17T09:08:48.879987+00:00",
   "8efb5435918998b6": "2026-12-21T09:25:30.738775+00:00",
   "8f2694af9d9c29a5": "2026-12-18T09:35:43.973325+00:00",
@@ -6172,6 +6310,7 @@
   "922dc12d3fd315cb": "2026-12-18T08:37:22.519869+00:00",
   "9255e859fa3dd9bc": "2026-12-21T11:15:31.445419+00:00",
   "9278e44470a6a8b5": "2026-12-23T08:58:09.002489+00:00",
+  "92a09f78db45b375": "2026-12-25T20:01:38.997412+00:00",
   "92bed7a24ef9455d": "2026-12-19T08:20:38.268973+00:00",
   "92e53bea3724d570": "2026-12-25T09:20:42.900707+00:00",
   "92f026c94226e21a": "2026-12-18T06:07:29.551526+00:00",
@@ -6285,6 +6424,7 @@
   "9bb66b0283739210": "2026-12-18T05:25:20.953732+00:00",
   "9bc9aed38241f3df": "2026-12-25T09:18:28.000169+00:00",
   "9bc9f09ce2990f71": "2026-12-17T09:08:48.879987+00:00",
+  "9bdca7ff1c0be09a": "2026-12-25T20:01:51.314198+00:00",
   "9be5f6c9c8dae730": "2026-12-23T08:57:46.786425+00:00",
   "9bf12fa25ad98829": "2026-12-24T09:09:13.364939+00:00",
   "9c1670c01a95be81": "2026-12-17T07:02:25.150330+00:00",
@@ -6370,6 +6510,7 @@
   "a284d13f774c84f5": "2026-12-18T08:37:22.519869+00:00",
   "a299d9fd93416ff8": "2026-12-25T09:18:28.000169+00:00",
   "a2c40dd824dcfd66": "2026-12-19T08:20:38.268973+00:00",
+  "a2c9eef472a36614": "2026-12-25T20:01:38.951778+00:00",
   "a2eb43635465566b": "2026-12-17T07:02:25.150330+00:00",
   "a2fb00344062975f": "2026-12-17T07:02:25.150330+00:00",
   "a30a6af008def6d3": "2026-12-17T07:02:25.150330+00:00",
@@ -6399,6 +6540,7 @@
   "a47d94713d98d6b4": "2026-12-22T20:31:02.998681+00:00",
   "a495c873ee90a1de": "2026-12-17T07:03:04.595038+00:00",
   "a4b35b1440cecd07": "2026-12-25T09:18:11.160848+00:00",
+  "a4d096cd616fc7ca": "2026-12-25T20:01:38.989187+00:00",
   "a4d92262a4cbccc5": "2026-12-17T09:09:33.758764+00:00",
   "a4dbff636c321aa6": "2026-12-23T08:57:46.381304+00:00",
   "a4ef7f4e172d6c91": "2026-12-23T08:57:46.435328+00:00",
@@ -6505,6 +6647,7 @@
   "ade30671d8f6419c": "2026-12-23T08:58:09.002489+00:00",
   "adf8d4fa7cbafe10": "2026-12-17T07:02:25.150330+00:00",
   "ae09608f5ff70189": "2026-12-25T11:08:14.400676+00:00",
+  "ae1a87833d5ead70": "2026-12-25T20:01:51.314198+00:00",
   "ae1f19fee7e5223a": "2026-12-17T09:08:48.879987+00:00",
   "ae32fbd774cb5e7f": "2026-12-17T07:02:25.150330+00:00",
   "ae58422066b66d98": "2026-12-25T09:18:28.000169+00:00",
@@ -6533,6 +6676,7 @@
   "b0e26391fef3bffc": "2026-12-18T08:37:22.519869+00:00",
   "b11598bd9202f016": "2026-12-18T05:25:14.060763+00:00",
   "b14c2b6f4293d599": "2026-12-17T07:02:25.150330+00:00",
+  "b153818d704bd8d4": "2026-12-25T20:01:51.314198+00:00",
   "b1566d819bd62ec1": "2026-12-17T07:02:25.150330+00:00",
   "b1747b1e3a2f4ee7": "2026-12-18T04:45:13.912608+00:00",
   "b1a0025771c7d9b3": "2026-12-20T09:46:37.109980+00:00",
@@ -6571,6 +6715,7 @@
   "b383867a65177d6c": "2026-12-17T07:02:25.150330+00:00",
   "b3ddc07874c36089": "2026-12-17T07:02:25.150330+00:00",
   "b3f9f0ab138fafaa": "2026-12-17T07:02:25.150330+00:00",
+  "b46f01ae5f0d551c": "2026-12-25T20:01:39.004364+00:00",
   "b477619c4926c72e": "2026-12-18T08:35:59.059653+00:00",
   "b4a6c9c1b298cac2": "2026-12-18T08:35:59.338871+00:00",
   "b4b49563850f34cf": "2026-12-18T04:44:44.528159+00:00",
@@ -6594,6 +6739,7 @@
   "b65616f0f738e3f8": "2026-12-23T08:57:46.582578+00:00",
   "b66eed0d99d923b9": "2026-12-21T09:22:04.461176+00:00",
   "b68dee80446c7e80": "2026-12-23T08:58:09.002489+00:00",
+  "b68e38d59dea6d50": "2026-12-25T20:01:51.314198+00:00",
   "b68f8150c5fbb370": "2026-12-17T09:09:33.758764+00:00",
   "b6dfce98d453a3ad": "2026-12-20T09:46:40.647855+00:00",
   "b702c3e6c206ed5f": "2026-12-25T09:18:11.093658+00:00",
@@ -6662,6 +6808,7 @@
   "bc9e82c2ed0c54f0": "2026-12-17T07:03:04.595038+00:00",
   "bcc4abd3c21794ea": "2026-12-21T22:12:19.330740+00:00",
   "bcce8936e7bfc936": "2026-12-17T07:03:04.595038+00:00",
+  "bcd2cb3abefbbc43": "2026-12-25T20:01:39.044057+00:00",
   "bcd3314d2ba2a36f": "2026-12-17T07:02:25.150330+00:00",
   "bcd6e1aa500e023f": "2026-12-17T09:08:48.719434+00:00",
   "bcda3dbe03488224": "2026-12-17T09:08:48.879987+00:00",
@@ -6706,10 +6853,12 @@
   "c0ce929c54cb1dbc": "2026-12-20T15:28:29.894138+00:00",
   "c0efd3bb69fc754a": "2026-12-22T20:31:02.998681+00:00",
   "c0fde0479e53b1f2": "2026-12-23T20:06:18.384680+00:00",
+  "c102700bb8096036": "2026-12-25T20:01:51.314198+00:00",
   "c13a6588bfacac85": "2026-12-24T09:06:45.941327+00:00",
   "c172b657a12ee180": "2026-12-21T11:15:31.445419+00:00",
   "c1c7392f6975ca2c": "2026-12-17T09:08:48.704034+00:00",
   "c1dcd53bb2ebdf7c": "2026-12-17T09:08:48.879987+00:00",
+  "c1f841b5f0042738": "2026-12-25T20:01:51.314198+00:00",
   "c1fd0865d24686bc": "2026-12-17T07:02:25.150330+00:00",
   "c20abe346aeab1d6": "2026-12-22T09:19:42.875522+00:00",
   "c21adb2b893944ef": "2026-12-24T09:09:28.185335+00:00",
@@ -6729,6 +6878,7 @@
   "c38f326ed670140c": "2026-12-23T10:57:03.496919+00:00",
   "c38f99124ec2f5e3": "2026-12-18T08:37:22.519869+00:00",
   "c38fad3fe3ec276a": "2026-12-21T09:22:04.461176+00:00",
+  "c3a85483b268babd": "2026-12-25T20:01:51.314198+00:00",
   "c3a996974886ab82": "2026-12-25T09:18:11.250387+00:00",
   "c3ab90fb3a92f57c": "2026-12-17T07:02:25.150330+00:00",
   "c3ab9206bcbac865": "2026-12-25T09:18:28.000169+00:00",
@@ -6779,6 +6929,7 @@
   "c9299e788ee63bf8": "2026-12-17T09:09:33.758764+00:00",
   "c9a90f25b1733938": "2026-12-23T20:06:33.247684+00:00",
   "c9c4b8be87120e1e": "2026-12-18T06:07:29.551526+00:00",
+  "ca14ad59a2886405": "2026-12-25T20:01:51.314198+00:00",
   "ca51326d986c806d": "2026-12-23T10:57:19.007254+00:00",
   "ca6eef1d12c85aae": "2026-12-23T08:58:09.002489+00:00",
   "cab141daaa19989f": "2026-12-19T18:42:15.199434+00:00",
@@ -6818,6 +6969,7 @@
   "cda098d8df1b247a": "2026-12-18T08:37:22.519869+00:00",
   "cda57030a0e50e9f": "2026-12-17T09:08:48.879987+00:00",
   "cdd355064d9b0f7e": "2026-12-24T20:09:23.890412+00:00",
+  "cde78a825cd21914": "2026-12-25T20:01:51.314198+00:00",
   "cdeca10fc3da3bfa": "2026-12-18T06:07:29.551526+00:00",
   "cdf0db5887e38837": "2026-12-17T07:02:25.150330+00:00",
   "cdfbf9b73c7b6b6f": "2026-12-20T08:32:13.842134+00:00",
@@ -6931,6 +7083,7 @@
   "d74d9cea15ba7daf": "2026-12-17T07:02:25.150330+00:00",
   "d75554c78e0fe54a": "2026-12-17T07:02:25.150330+00:00",
   "d776f2ca5405fee8": "2026-12-18T06:07:29.551526+00:00",
+  "d77e0a42b1be645d": "2026-12-25T20:01:51.314198+00:00",
   "d77e515deef82e75": "2026-12-17T07:02:25.150330+00:00",
   "d7812f0ce4864c25": "2026-12-18T09:35:36.871546+00:00",
   "d78bbcf7d262fa9b": "2026-12-19T08:20:38.268973+00:00",
@@ -7016,6 +7169,7 @@
   "ddbca65feefd35e9": "2026-12-17T09:09:33.758764+00:00",
   "ddec2ac95cf21a58": "2026-12-24T09:06:46.505098+00:00",
   "de026125773a03b7": "2026-12-22T09:19:42.875522+00:00",
+  "de0a7e4309967291": "2026-12-25T20:01:38.951807+00:00",
   "de2c4e1d5a698988": "2026-12-23T08:58:09.002489+00:00",
   "de31bed9cf0077cc": "2026-12-18T10:08:02.334704+00:00",
   "de4a7eab036dbcf0": "2026-12-17T09:08:48.879987+00:00",
@@ -7040,6 +7194,7 @@
   "dfd32c569adbe5ef": "2026-12-18T05:25:20.953732+00:00",
   "dfd8b8a6f0d9928b": "2026-12-18T04:45:13.912608+00:00",
   "dff11b6d9641472e": "2026-12-18T08:37:22.519869+00:00",
+  "e0030dd62824cdaa": "2026-12-25T20:01:51.314198+00:00",
   "e00ac2638bee6a66": "2026-12-18T08:37:22.519869+00:00",
   "e00bd16118d03e84": "2026-12-17T09:08:48.879987+00:00",
   "e014d682714cdadb": "2026-12-21T09:22:04.461176+00:00",
@@ -7047,6 +7202,7 @@
   "e0359da656f99303": "2026-12-18T06:07:29.551526+00:00",
   "e03743d3cf29834b": "2026-12-22T20:31:02.998681+00:00",
   "e05dc292a20c9694": "2026-12-17T07:02:25.150330+00:00",
+  "e0673355fb327aed": "2026-12-25T20:01:51.314198+00:00",
   "e078787113d23834": "2026-12-21T09:25:14.194243+00:00",
   "e084eda0d3231037": "2026-12-17T09:08:48.780088+00:00",
   "e093bb0035b60f22": "2026-12-17T07:02:25.150330+00:00",
@@ -7058,6 +7214,7 @@
   "e10795e3daf34e72": "2026-12-23T10:57:03.460697+00:00",
   "e10c0e32d5d3a15d": "2026-12-20T08:36:12.500213+00:00",
   "e123d490a58375f2": "2026-12-23T08:58:09.002489+00:00",
+  "e1357deb3e616a9b": "2026-12-25T20:01:51.314198+00:00",
   "e144e7e1baf0df38": "2026-12-24T09:06:46.028405+00:00",
   "e169d7d43b4eec02": "2026-12-19T08:17:17.800264+00:00",
   "e16a47373dc37ba9": "2026-12-23T10:57:03.399916+00:00",
@@ -7071,6 +7228,7 @@
   "e20f692d93d667d9": "2026-12-18T06:07:05.486669+00:00",
   "e2324f34bfee3970": "2026-12-17T07:02:25.150330+00:00",
   "e23ece3760eba320": "2026-12-21T09:22:04.461176+00:00",
+  "e24ba72ff7ed0afa": "2026-12-25T20:01:51.314198+00:00",
   "e24bba949e871838": "2026-12-17T09:08:48.879987+00:00",
   "e26990d40a81336e": "2026-12-20T15:28:35.608188+00:00",
   "e27391c8c1b6d8c6": "2026-12-17T09:08:48.776499+00:00",
@@ -7097,6 +7255,7 @@
   "e45621e6344b945b": "2026-12-17T09:08:48.879987+00:00",
   "e45de34b50a740a4": "2026-12-18T08:37:22.519869+00:00",
   "e46d72842cbf26e7": "2026-12-25T09:20:31.673752+00:00",
+  "e4ce19a1da910b73": "2026-12-25T20:01:39.044057+00:00",
   "e4d3ae5851ae57fd": "2026-12-17T07:02:25.150330+00:00",
   "e4eeb4823b61a868": "2026-12-23T10:57:03.372181+00:00",
   "e4f4437aee7c84f6": "2026-12-25T09:18:28.000169+00:00",
@@ -7209,6 +7368,7 @@
   "ed64ef5091a010d5": "2026-12-25T09:20:42.900707+00:00",
   "ed65c23e137f6ad2": "2026-12-17T09:09:33.758764+00:00",
   "ed6724cffe9371f6": "2026-12-17T07:03:04.595038+00:00",
+  "ed83923066fc78e7": "2026-12-25T20:01:38.956741+00:00",
   "eda0c62df63a4f1e": "2026-12-18T15:22:31.128828+00:00",
   "edc90b566cc1f5d5": "2026-12-19T08:20:38.268973+00:00",
   "edcd80cad689037e": "2026-12-19T08:20:38.268973+00:00",
@@ -7387,6 +7547,7 @@
   "fd5ac397417faa43": "2026-12-18T08:37:22.519869+00:00",
   "fe023f36f79f912f": "2026-12-24T09:06:46.154455+00:00",
   "fe44bb74545b425f": "2026-12-17T07:02:25.150330+00:00",
+  "fe45c8b2a098543b": "2026-12-25T20:01:38.951651+00:00",
   "fe4e479b6e382fba": "2026-12-18T10:17:54.398003+00:00",
   "fe7775a9572815c8": "2026-12-18T08:37:22.519869+00:00",
   "fe99cee9c9c152b6": "2026-12-23T10:57:19.007254+00:00",
@@ -7395,3115 +7556,14 @@
   "fec0e46ceba430b8": "2026-12-17T07:02:25.150330+00:00",
   "fee38aabd1ada8d0": "2026-12-22T10:50:07.456170+00:00",
   "ff03cc83455289fa": "2026-12-25T09:18:28.000169+00:00",
+  "ff0bdde814b0f4ad": "2026-12-25T20:01:51.314198+00:00",
   "ff1dc75163bdd347": "2026-12-25T09:18:11.064173+00:00",
   "ff8ba33099c34d12": "2026-12-20T08:32:13.842134+00:00",
   "ff9f8581ffa8dc44": "2026-12-17T07:02:25.150330+00:00",
+  "ffdbc494d3d5c0ac": "2026-12-25T20:01:38.982180+00:00",
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1797590999",
-     "autotune",
-     "goes",
-     "inductor",
-     "memory",
-     "once",
-     "pytorch",
-     "revert",
-     "strict",
-     "subprocess",
-     "viable"
-    ],
-    "title": [
-     "1797590999",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.008293+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "adds",
-     "alert",
-     "appeared",
-     "blog",
-     "classical",
-     "code",
-     "cryptography",
-     "first",
-     "github",
-     "move",
-     "post",
-     "post-quantum",
-     "pqc",
-     "prepare",
-     "repositorie",
-     "scan",
-     "scanning",
-     "spot",
-     "weak"
-    ],
-    "title": [
-     "adds",
-     "alert",
-     "classical",
-     "cryptography",
-     "scan",
-     "weak"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.015805+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "appeared",
-     "available",
-     "blog",
-     "control",
-     "copilot",
-     "enterprise",
-     "first",
-     "generally",
-     "github",
-     "mobile",
-     "policy",
-     "post",
-     "separate",
-     "setting",
-     "team",
-     "whether"
-    ],
-    "title": [
-     "copilot",
-     "github",
-     "mobile",
-     "policy",
-     "separate"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.016008+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "admitted",
-     "ceo",
-     "concern",
-     "foreign",
-     "huang",
-     "jensen",
-     "nvidia",
-     "prompting",
-     "sex",
-     "women"
-    ],
-    "title": [
-     "admitted",
-     "ceo",
-     "concern",
-     "foreign",
-     "huang",
-     "jensen",
-     "nvidia",
-     "prompting",
-     "sex",
-     "women"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.022904+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "ali",
-     "ceo",
-     "databrick",
-     "ghodsi",
-     "tell",
-     "truth",
-     "unvarnished"
-    ],
-    "title": [
-     "agent",
-     "ali",
-     "ceo",
-     "databrick",
-     "ghodsi",
-     "tell",
-     "truth",
-     "unvarnished"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.030199+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "108",
-     "ambani",
-     "billion",
-     "indian",
-     "ipo",
-     "jio",
-     "mukesh",
-     "record",
-     "seek",
-     "valuation"
-    ],
-    "title": [
-     "108",
-     "ambani",
-     "billion",
-     "indian",
-     "ipo",
-     "jio",
-     "mukesh",
-     "record",
-     "seek",
-     "valuation"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.048137+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "astronaut",
-     "beer",
-     "brew",
-     "experiment",
-     "japan",
-     "make",
-     "self-sufficient",
-     "space"
-    ],
-    "title": [
-     "astronaut",
-     "beer",
-     "brew",
-     "experiment",
-     "japan",
-     "make",
-     "self-sufficient",
-     "space"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.056440+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2027",
-     "clear",
-     "expected",
-     "first",
-     "iaf",
-     "indigenou",
-     "induction",
-     "march",
-     "mk1a",
-     "squadron",
-     "teja"
-    ],
-    "title": [
-     "2027",
-     "clear",
-     "expected",
-     "first",
-     "iaf",
-     "indigenou",
-     "induction",
-     "march",
-     "mk1a",
-     "squadron",
-     "teja"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.064837+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bank",
-     "buying",
-     "end",
-     "fii",
-     "healthcare",
-     "higher",
-     "inflow",
-     "market",
-     "psu",
-     "stock"
-    ],
-    "title": [
-     "bank",
-     "buying",
-     "end",
-     "fii",
-     "healthcare",
-     "higher",
-     "inflow",
-     "market",
-     "psu",
-     "stock"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.092733+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "10.0",
-     "3.1",
-     "access",
-     "apache",
-     "caching",
-     "content",
-     "cvss",
-     "delivery",
-     "fixed",
-     "foundation",
-     "front",
-     "hidden",
-     "including",
-     "ip-based",
-     "make",
-     "network",
-     "open-source",
-     "past",
-     "proxy",
-     "request",
-     "rule",
-     "scoring",
-     "seriou",
-     "server",
-     "sits",
-     "skip",
-     "slip",
-     "software",
-     "third",
-     "traffic",
-     "two",
-     "website"
-    ],
-    "title": [
-     "10.0",
-     "3.1",
-     "apache",
-     "cvss",
-     "including",
-     "scoring",
-     "server",
-     "traffic",
-     "two"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128548+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "anthropic",
-     "ceo",
-     "gatekeeping",
-     "godfather",
-     "lecun",
-     "torche",
-     "yann"
-    ],
-    "title": [
-     "anthropic",
-     "ceo",
-     "gatekeeping",
-     "godfather",
-     "lecun",
-     "torche",
-     "yann"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ceo",
-     "cloud",
-     "considered",
-     "executive",
-     "google",
-     "india-born",
-     "job",
-     "kurian",
-     "leading",
-     "meet",
-     "nvidia",
-     "tech",
-     "thoma"
-    ],
-    "title": [
-     "ceo",
-     "cloud",
-     "considered",
-     "executive",
-     "google",
-     "india-born",
-     "job",
-     "kurian",
-     "leading",
-     "meet",
-     "nvidia",
-     "tech",
-     "thoma"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "application",
-     "ashwini",
-     "becoming",
-     "capital",
-     "focused",
-     "india",
-     "vaishnaw",
-     "world"
-    ],
-    "title": [
-     "application",
-     "ashwini",
-     "becoming",
-     "capital",
-     "focused",
-     "india",
-     "vaishnaw",
-     "world"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ceo",
-     "ibm",
-     "lose",
-     "rationing",
-     "slow",
-     "way"
-    ],
-    "title": [
-     "ceo",
-     "ibm",
-     "lose",
-     "rationing",
-     "slow",
-     "way"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "better",
-     "geoffrey",
-     "godfather",
-     "hinton",
-     "off",
-     "out",
-     "turn",
-     "without"
-    ],
-    "title": [
-     "better",
-     "geoffrey",
-     "godfather",
-     "hinton",
-     "off",
-     "out",
-     "turn",
-     "without"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ai-led",
-     "apocalypse",
-     "ellison",
-     "fear",
-     "larry",
-     "oracle",
-     "rejected",
-     "saas"
-    ],
-    "title": [
-     "ai-led",
-     "apocalypse",
-     "ellison",
-     "fear",
-     "larry",
-     "oracle",
-     "rejected",
-     "saas"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ai-driven",
-     "ceo",
-     "cyber",
-     "huge",
-     "infosy",
-     "open",
-     "opportunity",
-     "parekh",
-     "salil",
-     "threat"
-    ],
-    "title": [
-     "ai-driven",
-     "ceo",
-     "cyber",
-     "huge",
-     "infosy",
-     "open",
-     "opportunity",
-     "parekh",
-     "salil",
-     "threat"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ashwini",
-     "coming",
-     "consultation",
-     "govt",
-     "issue",
-     "law",
-     "paper",
-     "vaishnaw",
-     "week"
-    ],
-    "title": [
-     "ashwini",
-     "coming",
-     "consultation",
-     "govt",
-     "issue",
-     "law",
-     "paper",
-     "vaishnaw",
-     "week"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "alien",
-     "being",
-     "choose",
-     "creating",
-     "donald",
-     "geoffrey",
-     "godfather",
-     "hinton",
-     "human",
-     "selfish",
-     "trump",
-     "willing"
-    ],
-    "title": [
-     "alien",
-     "being",
-     "choose",
-     "creating",
-     "donald",
-     "geoffrey",
-     "godfather",
-     "hinton",
-     "human",
-     "selfish",
-     "trump",
-     "willing"
-    ]
-   },
-   "ts": "2026-12-18T15:22:31.128828+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aatmanirbhar",
-     "defence",
-     "india",
-     "indigenou",
-     "reach",
-     "startup",
-     "tech",
-     "within"
-    ],
-    "title": [
-     "aatmanirbhar",
-     "defence",
-     "india",
-     "indigenou",
-     "reach",
-     "startup",
-     "tech",
-     "within"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "000",
-     "expansion",
-     "eyes",
-     "india",
-     "million",
-     "raise",
-     "savitar",
-     "workforce"
-    ],
-    "title": [
-     "000",
-     "expansion",
-     "eyes",
-     "india",
-     "million",
-     "raise",
-     "savitar",
-     "workforce"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "challenge",
-     "cuts",
-     "disclose",
-     "huang",
-     "jensen",
-     "legal",
-     "nvidia",
-     "pay"
-    ],
-    "title": [
-     "challenge",
-     "cuts",
-     "disclose",
-     "huang",
-     "jensen",
-     "legal",
-     "nvidia",
-     "pay"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "end",
-     "gain",
-     "marginal",
-     "nifty",
-     "sensex",
-     "session",
-     "volatile"
-    ],
-    "title": [
-     "end",
-     "gain",
-     "marginal",
-     "nifty",
-     "sensex",
-     "session",
-     "volatile"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "basic",
-     "csir-niscpr",
-     "dspace",
-     "organise",
-     "programme",
-     "skill",
-     "software",
-     "training"
-    ],
-    "title": [
-     "basic",
-     "csir-niscpr",
-     "dspace",
-     "organise",
-     "programme",
-     "skill",
-     "software",
-     "training"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "backend",
-     "backport",
-     "build",
-     "cuda",
-     "lock",
-     "runtime",
-     "sele",
-     "torch",
-     "v0.36.0rc1",
-     "vllm"
-    ],
-    "title": [
-     "v0.36.0rc1",
-     "vllm"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "beginning",
-     "christma",
-     "cosm",
-     "image",
-     "like",
-     "look",
-     "lot",
-     "nasa",
-     "release",
-     "showing",
-     "space",
-     "winter-themed"
-    ],
-    "title": [
-     "beginning",
-     "christma",
-     "cosm",
-     "image",
-     "like",
-     "look",
-     "lot",
-     "nasa",
-     "release",
-     "showing",
-     "space",
-     "winter-themed"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "amodei",
-     "another",
-     "bosse",
-     "cult",
-     "dario",
-     "fellow",
-     "founder",
-     "indispensable",
-     "shot",
-     "tech",
-     "took"
-    ],
-    "title": [
-     "amodei",
-     "another",
-     "bosse",
-     "cult",
-     "dario",
-     "fellow",
-     "founder",
-     "indispensable",
-     "shot",
-     "tech",
-     "took"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "250",
-     "billion",
-     "canada",
-     "goyal",
-     "india",
-     "investment",
-     "pledged"
-    ],
-    "title": [
-     "250",
-     "billion",
-     "canada",
-     "goyal",
-     "india",
-     "investment",
-     "pledged"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "admin",
-     "administrative",
-     "advisorie",
-     "api",
-     "caller",
-     "control",
-     "disclosed",
-     "enable",
-     "five",
-     "full",
-     "gateway",
-     "hold",
-     "including",
-     "key",
-     "keys",
-     "litellm",
-     "maintainer",
-     "master",
-     "open-source",
-     "project",
-     "provider",
-     "proxy",
-     "read",
-     "secret",
-     "take",
-     "takeover",
-     "theft",
-     "today",
-     "valid"
-    ],
-    "title": [
-     "admin",
-     "api",
-     "enable",
-     "key",
-     "litellm",
-     "provider",
-     "proxy",
-     "takeover",
-     "theft"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "dragged",
-     "future",
-     "lower",
-     "micron",
-     "nasdaq-100",
-     "post-earning",
-     "slide",
-     "slump"
-    ],
-    "title": [
-     "dragged",
-     "future",
-     "lower",
-     "micron",
-     "nasdaq-100",
-     "post-earning",
-     "slide",
-     "slump"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "commentary",
-     "day",
-     "nvidia",
-     "street",
-     "supercharge",
-     "surge",
-     "trading",
-     "wall"
-    ],
-    "title": [
-     "commentary",
-     "day",
-     "nvidia",
-     "street",
-     "supercharge",
-     "surge",
-     "trading",
-     "wall"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "according",
-     "assessed",
-     "atlantic",
-     "backdoor",
-     "campaign",
-     "cbs",
-     "council",
-     "cyber",
-     "deliver",
-     "espionage",
-     "expert",
-     "fake",
-     "fellow",
-     "finding",
-     "first",
-     "former",
-     "goal",
-     "host",
-     "iranian",
-     "iru",
-     "leveraged",
-     "maco",
-     "news",
-     "official",
-     "outside",
-     "page",
-     "sign",
-     "site",
-     "suspected",
-     "target",
-     "think-tank",
-     "window"
-    ],
-    "title": [
-     "atlantic",
-     "backdoor",
-     "cbs",
-     "council",
-     "deliver",
-     "fake",
-     "iranian",
-     "news",
-     "site",
-     "suspected"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "anxiety",
-     "chart",
-     "euphoria",
-     "five",
-     "nvidia",
-     "turbulent"
-    ],
-    "title": [
-     "2026",
-     "anxiety",
-     "chart",
-     "euphoria",
-     "five",
-     "nvidia",
-     "turbulent"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "application",
-     "around",
-     "because",
-     "configured",
-     "control",
-     "edr",
-     "effective",
-     "email",
-     "experience",
-     "firewall",
-     "gateway",
-     "guardrail",
-     "haven",
-     "necessarily",
-     "one",
-     "production",
-     "progressed",
-     "prove",
-     "real",
-     "same",
-     "schedule",
-     "standard",
-     "stop",
-     "system",
-     "taught",
-     "team",
-     "test",
-     "them",
-     "went",
-     "yet"
-    ],
-    "title": [
-     "guardrail",
-     "prove",
-     "real",
-     "stop"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "cars",
-     "check",
-     "cuts",
-     "dec",
-     "fta",
-     "imported",
-     "india-eu",
-     "lakh",
-     "mercedes-benz",
-     "nine",
-     "old",
-     "price"
-    ],
-    "title": [
-     "cars",
-     "check",
-     "cuts",
-     "dec",
-     "fta",
-     "imported",
-     "india-eu",
-     "lakh",
-     "mercedes-benz",
-     "nine",
-     "old",
-     "price"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "earning",
-     "market",
-     "micron",
-     "rally",
-     "stock",
-     "tech-fueled",
-     "test"
-    ],
-    "title": [
-     "earning",
-     "market",
-     "micron",
-     "rally",
-     "stock",
-     "tech-fueled",
-     "test"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "atomberg",
-     "billion",
-     "building",
-     "company",
-     "iitian",
-     "isro",
-     "job",
-     "manoj",
-     "meena",
-     "rejecting",
-     "took"
-    ],
-    "title": [
-     "atomberg",
-     "billion",
-     "building",
-     "company",
-     "iitian",
-     "isro",
-     "job",
-     "manoj",
-     "meena",
-     "rejecting",
-     "took"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "billion",
-     "boom",
-     "forecast",
-     "jump",
-     "micron",
-     "revenue"
-    ],
-    "title": [
-     "billion",
-     "boom",
-     "forecast",
-     "jump",
-     "micron",
-     "revenue"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aims",
-     "alternative",
-     "bombay",
-     "career",
-     "encourage",
-     "iit",
-     "path",
-     "placement",
-     "pressure",
-     "reduce"
-    ],
-    "title": [
-     "aims",
-     "alternative",
-     "bombay",
-     "career",
-     "encourage",
-     "iit",
-     "path",
-     "placement",
-     "pressure",
-     "reduce"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "alternative",
-     "annotation",
-     "byok",
-     "click-through",
-     "default",
-     "divemakeup",
-     "gemini",
-     "linux",
-     "live",
-     "maco",
-     "mcp",
-     "ollama",
-     "open-source",
-     "openai",
-     "qwen",
-     "read-only",
-     "real-time",
-     "screen",
-     "skydive",
-     "voice",
-     "web-casa",
-     "window"
-    ],
-    "title": [
-     "alternative",
-     "open-source",
-     "openai",
-     "skydive"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2612.26424",
-     "abstract",
-     "arxiv",
-     "formally",
-     "level",
-     "machine-code",
-     "page",
-     "paper",
-     "signal",
-     "verifying"
-    ],
-    "title": [
-     "formally",
-     "level",
-     "machine-code",
-     "signal",
-     "verifying"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "adapter",
-     "agentic",
-     "coding",
-     "efficient",
-     "every",
-     "finest",
-     "harness",
-     "level",
-     "lora",
-     "qwen4",
-     "reasoning",
-     "single"
-    ],
-    "title": [
-     "adapter",
-     "agentic",
-     "coding",
-     "efficient",
-     "every",
-     "finest",
-     "harness",
-     "level",
-     "lora",
-     "qwen4",
-     "reasoning",
-     "single"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "autocv-bench",
-     "autonomou",
-     "autonomously",
-     "build",
-     "computer",
-     "costly",
-     "deployable",
-     "direct",
-     "engineering",
-     "frontier",
-     "inference",
-     "instead",
-     "introdu",
-     "model",
-     "precision-demanding",
-     "predictor",
-     "problem",
-     "remain",
-     "scale",
-     "semantic",
-     "show",
-     "solve",
-     "strong",
-     "study",
-     "system",
-     "task",
-     "them",
-     "understanding",
-     "unreliable",
-     "vision",
-     "visual",
-     "where",
-     "yet"
-    ],
-    "title": [
-     "autocv-bench",
-     "autonomously",
-     "computer",
-     "frontier",
-     "model",
-     "problem",
-     "solve",
-     "vision"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "assistant",
-     "boost",
-     "capacity",
-     "challenging",
-     "chunking",
-     "cloud",
-     "concern",
-     "consumer",
-     "device",
-     "effective",
-     "efficient",
-     "enhanced",
-     "espa",
-     "frontier",
-     "inference",
-     "input",
-     "insight",
-     "key",
-     "laptop",
-     "local",
-     "locally",
-     "model",
-     "personal",
-     "phone",
-     "powered",
-     "privacy",
-     "productivity",
-     "raise",
-     "remain",
-     "running",
-     "secure",
-     "substantially",
-     "token",
-     "trillion-parameter"
-    ],
-    "title": [
-     "assistant",
-     "consumer",
-     "device",
-     "efficient",
-     "espa",
-     "model",
-     "personal",
-     "powered",
-     "secure",
-     "trillion-parameter"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "alone",
-     "better",
-     "cannot",
-     "distinguish",
-     "effect",
-     "explicit",
-     "gain",
-     "however",
-     "improv",
-     "improvement",
-     "loop",
-     "mechanism",
-     "nested",
-     "only",
-     "performance",
-     "practice",
-     "produce",
-     "promise",
-     "rarely",
-     "recursive",
-     "recurva",
-     "rsi",
-     "self-improvement",
-     "strengthen",
-     "subsequent",
-     "system",
-     "task"
-    ],
-    "title": [
-     "explicit",
-     "loop",
-     "nested",
-     "recursive",
-     "recurva",
-     "self-improvement"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agentic",
-     "baseline",
-     "behavior",
-     "behavioral",
-     "brief",
-     "classification",
-     "clip",
-     "context",
-     "conversation",
-     "departure",
-     "dyadic",
-     "evolving",
-     "face-to-face",
-     "fixed-label",
-     "fleeting",
-     "generic",
-     "harnesse",
-     "interaction",
-     "introduce",
-     "meaning",
-     "missing",
-     "nonverbal",
-     "often",
-     "paradigm",
-     "perception",
-     "personal",
-     "prior",
-     "shift",
-     "subtlelen",
-     "surface",
-     "through",
-     "treat",
-     "unspoken",
-     "video",
-     "visual",
-     "vocal"
-    ],
-    "title": [
-     "agentic",
-     "behavioral",
-     "dyadic",
-     "evolving",
-     "harnesse",
-     "interaction",
-     "nonverbal",
-     "perception",
-     "shift",
-     "subtlelen"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "across",
-     "agent",
-     "architectural",
-     "architecture",
-     "closed-loop",
-     "content",
-     "defense",
-     "detail",
-     "domain",
-     "emerging",
-     "engineering",
-     "enterprise",
-     "evaluation",
-     "evolution",
-     "evolving",
-     "examine",
-     "gate",
-     "harness",
-     "including",
-     "optimization",
-     "pattern",
-     "post",
-     "practice",
-     "recursive",
-     "rsi",
-     "safety",
-     "self",
-     "self-improving",
-     "six",
-     "system",
-     "trade-off",
-     "workflow"
-    ],
-    "title": [
-     "emerging",
-     "enterprise",
-     "evolving",
-     "pattern",
-     "practice",
-     "self",
-     "six"
-    ]
-   },
-   "ts": "2026-12-18T15:22:46.840466+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1797609016",
-     "add",
-     "attention",
-     "backward",
-     "dtypesifxpu",
-     "flash",
-     "forward",
-     "opinfo",
-     "pytorch",
-     "strict",
-     "viable",
-     "xpu"
-    ],
-    "title": [
-     "1797609016",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-18T15:58:31.332382+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2027",
-     "air",
-     "clear",
-     "deliverie",
-     "first",
-     "force",
-     "hal",
-     "march",
-     "mk1a",
-     "squadron",
-     "teja"
-    ],
-    "title": [
-     "2027",
-     "air",
-     "clear",
-     "deliverie",
-     "first",
-     "force",
-     "hal",
-     "march",
-     "mk1a",
-     "squadron",
-     "teja"
-    ]
-   },
-   "ts": "2026-12-18T15:58:31.339993+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2027",
-     "cleared",
-     "expected",
-     "first",
-     "induction",
-     "march",
-     "mk1a",
-     "squadron",
-     "teja"
-    ],
-    "title": [
-     "2027",
-     "cleared",
-     "expected",
-     "first",
-     "induction",
-     "march",
-     "mk1a",
-     "squadron",
-     "teja"
-    ]
-   },
-   "ts": "2026-12-18T15:58:31.342756+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "big",
-     "errand",
-     "forget",
-     "next",
-     "off",
-     "sending",
-     "shift",
-     "side-by-side",
-     "working"
-    ],
-    "title": [
-     "agent",
-     "big",
-     "errand",
-     "forget",
-     "next",
-     "off",
-     "sending",
-     "shift",
-     "side-by-side",
-     "working"
-    ]
-   },
-   "ts": "2026-12-18T15:58:34.526556+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "embrace",
-     "iit",
-     "innovator",
-     "interact",
-     "joshi",
-     "madra",
-     "minister",
-     "pralhad",
-     "research",
-     "student",
-     "urge",
-     "young"
-    ],
-    "title": [
-     "embrace",
-     "iit",
-     "innovator",
-     "interact",
-     "joshi",
-     "madra",
-     "minister",
-     "pralhad",
-     "research",
-     "student",
-     "urge",
-     "young"
-    ]
-   },
-   "ts": "2026-12-18T15:58:34.526556+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "abstract",
-     "abstraction",
-     "agent",
-     "along",
-     "arc-agi-3d",
-     "axes",
-     "benchmark",
-     "benchmarking",
-     "complementary",
-     "domain",
-     "environment",
-     "execute",
-     "execution",
-     "five",
-     "goal",
-     "instruction",
-     "interaction",
-     "introduce",
-     "l1-l4",
-     "level",
-     "physics-based",
-     "robot",
-     "scene",
-     "simulated",
-     "spanning",
-     "task",
-     "through",
-     "two",
-     "visual",
-     "well"
-    ],
-    "title": [
-     "abstract",
-     "arc-agi-3d",
-     "benchmarking",
-     "environment",
-     "execution",
-     "goal",
-     "simulated",
-     "task"
-    ]
-   },
-   "ts": "2026-12-18T15:58:34.526556+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "13.4",
-     "209869",
-     "4-gpu",
-     "6081d7800aa068966ebe92ea40b84513a7f0ad6f",
-     "aarch64",
-     "add",
-     "adds",
-     "backend",
-     "config",
-     "cuda",
-     "cutlass",
-     "default",
-     "distributed",
-     "distributed-rdma.yml",
-     "existing",
-     "gb300",
-     "job",
-     "label",
-     "nv-l-arm64grace-64-850-gb300-4",
-     "pytorch",
-     "runner",
-     "running",
-     "same",
-     "shard",
-     "sm100",
-     "smoke",
-     "start",
-     "test",
-     "test-gb300.yml",
-     "trunk",
-     "uses"
-    ],
-    "title": [
-     "209869",
-     "6081d7800aa068966ebe92ea40b84513a7f0ad6f",
-     "add",
-     "distributed",
-     "gb300",
-     "pytorch",
-     "shard",
-     "test",
-     "test-gb300.yml",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.569644+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2017",
-     "2024",
-     "access",
-     "app",
-     "apps",
-     "became",
-     "billion",
-     "capable",
-     "dedicated",
-     "developer",
-     "device",
-     "faster",
-     "give",
-     "gpu",
-     "helped",
-     "inference",
-     "lite",
-     "litert",
-     "modern",
-     "neural",
-     "npus",
-     "on-device",
-     "pipeline",
-     "posted",
-     "processing",
-     "running",
-     "ship",
-     "since",
-     "smaller",
-     "team",
-     "tensorflow",
-     "unit",
-     "upgrading"
-    ],
-    "title": [
-     "apps",
-     "capable",
-     "faster",
-     "lite",
-     "litert",
-     "smaller",
-     "tensorflow",
-     "upgrading"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.570870+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agentic",
-     "appeared",
-     "available",
-     "blog",
-     "call",
-     "coding",
-     "copilot",
-     "first",
-     "gemini",
-     "generally",
-     "github",
-     "google",
-     "helium",
-     "include",
-     "intended",
-     "multist",
-     "post",
-     "sequence",
-     "task",
-     "through",
-     "tool",
-     "tool-assisted",
-     "try",
-     "working"
-    ],
-    "title": [
-     "copilot",
-     "gemini",
-     "github",
-     "helium"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.581652+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "air",
-     "antigravity",
-     "behind",
-     "cloud",
-     "code",
-     "devx",
-     "distributed",
-     "gap",
-     "google",
-     "high-side",
-     "ship",
-     "speed"
-    ],
-    "title": [
-     "air",
-     "antigravity",
-     "behind",
-     "cloud",
-     "code",
-     "devx",
-     "distributed",
-     "gap",
-     "google",
-     "high-side",
-     "ship",
-     "speed"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.587948+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "ask",
-     "because",
-     "bring",
-     "build",
-     "business",
-     "chart",
-     "chatgpt",
-     "connect",
-     "dashboard",
-     "data",
-     "directly",
-     "enterprise",
-     "governed",
-     "interactive",
-     "language",
-     "layer",
-     "looker",
-     "metric",
-     "plain",
-     "plugin",
-     "question",
-     "semantic",
-     "team",
-     "today",
-     "work"
-    ],
-    "title": [
-     "agent",
-     "bring",
-     "business",
-     "chatgpt",
-     "data",
-     "governed",
-     "looker",
-     "metric",
-     "work"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.595444+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "300",
-     "billion",
-     "congress",
-     "day",
-     "give",
-     "headache",
-     "howard",
-     "huang",
-     "jensen",
-     "lutnick",
-     "trump"
-    ],
-    "title": [
-     "300",
-     "billion",
-     "congress",
-     "day",
-     "give",
-     "headache",
-     "howard",
-     "huang",
-     "jensen",
-     "lutnick",
-     "trump"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.607848+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "first",
-     "gaganyaan",
-     "india",
-     "isro",
-     "mission",
-     "parachute",
-     "reefing",
-     "successfully",
-     "system",
-     "test",
-     "two-stage"
-    ],
-    "title": [
-     "first",
-     "gaganyaan",
-     "india",
-     "isro",
-     "mission",
-     "parachute",
-     "reefing",
-     "successfully",
-     "system",
-     "test",
-     "two-stage"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.615647+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "air",
-     "below",
-     "clear",
-     "delivery",
-     "fall",
-     "force",
-     "hal",
-     "india",
-     "induction",
-     "mark",
-     "squadron",
-     "teja",
-     "today"
-    ],
-    "title": [
-     "air",
-     "below",
-     "clear",
-     "delivery",
-     "fall",
-     "force",
-     "hal",
-     "india",
-     "induction",
-     "mark",
-     "squadron",
-     "teja",
-     "today"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.618549+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "desperation",
-     "like",
-     "look",
-     "lutnick",
-     "nvidia",
-     "rally",
-     "stock"
-    ],
-    "title": [
-     "desperation",
-     "like",
-     "look",
-     "lutnick",
-     "nvidia",
-     "rally",
-     "stock"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.623449+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "000",
-     "buy",
-     "december",
-     "expert",
-     "lupin",
-     "monday",
-     "nifty",
-     "prediction",
-     "pullback",
-     "see",
-     "stock",
-     "top",
-     "toward"
-    ],
-    "title": [
-     "000",
-     "buy",
-     "december",
-     "expert",
-     "lupin",
-     "monday",
-     "nifty",
-     "prediction",
-     "pullback",
-     "see",
-     "stock",
-     "top",
-     "toward"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.628176+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1.2",
-     "api",
-     "bring",
-     "chatgpt",
-     "full-duplex",
-     "gpt",
-     "gpt-live-1.2",
-     "listening",
-     "live",
-     "openai",
-     "real",
-     "responding",
-     "see",
-     "share",
-     "time",
-     "video",
-     "while"
-    ],
-    "title": [
-     "1.2",
-     "full-duplex",
-     "gpt",
-     "live",
-     "video"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.645928+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "billion",
-     "bots",
-     "human",
-     "make",
-     "smarter",
-     "spent"
-    ],
-    "title": [
-     "billion",
-     "bots",
-     "human",
-     "make",
-     "smarter",
-     "spent"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.653415+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "gemini",
-     "helium"
-    ],
-    "title": [
-     "gemini",
-     "helium"
-    ]
-   },
-   "ts": "2026-12-18T19:10:38.653415+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "amazon",
-     "application",
-     "cost",
-     "deployment-ready",
-     "direction",
-     "exact",
-     "get",
-     "inference",
-     "instead",
-     "latency",
-     "lowest",
-     "marked",
-     "need",
-     "number",
-     "numeric",
-     "optimizing",
-     "performance",
-     "ranked",
-     "recommendation",
-     "sagemaker",
-     "set",
-     "such",
-     "support",
-     "target",
-     "throughput",
-     "toward"
-    ],
-    "title": [
-     "amazon",
-     "inference",
-     "numeric",
-     "recommendation",
-     "sagemaker",
-     "set",
-     "target"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "agent-level",
-     "agentcore",
-     "alarm",
-     "amazon",
-     "attribute",
-     "bedrock",
-     "choose",
-     "cloudwatch",
-     "cost",
-     "estimated",
-     "execution",
-     "explore",
-     "first",
-     "hard",
-     "make",
-     "observability",
-     "path",
-     "post",
-     "predict",
-     "runtime",
-     "serie",
-     "session",
-     "set",
-     "span",
-     "trace",
-     "understanding",
-     "visibility",
-     "which"
-    ],
-    "title": [
-     "agent",
-     "agent-level",
-     "agentcore",
-     "amazon",
-     "bedrock",
-     "cost",
-     "understanding",
-     "visibility"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "backdoor",
-     "being",
-     "called",
-     "capabilitie",
-     "clickfix",
-     "compromised",
-     "decompresse",
-     "decrypt",
-     "delivered",
-     "deploy",
-     "deployed",
-     "distribution",
-     "dll",
-     "engineering",
-     "kongtuke",
-     "loader",
-     "lure",
-     "maliciou",
-     "manually",
-     "maps",
-     "rust-based",
-     "served",
-     "site",
-     "social",
-     "suomirat",
-     "system",
-     "tds",
-     "traffic",
-     "used",
-     "wordpress",
-     "worming"
-    ],
-    "title": [
-     "backdoor",
-     "capabilitie",
-     "clickfix",
-     "deployed",
-     "rust-based",
-     "suomirat",
-     "worming"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-146888"
-    ],
-    "full": [
-     "below",
-     "business",
-     "confirmed",
-     "customer",
-     "days",
-     "eight",
-     "exposure",
-     "hardening",
-     "help",
-     "including",
-     "instance",
-     "list",
-     "micollab",
-     "mitel",
-     "mitigate",
-     "mivb",
-     "mivoice",
-     "rce",
-     "script",
-     "solution",
-     "svi",
-     "thursday",
-     "updated",
-     "virtual"
-    ],
-    "title": [
-     "eight",
-     "including",
-     "micollab",
-     "mitel",
-     "mivoice",
-     "rce"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "72644a96f7f264d8aaaf7ed07b7a610f0d8a0561",
-     "attribute",
-     "attributeerror",
-     "del",
-     "dynamo",
-     "inst",
-     "pytorch",
-     "raise",
-     "repeated",
-     "trunk"
-    ],
-    "title": [
-     "72644a96f7f264d8aaaf7ed07b7a610f0d8a0561",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "container",
-     "depend",
-     "dynamo",
-     "engine",
-     "gain",
-     "generate",
-     "gpus",
-     "help",
-     "inference",
-     "modular",
-     "much",
-     "nvidia",
-     "optimization",
-     "own",
-     "per",
-     "reache",
-     "run",
-     "same",
-     "second",
-     "sglang",
-     "tensorrt-llm",
-     "token",
-     "vllm"
-    ],
-    "title": [
-     "container",
-     "dynamo",
-     "engine",
-     "inference",
-     "modular",
-     "own",
-     "run"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "alone",
-     "alongside",
-     "back",
-     "catch",
-     "cloud",
-     "customer",
-     "deep",
-     "dive",
-     "each",
-     "easy",
-     "fast",
-     "forget",
-     "google",
-     "help",
-     "january",
-     "last",
-     "leadership",
-     "month",
-     "moved",
-     "product",
-     "quarter",
-     "reader",
-     "recapping",
-     "resonated",
-     "shipped",
-     "storie",
-     "technical",
-     "thought",
-     "top",
-     "year"
-    ],
-    "title": [
-     "2026",
-     "cloud",
-     "google",
-     "year"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "best",
-     "building",
-     "collection",
-     "compiled",
-     "complex",
-     "curated",
-     "deploy",
-     "easy",
-     "end",
-     "enterprise",
-     "favorite",
-     "feel",
-     "finding",
-     "gen",
-     "guide",
-     "how-to",
-     "learn",
-     "living",
-     "model",
-     "multi-agentic",
-     "open",
-     "out",
-     "overwhelmed",
-     "quick",
-     "resource",
-     "sheer",
-     "system",
-     "there",
-     "top",
-     "volume",
-     "way",
-     "ways"
-    ],
-    "title": [
-     "enterprise",
-     "gen",
-     "guide",
-     "how-to",
-     "top"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agencie",
-     "agentic",
-     "bound",
-     "bring",
-     "bundle",
-     "challenge",
-     "choice",
-     "complex",
-     "cost",
-     "cycle",
-     "deeply",
-     "education",
-     "embedded",
-     "era",
-     "face",
-     "familiar",
-     "federal",
-     "feeling",
-     "inflexible",
-     "interoperability",
-     "leader",
-     "leg",
-     "licensing",
-     "local",
-     "locked",
-     "looming",
-     "massive",
-     "pitfall",
-     "procurement",
-     "public",
-     "renewal",
-     "rigid",
-     "rising",
-     "sector",
-     "software",
-     "state",
-     "untangling"
-    ],
-    "title": [
-     "agentic",
-     "choice",
-     "era",
-     "interoperability"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "announcement",
-     "back",
-     "blog",
-     "check",
-     "cloud",
-     "event",
-     "find",
-     "google",
-     "handy",
-     "here",
-     "know",
-     "latest",
-     "learning",
-     "location",
-     "looking",
-     "newest",
-     "one",
-     "opportunitie",
-     "regularly",
-     "resource",
-     "start",
-     "sure",
-     "tip",
-     "want",
-     "where"
-    ],
-    "title": [
-     "cloud",
-     "google"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "beyond",
-     "bioscience",
-     "bottleneck",
-     "health",
-     "model",
-     "prototyping",
-     "rapid",
-     "specializer"
-    ],
-    "title": [
-     "beyond",
-     "bottleneck",
-     "model",
-     "prototyping",
-     "rapid",
-     "specializer"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "anthropic",
-     "here",
-     "inclusion",
-     "nasdaq",
-     "rally",
-     "spark",
-     "won"
-    ],
-    "title": [
-     "anthropic",
-     "here",
-     "inclusion",
-     "nasdaq",
-     "rally",
-     "spark",
-     "won"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "coding",
-     "cost",
-     "gemini",
-     "google",
-     "helium",
-     "high-volume",
-     "latency",
-     "lower",
-     "power",
-     "see",
-     "task",
-     "workflow"
-    ],
-    "title": [
-     "gemini",
-     "helium"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "14-trillion-token",
-     "ai2",
-     "allen",
-     "architecture",
-     "cloud",
-     "co-design",
-     "co-designed",
-     "custom",
-     "fully",
-     "google",
-     "institute",
-     "kernel",
-     "long-context",
-     "mid",
-     "multimodal",
-     "next",
-     "olmo",
-     "open",
-     "pathway",
-     "pretraining",
-     "ran",
-     "scratch",
-     "seattle-based",
-     "starting",
-     "step",
-     "tpus",
-     "trained",
-     "version",
-     "zero"
-    ],
-    "title": [
-     "cloud",
-     "co-designed",
-     "fully",
-     "google",
-     "next",
-     "olmo",
-     "open",
-     "tpus",
-     "trained"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "dollar",
-     "exchange",
-     "indian",
-     "inr",
-     "rate",
-     "rupee",
-     "state",
-     "united",
-     "usd"
-    ],
-    "title": [
-     "dollar",
-     "exchange",
-     "indian",
-     "inr",
-     "rate",
-     "rupee",
-     "state",
-     "united",
-     "usd"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "account",
-     "anthropic",
-     "contribute",
-     "creating",
-     "development",
-     "github",
-     "language",
-     "rattle"
-    ],
-    "title": [
-     "anthropic",
-     "language",
-     "rattle"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "126",
-     "151",
-     "biggest",
-     "buy",
-     "crore",
-     "december",
-     "diis",
-     "fiis",
-     "inflow",
-     "offload",
-     "since"
-    ],
-    "title": [
-     "126",
-     "151",
-     "biggest",
-     "buy",
-     "crore",
-     "december",
-     "diis",
-     "fiis",
-     "inflow",
-     "offload",
-     "since"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agree",
-     "concession",
-     "fighter",
-     "iaf",
-     "induct",
-     "jets",
-     "mark",
-     "ready",
-     "teja"
-    ],
-    "title": [
-     "agree",
-     "concession",
-     "fighter",
-     "iaf",
-     "induct",
-     "jets",
-     "mark",
-     "ready",
-     "teja"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "100",
-     "china",
-     "chip",
-     "foxconn",
-     "hong",
-     "kong",
-     "nvidia",
-     "smuggled",
-     "stolen",
-     "taiwan"
-    ],
-    "title": [
-     "100",
-     "china",
-     "chip",
-     "foxconn",
-     "hong",
-     "kong",
-     "nvidia",
-     "smuggled",
-     "stolen",
-     "taiwan"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "92.27",
-     "caution",
-     "dollar",
-     "gain",
-     "hold",
-     "indian",
-     "near",
-     "oil",
-     "per",
-     "rupee",
-     "weigh",
-     "year-end"
-    ],
-    "title": [
-     "92.27",
-     "caution",
-     "dollar",
-     "gain",
-     "hold",
-     "indian",
-     "near",
-     "oil",
-     "per",
-     "rupee",
-     "weigh",
-     "year-end"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "built",
-     "chatgpt",
-     "client",
-     "compiler",
-     "format",
-     "intelligent",
-     "learn",
-     "openai",
-     "platform-native",
-     "renderer",
-     "response",
-     "runtime",
-     "server-side"
-    ],
-    "title": [
-     "built",
-     "chatgpt",
-     "intelligent"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ads",
-     "beyond",
-     "brief",
-     "campaign",
-     "chatgpt",
-     "customer",
-     "email",
-     "market",
-     "marketing",
-     "mean",
-     "on-brand",
-     "plugin",
-     "research",
-     "turn",
-     "video"
-    ],
-    "title": [
-     "beyond",
-     "market",
-     "mean"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "acoustic",
-     "allowing",
-     "alongside",
-     "capture",
-     "content",
-     "cues",
-     "designed",
-     "jointly",
-     "language",
-     "laws",
-     "linguistic",
-     "lms",
-     "model",
-     "must",
-     "next-token",
-     "objective",
-     "one",
-     "only",
-     "paralinguistic",
-     "recent",
-     "scaling",
-     "speech",
-     "speech-only",
-     "spoken",
-     "supervision",
-     "text",
-     "tokeniser",
-     "unified",
-     "without",
-     "yet"
-    ],
-    "title": [
-     "language",
-     "laws",
-     "model",
-     "scaling",
-     "speech-only"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "31b",
-     "44.4",
-     "achieved",
-     "analytic",
-     "answering",
-     "bigquery",
-     "cloud",
-     "conversational",
-     "detail",
-     "end-to-end",
-     "faster",
-     "fine-tune",
-     "fine-tuning",
-     "gemma",
-     "google",
-     "group",
-     "grpo",
-     "learning",
-     "less",
-     "mean",
-     "optimization",
-     "policy",
-     "post",
-     "reduction",
-     "reinforcement",
-     "relative",
-     "team",
-     "thinking",
-     "token",
-     "tpu",
-     "tpus",
-     "trillium",
-     "tunix",
-     "used",
-     "v6e"
-    ],
-    "title": [
-     "analytic",
-     "answering",
-     "bigquery",
-     "conversational",
-     "faster",
-     "fine-tuning",
-     "gemma",
-     "less",
-     "thinking",
-     "tpus",
-     "tunix"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "across",
-     "agentic",
-     "antigravity",
-     "build",
-     "control",
-     "design",
-     "developer",
-     "domain",
-     "expand",
-     "faster",
-     "gemini",
-     "google",
-     "hardware",
-     "helium",
-     "help",
-     "human-robot",
-     "interaction",
-     "planning",
-     "robotic",
-     "simulation",
-     "support"
-    ],
-    "title": [
-     "across",
-     "agentic",
-     "antigravity",
-     "domain",
-     "gemini",
-     "google",
-     "helium",
-     "robotic"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "air",
-     "behind",
-     "build",
-     "cloud",
-     "cloud-speed",
-     "devx",
-     "gap",
-     "gdc",
-     "sandbox",
-     "ship"
-    ],
-    "title": [
-     "air",
-     "behind",
-     "build",
-     "cloud",
-     "cloud-speed",
-     "devx",
-     "gap",
-     "gdc",
-     "sandbox",
-     "ship"
-    ]
-   },
-   "ts": "2026-12-18T19:10:54.598758+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -60410,6 +57470,1283 @@
     ]
    },
    "ts": "2026-12-25T11:08:14.400676+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798217428",
+     "distribution",
+     "pytorch",
+     "refactoring",
+     "reorganize",
+     "strict",
+     "test",
+     "testcase",
+     "transforms.py",
+     "viable"
+    ],
+    "title": [
+     "1798217428",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951598+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798213794",
+     "c10d",
+     "classif",
+     "gloo",
+     "hardware",
+     "pytorch",
+     "refactoring",
+     "spawn",
+     "split",
+     "strict",
+     "test",
+     "testcase",
+     "viable"
+    ],
+    "title": [
+     "1798213794",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951651+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798212045",
+     "copy",
+     "fix",
+     "index",
+     "mps",
+     "pytorch",
+     "silently",
+     "singleton",
+     "skipping",
+     "strict",
+     "strided",
+     "viable",
+     "write"
+    ],
+    "title": [
+     "1798212045",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951687+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798208411",
+     "const",
+     "extend",
+     "inductor",
+     "pytorch",
+     "scatter",
+     "single-index",
+     "strict",
+     "tensor",
+     "titan",
+     "upon",
+     "viable"
+    ],
+    "title": [
+     "1798208411",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951718+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798206619",
+     "classify",
+     "pytorch",
+     "refactoring",
+     "strict",
+     "test",
+     "test-case",
+     "testcase",
+     "torch.py",
+     "viable"
+    ],
+    "title": [
+     "1798206619",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951749+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798204828",
+     "back",
+     "fall",
+     "hosted",
+     "never",
+     "pr-review",
+     "pytorch",
+     "review",
+     "sandbox",
+     "sta",
+     "strict",
+     "viable"
+    ],
+    "title": [
+     "1798204828",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951778+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798202985",
+     "linter",
+     "make",
+     "nn.py",
+     "pass",
+     "pytorch",
+     "refactoring",
+     "strict",
+     "test",
+     "test-case",
+     "testcase",
+     "viable"
+    ],
+    "title": [
+     "1798202985",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951807+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798199471",
+     "aotautogradcache",
+     "autograd.function",
+     "cache",
+     "custom",
+     "graph",
+     "inductor",
+     "pytorch",
+     "strict",
+     "viable"
+    ],
+    "title": [
+     "1798199471",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.951836+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "action",
+     "advent",
+     "bit",
+     "build",
+     "building",
+     "built",
+     "claude",
+     "code",
+     "cookiecutter",
+     "datasette",
+     "datasette-plugin",
+     "datasette-sparkline",
+     "day",
+     "full",
+     "github",
+     "help",
+     "little",
+     "plugin",
+     "process",
+     "shipping",
+     "template",
+     "video"
+    ],
+    "title": [
+     "advent",
+     "build",
+     "datasette",
+     "day",
+     "plugin"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.956741+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "arora",
+     "coincidence",
+     "cyberattack",
+     "ease",
+     "nikesh",
+     "outage",
+     "tech"
+    ],
+    "title": [
+     "arora",
+     "coincidence",
+     "cyberattack",
+     "ease",
+     "nikesh",
+     "outage",
+     "tech"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.971421+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "crew",
+     "functional",
+     "gaganyaan",
+     "mission",
+     "module",
+     "system",
+     "uprighting",
+     "validation"
+    ],
+    "title": [
+     "crew",
+     "functional",
+     "gaganyaan",
+     "mission",
+     "module",
+     "system",
+     "uprighting",
+     "validation"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.974461+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "300-acre",
+     "around",
+     "build",
+     "campu",
+     "city",
+     "skyroot",
+     "space",
+     "tirupati",
+     "xpanse"
+    ],
+    "title": [
+     "300-acre",
+     "around",
+     "build",
+     "campu",
+     "city",
+     "skyroot",
+     "space",
+     "tirupati",
+     "xpanse"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.982180+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2004",
+     "cassini",
+     "day",
+     "dec",
+     "deploy",
+     "huygen",
+     "land",
+     "probe",
+     "saturn",
+     "space",
+     "spacecraft",
+     "titan"
+    ],
+    "title": [
+     "2004",
+     "cassini",
+     "day",
+     "dec",
+     "deploy",
+     "huygen",
+     "land",
+     "probe",
+     "saturn",
+     "space",
+     "spacecraft",
+     "titan"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.986792+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "aerospace",
+     "andhra",
+     "campu",
+     "foundation",
+     "lays",
+     "skyroot",
+     "stone",
+     "tirupati"
+    ],
+    "title": [
+     "aerospace",
+     "andhra",
+     "campu",
+     "foundation",
+     "lays",
+     "skyroot",
+     "stone",
+     "tirupati"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.989187+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "400",
+     "begin",
+     "campu",
+     "crore",
+     "rocket",
+     "skyroot",
+     "tirupati",
+     "work"
+    ],
+    "title": [
+     "400",
+     "begin",
+     "campu",
+     "crore",
+     "rocket",
+     "skyroot",
+     "tirupati",
+     "work"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.997412+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "400-crore",
+     "aerospace",
+     "andhra",
+     "campu",
+     "foundation",
+     "lays",
+     "manufacturing",
+     "rocket",
+     "skyroot",
+     "tirupati"
+    ],
+    "title": [
+     "400-crore",
+     "aerospace",
+     "andhra",
+     "campu",
+     "foundation",
+     "lays",
+     "manufacturing",
+     "rocket",
+     "skyroot",
+     "tirupati"
+    ]
+   },
+   "ts": "2026-12-25T20:01:38.999863+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "9-month",
+     "against",
+     "depreciate",
+     "dollar",
+     "ends",
+     "low",
+     "past",
+     "rupee"
+    ],
+    "title": [
+     "9-month",
+     "against",
+     "depreciate",
+     "dollar",
+     "ends",
+     "low",
+     "past",
+     "rupee"
+    ]
+   },
+   "ts": "2026-12-25T20:01:39.004364+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "23.84",
+     "billion",
+     "dollar",
+     "month",
+     "net",
+     "october",
+     "offload",
+     "rbi",
+     "seller",
+     "turn"
+    ],
+    "title": [
+     "23.84",
+     "billion",
+     "dollar",
+     "month",
+     "net",
+     "october",
+     "offload",
+     "rbi",
+     "seller",
+     "turn"
+    ]
+   },
+   "ts": "2026-12-25T20:01:39.009893+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "126",
+     "agent",
+     "alm",
+     "atla",
+     "audio",
+     "beyond",
+     "coding",
+     "combination",
+     "compile",
+     "data",
+     "extend",
+     "far",
+     "harnessing",
+     "image",
+     "ingest",
+     "instrument",
+     "medical",
+     "modalitie",
+     "modality",
+     "model",
+     "native",
+     "omni-agent",
+     "omni-modal",
+     "only",
+     "open",
+     "people",
+     "physiological",
+     "produce",
+     "radar",
+     "scan",
+     "seismic",
+     "signal",
+     "text",
+     "video",
+     "volume"
+    ],
+    "title": [
+     "agent",
+     "harnessing",
+     "modality",
+     "omni-agent"
+    ]
+   },
+   "ts": "2026-12-25T20:01:39.044057+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "arora",
+     "carry",
+     "cyberattack",
+     "easy",
+     "making",
+     "nikesh",
+     "out",
+     "outage",
+     "recent",
+     "scale",
+     "tech"
+    ],
+    "title": [
+     "arora",
+     "carry",
+     "cyberattack",
+     "easy",
+     "making",
+     "nikesh",
+     "out",
+     "outage",
+     "recent",
+     "scale",
+     "tech"
+    ]
+   },
+   "ts": "2026-12-25T20:01:39.044057+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "astronaut",
+     "space",
+     "toilet"
+    ],
+    "title": [
+     "astronaut",
+     "space",
+     "toilet"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "achievement",
+     "department",
+     "space"
+    ],
+    "title": [
+     "2026",
+     "achievement",
+     "department",
+     "space"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "000",
+     "103.69.197",
+     "351",
+     "abuse",
+     "addresse",
+     "belong",
+     "belonging",
+     "campaign",
+     "detail",
+     "disclosed",
+     "firewall",
+     "indonesian",
+     "large-scale",
+     "network",
+     "scanned",
+     "site",
+     "target",
+     "univer",
+     "university",
+     "used",
+     "website",
+     "which",
+     "wordpress"
+    ],
+    "title": [
+     "000",
+     "351",
+     "abuse",
+     "campaign",
+     "firewall",
+     "scanned",
+     "site",
+     "university",
+     "wordpress"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "charle",
+     "christma",
+     "heat",
+     "hosted",
+     "huang",
+     "jensen",
+     "king",
+     "september",
+     "technology",
+     "warned",
+     "white"
+    ],
+    "title": [
+     "charle",
+     "christma",
+     "heat",
+     "hosted",
+     "huang",
+     "jensen",
+     "king",
+     "september",
+     "technology",
+     "warned",
+     "white"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "400",
+     "build",
+     "campu",
+     "crore",
+     "production",
+     "rocket",
+     "scale",
+     "skyroot",
+     "tirupati"
+    ],
+    "title": [
+     "400",
+     "build",
+     "campu",
+     "crore",
+     "production",
+     "rocket",
+     "scale",
+     "skyroot",
+     "tirupati"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "governor",
+     "kept",
+     "malhotra",
+     "nerve",
+     "newsmaker",
+     "rbi",
+     "sanjay"
+    ],
+    "title": [
+     "2026",
+     "governor",
+     "kept",
+     "malhotra",
+     "nerve",
+     "newsmaker",
+     "rbi",
+     "sanjay"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "access",
+     "account",
+     "amount",
+     "called",
+     "cash",
+     "coinbase",
+     "company",
+     "corporate",
+     "cryptocurrency",
+     "customer",
+     "deposit",
+     "exchange",
+     "fund",
+     "loss",
+     "money",
+     "own",
+     "processing",
+     "small",
+     "steal",
+     "system",
+     "there",
+     "today"
+    ],
+    "title": [
+     "coinbase",
+     "corporate",
+     "deposit",
+     "fund",
+     "processing",
+     "steal"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "40-rocket",
+     "andhra",
+     "annual",
+     "capacity",
+     "facility",
+     "plan",
+     "skyroot"
+    ],
+    "title": [
+     "40-rocket",
+     "andhra",
+     "annual",
+     "capacity",
+     "facility",
+     "plan",
+     "skyroot"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "6.3.4",
+     "9.8",
+     "account",
+     "adminer",
+     "advisor",
+     "allowed",
+     "close",
+     "code",
+     "connection",
+     "database",
+     "docker",
+     "fixe",
+     "goes",
+     "image",
+     "login",
+     "maintainer",
+     "management",
+     "official",
+     "out",
+     "page",
+     "postgresql",
+     "pre-auth",
+     "rate",
+     "rce",
+     "run",
+     "server",
+     "ship",
+     "still",
+     "through",
+     "tool",
+     "version",
+     "visitor",
+     "vulnerable",
+     "web",
+     "without"
+    ],
+    "title": [
+     "adminer",
+     "docker",
+     "fixe",
+     "image",
+     "official",
+     "pre-auth",
+     "rce",
+     "ship",
+     "still",
+     "version",
+     "vulnerable"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "5.6",
+     "animated",
+     "audience",
+     "back",
+     "band",
+     "box",
+     "brass",
+     "carol",
+     "christma",
+     "classic",
+     "claude",
+     "create",
+     "day",
+     "diva",
+     "don",
+     "gift",
+     "harbor",
+     "hidden",
+     "lollipopping",
+     "miss",
+     "opus",
+     "pelican",
+     "performing",
+     "scene",
+     "seal",
+     "tags"
+    ],
+    "title": [
+     "band",
+     "brass",
+     "carol",
+     "christma",
+     "pelican"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "4.0",
+     "bit",
+     "change",
+     "foreign",
+     "india",
+     "investor",
+     "model",
+     "revamp"
+    ],
+    "title": [
+     "4.0",
+     "bit",
+     "change",
+     "foreign",
+     "india",
+     "investor",
+     "model",
+     "revamp"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "300-acre",
+     "attend",
+     "build",
+     "facility",
+     "groundbreaking",
+     "naidu",
+     "near",
+     "rocket-making",
+     "skyroot",
+     "sriharikota"
+    ],
+    "title": [
+     "300-acre",
+     "attend",
+     "build",
+     "facility",
+     "groundbreaking",
+     "naidu",
+     "near",
+     "rocket-making",
+     "skyroot",
+     "sriharikota"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "300-acre",
+     "aerospace",
+     "break",
+     "campu",
+     "ground",
+     "integrated",
+     "skyroot",
+     "tirupati",
+     "xpanse"
+    ],
+    "title": [
+     "300-acre",
+     "aerospace",
+     "break",
+     "campu",
+     "ground",
+     "integrated",
+     "skyroot",
+     "tirupati",
+     "xpanse"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "altman",
+     "artificial",
+     "cast",
+     "guide",
+     "movie",
+     "play",
+     "sam"
+    ],
+    "title": [
+     "altman",
+     "artificial",
+     "cast",
+     "guide",
+     "movie",
+     "play",
+     "sam"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "azim",
+     "dent",
+     "disruption",
+     "forbe",
+     "fortune",
+     "india",
+     "list",
+     "murthy",
+     "nadar",
+     "nandan",
+     "narayana",
+     "nilekani",
+     "off",
+     "premji",
+     "rich",
+     "shiv"
+    ],
+    "title": [
+     "azim",
+     "dent",
+     "disruption",
+     "forbe",
+     "fortune",
+     "india",
+     "list",
+     "murthy",
+     "nadar",
+     "nandan",
+     "narayana",
+     "nilekani",
+     "off",
+     "premji",
+     "rich",
+     "shiv"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bquick",
+     "march",
+     "minute",
+     "storie",
+     "top"
+    ],
+    "title": [
+     "bquick",
+     "march",
+     "minute",
+     "storie",
+     "top"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "building",
+     "case",
+     "existing",
+     "framework",
+     "india"
+    ],
+    "title": [
+     "building",
+     "case",
+     "existing",
+     "framework",
+     "india"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "bank",
+     "favour",
+     "hdfc",
+     "icici",
+     "kotak",
+     "large",
+     "nbfc",
+     "nuvama",
+     "private"
+    ],
+    "title": [
+     "bank",
+     "favour",
+     "hdfc",
+     "icici",
+     "kotak",
+     "large",
+     "nbfc",
+     "nuvama",
+     "private"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "9.6",
+     "april-october",
+     "billion",
+     "fdi",
+     "india",
+     "inflow",
+     "net",
+     "rise",
+     "usd"
+    ],
+    "title": [
+     "9.6",
+     "april-october",
+     "billion",
+     "fdi",
+     "india",
+     "inflow",
+     "net",
+     "rise",
+     "usd"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "agent",
+     "context",
+     "each",
+     "evolving",
+     "feedback",
+     "harnesse",
+     "improve",
+     "increasingly",
+     "itself",
+     "language",
+     "loop",
+     "model",
+     "near-term",
+     "offer",
+     "own",
+     "plausible",
+     "process",
+     "realize",
+     "recursive",
+     "repeat",
+     "rest",
+     "rsi",
+     "rsibench",
+     "self-improvement",
+     "shape",
+     "simple",
+     "system",
+     "tool",
+     "updated",
+     "version",
+     "way"
+    ],
+    "title": [
+     "agent",
+     "harnesse",
+     "improve",
+     "own",
+     "rsibench"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "3dgameagentbench",
+     "add",
+     "agent",
+     "broken",
+     "change",
+     "changing",
+     "coding",
+     "description",
+     "dialogue",
+     "earlier",
+     "evaluating",
+     "every",
+     "feature",
+     "game",
+     "language",
+     "latest",
+     "many",
+     "miss",
+     "natural",
+     "ones",
+     "penalize",
+     "playable",
+     "request",
+     "requested",
+     "requirement",
+     "reusing",
+     "revise",
+     "test",
+     "testing",
+     "turn",
+     "withdraw"
+    ],
+    "title": [
+     "3dgameagentbench",
+     "agent",
+     "changing",
+     "coding",
+     "evaluating",
+     "game",
+     "requirement"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "address",
+     "agen",
+     "agent",
+     "complex",
+     "context",
+     "decisively",
+     "depend",
+     "engineering",
+     "environment",
+     "evolve",
+     "execution",
+     "general",
+     "governing",
+     "harness",
+     "internalize",
+     "llm",
+     "long-horizon",
+     "memory",
+     "planning",
+     "prompt",
+     "reliable",
+     "rsi-galaxy",
+     "scaffold",
+     "scale",
+     "surrounding",
+     "tool",
+     "tool-use"
+    ],
+    "title": [
+     "agent",
+     "evolve",
+     "general",
+     "harness",
+     "internalize",
+     "rsi-galaxy",
+     "scale"
+    ]
+   },
+   "ts": "2026-12-25T20:01:51.314198+00:00"
   }
  ],
  "titles": {
@@ -60428,6 +58765,7 @@
   "2026 review india semiconductor factories move commercial production component i": "2026-12-19T15:13:17.062040+00:00",
   "2028 the target now for india first manned spaceflight aboard gaganyaan": "2026-12-23T20:06:33.247684+00:00",
   "2dsd two dimensional speculative decoding for looped language models": "2026-12-23T08:57:46.666624+00:00",
+  "3dgameagentbench evaluating coding agents under changing game requirements": "2026-12-25T20:01:51.314198+00:00",
   "500 deal wakanda abhijit iyer mitra rafale tejas hal atmanirbhar defence": "2026-12-24T20:09:23.890412+00:00",
   "548 linux kernel cves land one day led year old local kernel memory read vulnera": "2026-12-23T20:06:33.247684+00:00",
   "aac bench benchmarking audio context for proactive voice agents": "2026-12-25T09:18:11.289052+00:00",
@@ -60450,6 +58788,7 @@
   "accurate robust transcription for real world audio": "2026-12-17T07:02:25.150330+00:00",
   "accurate scientific data curation and citation verification with google antigrav": "2026-12-17T07:02:25.150330+00:00",
   "achieve productive capacity faster and more predictably with nvidia dsx pod": "2026-12-17T07:02:25.150330+00:00",
+  "achievements department space 2026": "2026-12-25T20:01:51.314198+00:00",
   "acs boot efficient randomized smoothing for robustness certification resource co": "2026-12-21T09:22:04.461176+00:00",
   "action coordinate world models for precise control from offline data": "2026-12-21T09:21:38.434737+00:00",
   "actionmeshv2 self supervised shape factorization for long generation": "2026-12-21T09:22:04.461176+00:00",
@@ -60513,6 +58852,7 @@
   "adding graphql support datasette and assembling queries with datasette agent adv": "2026-12-17T09:08:48.728410+00:00",
   "adding segmentation and text free pointing vllm for molmo": "2026-12-18T04:45:13.912608+00:00",
   "additional privacy information for australian users": "2026-12-17T07:02:25.150330+00:00",
+  "adminer fixes critical pre auth rce flaw but official docker image still ships v": "2026-12-25T20:01:51.314198+00:00",
   "advance care nurse call system": "2026-12-17T07:02:25.150330+00:00",
   "advancing amie towards expert level audio visual clinical consultations": "2026-12-17T07:02:25.150330+00:00",
   "advancing chip design with openai models": "2026-12-17T07:02:25.150330+00:00",
@@ -60566,6 +58906,7 @@
   "analyzing technical documents with deep review": "2026-12-17T07:02:25.150330+00:00",
   "and jessica": "2026-12-17T09:08:48.879987+00:00",
   "anderson mixing bures wasserstein space gaussian measures": "2026-12-18T08:37:22.519869+00:00",
+  "andhra lays foundation stone for skyroot aerospace campus tirupati": "2026-12-25T20:01:38.989187+00:00",
   "andhra pradesh unveil india indigenous quantum chip announce first exports and e": "2026-12-20T19:37:15.372959+00:00",
   "andrew backed kira learning the operating system for schools": "2026-12-19T18:42:10.301511+00:00",
   "andrew garfield says playing sam altman reaffirmed his love for the things that ": "2026-12-21T11:15:24.355415+00:00",
@@ -60606,6 +58947,7 @@
   "argentina adopts tax breaks for major tech investments": "2026-12-23T10:57:19.007254+00:00",
   "arrow flow matching for reaction mechanisms": "2026-12-23T08:58:09.002489+00:00",
   "artificial intelligence wargaming and the future operational planning": "2026-12-23T08:58:09.002489+00:00",
+  "artificial movie cast guide who plays sam altman and more": "2026-12-25T20:01:51.314198+00:00",
   "artificial review real drama with sam altman and openai": "2026-12-25T09:20:42.900707+00:00",
   "arva evaluating geographic robustness earth observation foundation models for ag": "2026-12-23T08:57:46.615521+00:00",
   "asgi gzip": "2026-12-23T10:57:19.007254+00:00",
@@ -60627,6 +58969,7 @@
   "atlas gaussian processes restricted domains and point clouds": "2026-12-18T08:37:22.519869+00:00",
   "atlas practical scaling laws for multilingual models": "2026-12-17T07:02:25.150330+00:00",
   "attack tools are making margin calls tech debt": "2026-12-17T07:02:25.150330+00:00",
+  "attacker abuses university firewall wordpress campaign that scanned over 351 000": "2026-12-25T20:01:51.314198+00:00",
   "attacker uses hijack five gaming and software download sites spread windows malw": "2026-12-23T20:06:33.247684+00:00",
   "attackers exploit critical trellix flaws including cvss command execution flaw": "2026-12-24T10:57:46.235686+00:00",
   "attackers exploit critical vite bug plant backdoor targeting claude code and cod": "2026-12-17T07:02:25.150330+00:00",
@@ -60709,6 +59052,7 @@
   "boost protein expression and predict variant effects with codonfm": "2026-12-17T07:02:25.150330+00:00",
   "bop active where look and what trust active pose estimation": "2026-12-21T09:22:04.461176+00:00",
   "botpsy device personal assistant with sub billion parameter agentic language mod": "2026-12-17T07:02:25.150330+00:00",
+  "bquick march top stories under minutes": "2026-12-25T20:01:51.314198+00:00",
   "brace yourself 2027 likely weird capabilities continue accelerate": "2026-12-22T20:31:02.998681+00:00",
   "breaking seats security analysis commercial attendance system": "2026-12-18T08:37:22.519869+00:00",
   "breaking the curse dimensionality diffusion models efficiently learn low dimensi": "2026-12-18T08:37:22.519869+00:00",
@@ -60999,6 +59343,7 @@
   "discovering and reasoning causality the hidden world with large language models": "2026-12-18T08:37:22.519869+00:00",
   "discovery with trust how are connecting the agentic web with ard and catalog": "2026-12-17T09:09:33.758764+00:00",
   "disrupting the connectivity behind myanmar based scam centers": "2026-12-17T09:09:33.758764+00:00",
+  "disruption dents shiv nadar azim premji narayana murthy fortunes nandan nilekani": "2026-12-25T20:01:51.314198+00:00",
   "distributed fast fourier transform tensorflow": "2026-12-17T09:08:48.879987+00:00",
   "distribution free regularity bounds for diffusion models": "2026-12-24T09:06:46.195499+00:00",
   "distributionally robust approximation property neural networks": "2026-12-18T08:37:22.519869+00:00",
@@ -61214,6 +59559,7 @@
   "from zipf law neural scaling through heaps law and hilberg hypothesis": "2026-12-18T08:37:22.519869+00:00",
   "ftc seeks billion google settlement over children gemini privacy": "2026-12-18T08:35:58.937789+00:00",
   "fulfillment networks random graphs two degree distributions predict aggregate be": "2026-12-18T08:37:22.519869+00:00",
+  "functional validation crew module uprighting system for gaganyaan mission": "2026-12-25T20:01:38.974461+00:00",
   "funding for covid projects": "2026-12-17T09:08:48.879987+00:00",
   "funds flow but indian voice startups face reliability test": "2026-12-20T15:28:35.608188+00:00",
   "further theorems beyond the dropped alp anon claude": "2026-12-17T07:03:04.595038+00:00",
@@ -61368,6 +59714,7 @@
   "hackers breach justice department emergency alert system using assisted attack t": "2026-12-17T09:09:33.758764+00:00",
   "hackers breach microsoft cloud partner environments dicker data": "2026-12-23T08:57:46.386493+00:00",
   "hackers deploy darksword news sites steal iphone passwords messages and crypto w": "2026-12-23T20:06:33.247684+00:00",
+  "hackers exploit coinbase deposit processing bug steal corporate funds": "2026-12-25T20:01:51.314198+00:00",
   "hackers exploit critical barracuda flaw hijack email security gateways and erase": "2026-12-17T09:40:33.071385+00:00",
   "hackers exploit critical fortiweb flaw create rogue admin accounts": "2026-12-17T07:03:04.595038+00:00",
   "hackers exploit critical fortiweb flaw plant admin backdoors that survive patchi": "2026-12-17T07:03:04.595038+00:00",
@@ -61393,6 +59740,7 @@
   "harness engineering practice moving deep insight from development production": "2026-12-17T07:02:25.150330+00:00",
   "hashicorp confirms hcp terraform breach impacted customers service remains offli": "2026-12-17T07:02:25.150330+00:00",
   "hausapref toward llm alignment hausa with native speaker preference dataset": "2026-12-24T09:07:04.791911+00:00",
+  "hdfc bank icici bank kotak why nuvama favours large private banks over nbfcs": "2026-12-25T20:01:51.314198+00:00",
   "heavy tailed linear bandits adversarial robustness best both worlds and beyond": "2026-12-18T08:37:22.519869+00:00",
   "hebbia gets the right answer fewer steps with gpt": "2026-12-22T09:22:45.178466+00:00",
   "hebbia sees improvements financial research with gpt astra": "2026-12-17T07:02:25.150330+00:00",
@@ -61423,8 +59771,10 @@
   "how aisi and evaleval are making benchmark results reproducible": "2026-12-17T07:02:25.150330+00:00",
   "how amplitude ships product improvements days with openai": "2026-12-17T07:02:25.150330+00:00",
   "how astronauts celebrate christmas space nasa astronaut anil menon shares festiv": "2026-12-21T09:25:30.738775+00:00",
+  "how astronauts the toilet space": "2026-12-25T20:01:51.314198+00:00",
   "how brex testing daybreak speed security reviews": "2026-12-17T07:02:25.150330+00:00",
   "how build and maintain agentic evaluation": "2026-12-17T07:02:25.150330+00:00",
+  "how build and release datasette plugins datasette advent day": "2026-12-25T20:01:38.956741+00:00",
   "how built intelligent chatgpt": "2026-12-18T19:10:54.598758+00:00",
   "how check and configure nvidia gpudirect storage for your platform": "2026-12-17T07:02:25.150330+00:00",
   "how chip curbs are putting global tech rally risk": "2026-12-21T09:25:30.738775+00:00",
@@ -61569,12 +59919,14 @@
   "india gold price december mcx gold rate lakh lakh range should you buy rupee tum": "2026-12-23T20:06:18.384680+00:00",
   "india moots guardrails for puts human safety the core": "2026-12-25T09:20:42.900707+00:00",
   "india must secure critical infrastructure against cyberattacks says zscaler foun": "2026-12-18T05:25:14.099151+00:00",
+  "india net fdi inflows rise usd billion april october": "2026-12-25T20:01:51.314198+00:00",
   "india orders whatsapp telegram and signal bind accounts sims from january 2027": "2026-12-17T07:02:25.150330+00:00",
   "india propose raising fii limit psbs through bill winter session": "2026-12-18T06:07:29.551526+00:00",
   "india races build jet engines drdo orders machines test materials": "2026-12-19T08:20:08.274432+00:00",
   "india rbi consults banks rebuilding forex reserves without hurting rupee sources": "2026-12-22T20:31:02.998681+00:00",
   "india rbi consults banks rebuilding reserves without hurting rupee sources say": "2026-12-23T20:06:18.413647+00:00",
   "india retains top rank among peers rupee equities recover november": "2026-12-24T09:09:28.185335+00:00",
+  "india revamps model bit what changes for foreign investors": "2026-12-25T20:01:51.314198+00:00",
   "india rupee extends slide oil rebounds inflows slow": "2026-12-23T20:06:33.247684+00:00",
   "india rupee oil surge trade rally cloud rupee outlook": "2026-12-18T07:25:06.183289+00:00",
   "india rupee rupee weighed down fading inflows oil pressures and waning momentum": "2026-12-22T20:31:02.998681+00:00",
@@ -61745,6 +60097,7 @@
   "keycloak authentication bypass account takeover vulnerability": "2026-12-18T04:45:13.912608+00:00",
   "keys before queries predicting key importance for long context llm inference": "2026-12-25T09:18:28.000169+00:00",
   "kfc japan warns data breach affecting million customers": "2026-12-25T09:18:10.975981+00:00",
+  "king charles hosted jensen huang september christmas warned the white heat techn": "2026-12-25T20:01:51.314198+00:00",
   "knack sample efficient the job learning for fixed option and ranking tasks": "2026-12-17T09:08:48.879987+00:00",
   "konami breach impacts million accounts dating back 2003": "2026-12-20T08:32:06.188805+00:00",
   "kubernetes advancing workload aware scheduling": "2026-12-17T09:08:48.879987+00:00",
@@ -61940,6 +60293,7 @@
   "make learning more engaging with immersive audio overviews gemini notebook": "2026-12-17T09:09:33.758764+00:00",
   "make robot arm feel weightless with nvidia holoscan": "2026-12-17T07:02:25.150330+00:00",
   "making agentic artifact distribution more secure with verifiable oci packaged sk": "2026-12-17T07:03:04.595038+00:00",
+  "making cyberattacks easy carry out scale says nikesh arora recent tech outages": "2026-12-25T20:01:39.044057+00:00",
   "making easier understand how content was created and edited": "2026-12-17T07:02:25.150330+00:00",
   "making kubernetes ready for nvidia vera rubin day one": "2026-12-17T07:02:25.150330+00:00",
   "malicious firefox extensions target corporate banking passwords cookies and one ": "2026-12-17T07:02:25.150330+00:00",
@@ -62127,6 +60481,7 @@
   "new rust based suomirat backdoor with worming capabilities deployed via clickfix": "2026-12-18T19:10:54.598758+00:00",
   "new sync malware steals whatsapp web sessions browser cookies and saved password": "2026-12-23T20:06:33.247684+00:00",
   "new york times sues elon musk company for copyright infringement spacex": "2026-12-18T05:25:14.088968+00:00",
+  "newsmaker 2026 the governor who kept his nerve sanjay malhotra rbi governor": "2026-12-25T20:01:51.314198+00:00",
   "nifty outlook for december index key support levels but analysts flag further do": "2026-12-21T22:11:58.400606+00:00",
   "nifty outlook for december index likely remain range bound 100 breakout key for ": "2026-12-20T15:28:29.921973+00:00",
   "nifty outlook for december index move hinges stocks reaction 500 remains key sup": "2026-12-18T06:07:29.551526+00:00",
@@ -62192,6 +60547,7 @@
   "ollama rc1 server abort interrupted cloud responses after gin recovery 20566": "2026-12-18T04:45:13.912608+00:00",
   "ollama rc2": "2026-12-18T06:23:51.611746+00:00",
   "ollive keeps agents check with the decisions api and codex": "2026-12-17T07:02:25.150330+00:00",
+  "omni agent harnessing agents for any modality": "2026-12-25T20:01:39.044057+00:00",
   "one model many minds strategy diversified reasoning cross model ensemble disguis": "2026-12-23T08:57:46.681880+00:00",
   "one shot federated conformal prediction marginal and training conditional guaran": "2026-12-18T08:37:22.519869+00:00",
   "online conformal risk control with regret guarantees via constrained online opti": "2026-12-23T08:57:46.490837+00:00",
@@ -62263,6 +60619,7 @@
   "pear learning use robots efficiently": "2026-12-18T07:25:10.996527+00:00",
   "peer check when second model beats self assessed confidence binary llm classifie": "2026-12-23T08:57:46.824268+00:00",
   "peereval open toolkit and leaderboard for ranking llms peer review": "2026-12-25T09:18:10.992128+00:00",
+  "pelican brass band christmas carols": "2026-12-25T20:01:51.314198+00:00",
   "penro loop the endless ascent inside finite context window": "2026-12-18T08:37:22.519869+00:00",
   "people must remain control the future": "2026-12-17T07:02:25.150330+00:00",
   "people season": "2026-12-17T09:08:48.879987+00:00",
@@ -62495,6 +60852,14 @@
   "pytorch viable strict 1798183309": "2026-12-25T09:20:31.662523+00:00",
   "pytorch viable strict 1798190510": "2026-12-25T11:08:10.185614+00:00",
   "pytorch viable strict 1798192190": "2026-12-25T11:08:10.185546+00:00",
+  "pytorch viable strict 1798199471": "2026-12-25T20:01:38.951836+00:00",
+  "pytorch viable strict 1798202985": "2026-12-25T20:01:38.951807+00:00",
+  "pytorch viable strict 1798204828": "2026-12-25T20:01:38.951778+00:00",
+  "pytorch viable strict 1798206619": "2026-12-25T20:01:38.951749+00:00",
+  "pytorch viable strict 1798208411": "2026-12-25T20:01:38.951718+00:00",
+  "pytorch viable strict 1798212045": "2026-12-25T20:01:38.951687+00:00",
+  "pytorch viable strict 1798213794": "2026-12-25T20:01:38.951651+00:00",
+  "pytorch viable strict 1798217428": "2026-12-25T20:01:38.951598+00:00",
   "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "qualcomm ceo cristiano amon weighs data center demand": "2026-12-20T09:46:37.126315+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
@@ -62519,6 +60884,7 @@
   "rbi net sold record october rupee faces pressure": "2026-12-24T20:09:23.890412+00:00",
   "rbi removes investment caps for nris and ocis indian corporate bonds tax rules a": "2026-12-20T08:36:25.691137+00:00",
   "rbi steps boost rupee economy disappoints markets developments": "2026-12-25T09:20:42.900707+00:00",
+  "rbi turns net seller dollars after months offloads billion october": "2026-12-25T20:01:39.009893+00:00",
   "rbi warns public against fake plastic currency note circulating social media": "2026-12-19T14:28:27.111087+00:00",
   "rc0": "2026-12-17T07:02:25.150330+00:00",
   "rc1 mlx add nemotron decision support 20553": "2026-12-17T07:02:25.150330+00:00",
@@ -62599,6 +60965,8 @@
   "robust class incremental learning from noisy data": "2026-12-18T08:37:22.519869+00:00",
   "robustness against weak invalid instruments exploring nonlinear treatment models": "2026-12-18T08:37:22.519869+00:00",
   "robustness evaluation llms unlearning empirical study forgotten knowledge recove": "2026-12-18T08:37:22.519869+00:00",
+  "rsi galaxy evolve scale and internalize harness for general agents": "2026-12-25T20:01:51.314198+00:00",
+  "rsibench can agents improve their own harnesses": "2026-12-25T20:01:51.314198+00:00",
   "rubrics privileged information for open ended generation": "2026-12-17T09:08:48.879987+00:00",
   "rumble flash open speech model for languages": "2026-12-17T07:02:25.150330+00:00",
   "run any inference engine its own container with more modular dynamo": "2026-12-18T19:10:54.598758+00:00",
@@ -62616,6 +60984,7 @@
   "running local llms like qwen inside datasette analyze data and build custom apps": "2026-12-17T09:08:48.731436+00:00",
   "running reasoning models within onboard compute and latency limits": "2026-12-17T07:02:25.150330+00:00",
   "rupee against dollar key factors watch oil prices recover": "2026-12-18T06:07:29.551526+00:00",
+  "rupee depreciates past against dollar ends over month low": "2026-12-25T20:01:39.004364+00:00",
   "rupee edges lower against dollar factors weighing the indian currency": "2026-12-22T09:22:31.317473+00:00",
   "rupee ends paisa lower against dollar": "2026-12-23T20:06:18.365224+00:00",
   "rupee ends subdued trading session tad lower traders gauge oil flows": "2026-12-21T11:15:31.445419+00:00",
@@ -62780,7 +61149,14 @@
   "skillspector pre publication security control for agent skills": "2026-12-24T09:06:46.413091+00:00",
   "skipband training vlms questions that are hard but not too hard": "2026-12-18T08:37:22.519869+00:00",
   "skipdreaming renderless closed loop training for end end driving": "2026-12-21T09:21:38.510004+00:00",
+  "skyroot aerospace breaks ground for new 300 acre integrated xpanse campus tirupa": "2026-12-25T20:01:51.314198+00:00",
+  "skyroot aerospace lays foundation for 400 crore rocket manufacturing campus tiru": "2026-12-25T20:01:38.999863+00:00",
   "skyroot aerospace manufacturing facility takes root": "2026-12-25T09:20:42.900707+00:00",
+  "skyroot begins work 400 crore rocket campus tirupati": "2026-12-25T20:01:38.997412+00:00",
+  "skyroot build 300 acre rocket making facility near sriharikota naidu attends gro": "2026-12-25T20:01:51.314198+00:00",
+  "skyroot build 400 crore tirupati campus scale rocket production": "2026-12-25T20:01:51.314198+00:00",
+  "skyroot build around 300 acre xpanse campus space city tirupati": "2026-12-25T20:01:38.982180+00:00",
+  "skyroot plans rocket annual capacity with new andhra facility": "2026-12-25T20:01:51.314198+00:00",
   "slice portable intermittent neural inference with application controlled persist": "2026-12-24T09:07:04.791911+00:00",
   "slicegaussian two phase gaussian optimisation framework for slice based volumetr": "2026-12-21T09:22:04.461176+00:00",
   "slipping beyond our control microsoft president brad smith lays out point plan f": "2026-12-18T05:25:14.076129+00:00",
@@ -62902,6 +61278,7 @@
   "teaching llms update beliefs for efficient long horizon interaction": "2026-12-17T09:08:48.879987+00:00",
   "teaching read map": "2026-12-17T07:02:25.150330+00:00",
   "tech firms dismantle botnet that turned boxes into proxies": "2026-12-17T07:02:25.150330+00:00",
+  "tech outages are coincidence eases cyberattacks says nikesh arora": "2026-12-25T20:01:38.971421+00:00",
   "tech stocks set slide after one day surge": "2026-12-18T09:35:43.973325+00:00",
   "tech stocks surge and oil gains markets for dec": "2026-12-18T06:07:29.551526+00:00",
   "tech stocks surge optimism returns and nvidia shares soar": "2026-12-18T06:07:29.551526+00:00",
@@ -62927,6 +61304,7 @@
   "the best cyber defense summit 2026 now demand": "2026-12-17T09:09:33.758764+00:00",
   "the biggest upgrade gemini live yet": "2026-12-17T09:09:33.758764+00:00",
   "the blood programming language": "2026-12-23T10:57:03.496919+00:00",
+  "the case for building india existing framework": "2026-12-25T20:01:51.314198+00:00",
   "the cost freezing the logging policy finite alphabet policy evaluation": "2026-12-18T08:37:22.519869+00:00",
   "the definitive fine tuning guide for generation models": "2026-12-17T07:02:25.150330+00:00",
   "the demand for frontier intelligence": "2026-12-17T07:02:25.150330+00:00",
@@ -62986,6 +61364,7 @@
   "this day space dec 1968 nasa launches apollo astronauts the moon historic first ": "2026-12-21T22:11:58.365653+00:00",
   "this day space dec 1978 the soviet union venera lands venus but took pictures": "2026-12-24T20:09:23.890412+00:00",
   "this day space dec 1999 nasa launches terra earth watching satellite year missio": "2026-12-19T08:20:08.284615+00:00",
+  "this day space dec 2004 cassini spacecraft saturn deploys huygens probe land tit": "2026-12-25T20:01:38.986792+00:00",
   "this day space dec 2012 nasa twin grail spacecraft crash into the moon after run": "2026-12-18T06:07:29.551526+00:00",
   "this urgent moment for sam altman warns models are outsmarting humans": "2026-12-24T20:09:15.388264+00:00",
   "this urgent moment openai chief sam altman calls for greater oversight": "2026-12-24T20:53:38.356990+00:00",
