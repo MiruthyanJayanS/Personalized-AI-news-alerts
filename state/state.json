@@ -6301,6 +6301,7 @@
   "90df6875c331f8fe": "2026-12-18T06:07:29.551526+00:00",
   "90e241fc3018ac8b": "2026-12-26T08:53:23.088167+00:00",
   "90f58829dc8e99b0": "2026-12-18T08:35:59.342676+00:00",
+  "90f63211a5daaa70": "2026-12-26T19:44:21.917134+00:00",
   "90ff7074645577bb": "2026-12-23T10:57:03.378536+00:00",
   "91202ddbb18d4dd7": "2026-12-24T09:07:04.791911+00:00",
   "912bb3a5c1c5182a": "2026-12-17T09:09:33.758764+00:00",
@@ -7617,65 +7618,6 @@
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bhadauria",
-     "build",
-     "chief",
-     "ex-iaf",
-     "fifth-generation",
-     "fighter",
-     "import",
-     "india",
-     "must",
-     "own",
-     "rks",
-     "say"
-    ],
-    "title": [
-     "bhadauria",
-     "build",
-     "chief",
-     "ex-iaf",
-     "fifth-generation",
-     "fighter",
-     "import",
-     "india",
-     "must",
-     "own",
-     "rks",
-     "say"
-    ]
-   },
-   "ts": "2026-12-19T19:20:46.444889+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "0533e972b824e6154297c51dea6951bb626a748b",
-     "address",
-     "avx2",
-     "cast",
-     "inductor",
-     "int8",
-     "msvc",
-     "prefetch",
-     "pytorch",
-     "trunk",
-     "window",
-     "woq"
-    ],
-    "title": [
-     "0533e972b824e6154297c51dea6951bb626a748b",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T19:20:48.399724+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -57338,6 +57280,33 @@
     ]
    },
    "ts": "2026-12-26T19:01:04.960257+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798312847",
+     "add",
+     "bigobj",
+     "inductor",
+     "libt",
+     "link",
+     "path",
+     "pytorch",
+     "resolve",
+     "sleef",
+     "strict",
+     "viable",
+     "window"
+    ],
+    "title": [
+     "1798312847",
+     "pytorch",
+     "strict",
+     "viable"
+    ]
+   },
+   "ts": "2026-12-26T19:44:21.917134+00:00"
   }
  ],
  "titles": {
@@ -59513,6 +59482,7 @@
   "pytorch viable strict 1798298463": "2026-12-26T19:01:01.277836+00:00",
   "pytorch viable strict 1798303795": "2026-12-26T19:01:01.277784+00:00",
   "pytorch viable strict 1798311024": "2026-12-26T19:01:01.277715+00:00",
+  "pytorch viable strict 1798312847": "2026-12-26T19:44:21.917134+00:00",
   "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "qualcomm ceo cristiano amon weighs data center demand": "2026-12-20T09:46:37.126315+00:00",
   "quantization aware healing compressed bit model that outperforms its full precis": "2026-12-17T07:02:25.150330+00:00",
