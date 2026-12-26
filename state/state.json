@@ -4047,234 +4047,11 @@
   "2026-12-22": 0,
   "2026-12-23": 33,
   "2026-12-24": 29,
-  "2026-12-25": 32
+  "2026-12-25": 32,
+  "2026-12-26": 0
  },
  "bootstrapped": true,
- "digest_queue": [
-  {
-   "alerted": false,
-   "category": "India Special",
-   "details": "India's Defence Research and Development Organisation (DRDO) has carried out successful deep-dive trials of a High Endurance Autonomous Underwater Vehicle, according to a Press Information Bureau release. No further details are available in the material.",
-   "extra": {
-    "category": "India Special",
-    "outlet": "pib.gov.in",
-    "via": "Google News"
-   },
-   "found": "2026-12-25T09:20:42.900391+00:00",
-   "hype": false,
-   "id": "5bcee8bbeb5d0c6b",
-   "points": [
-    "DRDO reported the deep-dive trials as successful."
-   ],
-   "points_tried": true,
-   "published": "2026-12-25T06:52:00+00:00",
-   "score": 6,
-   "source": "Press Information Bureau",
-   "summary": "",
-   "tier": "fast",
-   "title": "DRDO conducts successful deep dive trials of High Endurance Autonomous Underwater Vehicle",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Tb3lQbmlVTEluU1VxdFZCS2NZVGJsMzdWMGpKUUpvdW9ITnlJdF9CYWkyZHl5dmxMZ2Y3dF8zS0R6NzBNTTdQZkJXRC1Ua3phOU9HX1ZfVC1GelliNkNYeWJtTm90V3lF?oc=5",
-   "why_it_matters": "DRDO's deep-dive trials of a high-endurance autonomous underwater vehicle are a real milestone for indigenous maritime autonomy."
-  },
-  {
-   "alerted": true,
-   "category": "Cyber Security",
-   "details": "Eclipse Adoptium's bot account pointed a Temurin 17.0.21.1+2 Linux x64 marketplace link to an outside host for about four minutes, with valid signatures from a leaked key. Researchers found no changed release files. Adoptium rotated secrets and took its download API offline, with no restoration timeline.",
-   "extra": {},
-   "found": "2026-12-25T09:20:42.900391+00:00",
-   "hype": false,
-   "id": "352d4106f9cba2b6",
-   "points": [
-    "Downloads and CI workflows that rely on the Adoptium API may fail for now.",
-    "The listing kept the official SHA-256 checksum, so checksum-verifying clients would reject a swapped file.",
-    "The leaked key signs marketplace listings; Temurin releases carry a separate GPG signature.",
-    "It is not established that the marketplace ever served the altered listing."
-   ],
-   "points_tried": true,
-   "published": "2026-12-25T06:09:38+00:00",
-   "score": 8,
-   "source": "The Hacker News",
-   "summary": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI",
-   "tier": "fast",
-   "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
-   "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
-   "why_it_matters": "A leaked Adoptium signing key means Temurin 17 signatures may not be trustworthy; verify JDK download sources and checksums in CI and container images."
-  },
-  {
-   "alerted": true,
-   "category": "Cyber Security",
-   "details": "Google researcher Charlie Schaezlein reported a backdoor in Debian's anacron, a Linux job scheduler, added in a December 16, 2025 commit. It can run a specific 4 KB payload as root. Versions 2.3-46 through 2.3-53 are affected, including Ubuntu 26.10's 2.3-50ubuntu1. Version 2.3-53.1 reverts the code.",
-   "extra": {},
-   "found": "2026-12-25T09:20:42.900391+00:00",
-   "hype": false,
-   "id": "ed64ef5091a010d5",
-   "points": [
-    "Tracked as CVE-2026-159651, CVSS score 7.0.",
-    "Check hosts and images for anacron 2.3-46 to 2.3-53; 2.3-53.1 removes the code.",
-    "A local user who can create matching /tmp content could exploit it; the payload remains unknown.",
-    "Payload SHA-256 begins d7f2db3b224f3a5f."
-   ],
-   "points_tried": true,
-   "published": "2026-12-25T05:46:28+00:00",
-   "score": 9,
-   "source": "The Hacker News",
-   "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job",
-   "tier": "fast",
-   "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-   "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-   "why_it_matters": "Backdoored anacron 2.3-46 to 2.3-53 runs payloads as root on Debian and Ubuntu; check hosts and base images and patch now."
-  },
-  {
-   "alerted": true,
-   "category": "Tools & Releases",
-   "details": "The vLLM project has released version 0.36.0 of its LLM serving engine. The available material shows only one truncated change, a CI/build item about mirroring release images to the Hugging Face container registry.",
-   "extra": {},
-   "found": "2026-12-25T09:20:42.900391+00:00",
-   "hype": false,
-   "id": "75e94c9f0abb3c0b",
-   "points": [
-    "Release tag v0.36.0 points to commit 770a0d5.",
-    "Read the full release notes for breaking changes before upgrading."
-   ],
-   "points_tried": true,
-   "published": "2026-12-24T22:26:14+00:00",
-   "score": 8,
-   "source": "vLLM releases",
-   "summary": "[CI/Build] Mirror release images to the Hugging Face container regist\u2026",
-   "tier": "fast",
-   "title": "vLLM v0.36.0",
-   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-   "why_it_matters": "vLLM v0.36.0 is a new release of a core LLM serving engine; review its notes for breaking changes before upgrading inference deployments."
-  },
-  {
-   "alerted": false,
-   "category": "Leaders & Strategy",
-   "details": "Livemint reports that India has floated safeguards for artificial intelligence with human safety as the central concern. The material gives no specifics on the proposed rules, who they would cover or any timeline.",
-   "extra": {
-    "category": "Leaders & Strategy",
-    "outlet": "livemint.com",
-    "via": "Google News"
-   },
-   "found": "2026-12-25T09:20:42.900391+00:00",
-   "hype": false,
-   "id": "5ad003d8196f4749",
-   "points": [
-    "The guardrails are described as mooted, meaning proposed for consideration."
-   ],
-   "points_tried": true,
-   "published": "2026-12-24T17:39:06+00:00",
-   "score": 5,
-   "source": "Livemint",
-   "summary": "",
-   "tier": "fast",
-   "title": "India moots guardrails for AI, puts human safety at the core",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVXJFYUZ1YWd1QUcxemM0bFQ3d1I2UDdGd3dvMldaaXVXQXBtNzd5M1lERjdpMEFTa3hqdG9sbWMwZ19qQnpjQmxHdHNHRW1EY0ptYmZQanV5bUFQRkFHdjV4dmJvQ3M1dE5yT2Q0UVY4eEJ6NFNlMm5JYzN2b2p3emRJd3ZVV1FkekpHQkZMNERwUk5yMXJUTFUzc3ViWEFHYlE5YTJzNUhkbC1CSVZVTGE2V0HSAboBQVVfeXFMT1gwZVV2aW8xMWtJdmJrWXBCNFlLM2JkUzh0cU1JT3Y5X2o5NjdENV9QTndRNmNVWkU2anV5b0FoNGM0VDZ2anRRUGxQSUFDcEpXVlhIQWxOUTVpMEZNWG1BNFBKcUZLc2xLdWpfdE5kSzRTcTEyc1pkbVNNbXM4RFg1RlV2dzdlUU5nMGlWMFJMNWtmYi1HRW04aWltTVpTNEszNEhJQXdCM2JzcW1OdkpQRW1pUmFJSDh3?oc=5",
-   "why_it_matters": "India is proposing AI guardrails centred on human safety, which could later shape compliance requirements for deployed systems."
-  },
-  {
-   "alerted": false,
-   "category": "India Special",
-   "details": "India's HEAUV, an underwater drone, has completed trials in the Arabian Sea, according to a Times of India headline. No further details on the tests, developer or dates were available.",
-   "extra": {
-    "category": "India Special",
-    "outlet": "timesofindia.indiatimes.com",
-    "via": "Google News"
-   },
-   "found": "2026-12-25T11:08:14.400491+00:00",
-   "hype": false,
-   "id": "20442bdb19fec08d",
-   "points": [
-    "The trials took place in the Arabian Sea.",
-    "Full article text was unavailable, so specifications and timelines are not known here."
-   ],
-   "points_tried": true,
-   "published": "2026-12-25T10:30:00+00:00",
-   "score": 6,
-   "source": "The Times of India",
-   "summary": "",
-   "tier": "fast",
-   "title": "Deep-sea breakthrough: India's underwater drone HEAUV aces trials in Arabian Sea",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNZUlrMGVnbEVaTGlaRW5fTnJJeUpTX2l2Z3pVUmZhZjVqYi1ncTktOEVtemc0cmNBeE1KNmhwN21KSDcyTlNzRGNaVXB2YXZqTzFXRFNxX0VQSVNzYjBhcDVzai11VzZJa0dXYl9PM1hMaU9qcEUzMmREY3dPdmVOa19jS0NuVWEtWEhpT2xVUklYT181QU1kNzN0eFFXLU1JRkR0WWxPSzNreHVqajRhUUktQVFXbFVXeC1jbTl4bkdDVHVMdDR5TGE5R0MtRUJRS18xaVNBa3RnOGNNQmt2T0k4eDBNWWlQ0gHuAUFVX3lxTFBJZFpyeXV2TC1yaHRkczFLMU5kNk5EX1Y5NVIwNXl4SFpYY0hpd0hzeEpFQzVmWHJBZlNqVTY0MU9Fc0xrd2pvOUFMZ1FPUVlaWUxlUVpnendVeHpVVjlPZkdwWjdiam8zSVVKUkN6djVYUG5BT1A3RE1VVVdDYmxXRXMwN1h0S3lBNmtCQnRHaXRGMGFORlRzSllXMVh2WlU1RTd0TDBDanloNlRBUVhhd0ptX3ZodmprZjgwUnlFdzB1Rm1tdHg5OHR2dFByc2NIbGdRODdRbV9aWHR6bXFmUm9JaUpRNjhJeXFnQnc?oc=5",
-   "why_it_matters": "India's HEAUV underwater drone passing Arabian Sea trials is a concrete test milestone for indigenous autonomous defence systems."
-  },
-  {
-   "alerted": false,
-   "category": "Cyber Security",
-   "details": "Security researcher Abhinav Agarwal disclosed three ways to bypass client certificate (mutual TLS) checks in the wolfSSL library. His tests included nginx 1.28.1 built with wolfSSL. Two flaws were fixed in version 5.9.4, dated September 25, and the third in 5.9.6. The Hacker News found no dedicated CVE for any of them.",
-   "extra": {},
-   "found": "2026-12-25T11:08:14.400491+00:00",
-   "hype": false,
-   "id": "97f72a19083b70a4",
-   "points": [
-    "Upgrade to wolfSSL 5.9.6, which includes all three fixes; CVE-based tracking will not flag them.",
-    "Flaws: trust persisting after a failed attempt, server chain certificates trusted, and TLS 1.3 resumption impersonation.",
-    "Security fixes cover the current and prior stable releases; older branches need commercial support.",
-    "No independent confirmation or attacks reported at publication."
-   ],
-   "points_tried": true,
-   "published": "2026-12-25T09:15:38+00:00",
-   "score": 7,
-   "source": "The Hacker News",
-   "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices",
-   "tier": "fast",
-   "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
-   "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
-   "why_it_matters": "If you use wolfSSL for mutual TLS, including behind nginx, upgrade now: client certificate bypasses are patched but carry no CVEs for scanners to flag."
-  },
-  {
-   "alerted": true,
-   "category": "Cyber Security",
-   "details": "A flaw in the database management tool's PostgreSQL connection code let visitors without an account run code through the login page. Version 6.3.4 fixes it, and the maintainer rates it 9.8 out of 10. At publication time, the official Docker image's latest tag still pointed to vulnerable 6.3.2. No real-world attacks had been publicly reported, though the advisory includes a working proof of concept.",
-   "extra": {},
-   "found": "2026-12-25T20:01:51.313883+00:00",
-   "hype": false,
-   "id": "e0673355fb327aed",
-   "points": [
-    "All releases through 6.3.3 are in the affected range; upgrade to 6.3.4.",
-    "Docker users: check the running version, since pulling the latest tag may not have delivered the fix.",
-    "MySQL-only setups may still be exposed if the pdo_pgsql driver is installed.",
-    "Strong passwords do not block it; Adminer connects to the database server before checking the login."
-   ],
-   "points_tried": true,
-   "published": "2026-12-25T15:53:47+00:00",
-   "score": 8,
-   "source": "The Hacker News",
-   "summary": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual",
-   "tier": "fast",
-   "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
-   "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-   "why_it_matters": "Critical pre-auth RCE in Adminer: upgrade to 6.3.4 and check Docker deployments, since the official image still ships vulnerable code."
-  },
-  {
-   "alerted": false,
-   "category": "Research",
-   "details": "Researchers introduced RSIBench, which tests whether AI agents can revise their own open-source Pi harness while model weights stay fixed. Seven models were evaluated on 100 tasks, with final harnesses scored on unseen ones. Claude Opus 5 gained 8.33 percentage points across held-out tasks, while GPT-5.5 gained only 0.55 overall.",
-   "extra": {
-    "code": "https://github.com/AgentExams/RSIBench",
-    "paper_id": "2612.41450",
-    "project": "https://rsigym.org/",
-    "upvotes": 72
-   },
-   "found": "2026-12-25T20:01:51.313883+00:00",
-   "hype": false,
-   "id": "b68e38d59dea6d50",
-   "points": [
-    "Tasks span Terminal, Environment Learning, Software Engineering and Science.",
-    "A revised harness replaces the current one only if training-task performance improves.",
-    "GPT-5.5 improved on Science training tasks but lost 8.33 points on held-out tasks.",
-    "Code and data are available at rsigym.org."
-   ],
-   "points_tried": true,
-   "published": "2026-12-23T19:00:00.000Z",
-   "score": 7,
-   "source": "HF Daily Papers",
-   "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
-   "tier": "fast",
-   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-   "url": "https://arxiv.org/abs/2612.41450",
-   "why_it_matters": "A benchmark with code testing whether agents can improve their own harnesses and generalise, useful for evaluating your agent scaffolding."
-  }
- ],
+ "digest_queue": [],
  "picks": {
   "history": {
    "10": {
@@ -4965,6 +4742,7 @@
   "1cdcc8fd3a4bc4b6": "2026-12-21T09:25:30.738775+00:00",
   "1d0c151fefed0dea": "2026-12-17T07:02:25.150330+00:00",
   "1d4cff712a9a1281": "2026-12-17T07:02:25.150330+00:00",
+  "1d632f19e83b42f0": "2026-12-26T08:53:23.091770+00:00",
   "1d74cd32766aafa2": "2026-12-22T20:31:02.998681+00:00",
   "1d812963bcebbe56": "2026-12-21T22:12:19.330740+00:00",
   "1dc08ada76bb0ad2": "2026-12-17T07:02:25.150330+00:00",
@@ -4981,6 +4759,7 @@
   "1ea828d9cbeb2842": "2026-12-17T07:02:25.150330+00:00",
   "1ec9348dade8ac91": "2026-12-21T09:25:30.738775+00:00",
   "1ece060bb95295e1": "2026-12-24T09:06:46.262677+00:00",
+  "1ed062f98f88ac5f": "2026-12-26T08:53:25.755815+00:00",
   "1ef1b889b76c155f": "2026-12-22T09:19:36.461907+00:00",
   "1eff093a1d083d62": "2026-12-17T07:03:04.595038+00:00",
   "1f025b68f62feaa5": "2026-12-25T09:18:28.000169+00:00",
@@ -5143,6 +4922,7 @@
   "2cd6dc41f13ae0c3": "2026-12-19T18:42:15.199434+00:00",
   "2cd85b66813126a8": "2026-12-23T08:58:09.002489+00:00",
   "2cf5f02862c112da": "2026-12-17T07:02:25.150330+00:00",
+  "2cfd4792e0138992": "2026-12-26T08:53:23.088051+00:00",
   "2d2d7f13df7ae128": "2026-12-23T10:57:03.441570+00:00",
   "2d45cb4228140f28": "2026-12-19T08:20:08.266596+00:00",
   "2d5c812283ea6460": "2026-12-17T09:09:33.758764+00:00",
@@ -5435,6 +5215,7 @@
   "48ae4939b3d82d10": "2026-12-17T07:02:25.150330+00:00",
   "48bb608ae80e8f91": "2026-12-17T09:09:33.758764+00:00",
   "48cc68e7f300f8bf": "2026-12-17T09:08:48.879987+00:00",
+  "48e8c9f684383df5": "2026-12-26T08:53:23.088303+00:00",
   "48f399a0d9a24cf0": "2026-12-17T07:02:25.150330+00:00",
   "49219df8c61c1a75": "2026-12-17T09:08:48.879987+00:00",
   "4922ef808ef74cd9": "2026-12-18T06:07:29.551526+00:00",
@@ -5541,6 +5322,7 @@
   "512229f96ba17a29": "2026-12-19T08:20:08.300777+00:00",
   "5125abe6e956eef3": "2026-12-21T22:12:19.330740+00:00",
   "513b8a967fa29782": "2026-12-18T04:45:13.912608+00:00",
+  "5145795ac59ab4d4": "2026-12-26T08:53:23.093300+00:00",
   "51760a55b907758f": "2026-12-24T09:07:04.791911+00:00",
   "5176fac2155586b6": "2026-12-17T09:09:33.758764+00:00",
   "51792dbb71571bf7": "2026-12-19T08:20:38.268973+00:00",
@@ -6202,6 +5984,7 @@
   "892b550766625b01": "2026-12-18T19:10:54.598758+00:00",
   "893a5a6519c39ee7": "2026-12-17T07:02:25.150330+00:00",
   "893eb9a437b3a179": "2026-12-21T09:21:38.413882+00:00",
+  "896fb54de1fbf67a": "2026-12-26T08:53:23.092752+00:00",
   "89764eae00994ca8": "2026-12-17T07:02:25.150330+00:00",
   "8978ce4c169a8360": "2026-12-18T08:37:22.519869+00:00",
   "8982ff958cb6cba9": "2026-12-21T09:22:04.461176+00:00",
@@ -6289,6 +6072,7 @@
   "90cd1b17d5f8dc25": "2026-12-22T21:04:31.397790+00:00",
   "90d79223706ea3ab": "2026-12-17T07:02:25.150330+00:00",
   "90df6875c331f8fe": "2026-12-18T06:07:29.551526+00:00",
+  "90e241fc3018ac8b": "2026-12-26T08:53:23.088167+00:00",
   "90f58829dc8e99b0": "2026-12-18T08:35:59.342676+00:00",
   "90ff7074645577bb": "2026-12-23T10:57:03.378536+00:00",
   "91202ddbb18d4dd7": "2026-12-24T09:07:04.791911+00:00",
@@ -6660,6 +6444,7 @@
   "ae8ae64b3d29d0d3": "2026-12-17T09:09:33.758764+00:00",
   "aeb6ccc70b9b6bc6": "2026-12-22T20:31:02.998681+00:00",
   "aeb9572f6b9493e0": "2026-12-21T09:25:30.738775+00:00",
+  "af0eeaefde0342f8": "2026-12-26T08:53:23.091895+00:00",
   "af1207ad2425b45f": "2026-12-17T07:02:25.150330+00:00",
   "af1595d86735a2e2": "2026-12-20T18:44:11.772112+00:00",
   "af1852b4c46dc30e": "2026-12-17T07:02:25.150330+00:00",
@@ -7287,6 +7072,7 @@
   "e65b4a6e57cd1791": "2026-12-17T07:02:25.150330+00:00",
   "e683d40fba103b5f": "2026-12-17T07:02:25.150330+00:00",
   "e6870311d610386d": "2026-12-17T07:03:04.595038+00:00",
+  "e6998bf9b3b96fe8": "2026-12-26T08:53:23.102072+00:00",
   "e6acf3d21e0c2eac": "2026-12-17T07:02:25.150330+00:00",
   "e6b39bf2844b4681": "2026-12-23T20:55:40.931772+00:00",
   "e6cd5b4b5d91c160": "2026-12-23T08:57:46.930005+00:00",
@@ -7511,6 +7297,7 @@
   "f8eab44f349a7a11": "2026-12-17T07:02:25.150330+00:00",
   "f8ed46c3f012ebff": "2026-12-22T09:22:45.178466+00:00",
   "f90892f6ca72dc49": "2026-12-17T07:02:25.150330+00:00",
+  "f90bc0ad5770607c": "2026-12-26T08:53:25.755815+00:00",
   "f929f1e3bcd8c767": "2026-12-18T06:07:29.551526+00:00",
   "f96ab4f36dedfa75": "2026-12-17T09:09:33.758764+00:00",
   "f97a3eb3dbc4d3be": "2026-12-18T19:10:38.653415+00:00",
@@ -7570,3262 +7357,6 @@
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "34671",
-     "83771194",
-     "add",
-     "apple",
-     "arm64",
-     "attestation",
-     "b13492",
-     "bf16",
-     "co-authored-by",
-     "example.com",
-     "fp16",
-     "gemv",
-     "ggml-org",
-     "github.com",
-     "http",
-     "ios",
-     "kleid",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "neo",
-     "permuted",
-     "silicon",
-     "support",
-     "sycl",
-     "tensor",
-     "website"
-    ],
-    "title": [
-     "b13492",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-19T08:17:09.990121+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2.45",
-     "approximately",
-     "breach",
-     "clinical",
-     "confirmed",
-     "data",
-     "diagnostic",
-     "disclosed",
-     "expose",
-     "exposed",
-     "giant",
-     "health",
-     "individual",
-     "information",
-     "laboratory",
-     "medical",
-     "million",
-     "october",
-     "patient",
-     "personal",
-     "quest"
-    ],
-    "title": [
-     "2.45",
-     "breach",
-     "data",
-     "diagnostic",
-     "expose",
-     "health",
-     "million",
-     "patient",
-     "quest"
-    ]
-   },
-   "ts": "2026-12-19T08:17:10.001928+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "barracuda",
-     "command",
-     "email",
-     "esg",
-     "fix",
-     "gateway",
-     "injection",
-     "network",
-     "zero-day"
-    ],
-    "title": [
-     "barracuda",
-     "esg",
-     "zero-day"
-    ]
-   },
-   "ts": "2026-12-19T08:17:10.016175+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "allow",
-     "average",
-     "better",
-     "convex",
-     "decentralized",
-     "dependence",
-     "differen",
-     "each",
-     "efficient",
-     "finite",
-     "finite-sum",
-     "first-order",
-     "function",
-     "local",
-     "method",
-     "node",
-     "nonsmooth",
-     "optimization",
-     "paper",
-     "possibly",
-     "problem",
-     "propose",
-     "proximal",
-     "reduced",
-     "regularizer",
-     "set",
-     "smooth",
-     "smoothness",
-     "stochastic",
-     "studie",
-     "variance",
-     "where"
-    ],
-    "title": [
-     "better",
-     "convex",
-     "decentralized",
-     "dependence",
-     "finite-sum",
-     "optimization",
-     "smoothness"
-    ]
-   },
-   "ts": "2026-12-19T08:17:10.025256+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "acyclic",
-     "approache",
-     "bayesian",
-     "both",
-     "causal",
-     "cyclic",
-     "cyclinbaye",
-     "dags",
-     "dcgs",
-     "directed",
-     "discovering",
-     "discovery",
-     "employ",
-     "graph",
-     "graphical",
-     "introduce",
-     "learn",
-     "linear",
-     "model",
-     "non-gau",
-     "non-gaussian",
-     "open-source",
-     "package",
-     "prior",
-     "relationship",
-     "scalable",
-     "spike-and-slab",
-     "structure"
-    ],
-    "title": [
-     "acyclic",
-     "bayesian",
-     "causal",
-     "cyclic",
-     "cyclinbaye",
-     "directed",
-     "discovery",
-     "graphical",
-     "linear",
-     "model",
-     "non-gaussian"
-    ]
-   },
-   "ts": "2026-12-19T08:17:10.028083+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "128gb",
-     "32gb",
-     "35193",
-     "5090",
-     "assisted-by",
-     "b13501",
-     "ddr5",
-     "dsh",
-     "ggml-org",
-     "initialize",
-     "llama.cpp",
-     "match",
-     "nemochonk-nano-95b-a7b-preview-gguf",
-     "output",
-     "regex",
-     "rtx",
-     "vocab"
-    ],
-    "title": [
-     "35193",
-     "b13501",
-     "initialize",
-     "llama.cpp",
-     "match",
-     "output",
-     "regex",
-     "vocab"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "apply",
-     "attention",
-     "b13499",
-     "drop",
-     "gate",
-     "llama.cpp",
-     "model",
-     "output",
-     "strided",
-     "view"
-    ],
-    "title": [
-     "b13499",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "34199",
-     "anything",
-     "b13496",
-     "buffer",
-     "chunk",
-     "cover",
-     "empty",
-     "fail",
-     "ffmpeg",
-     "ffprobe",
-     "fwrite",
-     "gib",
-     "got",
-     "llama.cpp",
-     "loaded",
-     "mib",
-     "mtmd",
-     "sent",
-     "short",
-     "single",
-     "stop",
-     "stream",
-     "video",
-     "which",
-     "window",
-     "without",
-     "write",
-     "writing"
-    ],
-    "title": [
-     "34199",
-     "b13496",
-     "buffer",
-     "chunk",
-     "ffmpeg",
-     "llama.cpp",
-     "mtmd",
-     "video",
-     "write"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "b13495",
-     "dedicated",
-     "engin",
-     "llama.cpp",
-     "pre-tokenizer",
-     "regex",
-     "replace",
-     "std",
-     "vocab"
-    ],
-    "title": [
-     "b13495",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "33423",
-     "83779821",
-     "apple",
-     "arm64",
-     "attestation",
-     "b13494",
-     "cpu",
-     "disabled",
-     "enable",
-     "enabled",
-     "ggml-org",
-     "github.com",
-     "http",
-     "ios",
-     "kleidiai",
-     "linux",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "mmvq",
-     "path",
-     "silicon",
-     "size",
-     "tuning",
-     "ubuntu",
-     "webgpu",
-     "website",
-     "x64",
-     "xcframework"
-    ],
-    "title": [
-     "b13494",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "34567",
-     "add",
-     "b13493",
-     "co-authored-by",
-     "crash",
-     "example.com",
-     "f16",
-     "fix",
-     "fp32",
-     "llama.cpp",
-     "neo",
-     "support",
-     "sycl"
-    ],
-    "title": [
-     "34567",
-     "add",
-     "b13493",
-     "crash",
-     "f16",
-     "fix",
-     "fp32",
-     "llama.cpp",
-     "support",
-     "sycl"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "33609",
-     "83768044",
-     "add",
-     "apple",
-     "arm",
-     "arm64",
-     "attestation",
-     "b13491",
-     "case",
-     "co-authored-by",
-     "commu",
-     "debug",
-     "disable",
-     "enable",
-     "example.com",
-     "fast",
-     "ggml",
-     "ggml-org",
-     "github.com",
-     "http",
-     "ios",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "method",
-     "neo",
-     "silicon",
-     "sycl",
-     "tensor",
-     "var",
-     "website"
-    ],
-    "title": [
-     "b13491",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "b13490",
-     "dp4a",
-     "enhancement",
-     "gemm",
-     "llama.cpp",
-     "moe",
-     "opencl",
-     "optimization"
-    ],
-    "title": [
-     "b13490",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1.5",
-     "35153",
-     "adds",
-     "average",
-     "b13489",
-     "converter",
-     "embd.weight",
-     "embd.weight.1",
-     "embedding",
-     "encoding",
-     "exact",
-     "glimmer",
-     "image",
-     "llama.cpp",
-     "model",
-     "mtmd",
-     "muse-glimmer-1.5",
-     "plus",
-     "pooling",
-     "position",
-     "pre-shuffle",
-     "projector",
-     "row-major",
-     "support",
-     "temporal",
-     "type",
-     "v.patch",
-     "video",
-     "vision"
-    ],
-    "title": [
-     "b13489",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "access",
-     "account",
-     "accounting",
-     "cloud-based",
-     "customer",
-     "detecting",
-     "freshbook",
-     "hour",
-     "invoicing",
-     "leaving",
-     "offline",
-     "platform",
-     "system",
-     "take",
-     "thursday",
-     "took",
-     "unable"
-    ],
-    "title": [
-     "accounting",
-     "freshbook",
-     "offline",
-     "platform",
-     "take"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "compromised",
-     "cyberattack",
-     "data",
-     "disrupted",
-     "disrupting",
-     "energy",
-     "firm",
-     "gas",
-     "giant",
-     "hit",
-     "major",
-     "operation",
-     "orlen",
-     "polish",
-     "sale",
-     "station",
-     "tauron",
-     "two"
-    ],
-    "title": [
-     "cyberattack",
-     "disrupting",
-     "energy",
-     "gas",
-     "giant",
-     "hit",
-     "polish",
-     "sale",
-     "station"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1password",
-     "addresse",
-     "browser",
-     "card",
-     "configuration",
-     "credit",
-     "data",
-     "default",
-     "email",
-     "extension",
-     "leak",
-     "name",
-     "password",
-     "side-channel",
-     "site",
-     "unlocked",
-     "vault",
-     "visit",
-     "website"
-    ],
-    "title": [
-     "1password",
-     "data",
-     "leak",
-     "side-channel",
-     "site",
-     "vault"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "anaconda",
-     "automated",
-     "behavior",
-     "biggest",
-     "chatbot",
-     "company",
-     "continuously",
-     "create",
-     "disclose",
-     "even",
-     "explain",
-     "frontline",
-     "govern",
-     "guardrail",
-     "information",
-     "interacting",
-     "need",
-     "organization",
-     "policie",
-     "regulatory",
-     "risk",
-     "sensitive",
-     "testing",
-     "updated",
-     "violate",
-     "well-intentioned"
-    ],
-    "title": [
-     "biggest",
-     "chatbot",
-     "frontline",
-     "risk"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "000",
-     "390",
-     "accounting",
-     "breach",
-     "data",
-     "deloitte",
-     "earlier",
-     "employee",
-     "exposed",
-     "firm",
-     "hack",
-     "info",
-     "largest",
-     "nearly",
-     "one",
-     "payroll",
-     "revealed",
-     "september",
-     "stole",
-     "week",
-     "world"
-    ],
-    "title": [
-     "000",
-     "390",
-     "breach",
-     "data",
-     "deloitte",
-     "employee",
-     "exposed",
-     "info",
-     "nearly"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "authentication",
-     "bypass",
-     "customer",
-     "sma1000",
-     "sonicwall",
-     "targeted",
-     "targeting",
-     "thursday",
-     "warned"
-    ],
-    "title": [
-     "sma1000",
-     "sonicwall",
-     "targeted"
-    ]
-   },
-   "ts": "2026-12-19T08:17:17.800264+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "202579",
-     "202582",
-     "270d13e8c3b266bc56893f30e4b9000761888b95",
-     "custom",
-     "dispatch",
-     "follow-up",
-     "pyobject",
-     "pytorch",
-     "review",
-     "trunk"
-    ],
-    "title": [
-     "270d13e8c3b266bc56893f30e4b9000761888b95",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.223122+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "105cd3017cea06449ffefb3f430514c17d407ea4",
-     "expectedfailure",
-     "fix",
-     "max",
-     "min",
-     "promotion",
-     "pytorch",
-     "remove",
-     "test",
-     "trunk",
-     "type",
-     "xpu"
-    ],
-    "title": [
-     "105cd3017cea06449ffefb3f430514c17d407ea4",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.223806+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "209",
-     "23a2e68c567321787a1560d4663d5818c2acbf1b",
-     "allocator",
-     "c10",
-     "cuda",
-     "dict",
-     "get",
-     "mps",
-     "option",
-     "pytorch",
-     "set",
-     "trunk",
-     "typed"
-    ],
-    "title": [
-     "23a2e68c567321787a1560d4663d5818c2acbf1b",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.228526+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "210317",
-     "9d0fc4608fe29356e1d64707c6340fb4282ff9f5",
-     "action",
-     "active",
-     "approved",
-     "auto-generated",
-     "github.com",
-     "http",
-     "member",
-     "merge",
-     "metamate",
-     "nightly",
-     "pull",
-     "pytorch",
-     "pytorchbot",
-     "request",
-     "resolved",
-     "rule",
-     "team",
-     "trunk"
-    ],
-    "title": [
-     "210317",
-     "9d0fc4608fe29356e1d64707c6340fb4282ff9f5",
-     "merge",
-     "metamate",
-     "pytorch",
-     "rule",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.231685+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "209202",
-     "accept",
-     "agent",
-     "allocator",
-     "bc-breaking",
-     "behave",
-     "c10",
-     "c902ab56f93a4e8372fcde8b94ae7d036c6ebf4c",
-     "check",
-     "collection",
-     "config",
-     "defaul",
-     "dict",
-     "division",
-     "each",
-     "env",
-     "error",
-     "except",
-     "garbage",
-     "get",
-     "getallocatorsetting",
-     "note",
-     "option",
-     "path",
-     "power2",
-     "pytorch",
-     "roundup",
-     "set",
-     "setallocatorsetting",
-     "share",
-     "shared",
-     "string",
-     "threshold",
-     "trunk",
-     "typed",
-     "valid"
-    ],
-    "title": [
-     "209202",
-     "allocator",
-     "c10",
-     "c902ab56f93a4e8372fcde8b94ae7d036c6ebf4c",
-     "dict",
-     "get",
-     "option",
-     "pytorch",
-     "set",
-     "shared",
-     "trunk",
-     "typed"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.237714+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "across",
-     "agent",
-     "appeared",
-     "ask",
-     "blog",
-     "chat",
-     "code",
-     "completion",
-     "copilot",
-     "december",
-     "deprecated",
-     "edit",
-     "experience",
-     "first",
-     "following",
-     "github",
-     "including",
-     "inline",
-     "mode",
-     "model",
-     "post",
-     "today"
-    ],
-    "title": [
-     "2026",
-     "copilot",
-     "december",
-     "deprecated",
-     "github",
-     "model"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.241340+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "action",
-     "appeared",
-     "apps",
-     "blog",
-     "continued",
-     "credential",
-     "effort",
-     "federation",
-     "first",
-     "github",
-     "introduced",
-     "part",
-     "post",
-     "preview",
-     "public",
-     "strengthen",
-     "support",
-     "trust",
-     "trusted",
-     "workflow",
-     "workload"
-    ],
-    "title": [
-     "action",
-     "apps",
-     "credential",
-     "github",
-     "trust",
-     "workflow"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.241509+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "advent",
-     "csv",
-     "dat",
-     "data",
-     "datasette",
-     "datasette-import-from-url",
-     "datasette-open-data-search",
-     "day",
-     "import",
-     "json",
-     "open",
-     "pasting",
-     "plugin",
-     "portal",
-     "provide",
-     "search",
-     "searche",
-     "socrata",
-     "table",
-     "today",
-     "tsv",
-     "two",
-     "url"
-    ],
-    "title": [
-     "advent",
-     "data",
-     "datasette",
-     "day",
-     "import",
-     "open",
-     "portal",
-     "search"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.241709+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "0.1a1",
-     "advent",
-     "datasette",
-     "datasette-import-from-url",
-     "demonstrated",
-     "other",
-     "plugin",
-     "tags",
-     "today",
-     "two",
-     "video"
-    ],
-    "title": [
-     "0.1a1",
-     "datasette-import-from-url"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.241968+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "0.1a0",
-     "advent",
-     "datasette",
-     "datasette-open-data-search",
-     "demonstrated",
-     "one",
-     "plugin",
-     "tags",
-     "today",
-     "two",
-     "video"
-    ],
-    "title": [
-     "0.1a0",
-     "datasette-open-data-search"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.242687+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "agentic",
-     "breakthrough",
-     "collage",
-     "era",
-     "gemini",
-     "gemma",
-     "google",
-     "hummingbird",
-     "including",
-     "kitchen",
-     "neon",
-     "research",
-     "review",
-     "robot",
-     "tile",
-     "visual",
-     "year"
-    ],
-    "title": [
-     "2026",
-     "agentic",
-     "breakthrough",
-     "era",
-     "google",
-     "research",
-     "review",
-     "year"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.266030+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "across",
-     "advance",
-     "agent",
-     "available",
-     "building",
-     "capabilitie",
-     "continued",
-     "embedded",
-     "everyone",
-     "first",
-     "future",
-     "glasse",
-     "highlight",
-     "increased",
-     "introduced",
-     "launched",
-     "meta",
-     "much",
-     "muse",
-     "personal",
-     "positive",
-     "power",
-     "protection",
-     "superintelligence",
-     "teen",
-     "today",
-     "world",
-     "year"
-    ],
-    "title": [
-     "2026",
-     "building",
-     "future",
-     "glasse",
-     "highlight",
-     "meta",
-     "muse",
-     "positive"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.266596+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ceo",
-     "cnbc",
-     "full",
-     "interview",
-     "mehrotra",
-     "micron",
-     "sanjay",
-     "watch"
-    ],
-    "title": [
-     "ceo",
-     "cnbc",
-     "full",
-     "interview",
-     "mehrotra",
-     "micron",
-     "sanjay",
-     "watch"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.267906+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "aws",
-     "become",
-     "ceo",
-     "cloud",
-     "customer",
-     "exclusive",
-     "garman",
-     "matt",
-     "next",
-     "platform",
-     "reveal",
-     "shift"
-    ],
-    "title": [
-     "agent",
-     "aws",
-     "become",
-     "ceo",
-     "cloud",
-     "customer",
-     "exclusive",
-     "garman",
-     "matt",
-     "next",
-     "platform",
-     "reveal",
-     "shift"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.272858+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "build",
-     "drdo",
-     "engine",
-     "india",
-     "jet",
-     "machine",
-     "material",
-     "order",
-     "race",
-     "test"
-    ],
-    "title": [
-     "build",
-     "drdo",
-     "engine",
-     "india",
-     "jet",
-     "machine",
-     "material",
-     "order",
-     "race",
-     "test"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.274432+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aboard",
-     "beer",
-     "brewed",
-     "japan",
-     "out-of-this-world",
-     "prep",
-     "space",
-     "station"
-    ],
-    "title": [
-     "aboard",
-     "beer",
-     "brewed",
-     "japan",
-     "out-of-this-world",
-     "prep",
-     "space",
-     "station"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.280788+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1999",
-     "27-year",
-     "day",
-     "dec",
-     "earth-watching",
-     "home",
-     "mission",
-     "nasa",
-     "planet",
-     "satellite",
-     "space",
-     "study",
-     "terra"
-    ],
-    "title": [
-     "1999",
-     "27-year",
-     "day",
-     "dec",
-     "earth-watching",
-     "home",
-     "mission",
-     "nasa",
-     "planet",
-     "satellite",
-     "space",
-     "study",
-     "terra"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.284615+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "accept",
-     "air",
-     "airframe",
-     "concession",
-     "force",
-     "hal",
-     "indian",
-     "jets",
-     "lca",
-     "mk1a",
-     "ready",
-     "set",
-     "teja"
-    ],
-    "title": [
-     "accept",
-     "air",
-     "airframe",
-     "concession",
-     "force",
-     "hal",
-     "indian",
-     "jets",
-     "lca",
-     "mk1a",
-     "ready",
-     "set",
-     "teja"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.289496+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "250",
-     "billion",
-     "canadian",
-     "commitment",
-     "deal",
-     "india",
-     "investment",
-     "leader",
-     "opposition",
-     "question"
-    ],
-    "title": [
-     "250",
-     "billion",
-     "canadian",
-     "commitment",
-     "deal",
-     "india",
-     "investment",
-     "leader",
-     "opposition",
-     "question"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.294362+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "100",
-     "2027",
-     "against",
-     "bank",
-     "diverge",
-     "dollar",
-     "forecast",
-     "rupee",
-     "seen",
-     "sharply",
-     "weakening"
-    ],
-    "title": [
-     "100",
-     "2027",
-     "against",
-     "bank",
-     "diverge",
-     "dollar",
-     "forecast",
-     "rupee",
-     "seen",
-     "sharply",
-     "weakening"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.300777+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "cuts",
-     "following",
-     "fta",
-     "imported",
-     "india",
-     "india-eu",
-     "lakh",
-     "mercedes-benz",
-     "model",
-     "price"
-    ],
-    "title": [
-     "cuts",
-     "following",
-     "fta",
-     "imported",
-     "india",
-     "india-eu",
-     "lakh",
-     "mercedes-benz",
-     "model",
-     "price"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.307975+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bank",
-     "end",
-     "gain",
-     "higher",
-     "lead",
-     "marginally",
-     "nifty",
-     "pharma",
-     "psu",
-     "sectoral",
-     "sensex",
-     "stock"
-    ],
-    "title": [
-     "bank",
-     "end",
-     "gain",
-     "higher",
-     "lead",
-     "marginally",
-     "nifty",
-     "pharma",
-     "psu",
-     "sectoral",
-     "sensex",
-     "stock"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.314260+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-152070"
-    ],
-    "full": [
-     "accordance",
-     "acroni",
-     "action",
-     "allow",
-     "apply",
-     "authorization",
-     "backup",
-     "collectioon",
-     "contain",
-     "cpanel",
-     "cve-2026-152070",
-     "ensuring",
-     "escalation",
-     "improper",
-     "instruction",
-     "local",
-     "log",
-     "mitigation",
-     "plugin",
-     "privilege",
-     "required",
-     "system",
-     "vendor",
-     "whm"
-    ],
-    "title": [
-     "acroni",
-     "backup",
-     "cve-2026-152070"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.335329+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-152079"
-    ],
-    "full": [
-     "26-04",
-     "accordance",
-     "acroni",
-     "action",
-     "allow",
-     "apply",
-     "backup",
-     "bod",
-     "command",
-     "compliance",
-     "contain",
-     "cpanel",
-     "cve-2026-152079",
-     "ensuring",
-     "escalation",
-     "injection",
-     "instruction",
-     "local",
-     "mitigation",
-     "plugin",
-     "privilege",
-     "required",
-     "vendor",
-     "whm"
-    ],
-    "title": [
-     "acroni",
-     "backup",
-     "cve-2026-152079"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.336966+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-146888"
-    ],
-    "full": [
-     "action",
-     "affected",
-     "allow",
-     "appl",
-     "arbitrary",
-     "attacker-controlled",
-     "command",
-     "contain",
-     "cve-2026-146888",
-     "due",
-     "execute",
-     "injection",
-     "input",
-     "insufficient",
-     "micollab",
-     "mitel",
-     "remote",
-     "required",
-     "system",
-     "unauthenticated",
-     "validation"
-    ],
-    "title": [
-     "cve-2026-146888",
-     "micollab",
-     "mitel"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.339505+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-146868"
-    ],
-    "full": [
-     "allow",
-     "aut",
-     "business",
-     "client",
-     "component",
-     "contain",
-     "cve-2026-146868",
-     "dangerou",
-     "file",
-     "instance",
-     "micollab",
-     "mitel",
-     "mivb",
-     "mivoice",
-     "service",
-     "solution",
-     "svi",
-     "type",
-     "unrestricted",
-     "upload",
-     "virtual"
-    ],
-    "title": [
-     "cve-2026-146868",
-     "micollab",
-     "mitel",
-     "mivoice"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.344795+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-146859"
-    ],
-    "full": [
-     "administrative",
-     "allow",
-     "arbitrary",
-     "audio",
-     "authenticated",
-     "awv",
-     "command",
-     "component",
-     "conferencing",
-     "contain",
-     "context",
-     "cve-2026-146859",
-     "execute",
-     "injection",
-     "micollab",
-     "mitel",
-     "privilege",
-     "remote",
-     "video",
-     "web",
-     "within"
-    ],
-    "title": [
-     "cve-2026-146859",
-     "micollab",
-     "mitel"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.347567+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-146857"
-    ],
-    "full": [
-     "administrative",
-     "allow",
-     "audio",
-     "authenticated",
-     "awv",
-     "component",
-     "conduct",
-     "conferencing",
-     "contain",
-     "cve-2026-146857",
-     "due",
-     "injection",
-     "input",
-     "insufficient",
-     "micollab",
-     "mitel",
-     "privilege",
-     "remote",
-     "sql",
-     "vali",
-     "video",
-     "web"
-    ],
-    "title": [
-     "cve-2026-146857",
-     "micollab",
-     "mitel"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.350365+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-155117"
-    ],
-    "full": [
-     "allow",
-     "arbitrary",
-     "authenticated",
-     "command",
-     "component",
-     "contain",
-     "cve-2026-155117",
-     "due",
-     "elevated",
-     "execute",
-     "improper",
-     "local",
-     "messaging",
-     "micollab",
-     "mitel",
-     "npm",
-     "nupoint",
-     "path",
-     "privilege",
-     "search",
-     "unified",
-     "untrusted",
-     "validation"
-    ],
-    "title": [
-     "cve-2026-155117",
-     "micollab",
-     "mitel"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.353165+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-155111"
-    ],
-    "full": [
-     "allow",
-     "audio",
-     "awv",
-     "component",
-     "conferencing",
-     "contain",
-     "cve-2026-155111",
-     "default",
-     "execute",
-     "initialization",
-     "insecure",
-     "micollab",
-     "mitel",
-     "pre-stag",
-     "resource",
-     "unauthenticated",
-     "video",
-     "web"
-    ],
-    "title": [
-     "cve-2026-155111",
-     "micollab",
-     "mitel"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.355739+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-155112"
-    ],
-    "full": [
-     "allow",
-     "arbitrary",
-     "audio",
-     "authenticated",
-     "awv",
-     "command",
-     "component",
-     "conferencing",
-     "contain",
-     "context",
-     "cve-2026-155112",
-     "due",
-     "execute",
-     "injection",
-     "insufficient",
-     "micollab",
-     "mitel",
-     "para",
-     "system",
-     "video",
-     "web",
-     "within"
-    ],
-    "title": [
-     "cve-2026-155112",
-     "micollab",
-     "mitel"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.358494+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "acroni",
-     "active",
-     "added",
-     "backup",
-     "catalog",
-     "cpanel",
-     "exploitation",
-     "following",
-     "friday",
-     "high-severity",
-     "hosting",
-     "impacting",
-     "kev",
-     "known",
-     "linux",
-     "manager",
-     "plugin",
-     "server",
-     "threatening",
-     "two",
-     "webhost",
-     "whm"
-    ],
-    "title": [
-     "acroni",
-     "backup",
-     "hosting",
-     "linux",
-     "plugin",
-     "server",
-     "threatening",
-     "two"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.366633+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "agentic",
-     "autonomy",
-     "count",
-     "data",
-     "decide",
-     "design",
-     "discovery",
-     "equipment",
-     "exam",
-     "experiment",
-     "failed",
-     "feal",
-     "first",
-     "generate",
-     "helping",
-     "hypothese",
-     "interpret",
-     "laboratorie",
-     "measure",
-     "measurement",
-     "next",
-     "operate",
-     "recognize",
-     "require",
-     "reshaping",
-     "scientific",
-     "scientist",
-     "some"
-    ],
-    "title": [
-     "agentic",
-     "exam",
-     "feal",
-     "first",
-     "laboratorie"
-    ]
-   },
-   "ts": "2026-12-19T08:20:08.366888+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "drag",
-     "financial",
-     "market",
-     "snap",
-     "stock",
-     "streak",
-     "two-week",
-     "winning"
-    ],
-    "title": [
-     "drag",
-     "financial",
-     "market",
-     "snap",
-     "stock",
-     "streak",
-     "two-week",
-     "winning"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "90d27a71a448fc2790b4cdae028a64ba5da70e56",
-     "backward",
-     "cuda",
-     "explicit",
-     "fma",
-     "invariance",
-     "layout",
-     "pytorch",
-     "std",
-     "tanh",
-     "trunk"
-    ],
-    "title": [
-     "90d27a71a448fc2790b4cdae028a64ba5da70e56",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1.5",
-     "20680",
-     "add",
-     "budget",
-     "checkpoint",
-     "embedding",
-     "face",
-     "flag",
-     "flat",
-     "glimmer",
-     "histor",
-     "hugging",
-     "indexing",
-     "layout",
-     "lookup",
-     "mlxrunner",
-     "muse",
-     "muse-glimmer-1.5",
-     "normalize",
-     "numeric",
-     "ollama",
-     "original",
-     "position",
-     "reasoning",
-     "renderer",
-     "respect",
-     "retaining",
-     "rope",
-     "select",
-     "split-half",
-     "support",
-     "text",
-     "tool",
-     "v0.40.25-rc0",
-     "vision",
-     "while"
-    ],
-    "title": [
-     "20680",
-     "add",
-     "muse-glimmer-1.5",
-     "ollama",
-     "v0.40.25-rc0"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "because",
-     "code",
-     "connection",
-     "find",
-     "google",
-     "horn",
-     "jann",
-     "kernel",
-     "lab",
-     "linux",
-     "multipath",
-     "off",
-     "ordinary",
-     "out",
-     "project",
-     "published",
-     "reach",
-     "researcher",
-     "result",
-     "server",
-     "show",
-     "single",
-     "switched",
-     "tcp",
-     "test",
-     "trigger",
-     "triggered",
-     "way",
-     "without",
-     "yesterday",
-     "zero"
-    ],
-    "title": [
-     "find",
-     "google",
-     "kernel",
-     "linux",
-     "multipath",
-     "tcp",
-     "trigger",
-     "way",
-     "without"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2fa",
-     "account",
-     "ads",
-     "agent",
-     "app",
-     "apple",
-     "apps",
-     "artificial",
-     "better",
-     "called",
-     "content",
-     "despite",
-     "experience",
-     "facebook",
-     "fake",
-     "feature",
-     "five",
-     "help",
-     "hijack",
-     "including",
-     "instagram",
-     "intelligence",
-     "interest",
-     "meta",
-     "muse",
-     "optional",
-     "personalise",
-     "preference",
-     "relevant",
-     "share",
-     "shopping",
-     "show",
-     "store"
-    ],
-    "title": [
-     "2fa",
-     "account",
-     "app",
-     "apple",
-     "apps",
-     "despite",
-     "facebook",
-     "fake",
-     "five",
-     "hijack",
-     "meta",
-     "muse",
-     "store"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "400",
-     "india",
-     "navic",
-     "off",
-     "private",
-     "revived",
-     "rocket",
-     "sector",
-     "space",
-     "start-up",
-     "took"
-    ],
-    "title": [
-     "2026",
-     "400",
-     "india",
-     "navic",
-     "off",
-     "private",
-     "revived",
-     "rocket",
-     "sector",
-     "space",
-     "start-up",
-     "took"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "applied",
-     "computation",
-     "drive",
-     "innovation",
-     "isro",
-     "mathematic",
-     "scientist",
-     "technological"
-    ],
-    "title": [
-     "applied",
-     "computation",
-     "drive",
-     "innovation",
-     "isro",
-     "mathematic",
-     "scientist",
-     "technological"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "4255d0856895abd2da05f42ed7047179783fb703",
-     "accelerator",
-     "add",
-     "allocator",
-     "get",
-     "pytorch",
-     "set",
-     "setting",
-     "trunk"
-    ],
-    "title": [
-     "4255d0856895abd2da05f42ed7047179783fb703",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "209",
-     "21ff1c792988a8a6a1e008435515126708cd8190",
-     "allocator",
-     "c10",
-     "config",
-     "device",
-     "entrie",
-     "key",
-     "keys",
-     "parse",
-     "pytorch",
-     "trunk",
-     "value"
-    ],
-    "title": [
-     "21ff1c792988a8a6a1e008435515126708cd8190",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "0f6296d23c0b9d9320db9e26a57b7136f4c15445",
-     "206568",
-     "378",
-     "block",
-     "building",
-     "clean",
-     "close",
-     "cmake",
-     "codegen.cmake",
-     "config",
-     "dev",
-     "fix",
-     "header",
-     "line",
-     "log",
-     "logical",
-     "motivation",
-     "opening",
-     "output",
-     "pytorch",
-     "raise",
-     "see",
-     "source",
-     "trunk",
-     "warning",
-     "without"
-    ],
-    "title": [
-     "0f6296d23c0b9d9320db9e26a57b7136f4c15445",
-     "206568",
-     "clean",
-     "cmake",
-     "config",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "closer",
-     "gaganyaan",
-     "isro",
-     "milestone",
-     "move",
-     "navic",
-     "restored"
-    ],
-    "title": [
-     "2026",
-     "closer",
-     "gaganyaan",
-     "isro",
-     "milestone",
-     "move",
-     "navic",
-     "restored"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "12.37",
-     "2026",
-     "centre",
-     "data",
-     "draw",
-     "during",
-     "investment",
-     "proposed",
-     "trillion"
-    ],
-    "title": [
-     "12.37",
-     "2026",
-     "centre",
-     "data",
-     "draw",
-     "during",
-     "investment",
-     "proposed",
-     "trillion"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "cheong",
-     "global",
-     "growth",
-     "investor",
-     "look",
-     "moody",
-     "only",
-     "prospect",
-     "wendy"
-    ],
-    "title": [
-     "cheong",
-     "global",
-     "growth",
-     "investor",
-     "look",
-     "moody",
-     "only",
-     "prospect",
-     "wendy"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "anthropic",
-     "block",
-     "claude",
-     "development",
-     "expanding",
-     "explain",
-     "improve",
-     "llm",
-     "mccandlish",
-     "model",
-     "next",
-     "officer",
-     "opus",
-     "pretraining",
-     "quickly",
-     "research",
-     "responsible",
-     "safeguard",
-     "sam",
-     "scaling",
-     "slow"
-    ],
-    "title": [
-     "expanding",
-     "research",
-     "safeguard"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "best",
-     "bets",
-     "beyond",
-     "big",
-     "friend",
-     "india",
-     "market",
-     "one",
-     "week"
-    ],
-    "title": [
-     "best",
-     "bets",
-     "beyond",
-     "big",
-     "friend",
-     "india",
-     "market",
-     "one",
-     "week"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1228aed680bd6ff6acc1d426b6d5911664d19e90",
-     "call",
-     "directl",
-     "dispatch",
-     "function",
-     "hand",
-     "handler",
-     "pyobject",
-     "pytorch",
-     "torch",
-     "trunk"
-    ],
-    "title": [
-     "1228aed680bd6ff6acc1d426b6d5911664d19e90",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bet",
-     "beyond",
-     "fund",
-     "global",
-     "growth",
-     "india",
-     "search"
-    ],
-    "title": [
-     "bet",
-     "beyond",
-     "fund",
-     "global",
-     "growth",
-     "india",
-     "search"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "data",
-     "europe",
-     "intelligence",
-     "machine",
-     "mandate",
-     "privacy",
-     "puts",
-     "risk",
-     "search",
-     "sharing"
-    ],
-    "title": [
-     "data",
-     "europe",
-     "mandate",
-     "privacy",
-     "puts",
-     "risk",
-     "search",
-     "sharing"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "accelerate",
-     "across",
-     "agent",
-     "alway",
-     "aren",
-     "become",
-     "central",
-     "codebase",
-     "coding",
-     "cost",
-     "development",
-     "enterprise",
-     "face",
-     "file",
-     "find",
-     "graph",
-     "inefficient",
-     "large",
-     "multi-turn",
-     "often",
-     "reduce",
-     "right",
-     "rising",
-     "scaling",
-     "scanning",
-     "software",
-     "spanner",
-     "spend",
-     "spending",
-     "team",
-     "them",
-     "token",
-     "too",
-     "valuable",
-     "work"
-    ],
-    "title": [
-     "accelerate",
-     "agent",
-     "coding",
-     "development",
-     "graph",
-     "reduce",
-     "spanner",
-     "spend"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "comparison",
-     "indice",
-     "market",
-     "performance",
-     "price",
-     "stock"
-    ],
-    "title": [
-     "comparison",
-     "indice",
-     "market",
-     "performance",
-     "price",
-     "stock"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "across",
-     "act",
-     "adopting",
-     "agent",
-     "architecture",
-     "autonomou",
-     "business",
-     "cloud",
-     "competition",
-     "defense",
-     "differentiator",
-     "dynamic",
-     "engine",
-     "enterprise",
-     "every",
-     "foundational",
-     "growth",
-     "however",
-     "innovation",
-     "modern",
-     "organization",
-     "outpace",
-     "proactive",
-     "rapidly",
-     "sector",
-     "sof",
-     "speed",
-     "startup",
-     "turning",
-     "ultimate",
-     "without",
-     "workflow"
-    ],
-    "title": [
-     "autonomou",
-     "defense",
-     "engine",
-     "growth",
-     "startup",
-     "turning"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "answer",
-     "brand",
-     "conflict",
-     "continuou",
-     "conversational",
-     "deploying",
-     "drift",
-     "engineer",
-     "evaluation",
-     "external",
-     "fact",
-     "faster",
-     "field",
-     "fixed",
-     "guideline",
-     "incorrect",
-     "interact",
-     "issue",
-     "model",
-     "multi-step",
-     "once",
-     "only",
-     "parameter",
-     "part",
-     "pass",
-     "preparing",
-     "production",
-     "real",
-     "real-time",
-     "retrieved",
-     "return",
-     "system",
-     "tool",
-     "without"
-    ],
-    "title": [
-     "agent",
-     "engineer",
-     "evaluation",
-     "faster",
-     "field",
-     "fixed",
-     "issue",
-     "production",
-     "real-time"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "107.9",
-     "3090",
-     "95b",
-     "cache",
-     "chonk.cpp",
-     "cuda",
-     "expert",
-     "extension",
-     "inference",
-     "llama.cpp",
-     "mistral",
-     "moe",
-     "nano",
-     "one",
-     "overlap",
-     "pcie",
-     "rtx",
-     "show",
-     "tok",
-     "transfer",
-     "v3sr",
-     "vram"
-    ],
-    "title": [
-     "107.9",
-     "3090",
-     "95b",
-     "mistral",
-     "nano",
-     "one",
-     "rtx",
-     "show",
-     "tok"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "algorithm",
-     "discovery",
-     "gemini",
-     "mathematical",
-     "proof",
-     "theory"
-    ],
-    "title": [
-     "discovery",
-     "gemini",
-     "mathematical",
-     "proof"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "centre",
-     "data",
-     "giant",
-     "looking",
-     "orbit",
-     "power",
-     "space",
-     "tech"
-    ],
-    "title": [
-     "centre",
-     "data",
-     "giant",
-     "looking",
-     "orbit",
-     "power",
-     "space",
-     "tech"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "5.4",
-     "ai-assisted",
-     "amazon",
-     "apis",
-     "available",
-     "bedrock",
-     "call",
-     "coding",
-     "connect",
-     "console",
-     "flagship",
-     "glm",
-     "latest",
-     "model",
-     "opencode",
-     "post",
-     "python",
-     "show",
-     "through",
-     "try",
-     "z.ai"
-    ],
-    "title": [
-     "5.4",
-     "amazon",
-     "bedrock",
-     "glm"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "atomicwritevolumeuserfield",
-     "beta",
-     "better",
-     "configmap",
-     "configure",
-     "default",
-     "downwardapi",
-     "enabled",
-     "feature",
-     "field",
-     "file",
-     "gate",
-     "kubernete",
-     "many",
-     "own",
-     "owner",
-     "ownership",
-     "popular",
-     "problem",
-     "projected",
-     "promoted",
-     "recent",
-     "require",
-     "secret",
-     "software",
-     "strict",
-     "uid",
-     "v1.38",
-     "volume",
-     "way"
-    ],
-    "title": [
-     "better",
-     "configure",
-     "file",
-     "kubernete",
-     "owner",
-     "v1.38",
-     "volume",
-     "way"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "anna",
-     "archive",
-     "book",
-     "browser",
-     "build",
-     "catalog",
-     "contain",
-     "database",
-     "dump",
-     "engine",
-     "fetch",
-     "file",
-     "indexe",
-     "local",
-     "look",
-     "need",
-     "offline",
-     "other",
-     "paper",
-     "pick",
-     "piece",
-     "search",
-     "sqlite",
-     "swarmholler",
-     "terminal",
-     "them",
-     "torrent",
-     "which"
-    ],
-    "title": [
-     "anna",
-     "archive",
-     "book",
-     "catalog",
-     "offline",
-     "other",
-     "paper",
-     "search",
-     "swarmholler"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "3.6.0.post1",
-     "alse",
-     "day",
-     "dependencie",
-     "doesn",
-     "ijson",
-     "ijson-pyodide",
-     "json",
-     "library",
-     "like",
-     "one",
-     "other",
-     "own",
-     "parser",
-     "published",
-     "pyodide",
-     "pypi",
-     "pyproject.toml",
-     "python",
-     "re2-pyodide",
-     "see",
-     "stop-gap",
-     "streaming",
-     "until",
-     "webassembly",
-     "wheel",
-     "yet"
-    ],
-    "title": [
-     "3.6.0.post1",
-     "ijson-pyodide"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "accelerating",
-     "across",
-     "appeared",
-     "azure",
-     "blog",
-     "cryptography",
-     "first",
-     "industry",
-     "microsoft",
-     "modernization",
-     "post",
-     "post-quantum",
-     "pqc",
-     "product",
-     "protect",
-     "service",
-     "standard",
-     "strengthening",
-     "through",
-     "transition",
-     "working"
-    ],
-    "title": [
-     "modernization",
-     "strengthening",
-     "through"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "0.1a0",
-     "datasette",
-     "datasette-unsafe-root-for-all",
-     "def",
-     "development",
-     "found",
-     "full",
-     "get",
-     "here",
-     "hookimpl",
-     "implementation",
-     "import",
-     "local",
-     "myself",
-     "plugin",
-     "really",
-     "request",
-     "return",
-     "root",
-     "running",
-     "server",
-     "sess",
-     "simple",
-     "wanting"
-    ],
-    "title": [
-     "0.1a0",
-     "datasette-unsafe-root-for-all"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "discretionary",
-     "gradual",
-     "indian",
-     "point",
-     "recovery",
-     "spending",
-     "weak"
-    ],
-    "title": [
-     "discretionary",
-     "gradual",
-     "indian",
-     "point",
-     "recovery",
-     "spending",
-     "weak"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "10x",
-     "false",
-     "future",
-     "grant",
-     "increased",
-     "least",
-     "libjpeg-turbo",
-     "lot",
-     "lower",
-     "mince",
-     "pace",
-     "positive",
-     "rate",
-     "uncertain",
-     "very",
-     "won",
-     "word"
-    ],
-    "title": [
-     "future",
-     "libjpeg-turbo"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "call",
-     "chief",
-     "coercive",
-     "counter",
-     "deeper",
-     "defence",
-     "eu-india",
-     "foreign",
-     "kalla",
-     "policy",
-     "politic",
-     "power",
-     "ties"
-    ],
-    "title": [
-     "call",
-     "chief",
-     "coercive",
-     "counter",
-     "deeper",
-     "defence",
-     "eu-india",
-     "foreign",
-     "kalla",
-     "policy",
-     "politic",
-     "power",
-     "ties"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent-mediated",
-     "codex",
-     "decision",
-     "designing",
-     "experiment",
-     "human",
-     "identify",
-     "loop",
-     "make",
-     "measure",
-     "measuring",
-     "often",
-     "openai",
-     "oversight",
-     "research",
-     "staying",
-     "them",
-     "tracking"
-    ],
-    "title": [
-     "agent-mediated",
-     "human",
-     "loop",
-     "measuring",
-     "oversight",
-     "research",
-     "staying"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "accepted",
-     "deal",
-     "explain",
-     "goyal",
-     "india",
-     "piyush",
-     "tariff",
-     "trade"
-    ],
-    "title": [
-     "accepted",
-     "deal",
-     "explain",
-     "goyal",
-     "india",
-     "piyush",
-     "tariff",
-     "trade"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "abundance",
-     "automate",
-     "become",
-     "build",
-     "catch",
-     "chatgpt",
-     "codex",
-     "counselor",
-     "custom",
-     "dots",
-     "firm",
-     "issue",
-     "leverage",
-     "paperwork",
-     "problem",
-     "puts",
-     "small",
-     "tool",
-     "wealth",
-     "work"
-    ],
-    "title": [
-     "chatgpt",
-     "codex",
-     "dots",
-     "firm",
-     "puts",
-     "small",
-     "wealth",
-     "work"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1.5x",
-     "act",
-     "code",
-     "compared",
-     "cuts",
-     "fast",
-     "fewer",
-     "finding",
-     "gpt-5.5",
-     "gpt-5.6",
-     "gpt-6",
-     "qodo",
-     "raise",
-     "review",
-     "share",
-     "speed",
-     "token",
-     "while"
-    ],
-    "title": [
-     "1.5x",
-     "code",
-     "fast",
-     "fewer",
-     "qodo",
-     "review",
-     "token"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "better",
-     "built",
-     "ceiling",
-     "chip",
-     "estimated",
-     "etched",
-     "faster",
-     "hour",
-     "inference",
-     "kernel",
-     "kimi-k3",
-     "model",
-     "openai",
-     "optimized",
-     "performance",
-     "reach",
-     "sped"
-    ],
-    "title": [
-     "better",
-     "etched",
-     "faster",
-     "inference",
-     "model"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [
-     "CVE-2026-146879"
-    ],
-    "full": [
-     "access",
-     "allow",
-     "audio",
-     "awv",
-     "component",
-     "conferencing",
-     "contain",
-     "credential",
-     "cve-2026-146879",
-     "due",
-     "functionality",
-     "gain",
-     "hard-coded",
-     "micollab",
-     "mitel",
-     "remote",
-     "unauthenticated",
-     "unauthorized",
-     "video",
-     "web"
-    ],
-    "title": [
-     "cve-2026-146879",
-     "micollab",
-     "mitel"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "anyone",
-     "betray",
-     "building",
-     "competitor",
-     "didn",
-     "hollywood",
-     "mira",
-     "murati",
-     "openai",
-     "portrayal"
-    ],
-    "title": [
-     "anyone",
-     "betray",
-     "building",
-     "competitor",
-     "didn",
-     "hollywood",
-     "mira",
-     "murati",
-     "openai",
-     "portrayal"
-    ]
-   },
-   "ts": "2026-12-19T08:20:38.268973+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -58973,6 +55504,349 @@
     ]
    },
    "ts": "2026-12-25T20:54:25.717542+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "33487",
+     "86956238",
+     "add",
+     "apple",
+     "arm64",
+     "attestation",
+     "attn",
+     "b13718",
+     "disabled",
+     "enabled",
+     "ext",
+     "flash",
+     "ggml",
+     "ggml-org",
+     "github.com",
+     "http",
+     "ios",
+     "kleidiai",
+     "linux",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "rows",
+     "silicon",
+     "support",
+     "sycl",
+     "ubuntu",
+     "website",
+     "x64",
+     "xcframework"
+    ],
+    "title": [
+     "b13718",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.088051+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "32750",
+     "86951599",
+     "apple",
+     "attestation",
+     "b13717",
+     "co-authored-by",
+     "cwriter",
+     "dense",
+     "dequant",
+     "enablement",
+     "ggml-org",
+     "github.com",
+     "http",
+     "ios",
+     "llama.app",
+     "llama.cpp",
+     "localhost",
+     "maco",
+     "on-line",
+     "proton.me",
+     "silicon",
+     "sycl",
+     "titaniumtown",
+     "website",
+     "xmx"
+    ],
+    "title": [
+     "b13717",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.088167+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "35253",
+     "86935069",
+     "along",
+     "apple",
+     "arm64",
+     "attestation",
+     "b13716",
+     "concat",
+     "contiguou",
+     "dimension",
+     "disabled",
+     "enabled",
+     "ggml-org",
+     "github.com",
+     "http",
+     "ios",
+     "kleidiai",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "one",
+     "pack",
+     "rows",
+     "short",
+     "silicon",
+     "sycl",
+     "website",
+     "work-group",
+     "xcframew"
+    ],
+    "title": [
+     "b13716",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.088303+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "35878",
+     "add",
+     "b13715",
+     "f32",
+     "llama.cpp",
+     "opencl",
+     "pool",
+     "support"
+    ],
+    "title": [
+     "b13715",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.091770+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "35464",
+     "86897117",
+     "adreno",
+     "apple",
+     "arm64",
+     "attestation",
+     "b13714",
+     "disabled",
+     "enabled",
+     "ggml-org",
+     "github.com",
+     "gpus",
+     "http",
+     "ios",
+     "kleidiai",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "matmul",
+     "narrow-batch",
+     "opencl",
+     "optimization",
+     "prefill",
+     "qwen4",
+     "silicon",
+     "website",
+     "xcframework"
+    ],
+    "title": [
+     "b13714",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.091895+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "35680",
+     "35710",
+     "86880566",
+     "antigravity",
+     "apple",
+     "arm64",
+     "assisted-by",
+     "attestation",
+     "attn",
+     "b13713",
+     "bfloat16",
+     "cast",
+     "cm1.comp",
+     "co-authored-by",
+     "fixe",
+     "flash",
+     "float",
+     "ggml-org",
+     "github.com",
+     "hotmail.com",
+     "http",
+     "ios",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "mikejinhua",
+     "silicon",
+     "vulkan",
+     "website"
+    ],
+    "title": [
+     "b13713",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.092752+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "128-wide",
+     "163.com",
+     "35794",
+     "86815079",
+     "apple",
+     "arm64",
+     "assisted-by",
+     "attestation",
+     "b13712",
+     "dot",
+     "ggml-org",
+     "github.com",
+     "http",
+     "huadeng408",
+     "ieeepyc",
+     "ios",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "max",
+     "openai",
+     "opencl",
+     "pooling",
+     "rui",
+     "signed-off-by",
+     "silicon",
+     "subgroup",
+     "website"
+    ],
+    "title": [
+     "b13712",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.093300+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "access",
+     "affecting",
+     "ago",
+     "anacron",
+     "backdoor",
+     "debian",
+     "discovered",
+     "elevate",
+     "find",
+     "google",
+     "kali",
+     "limited",
+     "linux",
+     "package",
+     "planted",
+     "privilege",
+     "root",
+     "system",
+     "ubuntu",
+     "year",
+     "year-old"
+    ],
+    "title": [
+     "affecting",
+     "anacron",
+     "backdoor",
+     "debian",
+     "find",
+     "google",
+     "kali",
+     "linux",
+     "ubuntu",
+     "year-old"
+    ]
+   },
+   "ts": "2026-12-26T08:53:23.102072+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "b13719",
+     "index",
+     "llama.cpp",
+     "mask",
+     "scan",
+     "sequence",
+     "shared",
+     "sycl",
+     "wrap"
+    ],
+    "title": [
+     "b13719",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:25.755815+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "b13711",
+     "contiguou",
+     "embedding",
+     "gemma4",
+     "input",
+     "keep",
+     "llama.cpp",
+     "multi-device",
+     "per-layer"
+    ],
+    "title": [
+     "b13711",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2026-12-26T08:53:25.755815+00:00"
   }
  ],
  "titles": {
@@ -59889,6 +56763,7 @@
   "google deepmind and a24 announce first its kind research partnership": "2026-12-17T07:02:25.150330+00:00",
   "google deepmind and singapore government collaborate build fine tuned model for ": "2026-12-17T07:02:25.150330+00:00",
   "google finds new way trigger critical linux kernel flaw without multipath tcp": "2026-12-19T08:20:38.268973+00:00",
+  "google finds year old anacron backdoor affecting debian ubuntu kali linux": "2026-12-26T08:53:23.102072+00:00",
   "google org supports pediatric literacy georgia": "2026-12-18T04:45:13.912608+00:00",
   "google play introduced more ways reach build and grow 2026": "2026-12-18T04:45:13.912608+00:00",
   "google research 2026 asking bold questions accelerating breakthroughs": "2026-12-17T07:02:25.150330+00:00",
@@ -60493,6 +57368,15 @@
   "llama cpp b13708": "2026-12-25T09:18:10.951901+00:00",
   "llama cpp b13709": "2026-12-25T09:18:10.950446+00:00",
   "llama cpp b13710": "2026-12-25T09:18:10.948896+00:00",
+  "llama cpp b13711": "2026-12-26T08:53:25.755815+00:00",
+  "llama cpp b13712": "2026-12-26T08:53:23.093300+00:00",
+  "llama cpp b13713": "2026-12-26T08:53:23.092752+00:00",
+  "llama cpp b13714": "2026-12-26T08:53:23.091895+00:00",
+  "llama cpp b13715": "2026-12-26T08:53:23.091770+00:00",
+  "llama cpp b13716": "2026-12-26T08:53:23.088303+00:00",
+  "llama cpp b13717": "2026-12-26T08:53:23.088167+00:00",
+  "llama cpp b13718": "2026-12-26T08:53:23.088051+00:00",
+  "llama cpp b13719": "2026-12-26T08:53:25.755815+00:00",
   "llm anthropic": "2026-12-23T10:57:19.007254+00:00",
   "llm assisted resource aware online automl for iot intrusion detection": "2026-12-25T09:18:11.231089+00:00",
   "llm judges agree with experts llm judge audit medical agent benchmarks": "2026-12-18T08:35:59.163432+00:00",
