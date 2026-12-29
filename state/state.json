@@ -7619,6 +7619,7 @@
   "96469f07702a2db5": "2026-12-29T11:42:28.629938+00:00",
   "964f2f499f7ec701": "2026-12-17T07:02:25.150330+00:00",
   "96513a6af7134af3": "2026-12-17T09:08:48.879987+00:00",
+  "9655ced5a0027c8f": "2026-12-29T21:57:10.738877+00:00",
   "9658836c8e4ce085": "2026-12-17T07:02:25.150330+00:00",
   "9675ffafb6dabb79": "2026-12-17T07:02:25.150330+00:00",
   "968e1337913f1e7b": "2026-12-22T09:19:36.459075+00:00",
@@ -51061,6 +51062,32 @@
     ]
    },
    "ts": "2026-12-29T21:27:43.010833+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "boss",
+     "bottomless",
+     "bubble",
+     "hpe",
+     "money",
+     "possible",
+     "shortage",
+     "there"
+    ],
+    "title": [
+     "boss",
+     "bottomless",
+     "bubble",
+     "hpe",
+     "money",
+     "possible",
+     "shortage",
+     "there"
+    ]
+   },
+   "ts": "2026-12-29T21:57:10.738877+00:00"
   }
  ],
  "titles": {
@@ -52274,6 +52301,7 @@
   "how weathernext helped the national hurricane center better predict hurricane me": "2026-12-17T07:02:25.150330+00:00",
   "how wex built shared identity aware mcp gateway for people and agents with amazo": "2026-12-28T23:55:15.212302+00:00",
   "howard lutnick gives jensen huang 300 billion day and trump more headaches congr": "2026-12-18T19:10:38.607848+00:00",
+  "hpe boss says there bubble just possible shortage bottomless money": "2026-12-29T21:57:10.738877+00:00",
   "huge step backwards congress slams sebi move scrap additional disclosure framewo": "2026-12-23T20:06:18.355083+00:00",
   "hugging face and openrouter join forces make open weight models easy run": "2026-12-17T07:02:25.150330+00:00",
   "hugging face memo series": "2026-12-17T07:03:04.595038+00:00",
