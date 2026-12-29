@@ -5545,6 +5545,7 @@
   "15de3e47d72a2444": "2026-12-23T08:57:46.615521+00:00",
   "161319e6b534ba7a": "2026-12-21T22:12:19.330740+00:00",
   "161aa6ee2ff75b82": "2026-12-27T09:13:08.494502+00:00",
+  "1625ba03b4ccd43c": "2026-12-29T11:42:28.629938+00:00",
   "164c1d5c01d2f756": "2026-12-18T08:37:22.519869+00:00",
   "165670d1e59170ff": "2026-12-17T07:02:25.150330+00:00",
   "165b4a1e98e27794": "2026-12-29T09:52:27.133286+00:00",
@@ -5788,6 +5789,7 @@
   "289d8a3312f11cfa": "2026-12-28T12:30:52.733104+00:00",
   "28c1c0e3862a227a": "2026-12-28T10:08:21.646147+00:00",
   "28ce14179a6abc5b": "2026-12-18T06:07:05.446141+00:00",
+  "28d0322971bf8ad7": "2026-12-29T11:42:28.629938+00:00",
   "28d968d7b7b008c0": "2026-12-22T20:31:02.998681+00:00",
   "28e93bb8bb457332": "2026-12-22T20:31:02.998681+00:00",
   "2921bba329db2743": "2026-12-21T09:25:30.738775+00:00",
@@ -5995,6 +5997,7 @@
   "39e0e25f6b9c4880": "2026-12-17T09:08:48.879987+00:00",
   "3a055b6a54e16430": "2026-12-17T09:08:48.879987+00:00",
   "3a06a68efb85305e": "2026-12-18T08:37:22.519869+00:00",
+  "3a208716e550cf8d": "2026-12-29T11:42:28.629938+00:00",
   "3a2d5b75b5ce8944": "2026-12-17T09:08:48.879987+00:00",
   "3a3a068bbc73a119": "2026-12-18T04:45:13.912608+00:00",
   "3a570c41dc0e55d2": "2026-12-21T09:22:04.461176+00:00",
@@ -6122,6 +6125,7 @@
   "44d231d9ee488f2d": "2026-12-17T07:02:25.150330+00:00",
   "44d4ce5377d12013": "2026-12-17T07:02:25.150330+00:00",
   "44d8a03e3b29b467": "2026-12-18T04:44:44.492470+00:00",
+  "44d8fe6cf549293d": "2026-12-29T11:42:24.070873+00:00",
   "45020768fad998be": "2026-12-17T07:02:25.150330+00:00",
   "4510621dd9db4cda": "2026-12-17T07:02:25.150330+00:00",
   "451b0edba7921995": "2026-12-24T09:09:13.303485+00:00",
@@ -6501,6 +6505,7 @@
   "608a7b5f5d6998f3": "2026-12-18T04:44:44.553736+00:00",
   "6094a408a0c15d60": "2026-12-17T07:02:25.150330+00:00",
   "60dbd8c713740b5e": "2026-12-25T09:18:28.000169+00:00",
+  "60ecee494de4ea01": "2026-12-29T11:42:28.629938+00:00",
   "60ed6a8567b514c6": "2026-12-17T09:09:33.758764+00:00",
   "60fce2bf138a3046": "2026-12-29T09:49:52.946666+00:00",
   "6107418ac3bcd106": "2026-12-21T09:22:04.461176+00:00",
@@ -6589,6 +6594,7 @@
   "681bd171c336c48c": "2026-12-19T18:42:10.264047+00:00",
   "682eb01255b1abe6": "2026-12-25T20:01:38.974461+00:00",
   "684280305eb3c8f5": "2026-12-21T09:25:30.738775+00:00",
+  "6856a918db045bcd": "2026-12-29T11:42:28.629938+00:00",
   "68616f3660cd09d0": "2026-12-17T07:02:25.150330+00:00",
   "6889123e11b67c72": "2026-12-17T07:02:25.150330+00:00",
   "6892abf9fc2115c2": "2026-12-21T11:15:24.392579+00:00",
@@ -7195,6 +7201,7 @@
   "9625c7d0abe9b193": "2026-12-21T11:15:31.445419+00:00",
   "963d796e48073f29": "2026-12-29T09:52:27.156031+00:00",
   "96462f2fb346e74a": "2026-12-18T05:25:20.953732+00:00",
+  "96469f07702a2db5": "2026-12-29T11:42:28.629938+00:00",
   "964f2f499f7ec701": "2026-12-17T07:02:25.150330+00:00",
   "96513a6af7134af3": "2026-12-17T09:08:48.879987+00:00",
   "9658836c8e4ce085": "2026-12-17T07:02:25.150330+00:00",
@@ -7638,6 +7645,7 @@
   "b69760dd39d36d8b": "2026-12-27T19:01:29.785807+00:00",
   "b6dfce98d453a3ad": "2026-12-20T09:46:40.647855+00:00",
   "b6e5344697363d7b": "2026-12-29T09:52:39.121507+00:00",
+  "b701db1f5bb38891": "2026-12-29T11:42:24.082813+00:00",
   "b702c3e6c206ed5f": "2026-12-25T09:18:11.093658+00:00",
   "b77585980ae779d2": "2026-12-19T08:20:38.268973+00:00",
   "b7778e39c29166b0": "2026-12-26T08:55:25.599379+00:00",
@@ -7675,6 +7683,7 @@
   "b9ed834b2d586e4a": "2026-12-25T09:18:10.960013+00:00",
   "b9f9b06e696b23bc": "2026-12-19T18:42:10.301511+00:00",
   "ba078995231b9f58": "2026-12-28T10:08:08.122212+00:00",
+  "ba1c02b848d3dcdf": "2026-12-29T11:42:28.629938+00:00",
   "ba267ab0654cac2c": "2026-12-21T11:15:24.356791+00:00",
   "ba2905f2326e18ba": "2026-12-21T09:25:14.171548+00:00",
   "ba2aeecae33d96a7": "2026-12-17T07:02:25.150330+00:00",
@@ -8296,6 +8305,7 @@
   "e9e709dd7903baff": "2026-12-17T07:02:25.150330+00:00",
   "e9f3b485c3c26b4a": "2026-12-21T09:25:14.159197+00:00",
   "ea0a5cfaebe23fe3": "2026-12-22T20:31:02.998681+00:00",
+  "ea1879548a7f2509": "2026-12-29T11:42:28.629938+00:00",
   "ea5b4978a794cbec": "2026-12-18T04:45:13.912608+00:00",
   "ea66f5a34808c903": "2026-12-17T07:02:25.150330+00:00",
   "ea938a8a6c71a6a1": "2026-12-23T10:57:19.007254+00:00",
@@ -8572,444 +8582,6 @@
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1797932994",
-     "aoti",
-     "executor",
-     "ops",
-     "proxy",
-     "pytorch",
-     "quantized",
-     "shim",
-     "strict",
-     "viable",
-     "without"
-    ],
-    "title": [
-     "1797932994",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-22T10:50:02.494109+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ai-driven",
-     "alarm",
-     "businesse",
-     "ceo",
-     "hindustan",
-     "microsoft",
-     "nadella",
-     "permanent",
-     "raise",
-     "satya",
-     "tax",
-     "threat",
-     "time"
-    ],
-    "title": [
-     "ai-driven",
-     "alarm",
-     "businesse",
-     "ceo",
-     "hindustan",
-     "microsoft",
-     "nadella",
-     "permanent",
-     "raise",
-     "satya",
-     "tax",
-     "threat",
-     "time"
-    ]
-   },
-   "ts": "2026-12-22T10:50:02.501675+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "ahead",
-     "bigger",
-     "india",
-     "lies",
-     "off",
-     "spacetech",
-     "story",
-     "took",
-     "year"
-    ],
-    "title": [
-     "2026",
-     "ahead",
-     "bigger",
-     "india",
-     "lies",
-     "off",
-     "spacetech",
-     "story",
-     "took",
-     "year"
-    ]
-   },
-   "ts": "2026-12-22T10:50:02.504621+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "auto",
-     "drag",
-     "extend",
-     "highlight",
-     "losing",
-     "market",
-     "media",
-     "nifty",
-     "sensex",
-     "stock",
-     "streak",
-     "today"
-    ],
-    "title": [
-     "auto",
-     "drag",
-     "extend",
-     "highlight",
-     "losing",
-     "market",
-     "media",
-     "nifty",
-     "sensex",
-     "stock",
-     "streak",
-     "today"
-    ]
-   },
-   "ts": "2026-12-22T10:50:02.525683+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "350",
-     "850",
-     "among",
-     "behind",
-     "below",
-     "crude",
-     "decline",
-     "fall",
-     "key",
-     "market",
-     "nifty",
-     "price",
-     "pts",
-     "reason",
-     "rising",
-     "sensex"
-    ],
-    "title": [
-     "350",
-     "850",
-     "among",
-     "behind",
-     "below",
-     "crude",
-     "decline",
-     "fall",
-     "key",
-     "market",
-     "nifty",
-     "price",
-     "pts",
-     "reason",
-     "rising",
-     "sensex"
-    ]
-   },
-   "ts": "2026-12-22T10:50:02.531127+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agencie",
-     "cooperation",
-     "first",
-     "group",
-     "head",
-     "hold",
-     "india",
-     "isro",
-     "isro-kasa",
-     "joint",
-     "kasa",
-     "korea",
-     "meeting",
-     "republic",
-     "sideline",
-     "space",
-     "strengthen",
-     "working"
-    ],
-    "title": [
-     "agencie",
-     "cooperation",
-     "first",
-     "group",
-     "head",
-     "hold",
-     "india",
-     "isro",
-     "isro-kasa",
-     "joint",
-     "kasa",
-     "korea",
-     "meeting",
-     "republic",
-     "sideline",
-     "space",
-     "strengthen",
-     "working"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "creating",
-     "crisi",
-     "cyber",
-     "leaving",
-     "mess",
-     "microsoft",
-     "nadella",
-     "out",
-     "own",
-     "right",
-     "role",
-     "satya"
-    ],
-    "title": [
-     "creating",
-     "crisi",
-     "cyber",
-     "leaving",
-     "mess",
-     "microsoft",
-     "nadella",
-     "out",
-     "own",
-     "right",
-     "role",
-     "satya"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "consumer",
-     "favour",
-     "fiis",
-     "financial",
-     "flowing",
-     "foreign",
-     "money",
-     "service",
-     "where"
-    ],
-    "title": [
-     "consumer",
-     "favour",
-     "fiis",
-     "financial",
-     "flowing",
-     "foreign",
-     "money",
-     "service",
-     "where"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "astronaut-designate",
-     "called",
-     "capital",
-     "city",
-     "deserve",
-     "gaganyaan",
-     "keralam",
-     "rocket",
-     "state"
-    ],
-    "title": [
-     "astronaut-designate",
-     "called",
-     "capital",
-     "city",
-     "deserve",
-     "gaganyaan",
-     "keralam",
-     "rocket",
-     "state"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "desalination",
-     "develop",
-     "freshwater",
-     "high-purity",
-     "iit",
-     "madra",
-     "produce",
-     "system"
-    ],
-    "title": [
-     "desalination",
-     "develop",
-     "freshwater",
-     "high-purity",
-     "iit",
-     "madra",
-     "produce",
-     "system"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "clear",
-     "clump",
-     "enzyme",
-     "find",
-     "help",
-     "iisc",
-     "parkinson",
-     "protein",
-     "team",
-     "toxic"
-    ],
-    "title": [
-     "clear",
-     "clump",
-     "enzyme",
-     "find",
-     "help",
-     "iisc",
-     "parkinson",
-     "protein",
-     "team",
-     "toxic"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "13-year-old",
-     "25.12.7",
-     "able",
-     "access",
-     "alongside",
-     "anyone",
-     "browser",
-     "command",
-     "default",
-     "enabled",
-     "fix",
-     "give",
-     "interface",
-     "logging",
-     "luci",
-     "managing",
-     "openwrt",
-     "project",
-     "reach",
-     "root",
-     "rou",
-     "router",
-     "run",
-     "server",
-     "uhttpd",
-     "version",
-     "web",
-     "week",
-     "without"
-    ],
-    "title": [
-     "13-year-old",
-     "access",
-     "give",
-     "interface",
-     "openwrt",
-     "root",
-     "router",
-     "web"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1st",
-     "amaravati",
-     "debut",
-     "dependence",
-     "end",
-     "hail",
-     "import",
-     "made-in-india",
-     "naidu",
-     "processor",
-     "quantum"
-    ],
-    "title": [
-     "1st",
-     "amaravati",
-     "debut",
-     "dependence",
-     "end",
-     "hail",
-     "import",
-     "made-in-india",
-     "naidu",
-     "processor",
-     "quantum"
-    ]
-   },
-   "ts": "2026-12-22T10:50:07.456170+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -51727,6 +51299,292 @@
     ]
    },
    "ts": "2026-12-29T09:52:39.121507+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "check",
+     "got",
+     "hope",
+     "nvidia",
+     "rally",
+     "reality",
+     "santa",
+     "stock"
+    ],
+    "title": [
+     "check",
+     "got",
+     "hope",
+     "nvidia",
+     "rally",
+     "reality",
+     "santa",
+     "stock"
+    ]
+   },
+   "ts": "2026-12-29T11:42:24.070873+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "attract",
+     "capital",
+     "fdi",
+     "fy27",
+     "high",
+     "hit",
+     "india",
+     "inflow",
+     "insurance",
+     "liberalisation",
+     "long-term",
+     "record"
+    ],
+    "title": [
+     "attract",
+     "capital",
+     "fdi",
+     "fy27",
+     "high",
+     "hit",
+     "india",
+     "inflow",
+     "insurance",
+     "liberalisation",
+     "long-term",
+     "record"
+    ]
+   },
+   "ts": "2026-12-29T11:42:24.082813+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "businesse",
+     "did",
+     "india",
+     "microsoft",
+     "president",
+     "reach",
+     "small",
+     "upi",
+     "way"
+    ],
+    "title": [
+     "2027",
+     "businesse",
+     "did",
+     "india",
+     "microsoft",
+     "president",
+     "reach",
+     "small",
+     "upi",
+     "way"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "explained",
+     "global",
+     "gold",
+     "india",
+     "indian",
+     "investor",
+     "less",
+     "lost",
+     "market",
+     "price"
+    ],
+    "title": [
+     "explained",
+     "global",
+     "gold",
+     "india",
+     "indian",
+     "investor",
+     "less",
+     "lost",
+     "market",
+     "price"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "bharat",
+     "goes",
+     "play",
+     "review",
+     "shopping",
+     "wingman"
+    ],
+    "title": [
+     "2026",
+     "bharat",
+     "goes",
+     "play",
+     "review",
+     "shopping",
+     "wingman"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "2027",
+     "96.96",
+     "ahead",
+     "late",
+     "lies",
+     "low",
+     "record",
+     "recovery",
+     "rupee",
+     "turbulent"
+    ],
+    "title": [
+     "2026",
+     "2027",
+     "96.96",
+     "ahead",
+     "late",
+     "lies",
+     "low",
+     "record",
+     "recovery",
+     "rupee",
+     "turbulent"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "93.52",
+     "against",
+     "demand",
+     "dollar",
+     "push",
+     "rupee",
+     "toward",
+     "year-end"
+    ],
+    "title": [
+     "93.52",
+     "against",
+     "demand",
+     "dollar",
+     "push",
+     "rupee",
+     "toward",
+     "year-end"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "component",
+     "hits",
+     "import",
+     "india",
+     "localisation",
+     "push",
+     "roadblock",
+     "surge"
+    ],
+    "title": [
+     "component",
+     "hits",
+     "import",
+     "india",
+     "localisation",
+     "push",
+     "roadblock",
+     "surge"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "298",
+     "442",
+     "amid",
+     "buy",
+     "cautiou",
+     "crore",
+     "diis",
+     "fiis",
+     "net",
+     "sell",
+     "trade",
+     "year-end"
+    ],
+    "title": [
+     "298",
+     "442",
+     "amid",
+     "buy",
+     "cautiou",
+     "crore",
+     "diis",
+     "fiis",
+     "net",
+     "sell",
+     "trade",
+     "year-end"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "bets",
+     "chart",
+     "oil",
+     "shock",
+     "six",
+     "turbulent"
+    ],
+    "title": [
+     "2026",
+     "bets",
+     "chart",
+     "oil",
+     "shock",
+     "six",
+     "turbulent"
+    ]
+   },
+   "ts": "2026-12-29T11:42:28.629938+00:00"
   }
  ],
  "titles": {
@@ -51742,6 +51600,7 @@
   "1password stop using linux devices after fake job interview led breach": "2026-12-20T08:36:12.554790+00:00",
   "1rc0 perf qwen4exp add sm100 and skinny gemm plans 69529": "2026-12-17T07:02:25.150330+00:00",
   "2026 cyber threat trends soc can afford ignore 2027": "2026-12-17T07:02:25.150330+00:00",
+  "2026 review bharat goes shopping for more plays wingman": "2026-12-29T11:42:28.629938+00:00",
   "2026 review india deeptech goes from moonshot big shot": "2026-12-28T12:31:00.492372+00:00",
   "2026 review india semiconductor factories move commercial production component i": "2026-12-19T15:13:17.062040+00:00",
   "2026 review wealth and fintech rethink": "2026-12-29T09:52:39.121507+00:00",
@@ -52505,6 +52364,7 @@
   "fii underweight india has narrowed but there ample room for inflows mirae asset ": "2026-12-28T10:08:21.646147+00:00",
   "fiis buy 126 crore biggest inflow since december diis offload 151 crore": "2026-12-18T19:10:54.598758+00:00",
   "fiis extend buying streak net buy 472 dec diis infuse 350": "2026-12-18T06:07:29.551526+00:00",
+  "fiis net buy 298 diis sell 442 crore amid cautious year end trade": "2026-12-29T11:42:28.629938+00:00",
   "fiis turn overweight financials increase underweight stocks clsa": "2026-12-18T06:07:29.551526+00:00",
   "financial services giant voya discloses data breach affecting advisors": "2026-12-24T09:06:45.941327+00:00",
   "financial services led fpi inflows november 2026 with 318 crore sebi bulletin": "2026-12-23T20:55:44.081554+00:00",
@@ -52571,6 +52431,7 @@
   "from assistants coworkers agents the enterprise": "2026-12-18T08:37:22.519869+00:00",
   "from atari eve online building years research games": "2026-12-17T07:02:25.150330+00:00",
   "from baseline best model customizing and hosting models with sagemaker optimizer": "2026-12-18T04:45:13.912608+00:00",
+  "from bets oil shocks turbulent 2026 six charts": "2026-12-29T11:42:28.629938+00:00",
   "from better models faster inference with etched": "2026-12-19T08:20:38.268973+00:00",
   "from claims context holistic information verification requires contextual signal": "2026-12-18T08:37:22.519869+00:00",
   "from coarse grids sparse chambers simulation observation integrated learning for": "2026-12-18T08:37:22.519869+00:00",
@@ -52709,6 +52570,7 @@
   "godwit burning model weights for cache during single generation": "2026-12-25T09:18:11.250387+00:00",
   "gold guns and land why bernie sanders viral post sam altman fuelling fresh fears": "2026-12-28T23:55:26.531797+00:00",
   "gold poised for second weekly fall fed rate concerns loom": "2026-12-18T06:07:29.551526+00:00",
+  "gold price india global markets why indian investors lost less explained": "2026-12-29T11:42:28.629938+00:00",
   "gold rate today was india top google search 2026 can prices rebound 2027": "2026-12-20T08:36:25.691137+00:00",
   "gondola doubles revenue its team builds more with codex": "2026-12-17T07:02:25.150330+00:00",
   "good hunch search agents write part the answer before they see result": "2026-12-25T09:18:28.000169+00:00",
@@ -53001,6 +52863,7 @@
   "india efta trade deal draws billion potential swiss investments says goya": "2026-12-21T11:15:31.445419+00:00",
   "india exim bank mulls billion debt sale january bankers say": "2026-12-25T11:08:14.400676+00:00",
   "india eyes shift from chip design services indigenous": "2026-12-27T19:01:36.571482+00:00",
+  "india fdi inflows hit record high fy27 insurance liberalisation attract long ter": "2026-12-29T11:42:24.082813+00:00",
   "india first human space mission gaganyaan scheduled for 2028 jitendra singh info": "2026-12-23T20:06:18.339080+00:00",
   "india first space unicorn skyroot build 400 crore rocket campus andhra pradesh w": "2026-12-26T19:01:01.295052+00:00",
   "india focused becoming application capital the world ashwini vaishnaw": "2026-12-18T15:22:31.128828+00:00",
@@ -53015,6 +52878,7 @@
   "india net fdi inflows rise usd billion april october": "2026-12-25T20:01:51.314198+00:00",
   "india orders whatsapp telegram and signal bind accounts sims from january 2027": "2026-12-17T07:02:25.150330+00:00",
   "india propose raising fii limit psbs through bill winter session": "2026-12-18T06:07:29.551526+00:00",
+  "india push hits localisation roadblock component imports surge report": "2026-12-29T11:42:28.629938+00:00",
   "india races build jet engines drdo orders machines test materials": "2026-12-19T08:20:08.274432+00:00",
   "india rbi consults banks rebuilding forex reserves without hurting rupee sources": "2026-12-22T20:31:02.998681+00:00",
   "india rbi consults banks rebuilding reserves without hurting rupee sources say": "2026-12-23T20:06:18.413647+00:00",
@@ -53717,6 +53581,7 @@
   "nvidia sam stanwyck super intelligence simulation and error correction breakthro": "2026-12-17T09:08:48.879987+00:00",
   "nvidia slump shows investors still worried about leadership research ceo says": "2026-12-22T21:04:31.397790+00:00",
   "nvidia space computing platform expands computing orbit and accelerates geospati": "2026-12-17T07:02:25.150330+00:00",
+  "nvidia stock hopes for santa rally just got reality check": "2026-12-29T11:42:24.070873+00:00",
   "nvidia stock lutnick rally looks like desperation": "2026-12-18T19:10:38.623449+00:00",
   "nvidia tensorrt llm delivers fastest mlperf training nvidia vera rubin": "2026-12-17T07:02:25.150330+00:00",
   "nvidia trading steep discount not passing this opportunity": "2026-12-23T10:57:19.007254+00:00",
@@ -54184,6 +54049,7 @@
   "rc3 mlx add glm and flash support 20439": "2026-12-17T07:03:04.595038+00:00",
   "rc4 mlxrunner bypass the file cache for near capacity metal loads 20593": "2026-12-17T07:03:04.595038+00:00",
   "re2 pyodide 20261208": "2026-12-18T04:45:13.912608+00:00",
+  "reach indias small businesses 2027 the way upi did microsoft india president": "2026-12-29T11:42:28.629938+00:00",
   "react2shell attacker steals litellm master key creates virtual key with million ": "2026-12-28T23:55:26.531797+00:00",
   "read the memo nvidia ceo jensen huang says regrets personal failings and tells s": "2026-12-21T22:11:58.350738+00:00",
   "reasoning large language models causes more utilitarian judgments": "2026-12-24T09:06:46.255226+00:00",
@@ -54280,6 +54146,7 @@
   "running local llms like qwen inside datasette analyze data and build custom apps": "2026-12-17T09:08:48.731436+00:00",
   "running reasoning models within onboard compute and latency limits": "2026-12-17T07:02:25.150330+00:00",
   "rupee against dollar key factors watch oil prices recover": "2026-12-18T06:07:29.551526+00:00",
+  "rupee against dollar will year end demand push towards": "2026-12-29T11:42:28.629938+00:00",
   "rupee bonds eye quiet end tumultuous year oil focus": "2026-12-28T10:08:21.646147+00:00",
   "rupee depreciates past against dollar ends over month low": "2026-12-25T20:01:39.004364+00:00",
   "rupee edges lower against dollar factors weighing the indian currency": "2026-12-22T09:22:31.317473+00:00",
@@ -54298,6 +54165,7 @@
   "rupee seen weakening 100 against dollar 2027 but bank forecasts diverge sharply": "2026-12-19T08:20:08.300777+00:00",
   "rupee sinks stocks slide crude oil prices surge": "2026-12-22T20:31:02.998681+00:00",
   "rupee slumps paise close against dollar": "2026-12-28T12:30:52.733104+00:00",
+  "rupee turbulent 2026 from record low late recovery what lies ahead 2027": "2026-12-29T11:42:28.629938+00:00",
   "rya doubly oblivious distributed data analytics": "2026-12-21T09:22:04.461176+00:00",
   "saearth interpreting earth embeddings with sparse representations and llm agents": "2026-12-18T08:37:22.519869+00:00",
   "safe automated research": "2026-12-25T09:18:28.000169+00:00",
