@@ -9891,6 +9891,7 @@
   "e7c98971e7149ea3": "2026-12-18T09:35:43.973325+00:00",
   "e7cc529529648d88": "2026-12-17T09:08:48.879987+00:00",
   "e7d1442e165695bf": "2026-12-17T07:02:25.150330+00:00",
+  "e7fdec104e3c00cb": "2026-12-31T21:33:59.815872+00:00",
   "e80447c026b2aebe": "2026-12-17T09:08:48.775052+00:00",
   "e80673100088ff2d": "2026-12-17T07:02:25.150330+00:00",
   "e81137fbc70d5432": "2026-12-29T09:52:27.241732+00:00",
@@ -51982,6 +51983,25 @@
     ]
    },
    "ts": "2026-12-31T21:00:41.722683+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "26.12",
+     "compositor",
+     "niri",
+     "scrollable-tiling",
+     "some",
+     "version",
+     "wayland"
+    ],
+    "title": [
+     "26.12",
+     "niri"
+    ]
+   },
+   "ts": "2026-12-31T21:33:59.815872+00:00"
   }
  ],
  "titles": {
@@ -54238,6 +54258,7 @@
   "nifty prediction today december 2026 nifty futures hovering near base": "2026-12-21T11:15:31.445419+00:00",
   "nifty sensex open flat ahead christmas holiday amid subdued activity fiis": "2026-12-24T09:09:28.185335+00:00",
   "nilay patel his biggest interviews 2026 and what comes next": "2026-12-22T09:22:45.178466+00:00",
+  "niri released": "2026-12-31T21:33:59.815872+00:00",
   "noise conditioned adjoint anchoring": "2026-12-23T08:58:09.002489+00:00",
   "nomodem lte esp32 modem chip sim card": "2026-12-18T09:35:43.973325+00:00",
   "non conservative sinkhorn optimal transport with dissipation": "2026-12-25T09:18:11.156002+00:00",
