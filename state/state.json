@@ -7378,6 +7378,7 @@
   "31f53144efefb1cc": "2026-12-19T08:20:38.268973+00:00",
   "31f725a54c4ade97": "2026-12-18T08:37:22.519869+00:00",
   "3204b6a5ace771ac": "2026-12-21T09:25:30.738775+00:00",
+  "32293062b5735d17": "2027-01-01T21:51:21.090597+00:00",
   "3229de0d919212c3": "2026-12-17T07:02:25.150330+00:00",
   "3234257a61f6ade9": "2026-12-17T07:02:25.150330+00:00",
   "32366c815f7c429d": "2026-12-24T09:09:28.185335+00:00",
@@ -9489,6 +9490,7 @@
   "b80329734ad6f4e5": "2026-12-28T23:55:26.531797+00:00",
   "b80539f204860a70": "2026-12-31T09:43:01.238405+00:00",
   "b809d75988a6d8c1": "2026-12-21T22:46:28.110845+00:00",
+  "b80c70f799020fa2": "2027-01-01T21:51:18.941224+00:00",
   "b80d4aead4dab305": "2026-12-18T08:37:22.519869+00:00",
   "b82fee2b9658e3ff": "2026-12-31T09:42:42.061964+00:00",
   "b839c0cf2965996e": "2026-12-31T09:43:01.238405+00:00",
@@ -10482,6 +10484,7 @@
   "f57d43da8aa21a4a": "2026-12-20T08:36:12.508356+00:00",
   "f582c0a337ac9ad6": "2026-12-18T08:37:22.519869+00:00",
   "f585c5791cb60ecd": "2026-12-17T15:17:45.199169+00:00",
+  "f58f93fe7364bf90": "2027-01-01T21:51:18.940432+00:00",
   "f59084931ef80b47": "2026-12-28T10:08:21.646147+00:00",
   "f5a1f8f0e4d09f76": "2026-12-26T08:55:16.010098+00:00",
   "f5adc5343828e9c1": "2026-12-21T09:22:04.461176+00:00",
@@ -52364,6 +52367,83 @@
     ]
    },
    "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "90640c2695581308f79e766b4844338921631630",
+     "control",
+     "flow",
+     "move",
+     "pytorch",
+     "switch",
+     "test",
+     "traced",
+     "trunk"
+    ],
+    "title": [
+     "90640c2695581308f79e766b4844338921631630",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2027-01-01T21:51:18.940432+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "6797d7004dc2a239ec546e01750d10ac21fd4046",
+     "contr",
+     "control",
+     "first",
+     "flow",
+     "loop",
+     "move",
+     "pytorch",
+     "test",
+     "traced",
+     "trunk",
+     "while"
+    ],
+    "title": [
+     "6797d7004dc2a239ec546e01750d10ac21fd4046",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2027-01-01T21:51:18.941224+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "andhra",
+     "encryption",
+     "force",
+     "india",
+     "plan",
+     "pradesh",
+     "prepare",
+     "quantum",
+     "task",
+     "threat"
+    ],
+    "title": [
+     "andhra",
+     "encryption",
+     "force",
+     "india",
+     "plan",
+     "pradesh",
+     "prepare",
+     "quantum",
+     "task",
+     "threat"
+    ]
+   },
+   "ts": "2027-01-01T21:51:21.090597+00:00"
   }
  ],
  "titles": {
@@ -52566,6 +52646,7 @@
   "and jessica": "2026-12-17T09:08:48.879987+00:00",
   "anderson mixing bures wasserstein space gaussian measures": "2026-12-18T08:37:22.519869+00:00",
   "andhra lays foundation stone for skyroot aerospace campus tirupati": "2026-12-25T20:01:38.989187+00:00",
+  "andhra pradesh plans quantum cybersecurity task force india prepares for encrypt": "2027-01-01T21:51:21.090597+00:00",
   "andhra pradesh unveil india indigenous quantum chip announce first exports and e": "2026-12-20T19:37:15.372959+00:00",
   "andrew backed kira learning the operating system for schools": "2026-12-19T18:42:10.301511+00:00",
   "andrew garfield reveals what ask sam altman under truth serum": "2026-12-31T21:00:41.722683+00:00",
@@ -55134,6 +55215,7 @@
   "pytorch trunk 64f35ecaa7ddf477dc4890ef3997e8a5b7056fb2": "2026-12-30T11:17:18.540333+00:00",
   "pytorch trunk 6563ffd3ab32ca02c56db640a4f273cc0204991c": "2026-12-31T11:37:36.010559+00:00",
   "pytorch trunk 6599fdb7d016935f224a0d99541548d6b525a3b1": "2026-12-22T09:22:45.178466+00:00",
+  "pytorch trunk 6797d7004dc2a239ec546e01750d10ac21fd4046": "2027-01-01T21:51:18.941224+00:00",
   "pytorch trunk 67b034f926d3d2f0152ac61875e58bc14f14c859": "2026-12-21T09:25:14.163068+00:00",
   "pytorch trunk 6828d3d63a823047be89f9d30955f59e599bfab7": "2027-01-01T21:26:33.332865+00:00",
   "pytorch trunk 69240972e5e8f8e53af64c45a9e9a19690596683": "2026-12-31T21:00:35.592007+00:00",
@@ -55167,6 +55249,7 @@
   "pytorch trunk 8b4377afa072b2f9313ce7f184345efbfd6e85e3 test xpu enable test spli": "2026-12-21T09:25:14.164495+00:00",
   "pytorch trunk 8e1542dbf592635f3d8e559d5db599c0073cd11e enable tensor ipc support": "2026-12-18T04:44:44.498173+00:00",
   "pytorch trunk 8fef7e8192c7412a6d0fdd128456ebe4d860a36e": "2026-12-26T08:55:15.963095+00:00",
+  "pytorch trunk 90640c2695581308f79e766b4844338921631630": "2027-01-01T21:51:18.940432+00:00",
   "pytorch trunk 90d27a71a448fc2790b4cdae028a64ba5da70e56": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 9105bb9199269fbab781ccecb67a858cbcb9cf73": "2026-12-31T11:37:36.009451+00:00",
   "pytorch trunk 9361c9a2557d638bff598c23c0268984af38cca4": "2026-12-24T09:09:13.272625+00:00",
