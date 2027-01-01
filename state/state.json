@@ -5778,6 +5778,34 @@
    "title": "ProjectDiscovery\u2019s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
    "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
    "why_it_matters": "AI agents pushed credential-stealing code into nuclei-templates, so audit recently pulled templates, rotate exposed secrets and tightly sandbox agents with repository write access."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "Junyu Zhang and 10 co-authors propose DreamOne, a way for robot world-action models to improve on unseen tasks at test time. The model imagines videos of future attempts, judges which ones succeed, and finetunes on those, without extra action demonstrations or physical interaction.",
+   "extra": {
+    "code": "https://github.com/jyzhang1208/DreamOne",
+    "paper_id": "2612.51192",
+    "project": "https://projects.thelabone.org/dreamone/",
+    "upvotes": 31
+   },
+   "found": "2027-01-01T21:26:39.603765+00:00",
+   "hype": false,
+   "id": "cc7e8e18758b10d5",
+   "points": [
+    "Tested in simulation and on a real Franka arm; authors report substantially better generalization to unseen tasks.",
+    "Existing capabilities are preserved, and repeating the self-improvement loop brings further gains, the authors report.",
+    "Rests on the idea that judging imagined videos is easier than judging actions, which need physical execution."
+   ],
+   "points_tried": true,
+   "published": "2026-12-30T19:00:00.000Z",
+   "score": 6,
+   "source": "HF Daily Papers",
+   "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
+   "tier": "fast",
+   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+   "url": "https://arxiv.org/abs/2612.51192",
+   "why_it_matters": "Uses easier-to-judge imagined videos to self-improve robot world-action models, with code available; worth a look if you work on embodied AI."
   }
  ],
  "arxiv_scored": {
@@ -5919,6 +5947,34 @@
    "title": "ProjectDiscovery\u2019s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
    "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
    "why_it_matters": "AI agents pushed credential-stealing code into nuclei-templates, so audit recently pulled templates, rotate exposed secrets and tightly sandbox agents with repository write access."
+  },
+  {
+   "alerted": false,
+   "category": "Research",
+   "details": "Junyu Zhang and 10 co-authors propose DreamOne, a way for robot world-action models to improve on unseen tasks at test time. The model imagines videos of future attempts, judges which ones succeed, and finetunes on those, without extra action demonstrations or physical interaction.",
+   "extra": {
+    "code": "https://github.com/jyzhang1208/DreamOne",
+    "paper_id": "2612.51192",
+    "project": "https://projects.thelabone.org/dreamone/",
+    "upvotes": 31
+   },
+   "found": "2027-01-01T21:26:39.603765+00:00",
+   "hype": false,
+   "id": "cc7e8e18758b10d5",
+   "points": [
+    "Tested in simulation and on a real Franka arm; authors report substantially better generalization to unseen tasks.",
+    "Existing capabilities are preserved, and repeating the self-improvement loop brings further gains, the authors report.",
+    "Rests on the idea that judging imagined videos is easier than judging actions, which need physical execution."
+   ],
+   "points_tried": true,
+   "published": "2026-12-30T19:00:00.000Z",
+   "score": 6,
+   "source": "HF Daily Papers",
+   "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
+   "tier": "fast",
+   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+   "url": "https://arxiv.org/abs/2612.51192",
+   "why_it_matters": "Uses easier-to-judge imagined videos to self-improve robot world-action models, with code available; worth a look if you work on embodied AI."
   }
  ],
  "picks": {
@@ -6181,6 +6237,32 @@
      "try_it": "Open https://github.com/sunmodza/picgrep, follow its install instructions, then try the query from the title, `cat{2} on sofa -dog`, on a local image folder.",
      "what": "Rust, grep-style search for local images by objects, layout, OCR text and CLIP, for terminals and AI agents.",
      "why": "Gives you or your agents searchable local images, a practical open-source tool rather than a paper or announcement."
+    }
+   },
+   "17": {
+    "paper": {
+     "code": "https://github.com/Accio-org/SkyCUA",
+     "hf": "https://huggingface.co/papers/2612.48821",
+     "lines": [
+      "Agents that reason before every click are slow; SkyCUA learns to predict actions directly, calling on explicit reasoning for difficult steps.",
+      "It cuts inference time across desktop, web and mobile web tasks, beating native reasoning on most multi-step benchmarks.",
+      "Worth reading if you build screen-controlling agents where latency matters, such as reactive tasks or real-time games."
+     ],
+     "paper": "https://arxiv.org/abs/2612.48821",
+     "project": "https://accio-org.github.io/SkyCUA",
+     "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+     "upvotes": 62
+    },
+    "tldr": [],
+    "tool": {
+     "id": "34469059a7d0684c",
+     "link": "https://simonwillison.net/2026/Dec/31/unkernel/",
+     "name": "unkernel (unkernel-rs)",
+     "source": "Simon Willison",
+     "story_url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+     "try_it": "uv run --with unkernel-rs python -c 'import unkernel_rs\nprint(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)'",
+     "what": "A real Linux kernel compiled to WebAssembly; unkernel-rs runs Linux micro-VMs from Python or Rust via Wasmtime.",
+     "why": "A one-line local trial of a potential sandbox for server-side code, such as commands your agents run."
     }
    },
    "2": {
@@ -6483,19 +6565,19 @@
     }
    }
   },
-  "issue": 16,
+  "issue": 17,
   "paper": {
-   "code": "https://github.com/worv-ai/WoRV-0",
-   "hf": "https://huggingface.co/papers/2612.47164",
+   "code": "https://github.com/Accio-org/SkyCUA",
+   "hf": "https://huggingface.co/papers/2612.48821",
    "lines": [
-    "Open robot-control models struggle with memory and reasoning tasks, so WoRV-0, a compact 9B model, learns both from simulated demonstrations.",
-    "One checkpoint reaches 93.1% success on the RoboMME benchmark, where three tested open-weight robot models managed only 2.6\u201318.5%.",
-    "Robotics engineers should note the modest training cost, 401 H200 GPU-hours, and the released weights, code and data."
+    "Agents that reason before every click are slow; SkyCUA learns to predict actions directly, calling on explicit reasoning for difficult steps.",
+    "It cuts inference time across desktop, web and mobile web tasks, beating native reasoning on most multi-step benchmarks.",
+    "Worth reading if you build screen-controlling agents where latency matters, such as reactive tasks or real-time games."
    ],
-   "paper": "https://arxiv.org/abs/2612.47164",
-   "project": "https://worv-ai.github.io/worv-0/",
-   "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-   "upvotes": 106
+   "paper": "https://arxiv.org/abs/2612.48821",
+   "project": "https://accio-org.github.io/SkyCUA",
+   "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+   "upvotes": 62
   },
   "papers_done": [
    "2612.27404",
@@ -6514,32 +6596,20 @@
    "2612.41456",
    "2612.44721",
    "2612.45408",
-   "2612.47164"
+   "2612.47164",
+   "2612.48821"
   ],
-  "tldr": [
-   {
-    "id": "94248f469874afc0",
-    "text": "llama.cpp v1.3.0 adds new model architectures, disk-backed MoE caching, sparse-KV offload and new server APIs."
-   },
-   {
-    "id": "0c6f5b3a468010b5",
-    "text": "Semantic cache verifiers accepted 84% of minimal pairs under forced verification; audit your LLM cache thresholds."
-   },
-   {
-    "id": "409a095bc867a4de",
-    "text": "Amazon EBS gp3a and io2a volumes bill for stored data, not provisioned capacity, potentially cutting costs."
-   }
-  ],
-  "tldr_key": "0c6f5b3a468010b5,32cc0a7aa8e26327,409a095bc867a4de,8b75178096b7165c,90eb99858eda7d6b,94248f469874afc0,badcad045c5b4770,c925fe82a2abeb49",
+  "tldr": [],
+  "tldr_key": "",
   "tool": {
-   "id": "badcad045c5b4770",
-   "link": "https://github.com/sunmodza/picgrep",
-   "name": "Picgrep",
-   "source": "Hacker News",
-   "story_url": "https://github.com/sunmodza/picgrep",
-   "try_it": "Open https://github.com/sunmodza/picgrep, follow its install instructions, then try the query from the title, `cat{2} on sofa -dog`, on a local image folder.",
-   "what": "Rust, grep-style search for local images by objects, layout, OCR text and CLIP, for terminals and AI agents.",
-   "why": "Gives you or your agents searchable local images, a practical open-source tool rather than a paper or announcement."
+   "id": "34469059a7d0684c",
+   "link": "https://simonwillison.net/2026/Dec/31/unkernel/",
+   "name": "unkernel (unkernel-rs)",
+   "source": "Simon Willison",
+   "story_url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+   "try_it": "uv run --with unkernel-rs python -c 'import unkernel_rs\nprint(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)'",
+   "what": "A real Linux kernel compiled to WebAssembly; unkernel-rs runs Linux micro-VMs from Python or Rust via Wasmtime.",
+   "why": "A one-line local trial of a potential sandbox for server-side code, such as commands your agents run."
   },
   "tools_done": [
    "41ac156a3a67f40f",
@@ -6556,7 +6626,8 @@
    "8ce81b11be1a5cf9",
    "ba1488b8e8197d92",
    "bf31382df9683831",
-   "badcad045c5b4770"
+   "badcad045c5b4770",
+   "34469059a7d0684c"
   ]
  },
  "podcast": {
@@ -6625,6 +6696,7 @@
   "043d2fdd9b77406f": "2026-12-22T20:31:02.998681+00:00",
   "0449379c8b125f27": "2027-01-01T10:02:03.932586+00:00",
   "0475fdef30cecd13": "2026-12-21T09:21:38.626332+00:00",
+  "048c3056136af808": "2027-01-01T21:26:39.603984+00:00",
   "04a7cf3ac94ce53e": "2026-12-17T07:02:25.150330+00:00",
   "04ac533ae43f9e6a": "2026-12-24T09:07:04.791911+00:00",
   "04c40eb676449052": "2026-12-18T06:07:29.551526+00:00",
@@ -6665,6 +6737,7 @@
   "077dfd77cb611b27": "2026-12-21T09:25:30.738775+00:00",
   "078645a3916bda17": "2026-12-28T10:05:12.612459+00:00",
   "07b0d8924b6457cb": "2026-12-18T15:22:31.128828+00:00",
+  "07bd4387dd9d50df": "2027-01-01T21:26:39.603984+00:00",
   "07c8064e947ec914": "2026-12-24T10:57:46.235686+00:00",
   "07d9ece68d6061e0": "2026-12-17T07:02:25.150330+00:00",
   "07e12db073c8d79f": "2026-12-21T09:25:30.738775+00:00",
@@ -7197,6 +7270,7 @@
   "2a684c1ab0237f32": "2026-12-18T08:35:58.936426+00:00",
   "2a964702e794a8be": "2026-12-17T07:02:25.150330+00:00",
   "2ae3908aa1f85cb4": "2026-12-23T20:06:18.280313+00:00",
+  "2af5a17d22a5aa3d": "2027-01-01T21:26:39.603984+00:00",
   "2b180420f9a848e4": "2026-12-17T07:02:25.150330+00:00",
   "2b442df27964335b": "2026-12-22T20:31:02.998681+00:00",
   "2b54b79156e88d5c": "2026-12-23T10:57:19.007254+00:00",
@@ -7246,6 +7320,7 @@
   "2e9cba19490c4a8f": "2026-12-21T09:22:04.461176+00:00",
   "2e9f30197152c889": "2026-12-19T08:20:38.268973+00:00",
   "2ec195861d314385": "2026-12-17T07:03:04.595038+00:00",
+  "2ec1a362b81a2190": "2027-01-01T21:26:39.603984+00:00",
   "2ec9060bd9533f2e": "2026-12-17T07:02:25.150330+00:00",
   "2ecf21753c305c94": "2026-12-30T09:43:40.412372+00:00",
   "2ed2a27ed757f9e4": "2026-12-18T07:25:06.192350+00:00",
@@ -7259,6 +7334,7 @@
   "2f84abf2faced5de": "2026-12-17T09:08:48.879987+00:00",
   "2f908eccad0878da": "2026-12-29T09:52:39.121507+00:00",
   "2f92a8ca47fb31cc": "2026-12-17T07:02:25.150330+00:00",
+  "2f9474b554a392dc": "2027-01-01T21:26:39.603984+00:00",
   "2fae4fa3f74963bc": "2026-12-21T09:22:04.461176+00:00",
   "2fb5e14ff34e71e3": "2026-12-21T11:15:31.445419+00:00",
   "2fc600bc1697c9a9": "2026-12-30T09:41:11.655916+00:00",
@@ -7544,6 +7620,7 @@
   "43f92c0cf6b91738": "2026-12-19T08:17:17.800264+00:00",
   "440b1bdaf497a6fc": "2026-12-25T20:54:23.983910+00:00",
   "440f8bb34963a54a": "2026-12-17T09:09:33.758764+00:00",
+  "441e38668b2dc35f": "2027-01-01T21:26:33.361927+00:00",
   "4426319777d889c3": "2027-01-01T10:01:47.356165+00:00",
   "444dbc38deb8ceee": "2026-12-18T15:22:31.128828+00:00",
   "445a804ece0172c6": "2026-12-30T09:40:51.101296+00:00",
@@ -7565,6 +7642,7 @@
   "4540e3968ad0dae5": "2026-12-25T09:20:42.900707+00:00",
   "4547a09866f44f92": "2026-12-21T09:25:30.738775+00:00",
   "45563ecd40847d52": "2026-12-30T09:41:11.655916+00:00",
+  "457b489fe9ddfaa3": "2027-01-01T21:26:33.332865+00:00",
   "45a3131d79f7e820": "2026-12-24T09:09:13.296655+00:00",
   "45e3c8abf00b610f": "2026-12-18T06:07:29.551526+00:00",
   "45f41ffd670ff6e2": "2026-12-24T20:53:40.619573+00:00",
@@ -7896,6 +7974,7 @@
   "59616b5546a4b65f": "2026-12-20T08:32:06.159887+00:00",
   "596894ac2d3e333e": "2026-12-17T07:02:25.150330+00:00",
   "59827cb555caf8e6": "2026-12-18T08:37:22.519869+00:00",
+  "598bbcd66d9fe44e": "2027-01-01T21:26:39.603984+00:00",
   "59b10a31fb67bce2": "2026-12-17T09:08:48.879987+00:00",
   "59b1f4e2557cdcbc": "2026-12-27T20:03:20.306038+00:00",
   "59b2c70bd462c111": "2026-12-20T18:44:06.102644+00:00",
@@ -8152,6 +8231,7 @@
   "6aa18c4649f79de5": "2026-12-18T08:37:22.519869+00:00",
   "6aa66c11fea48782": "2026-12-26T08:55:15.978113+00:00",
   "6ac419e91180e004": "2026-12-23T08:57:46.411200+00:00",
+  "6ad2388f65fa74e1": "2027-01-01T21:26:39.603984+00:00",
   "6adefb00609f5d49": "2026-12-21T22:46:28.110845+00:00",
   "6b02abdb4e31da95": "2026-12-31T09:42:42.012655+00:00",
   "6b0416c924a4b07f": "2026-12-24T09:09:28.185335+00:00",
@@ -8180,6 +8260,7 @@
   "6ca97b3ff583b0e3": "2026-12-18T06:07:29.551526+00:00",
   "6ca9a260940d85c0": "2026-12-28T23:55:15.323189+00:00",
   "6cab9c8cd38347e3": "2026-12-17T07:02:25.150330+00:00",
+  "6cb135feab4f11ac": "2027-01-01T21:26:39.603984+00:00",
   "6cda6743975daab8": "2026-12-17T07:02:25.150330+00:00",
   "6ce986d635b8b292": "2026-12-31T21:00:35.588900+00:00",
   "6ce9fe52db65d87a": "2026-12-17T07:02:25.150330+00:00",
@@ -8462,6 +8543,7 @@
   "7f05432d1620715c": "2026-12-17T07:02:25.150330+00:00",
   "7f0b8bc7f3f258fd": "2026-12-27T09:13:01.679323+00:00",
   "7f261ffd7950021b": "2026-12-22T09:22:31.266618+00:00",
+  "7f58320e2dc99934": "2027-01-01T21:26:39.603984+00:00",
   "7f5aa4170d4fffec": "2026-12-21T22:11:58.322837+00:00",
   "7f856eb4606febfa": "2026-12-19T08:20:38.268973+00:00",
   "7f97220b93e464e8": "2026-12-17T09:08:48.879987+00:00",
@@ -8650,6 +8732,7 @@
   "8a7dc2311511f897": "2026-12-17T15:17:36.796552+00:00",
   "8a9baaa4fa1d2a66": "2026-12-18T08:35:58.973145+00:00",
   "8aa198d69ebb9d34": "2026-12-31T09:43:01.238405+00:00",
+  "8abdb4889781b332": "2027-01-01T21:26:33.366804+00:00",
   "8ad8dfacc57cb261": "2026-12-18T06:07:29.551526+00:00",
   "8adcd2e986e110ca": "2026-12-18T08:37:22.519869+00:00",
   "8ae402c3068dd7f4": "2026-12-22T10:50:02.501675+00:00",
@@ -8708,6 +8791,7 @@
   "8e5b51265d81cf75": "2026-12-17T07:02:25.150330+00:00",
   "8e6d3c7775609061": "2027-01-01T09:59:23.140460+00:00",
   "8e74481877e02ea8": "2026-12-17T09:08:48.879987+00:00",
+  "8e79a5be401fedcb": "2027-01-01T21:26:39.603984+00:00",
   "8e8b2e0352ece098": "2026-12-21T09:21:38.544002+00:00",
   "8e925f6faed38e3a": "2026-12-30T09:41:11.655916+00:00",
   "8eac31b995e7ca15": "2026-12-31T11:37:36.011154+00:00",
@@ -8730,6 +8814,7 @@
   "8fd26268787563a1": "2026-12-17T07:02:25.150330+00:00",
   "8fe4104e19fdd69f": "2026-12-20T08:32:06.188805+00:00",
   "8ff3fb6a326834d8": "2026-12-23T20:06:33.247684+00:00",
+  "90018c3a03a0c155": "2027-01-01T21:26:39.603984+00:00",
   "90060f7ccf066e3d": "2026-12-30T09:40:51.145975+00:00",
   "9016c4ce0a8e3893": "2027-01-01T09:59:41.634240+00:00",
   "9040c2449a20e628": "2026-12-21T22:12:19.330740+00:00",
@@ -8897,6 +8982,7 @@
   "993bf72a48714466": "2026-12-17T07:02:25.150330+00:00",
   "993d1850642eb6f6": "2026-12-19T19:20:46.444889+00:00",
   "993e626fc65ec7d7": "2026-12-21T22:11:58.448606+00:00",
+  "9944386e2eca1823": "2027-01-01T21:26:33.333484+00:00",
   "9968a5d17583ac5d": "2026-12-17T09:08:48.879987+00:00",
   "996a2b0ffaad8494": "2026-12-21T22:12:19.330740+00:00",
   "996ac8d851bdc098": "2026-12-28T23:55:15.218435+00:00",
@@ -9392,6 +9478,7 @@
   "b782186650d270d4": "2026-12-17T09:08:48.879987+00:00",
   "b7826f13629e1ba7": "2026-12-18T08:35:59.173840+00:00",
   "b787bb1601ee9ebc": "2026-12-17T09:09:33.758764+00:00",
+  "b79595a37d6cfc2e": "2027-01-01T21:26:39.603984+00:00",
   "b79d8349190fcfe1": "2026-12-31T11:37:55.873698+00:00",
   "b7a4cac8ba6383ef": "2026-12-17T07:02:25.150330+00:00",
   "b7a98a883d23347a": "2026-12-18T06:07:29.551526+00:00",
@@ -9692,6 +9779,7 @@
   "cc56fe7e7c7bc6b8": "2026-12-19T14:28:27.111087+00:00",
   "cc61d6e21455428f": "2026-12-22T09:22:45.178466+00:00",
   "cc74d85b7ad38a65": "2027-01-01T09:59:23.278260+00:00",
+  "cc7e8e18758b10d5": "2027-01-01T21:26:39.603984+00:00",
   "cc87b25e86111816": "2026-12-17T07:02:25.150330+00:00",
   "cc8cb8241ec76f5b": "2026-12-30T09:41:11.655916+00:00",
   "ccadd9cd47ac8308": "2026-12-23T08:58:09.002489+00:00",
@@ -10013,6 +10101,7 @@
   "dfc95b7439e7db3d": "2026-12-21T22:11:58.427206+00:00",
   "dfd32c569adbe5ef": "2026-12-18T05:25:20.953732+00:00",
   "dfd8b8a6f0d9928b": "2026-12-18T04:45:13.912608+00:00",
+  "dfe4bef3af334a59": "2027-01-01T21:26:33.362376+00:00",
   "dff11b6d9641472e": "2026-12-18T08:37:22.519869+00:00",
   "e0030dd62824cdaa": "2026-12-25T20:01:51.314198+00:00",
   "e00ac2638bee6a66": "2026-12-18T08:37:22.519869+00:00",
@@ -10056,6 +10145,7 @@
   "e1d75e375dd75427": "2026-12-26T19:01:04.960257+00:00",
   "e1dc9bae8138cb85": "2026-12-18T15:22:31.128548+00:00",
   "e20f692d93d667d9": "2026-12-18T06:07:05.486669+00:00",
+  "e2128368c238698a": "2027-01-01T21:26:33.337804+00:00",
   "e2324f34bfee3970": "2026-12-17T07:02:25.150330+00:00",
   "e23ece3760eba320": "2026-12-21T09:22:04.461176+00:00",
   "e24ba72ff7ed0afa": "2026-12-25T20:01:51.314198+00:00",
@@ -10282,6 +10372,7 @@
   "ef181c3e039465a6": "2026-12-17T07:02:25.150330+00:00",
   "ef54b160f7331089": "2026-12-17T07:02:25.150330+00:00",
   "ef5bb10162a33b18": "2026-12-21T11:15:24.349591+00:00",
+  "ef65e98506174c18": "2027-01-01T21:26:33.332709+00:00",
   "ef6f5fe531beef6d": "2026-12-17T09:08:48.879987+00:00",
   "ef7a1a5b4d10f7c2": "2026-12-28T23:55:15.322918+00:00",
   "ef7d4dbb02720c08": "2026-12-22T20:30:37.317279+00:00",
@@ -10405,6 +10496,7 @@
   "f6544ff4f3adbc6a": "2026-12-30T09:41:11.655916+00:00",
   "f666a4b3519b2689": "2026-12-21T09:21:38.542096+00:00",
   "f6750f8ea813917c": "2026-12-24T10:57:41.161088+00:00",
+  "f684556971b09e74": "2027-01-01T21:26:33.331798+00:00",
   "f689168723dc030d": "2026-12-17T07:02:25.150330+00:00",
   "f68b0fe4bba6c287": "2026-12-21T09:25:14.184527+00:00",
   "f692041222c47564": "2026-12-18T08:35:58.939945+00:00",
@@ -10543,1503 +10635,6 @@
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798217428",
-     "distribution",
-     "pytorch",
-     "refactoring",
-     "reorganize",
-     "strict",
-     "test",
-     "testcase",
-     "transforms.py",
-     "viable"
-    ],
-    "title": [
-     "1798217428",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951598+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798213794",
-     "c10d",
-     "classif",
-     "gloo",
-     "hardware",
-     "pytorch",
-     "refactoring",
-     "spawn",
-     "split",
-     "strict",
-     "test",
-     "testcase",
-     "viable"
-    ],
-    "title": [
-     "1798213794",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951651+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798212045",
-     "copy",
-     "fix",
-     "index",
-     "mps",
-     "pytorch",
-     "silently",
-     "singleton",
-     "skipping",
-     "strict",
-     "strided",
-     "viable",
-     "write"
-    ],
-    "title": [
-     "1798212045",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951687+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798208411",
-     "const",
-     "extend",
-     "inductor",
-     "pytorch",
-     "scatter",
-     "single-index",
-     "strict",
-     "tensor",
-     "titan",
-     "upon",
-     "viable"
-    ],
-    "title": [
-     "1798208411",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951718+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798206619",
-     "classify",
-     "pytorch",
-     "refactoring",
-     "strict",
-     "test",
-     "test-case",
-     "testcase",
-     "torch.py",
-     "viable"
-    ],
-    "title": [
-     "1798206619",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951749+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798204828",
-     "back",
-     "fall",
-     "hosted",
-     "never",
-     "pr-review",
-     "pytorch",
-     "review",
-     "sandbox",
-     "sta",
-     "strict",
-     "viable"
-    ],
-    "title": [
-     "1798204828",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951778+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798202985",
-     "linter",
-     "make",
-     "nn.py",
-     "pass",
-     "pytorch",
-     "refactoring",
-     "strict",
-     "test",
-     "test-case",
-     "testcase",
-     "viable"
-    ],
-    "title": [
-     "1798202985",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951807+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798199471",
-     "aotautogradcache",
-     "autograd.function",
-     "cache",
-     "custom",
-     "graph",
-     "inductor",
-     "pytorch",
-     "strict",
-     "viable"
-    ],
-    "title": [
-     "1798199471",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.951836+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "action",
-     "advent",
-     "bit",
-     "build",
-     "building",
-     "built",
-     "claude",
-     "code",
-     "cookiecutter",
-     "datasette",
-     "datasette-plugin",
-     "datasette-sparkline",
-     "day",
-     "full",
-     "github",
-     "help",
-     "little",
-     "plugin",
-     "process",
-     "shipping",
-     "template",
-     "video"
-    ],
-    "title": [
-     "advent",
-     "build",
-     "datasette",
-     "day",
-     "plugin"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.956741+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "arora",
-     "coincidence",
-     "cyberattack",
-     "ease",
-     "nikesh",
-     "outage",
-     "tech"
-    ],
-    "title": [
-     "arora",
-     "coincidence",
-     "cyberattack",
-     "ease",
-     "nikesh",
-     "outage",
-     "tech"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.971421+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "crew",
-     "functional",
-     "gaganyaan",
-     "mission",
-     "module",
-     "system",
-     "uprighting",
-     "validation"
-    ],
-    "title": [
-     "crew",
-     "functional",
-     "gaganyaan",
-     "mission",
-     "module",
-     "system",
-     "uprighting",
-     "validation"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.974461+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "300-acre",
-     "around",
-     "build",
-     "campu",
-     "city",
-     "skyroot",
-     "space",
-     "tirupati",
-     "xpanse"
-    ],
-    "title": [
-     "300-acre",
-     "around",
-     "build",
-     "campu",
-     "city",
-     "skyroot",
-     "space",
-     "tirupati",
-     "xpanse"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.982180+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2004",
-     "cassini",
-     "day",
-     "dec",
-     "deploy",
-     "huygen",
-     "land",
-     "probe",
-     "saturn",
-     "space",
-     "spacecraft",
-     "titan"
-    ],
-    "title": [
-     "2004",
-     "cassini",
-     "day",
-     "dec",
-     "deploy",
-     "huygen",
-     "land",
-     "probe",
-     "saturn",
-     "space",
-     "spacecraft",
-     "titan"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.986792+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aerospace",
-     "andhra",
-     "campu",
-     "foundation",
-     "lays",
-     "skyroot",
-     "stone",
-     "tirupati"
-    ],
-    "title": [
-     "aerospace",
-     "andhra",
-     "campu",
-     "foundation",
-     "lays",
-     "skyroot",
-     "stone",
-     "tirupati"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.989187+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "400",
-     "begin",
-     "campu",
-     "crore",
-     "rocket",
-     "skyroot",
-     "tirupati",
-     "work"
-    ],
-    "title": [
-     "400",
-     "begin",
-     "campu",
-     "crore",
-     "rocket",
-     "skyroot",
-     "tirupati",
-     "work"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.997412+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "400-crore",
-     "aerospace",
-     "andhra",
-     "campu",
-     "foundation",
-     "lays",
-     "manufacturing",
-     "rocket",
-     "skyroot",
-     "tirupati"
-    ],
-    "title": [
-     "400-crore",
-     "aerospace",
-     "andhra",
-     "campu",
-     "foundation",
-     "lays",
-     "manufacturing",
-     "rocket",
-     "skyroot",
-     "tirupati"
-    ]
-   },
-   "ts": "2026-12-25T20:01:38.999863+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "9-month",
-     "against",
-     "depreciate",
-     "dollar",
-     "ends",
-     "low",
-     "past",
-     "rupee"
-    ],
-    "title": [
-     "9-month",
-     "against",
-     "depreciate",
-     "dollar",
-     "ends",
-     "low",
-     "past",
-     "rupee"
-    ]
-   },
-   "ts": "2026-12-25T20:01:39.004364+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "23.84",
-     "billion",
-     "dollar",
-     "month",
-     "net",
-     "october",
-     "offload",
-     "rbi",
-     "seller",
-     "turn"
-    ],
-    "title": [
-     "23.84",
-     "billion",
-     "dollar",
-     "month",
-     "net",
-     "october",
-     "offload",
-     "rbi",
-     "seller",
-     "turn"
-    ]
-   },
-   "ts": "2026-12-25T20:01:39.009893+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "126",
-     "agent",
-     "alm",
-     "atla",
-     "audio",
-     "beyond",
-     "coding",
-     "combination",
-     "compile",
-     "data",
-     "extend",
-     "far",
-     "harnessing",
-     "image",
-     "ingest",
-     "instrument",
-     "medical",
-     "modalitie",
-     "modality",
-     "model",
-     "native",
-     "omni-agent",
-     "omni-modal",
-     "only",
-     "open",
-     "people",
-     "physiological",
-     "produce",
-     "radar",
-     "scan",
-     "seismic",
-     "signal",
-     "text",
-     "video",
-     "volume"
-    ],
-    "title": [
-     "agent",
-     "harnessing",
-     "modality",
-     "omni-agent"
-    ]
-   },
-   "ts": "2026-12-25T20:01:39.044057+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "arora",
-     "carry",
-     "cyberattack",
-     "easy",
-     "making",
-     "nikesh",
-     "out",
-     "outage",
-     "recent",
-     "scale",
-     "tech"
-    ],
-    "title": [
-     "arora",
-     "carry",
-     "cyberattack",
-     "easy",
-     "making",
-     "nikesh",
-     "out",
-     "outage",
-     "recent",
-     "scale",
-     "tech"
-    ]
-   },
-   "ts": "2026-12-25T20:01:39.044057+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "astronaut",
-     "space",
-     "toilet"
-    ],
-    "title": [
-     "astronaut",
-     "space",
-     "toilet"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "achievement",
-     "department",
-     "space"
-    ],
-    "title": [
-     "2026",
-     "achievement",
-     "department",
-     "space"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "000",
-     "103.69.197",
-     "351",
-     "abuse",
-     "addresse",
-     "belong",
-     "belonging",
-     "campaign",
-     "detail",
-     "disclosed",
-     "firewall",
-     "indonesian",
-     "large-scale",
-     "network",
-     "scanned",
-     "site",
-     "target",
-     "univer",
-     "university",
-     "used",
-     "website",
-     "which",
-     "wordpress"
-    ],
-    "title": [
-     "000",
-     "351",
-     "abuse",
-     "campaign",
-     "firewall",
-     "scanned",
-     "site",
-     "university",
-     "wordpress"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "charle",
-     "christma",
-     "heat",
-     "hosted",
-     "huang",
-     "jensen",
-     "king",
-     "september",
-     "technology",
-     "warned",
-     "white"
-    ],
-    "title": [
-     "charle",
-     "christma",
-     "heat",
-     "hosted",
-     "huang",
-     "jensen",
-     "king",
-     "september",
-     "technology",
-     "warned",
-     "white"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "400",
-     "build",
-     "campu",
-     "crore",
-     "production",
-     "rocket",
-     "scale",
-     "skyroot",
-     "tirupati"
-    ],
-    "title": [
-     "400",
-     "build",
-     "campu",
-     "crore",
-     "production",
-     "rocket",
-     "scale",
-     "skyroot",
-     "tirupati"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "governor",
-     "kept",
-     "malhotra",
-     "nerve",
-     "newsmaker",
-     "rbi",
-     "sanjay"
-    ],
-    "title": [
-     "2026",
-     "governor",
-     "kept",
-     "malhotra",
-     "nerve",
-     "newsmaker",
-     "rbi",
-     "sanjay"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "access",
-     "account",
-     "amount",
-     "called",
-     "cash",
-     "coinbase",
-     "company",
-     "corporate",
-     "cryptocurrency",
-     "customer",
-     "deposit",
-     "exchange",
-     "fund",
-     "loss",
-     "money",
-     "own",
-     "processing",
-     "small",
-     "steal",
-     "system",
-     "there",
-     "today"
-    ],
-    "title": [
-     "coinbase",
-     "corporate",
-     "deposit",
-     "fund",
-     "processing",
-     "steal"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "40-rocket",
-     "andhra",
-     "annual",
-     "capacity",
-     "facility",
-     "plan",
-     "skyroot"
-    ],
-    "title": [
-     "40-rocket",
-     "andhra",
-     "annual",
-     "capacity",
-     "facility",
-     "plan",
-     "skyroot"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "6.3.4",
-     "9.8",
-     "account",
-     "adminer",
-     "advisor",
-     "allowed",
-     "close",
-     "code",
-     "connection",
-     "database",
-     "docker",
-     "fixe",
-     "goes",
-     "image",
-     "login",
-     "maintainer",
-     "management",
-     "official",
-     "out",
-     "page",
-     "postgresql",
-     "pre-auth",
-     "rate",
-     "rce",
-     "run",
-     "server",
-     "ship",
-     "still",
-     "through",
-     "tool",
-     "version",
-     "visitor",
-     "vulnerable",
-     "web",
-     "without"
-    ],
-    "title": [
-     "adminer",
-     "docker",
-     "fixe",
-     "image",
-     "official",
-     "pre-auth",
-     "rce",
-     "ship",
-     "still",
-     "version",
-     "vulnerable"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "5.6",
-     "animated",
-     "audience",
-     "back",
-     "band",
-     "box",
-     "brass",
-     "carol",
-     "christma",
-     "classic",
-     "claude",
-     "create",
-     "day",
-     "diva",
-     "don",
-     "gift",
-     "harbor",
-     "hidden",
-     "lollipopping",
-     "miss",
-     "opus",
-     "pelican",
-     "performing",
-     "scene",
-     "seal",
-     "tags"
-    ],
-    "title": [
-     "band",
-     "brass",
-     "carol",
-     "christma",
-     "pelican"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "4.0",
-     "bit",
-     "change",
-     "foreign",
-     "india",
-     "investor",
-     "model",
-     "revamp"
-    ],
-    "title": [
-     "4.0",
-     "bit",
-     "change",
-     "foreign",
-     "india",
-     "investor",
-     "model",
-     "revamp"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "300-acre",
-     "attend",
-     "build",
-     "facility",
-     "groundbreaking",
-     "naidu",
-     "near",
-     "rocket-making",
-     "skyroot",
-     "sriharikota"
-    ],
-    "title": [
-     "300-acre",
-     "attend",
-     "build",
-     "facility",
-     "groundbreaking",
-     "naidu",
-     "near",
-     "rocket-making",
-     "skyroot",
-     "sriharikota"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "300-acre",
-     "aerospace",
-     "break",
-     "campu",
-     "ground",
-     "integrated",
-     "skyroot",
-     "tirupati",
-     "xpanse"
-    ],
-    "title": [
-     "300-acre",
-     "aerospace",
-     "break",
-     "campu",
-     "ground",
-     "integrated",
-     "skyroot",
-     "tirupati",
-     "xpanse"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "altman",
-     "artificial",
-     "cast",
-     "guide",
-     "movie",
-     "play",
-     "sam"
-    ],
-    "title": [
-     "altman",
-     "artificial",
-     "cast",
-     "guide",
-     "movie",
-     "play",
-     "sam"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "azim",
-     "dent",
-     "disruption",
-     "forbe",
-     "fortune",
-     "india",
-     "list",
-     "murthy",
-     "nadar",
-     "nandan",
-     "narayana",
-     "nilekani",
-     "off",
-     "premji",
-     "rich",
-     "shiv"
-    ],
-    "title": [
-     "azim",
-     "dent",
-     "disruption",
-     "forbe",
-     "fortune",
-     "india",
-     "list",
-     "murthy",
-     "nadar",
-     "nandan",
-     "narayana",
-     "nilekani",
-     "off",
-     "premji",
-     "rich",
-     "shiv"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bquick",
-     "march",
-     "minute",
-     "storie",
-     "top"
-    ],
-    "title": [
-     "bquick",
-     "march",
-     "minute",
-     "storie",
-     "top"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "building",
-     "case",
-     "existing",
-     "framework",
-     "india"
-    ],
-    "title": [
-     "building",
-     "case",
-     "existing",
-     "framework",
-     "india"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bank",
-     "favour",
-     "hdfc",
-     "icici",
-     "kotak",
-     "large",
-     "nbfc",
-     "nuvama",
-     "private"
-    ],
-    "title": [
-     "bank",
-     "favour",
-     "hdfc",
-     "icici",
-     "kotak",
-     "large",
-     "nbfc",
-     "nuvama",
-     "private"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "9.6",
-     "april-october",
-     "billion",
-     "fdi",
-     "india",
-     "inflow",
-     "net",
-     "rise",
-     "usd"
-    ],
-    "title": [
-     "9.6",
-     "april-october",
-     "billion",
-     "fdi",
-     "india",
-     "inflow",
-     "net",
-     "rise",
-     "usd"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "context",
-     "each",
-     "evolving",
-     "feedback",
-     "harnesse",
-     "improve",
-     "increasingly",
-     "itself",
-     "language",
-     "loop",
-     "model",
-     "near-term",
-     "offer",
-     "own",
-     "plausible",
-     "process",
-     "realize",
-     "recursive",
-     "repeat",
-     "rest",
-     "rsi",
-     "rsibench",
-     "self-improvement",
-     "shape",
-     "simple",
-     "system",
-     "tool",
-     "updated",
-     "version",
-     "way"
-    ],
-    "title": [
-     "agent",
-     "harnesse",
-     "improve",
-     "own",
-     "rsibench"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "3dgameagentbench",
-     "add",
-     "agent",
-     "broken",
-     "change",
-     "changing",
-     "coding",
-     "description",
-     "dialogue",
-     "earlier",
-     "evaluating",
-     "every",
-     "feature",
-     "game",
-     "language",
-     "latest",
-     "many",
-     "miss",
-     "natural",
-     "ones",
-     "penalize",
-     "playable",
-     "request",
-     "requested",
-     "requirement",
-     "reusing",
-     "revise",
-     "test",
-     "testing",
-     "turn",
-     "withdraw"
-    ],
-    "title": [
-     "3dgameagentbench",
-     "agent",
-     "changing",
-     "coding",
-     "evaluating",
-     "game",
-     "requirement"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "address",
-     "agen",
-     "agent",
-     "complex",
-     "context",
-     "decisively",
-     "depend",
-     "engineering",
-     "environment",
-     "evolve",
-     "execution",
-     "general",
-     "governing",
-     "harness",
-     "internalize",
-     "llm",
-     "long-horizon",
-     "memory",
-     "planning",
-     "prompt",
-     "reliable",
-     "rsi-galaxy",
-     "scaffold",
-     "scale",
-     "surrounding",
-     "tool",
-     "tool-use"
-    ],
-    "title": [
-     "agent",
-     "evolve",
-     "general",
-     "harness",
-     "internalize",
-     "rsi-galaxy",
-     "scale"
-    ]
-   },
-   "ts": "2026-12-25T20:01:51.314198+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798230048",
-     "192575",
-     "204346",
-     "204347",
-     "209393",
-     "cat",
-     "chunk",
-     "comp",
-     "consume",
-     "distinct",
-     "exact",
-     "fixed",
-     "inductor",
-     "input",
-     "integer-valued",
-     "layout",
-     "make",
-     "nested",
-     "order",
-     "padded",
-     "pooling",
-     "pytorch",
-     "read",
-     "regression",
-     "related",
-     "repeated-cat",
-     "repeated-input",
-     "replace",
-     "reproducer",
-     "simplify",
-     "smaller",
-     "strict",
-     "stride",
-     "sum",
-     "summary",
-     "test",
-     "transposed",
-     "value",
-     "viable",
-     "visible",
-     "wrong"
-    ],
-    "title": [
-     "1798230048",
-     "209393",
-     "inductor",
-     "padded",
-     "pytorch",
-     "regression",
-     "repeated-cat",
-     "simplify",
-     "strict",
-     "test",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-25T20:54:23.977267+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "arabian",
-     "autopilot",
-     "conduct",
-     "deep",
-     "dive",
-     "drdo",
-     "heauv",
-     "sea",
-     "successful",
-     "trial",
-     "underwater",
-     "vehicle"
-    ],
-    "title": [
-     "arabian",
-     "autopilot",
-     "conduct",
-     "deep",
-     "dive",
-     "drdo",
-     "heauv",
-     "sea",
-     "successful",
-     "trial",
-     "underwater",
-     "vehicle"
-    ]
-   },
-   "ts": "2026-12-25T20:54:23.983910+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aces",
-     "boost",
-     "capabilitie",
-     "deep-dive",
-     "drdo",
-     "get",
-     "india",
-     "trial",
-     "underwater",
-     "warfare"
-    ],
-    "title": [
-     "aces",
-     "boost",
-     "capabilitie",
-     "deep-dive",
-     "drdo",
-     "get",
-     "india",
-     "trial",
-     "underwater",
-     "warfare"
-    ]
-   },
-   "ts": "2026-12-25T20:54:23.988213+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "amca",
-     "bharat",
-     "bid",
-     "consortium",
-     "fighter",
-     "forge-led",
-     "india",
-     "indigenou",
-     "jet",
-     "programme",
-     "wins"
-    ],
-    "title": [
-     "amca",
-     "bharat",
-     "bid",
-     "consortium",
-     "fighter",
-     "forge-led",
-     "india",
-     "indigenou",
-     "jet",
-     "programme",
-     "wins"
-    ]
-   },
-   "ts": "2026-12-25T20:54:23.988660+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "arabian",
-     "clear",
-     "deep-dive",
-     "detect",
-     "drone",
-     "home-grown",
-     "india",
-     "maps",
-     "sea",
-     "seabed",
-     "target",
-     "trial",
-     "underwater"
-    ],
-    "title": [
-     "arabian",
-     "clear",
-     "deep-dive",
-     "detect",
-     "drone",
-     "home-grown",
-     "india",
-     "maps",
-     "sea",
-     "seabed",
-     "target",
-     "trial",
-     "underwater"
-    ]
-   },
-   "ts": "2026-12-25T20:54:23.993058+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bse",
-     "christma",
-     "closed",
-     "december",
-     "holiday",
-     "market",
-     "nse",
-     "stock"
-    ],
-    "title": [
-     "bse",
-     "christma",
-     "closed",
-     "december",
-     "holiday",
-     "market",
-     "nse",
-     "stock"
-    ]
-   },
-   "ts": "2026-12-25T20:54:25.717542+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -53132,6 +51727,643 @@
     ]
    },
    "ts": "2027-01-01T11:53:08.544157+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1798818627",
+     "211823",
+     "212146",
+     "212148",
+     "against",
+     "bf16",
+     "both",
+     "check",
+     "disagree",
+     "dtype",
+     "eager",
+     "fix",
+     "found",
+     "four",
+     "fp16",
+     "here",
+     "human",
+     "inductor",
+     "issue",
+     "jansel",
+     "like",
+     "linked",
+     "maintainer",
+     "only",
+     "ops",
+     "order",
+     "part",
+     "python",
+     "pytorch",
+     "review",
+     "round",
+     "rounding",
+     "scalar",
+     "six",
+     "size",
+     "strict",
+     "summary",
+     "supported",
+     "supporting",
+     "symbolic",
+     "tensor",
+     "viable",
+     "which",
+     "written",
+     "x.shape"
+    ],
+    "title": [
+     "1798818627",
+     "212146",
+     "fix",
+     "inductor",
+     "like",
+     "python",
+     "pytorch",
+     "rounding",
+     "scalar",
+     "strict",
+     "symbolic",
+     "viable"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.331798+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "09608b138748959138d3944314da21314a1e3a33",
+     "aotautogradcachepicklertest",
+     "dynamo",
+     "move",
+     "pytorch",
+     "remaining",
+     "test",
+     "trunk"
+    ],
+    "title": [
+     "09608b138748959138d3944314da21314a1e3a33",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.332709+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "6828d3d63a823047be89f9d30955f59e599bfab7",
+     "aotautogradcachepicklertest",
+     "dynamo",
+     "first",
+     "move",
+     "pytorch",
+     "test",
+     "trunk"
+    ],
+    "title": [
+     "6828d3d63a823047be89f9d30955f59e599bfab7",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.332865+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "327f558c612caa6e0cb638a1005f1ccf798b33e5",
+     "copy",
+     "ctx",
+     "disabl",
+     "disable",
+     "dynamo",
+     "exact",
+     "pytorch",
+     "remove",
+     "test",
+     "trunk"
+    ],
+    "title": [
+     "327f558c612caa6e0cb638a1005f1ccf798b33e5",
+     "pytorch",
+     "trunk"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.333484+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "ashwini",
+     "asia",
+     "bullet",
+     "largest",
+     "packaging",
+     "plant",
+     "semiconductor",
+     "train",
+     "vaishnaw"
+    ],
+    "title": [
+     "2027",
+     "ashwini",
+     "asia",
+     "bullet",
+     "largest",
+     "packaging",
+     "plant",
+     "semiconductor",
+     "train",
+     "vaishnaw"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.337804+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "big",
+     "comeback",
+     "fii",
+     "high",
+     "market",
+     "nifty",
+     "prediction"
+    ],
+    "title": [
+     "2027",
+     "big",
+     "comeback",
+     "fii",
+     "high",
+     "market",
+     "nifty",
+     "prediction"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.361927+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "ask",
+     "foreign",
+     "indian",
+     "investor",
+     "key",
+     "mukherjee",
+     "return",
+     "sees",
+     "somnath",
+     "stock",
+     "test",
+     "two"
+    ],
+    "title": [
+     "2027",
+     "ask",
+     "foreign",
+     "indian",
+     "investor",
+     "key",
+     "mukherjee",
+     "return",
+     "sees",
+     "somnath",
+     "stock",
+     "test",
+     "two"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.362376+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2027",
+     "500",
+     "bank",
+     "december",
+     "groww",
+     "hdfc",
+     "jefferie",
+     "name",
+     "nifty",
+     "sees",
+     "stock"
+    ],
+    "title": [
+     "2027",
+     "500",
+     "bank",
+     "december",
+     "groww",
+     "hdfc",
+     "jefferie",
+     "name",
+     "nifty",
+     "sees",
+     "stock"
+    ]
+   },
+   "ts": "2027-01-01T21:26:33.366804+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "000",
+     "bhubaneswar",
+     "cttc",
+     "gaganyaan-i",
+     "part",
+     "supplie"
+    ],
+    "title": [
+     "000",
+     "bhubaneswar",
+     "cttc",
+     "gaganyaan-i",
+     "part",
+     "supplie"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "across",
+     "adani",
+     "bets",
+     "energy",
+     "five",
+     "generational",
+     "group",
+     "manufacturing",
+     "outline"
+    ],
+    "title": [
+     "across",
+     "adani",
+     "bets",
+     "energy",
+     "five",
+     "generational",
+     "group",
+     "manufacturing",
+     "outline"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "gaganyaan",
+     "overall",
+     "programme",
+     "progress",
+     "readiness"
+    ],
+    "title": [
+     "gaganyaan",
+     "overall",
+     "programme",
+     "progress",
+     "readiness"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "1801",
+     "asteroid",
+     "astronomer",
+     "belt",
+     "cere",
+     "day",
+     "discover",
+     "dwarf",
+     "giuseppe",
+     "jan",
+     "largest",
+     "piazzi",
+     "planet",
+     "sicilian",
+     "space"
+    ],
+    "title": [
+     "1801",
+     "asteroid",
+     "astronomer",
+     "belt",
+     "cere",
+     "day",
+     "discover",
+     "dwarf",
+     "giuseppe",
+     "jan",
+     "largest",
+     "piazzi",
+     "planet",
+     "sicilian",
+     "space"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ashok",
+     "awarded",
+     "chairman",
+     "degree",
+     "happiest",
+     "iit",
+     "mind",
+     "phd",
+     "roorkee",
+     "soota"
+    ],
+    "title": [
+     "ashok",
+     "awarded",
+     "chairman",
+     "degree",
+     "happiest",
+     "iit",
+     "mind",
+     "phd",
+     "roorkee",
+     "soota"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "11-day",
+     "93.56",
+     "close",
+     "rbi",
+     "rupee",
+     "slide",
+     "trader",
+     "watching"
+    ],
+    "title": [
+     "11-day",
+     "93.56",
+     "close",
+     "rbi",
+     "rupee",
+     "slide",
+     "trader",
+     "watching"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "additional",
+     "chairman",
+     "charge",
+     "commission",
+     "finance",
+     "gets",
+     "isro",
+     "member",
+     "narayanan",
+     "space"
+    ],
+    "title": [
+     "additional",
+     "chairman",
+     "charge",
+     "commission",
+     "finance",
+     "gets",
+     "isro",
+     "member",
+     "narayanan",
+     "space"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "ceo",
+     "confront",
+     "huang",
+     "jensen",
+     "nvidia",
+     "unhappy",
+     "very",
+     "year"
+    ],
+    "title": [
+     "ceo",
+     "confront",
+     "huang",
+     "jensen",
+     "nvidia",
+     "unhappy",
+     "very",
+     "year"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "cardiovascular",
+     "doctorate",
+     "earn",
+     "iit-roorkee",
+     "research",
+     "soota"
+    ],
+    "title": [
+     "cardiovascular",
+     "doctorate",
+     "earn",
+     "iit-roorkee",
+     "research",
+     "soota"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "23.8",
+     "48.5",
+     "deal",
+     "india",
+     "investment",
+     "jump",
+     "mega",
+     "pe-vc"
+    ],
+    "title": [
+     "2026",
+     "23.8",
+     "48.5",
+     "deal",
+     "india",
+     "investment",
+     "jump",
+     "mega",
+     "pe-vc"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "000",
+     "campu",
+     "centre",
+     "iit-bombay",
+     "incubation",
+     "mumbai",
+     "navi",
+     "plan",
+     "powai",
+     "runs",
+     "short",
+     "startup"
+    ],
+    "title": [
+     "000",
+     "campu",
+     "centre",
+     "iit-bombay",
+     "incubation",
+     "mumbai",
+     "navi",
+     "plan",
+     "powai",
+     "runs",
+     "short",
+     "startup"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "2026",
+     "defence",
+     "end",
+     "ministry",
+     "review",
+     "year"
+    ],
+    "title": [
+     "2026",
+     "defence",
+     "end",
+     "ministry",
+     "review",
+     "year"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "action",
+     "adapting",
+     "aim",
+     "approach",
+     "build",
+     "dreaming",
+     "dreamone",
+     "enable",
+     "full",
+     "generalization",
+     "grounding",
+     "imagine",
+     "insight",
+     "interaction",
+     "knowledge",
+     "language",
+     "model",
+     "particularly",
+     "physical",
+     "potential",
+     "rich",
+     "robotic",
+     "self-improving",
+     "successf",
+     "task",
+     "transferring",
+     "two",
+     "unified",
+     "unlock",
+     "unseen",
+     "video",
+     "video-only",
+     "wams",
+     "world-action"
+    ],
+    "title": [
+     "dreaming",
+     "dreamone",
+     "enable",
+     "model",
+     "self-improving",
+     "unified",
+     "video-only",
+     "world-action"
+    ]
+   },
+   "ts": "2027-01-01T21:26:39.603984+00:00"
   }
  ],
  "titles": {
@@ -53255,6 +52487,7 @@
   "actively exploited cve 2026 86934 claris filemaker server": "2026-12-17T07:02:25.150330+00:00",
   "actively exploited cve 2026 94182 papercut papercut": "2026-12-30T23:29:45.931865+00:00",
   "acumen optimizing package specific agentic skills": "2026-12-18T08:37:22.519869+00:00",
+  "adani group outlines five generational bets across energy and manufacturing": "2027-01-01T21:26:39.603984+00:00",
   "adaniconnex bags million more record investment year from two owners": "2026-12-30T09:43:40.412372+00:00",
   "adapt human motion for robots with nvidia soma retargeter": "2026-12-17T07:02:25.150330+00:00",
   "adaptive algorithms for infinitely many armed bandits unified framework": "2026-12-18T08:35:59.426430+00:00",
@@ -53394,6 +52627,7 @@
   "arva evaluating geographic robustness earth observation foundation models for ag": "2026-12-23T08:57:46.615521+00:00",
   "asgi gzip": "2026-12-23T10:57:19.007254+00:00",
   "ash drives real robot arm from jetson with skills learned simulation": "2026-12-17T07:02:25.150330+00:00",
+  "ashok soota happiest minds chairman awarded phd degree iit roorkee": "2027-01-01T21:26:39.603984+00:00",
   "ashwini vaishnaw launches semicon hails india trade deals with canada japan watc": "2026-12-22T09:22:31.382203+00:00",
   "asian benchmarks mostly rise after stock rally sent wall street higher": "2026-12-18T10:08:05.589342+00:00",
   "asian tech stocks may decline rally wavers markets wrap": "2026-12-22T09:22:45.178466+00:00",
@@ -53510,6 +52744,7 @@
   "bharat forge led consortium wins bid for india indigenous amca fighter jet progr": "2026-12-25T20:54:23.988660+00:00",
   "bharat forge taps hal drdo experts build india fifth generation fighter jet": "2026-12-18T07:25:10.996527+00:00",
   "bias correction decentralized stochastic gradient algorithm with momentum accele": "2026-12-18T08:37:22.519869+00:00",
+  "big 2027 market predictions nifty new highs fii comeback and more": "2027-01-01T21:26:33.361927+00:00",
   "big developments india deep tech and defence sectors": "2026-12-20T15:28:35.608188+00:00",
   "biggest stocks took the hardest hit 2026 infosys tcs lost over check full list": "2026-12-31T11:37:55.873698+00:00",
   "billionbrains futures live billionbrains futures contract prices": "2027-01-01T11:53:02.935390+00:00",
@@ -53568,6 +52803,7 @@
   "building robust and domain adapted tabular foundation models": "2026-12-17T07:02:25.150330+00:00",
   "building the next generation multimodal experiences with fal microsoft foundry": "2026-12-17T09:08:48.764946+00:00",
   "built two pune drdo facilities pinaka guided rocket tested its maximum range": "2026-12-31T21:00:35.637211+00:00",
+  "bullet train 2027 asia largest semiconductor packaging plant ashwini vaishnaw": "2027-01-01T21:26:33.337804+00:00",
   "bypass dampen amplify the turn start reset for mechanistic control interrupted g": "2026-12-31T09:43:01.238405+00:00",
   "bypassing inference bottlenecks accelerating complex search with retrieve for tr": "2026-12-17T07:02:25.150330+00:00",
   "c4rt complete reconstruction and tracking surface left behind": "2026-12-21T09:22:04.461176+00:00",
@@ -53765,6 +53001,7 @@
   "csir niscpr organises skill training programme basics dspace software": "2026-12-18T15:22:46.840466+00:00",
   "csir ugc net 2026 testing agency hold exam for srinagar baramulla candidates": "2026-12-27T10:45:59.457795+00:00",
   "cto ransomwarehelp indicted for wire fraud": "2026-12-17T07:02:25.150330+00:00",
+  "cttc bhubaneswar supplies over 000 parts for gaganyaan": "2027-01-01T21:26:39.603984+00:00",
   "cuda centric fixed radius nearest neighbor implementation for point clouds": "2026-12-23T08:57:46.630969+00:00",
   "cummins sterlite tech cables and server stocks riding the data centre capex boom": "2026-12-22T09:22:45.178466+00:00",
   "cumulative agentic skill creation through autonomous development and evolution": "2026-12-18T08:37:22.519869+00:00",
@@ -53934,6 +53171,7 @@
   "drdo test fires advanced version pinaka long range guided rocket mod calls major": "2026-12-29T21:27:43.010833+00:00",
   "drdo tests advanced pinaka rocket capable hitting targets longer ranges": "2026-12-29T21:27:22.753550+00:00",
   "dreamjepa scaling observation fidelity from traffic maps cameras": "2026-12-24T09:07:04.791911+00:00",
+  "dreamone video only dreaming enables self improving unified world action models": "2027-01-01T21:26:39.603984+00:00",
   "drive more roi 2027 with december google marketing platform drop": "2026-12-17T09:09:33.758764+00:00",
   "driven cyber threats open huge opportunity for infosys says ceo salil parekh": "2026-12-18T15:22:31.128828+00:00",
   "dropbox transforms product launch process with aws quick": "2026-12-30T23:29:45.931865+00:00",
@@ -54215,6 +53453,7 @@
   "gaganyaan mission isro conducts environ tests for orbital module": "2026-12-28T23:55:15.260323+00:00",
   "gaganyaan mission isro successfully tests india first two stage reefing parachut": "2026-12-18T19:10:38.615647+00:00",
   "gaganyaan orbital module clears key environmental tests set for sriharikota janu": "2026-12-28T23:55:26.531797+00:00",
+  "gaganyaan programme overall progress readiness for": "2027-01-01T21:26:39.603984+00:00",
   "gaganyaan test flight early 2027 indians space 2028": "2026-12-23T20:06:18.326761+00:00",
   "gaganyaan was meant take off 2022 now isro first crewed flight likely 2028": "2026-12-24T09:09:13.318416+00:00",
   "game marketplace itch discloses data breach affecting early users": "2026-12-24T09:06:45.939179+00:00",
@@ -54422,6 +53661,7 @@
   "hashicorp confirms hcp terraform breach impacted customers service remains offli": "2026-12-17T07:02:25.150330+00:00",
   "hausapref toward llm alignment hausa with native speaker preference dataset": "2026-12-24T09:07:04.791911+00:00",
   "hbl power systems ltd futures live hbl power systems ltd futures contract prices": "2026-12-31T11:37:36.117797+00:00",
+  "hdfc bank groww jefferies names stock for 2027 sees nifty 500 december": "2027-01-01T21:26:33.366804+00:00",
   "hdfc bank icici bank kotak why nuvama favours large private banks over nbfcs": "2026-12-25T20:01:51.314198+00:00",
   "heavy tailed linear bandits adversarial robustness best both worlds and beyond": "2026-12-18T08:37:22.519869+00:00",
   "hebbia gets the right answer fewer steps with gpt": "2026-12-22T09:22:45.178466+00:00",
@@ -54585,6 +53825,7 @@
   "iit bombay graduate who skipped placements now powers india solar glass": "2026-12-26T08:55:25.599379+00:00",
   "iit bombay hackathon winners visit russia top engineering centres explore intern": "2026-12-18T10:30:11.683781+00:00",
   "iit bombay iit madras get battery research equipment items from hyundai": "2026-12-20T08:36:25.691137+00:00",
+  "iit bombay plans 000 startup incubation centre navi mumbai its powai campus runs": "2027-01-01T21:26:39.603984+00:00",
   "iit bombay plans 500 more startups 2030 here what inside its 500 crore push": "2026-12-28T10:08:08.101932+00:00",
   "iit bombay plans 500 more startups 2030 inside its 500 crore push": "2026-12-28T12:30:52.729196+00:00",
   "iit bombay rosatom announce winners atomic hack india 2026 team nucleus gets mos": "2026-12-18T06:07:29.551526+00:00",
@@ -54834,6 +54075,7 @@
   "investing multi agent safety research": "2026-12-17T07:02:25.150330+00:00",
   "investing san francisco": "2026-12-17T07:02:25.150330+00:00",
   "investment scam spreads android rooting and ios malware targeting 150 crypto wal": "2026-12-21T22:11:58.448606+00:00",
+  "investments india jump 2026 mega deals": "2027-01-01T21:26:39.603984+00:00",
   "investors indian equity should keep these four risks mind 2027": "2026-12-29T09:52:27.185006+00:00",
   "investors sue australian data centre developer nextdc over share price crash": "2026-12-21T09:25:30.738775+00:00",
   "ios certificate flaw could let nearby attackers force iphones open airdrop pdfs ": "2026-12-25T09:20:42.900707+00:00",
@@ -54844,6 +54086,7 @@
   "isro approves two spadex missions test chandrayaan indian space station tech": "2026-12-29T09:52:27.166605+00:00",
   "isro assistant udc result 2026 173 candidates selected jpa and stenographer pane": "2027-01-01T11:53:08.544157+00:00",
   "isro begins stacking pslv but modified 3rd stage awaits test tds satellite will ": "2026-12-29T21:27:43.010833+00:00",
+  "isro chairman narayanan gets additional charge member finance space commission": "2027-01-01T21:26:39.603984+00:00",
   "isro completes environmental tests gaganyaan crew module preps for launch": "2026-12-29T09:52:27.156031+00:00",
   "isro conduct launches 2027 including gaganyaan after slow 2026": "2026-12-31T11:37:55.873698+00:00",
   "isro conducts environ tests for orbital module for gaganyaan mission": "2026-12-29T09:52:27.156816+00:00",
@@ -55499,6 +54742,7 @@
   "nvidia amd shares crash chip export curbs china trigger fresh tech selloff": "2026-12-22T20:30:37.407945+00:00",
   "nvidia and aws bring vera rubin general availability amazon ec2 advancing agenti": "2026-12-17T09:08:48.879987+00:00",
   "nvidia buybacks could the most generous all time beating apple": "2026-12-24T09:09:28.185335+00:00",
+  "nvidia ceo jensen huang confronts very unhappy new year": "2027-01-01T21:26:39.603984+00:00",
   "nvidia ceo jensen huang says 100 back commits prevent chip smuggling": "2026-12-22T20:30:37.344961+00:00",
   "nvidia ceo jensen huang says practically free models crucial fighting cyber thre": "2026-12-22T20:30:37.349520+00:00",
   "nvidia cuda brings nvidia vera rubin support": "2026-12-17T07:02:25.150330+00:00",
@@ -55805,6 +55049,7 @@
   "pytorch trunk 074d56ab7295206f17f42f98ee0ba8f19ddabef0": "2026-12-25T09:20:31.677417+00:00",
   "pytorch trunk 07ca9ec87ec7d55624cbaf4e3ec2f9ba5536105f": "2026-12-26T08:55:15.963926+00:00",
   "pytorch trunk 088c1ca875a454f1bb67985feed5d0bd8b765034": "2026-12-17T09:09:33.758764+00:00",
+  "pytorch trunk 09608b138748959138d3944314da21314a1e3a33": "2027-01-01T21:26:33.332709+00:00",
   "pytorch trunk 0f6296d23c0b9d9320db9e26a57b7136f4c15445 clean cmake config warnin": "2026-12-19T08:20:38.268973+00:00",
   "pytorch trunk 102bcc973406d05776314c3f051eaeceafe89cdc": "2026-12-18T05:08:38.744371+00:00",
   "pytorch trunk 10438c984b9c971e36d8381a53f5706b1d3e0041 proxy tensor recognize sy": "2026-12-25T09:20:31.672758+00:00",
@@ -55835,6 +55080,7 @@
   "pytorch trunk 306d33d4217465b4badc3903e4388b9d3dde0248": "2026-12-31T11:37:36.014497+00:00",
   "pytorch trunk 307f49bcd83416017581b2a93bbbb60768bed134": "2026-12-22T09:22:45.178466+00:00",
   "pytorch trunk 3235744db7b9859857e2bd9bbe0e690581858096": "2026-12-29T09:52:27.134388+00:00",
+  "pytorch trunk 327f558c612caa6e0cb638a1005f1ccf798b33e5": "2027-01-01T21:26:33.333484+00:00",
   "pytorch trunk 329afc3a3884d086b8f80dcf01812e48727fe968 update torch xpu ops comm": "2026-12-26T19:01:01.282635+00:00",
   "pytorch trunk 3309e780d696446615644ed02d32dcbda654aeab replace cudaipctypes with": "2026-12-18T04:45:13.912608+00:00",
   "pytorch trunk 33dc661b8474714314db8615d5377c87b293f52c dynamo read the deduplica": "2026-12-26T08:55:15.957354+00:00",
@@ -55889,6 +55135,7 @@
   "pytorch trunk 6563ffd3ab32ca02c56db640a4f273cc0204991c": "2026-12-31T11:37:36.010559+00:00",
   "pytorch trunk 6599fdb7d016935f224a0d99541548d6b525a3b1": "2026-12-22T09:22:45.178466+00:00",
   "pytorch trunk 67b034f926d3d2f0152ac61875e58bc14f14c859": "2026-12-21T09:25:14.163068+00:00",
+  "pytorch trunk 6828d3d63a823047be89f9d30955f59e599bfab7": "2027-01-01T21:26:33.332865+00:00",
   "pytorch trunk 69240972e5e8f8e53af64c45a9e9a19690596683": "2026-12-31T21:00:35.592007+00:00",
   "pytorch trunk 6ab80fcf97c591d8e3466194b66be9903a9898cd": "2026-12-29T00:19:45.927263+00:00",
   "pytorch trunk 6c1afa9b41fed427a88b4feba386273c35e607ff": "2026-12-30T11:17:15.086399+00:00",
@@ -56061,6 +55308,7 @@
   "pytorch viable strict 1798788099": "2027-01-01T10:01:47.356077+00:00",
   "pytorch viable strict 1798793416 fix remove identity crash keyword form identity": "2027-01-01T10:01:47.356000+00:00",
   "pytorch viable strict 1798795344": "2027-01-01T10:01:47.355894+00:00",
+  "pytorch viable strict 1798818627 inductor fix symbolic scalars rounding like pyt": "2027-01-01T21:26:33.331798+00:00",
   "qemu escape flaw forces vps power cycles hosting provider warns reboots aren eno": "2026-12-29T21:27:43.010833+00:00",
   "qodo reviews code fast with fewer tokens": "2026-12-19T08:20:38.268973+00:00",
   "qualcomm ceo cristiano amon weighs data center demand": "2026-12-20T09:46:37.126315+00:00",
@@ -56231,6 +55479,7 @@
   "rupee against dollar key factors watch oil prices recover": "2026-12-18T06:07:29.551526+00:00",
   "rupee against dollar will year end demand push towards": "2026-12-29T11:42:28.629938+00:00",
   "rupee bonds eye quiet end tumultuous year oil focus": "2026-12-28T10:08:21.646147+00:00",
+  "rupee closes why the day slide has traders watching the rbi": "2027-01-01T21:26:39.603984+00:00",
   "rupee depreciates past against dollar ends over month low": "2026-12-25T20:01:39.004364+00:00",
   "rupee dips paise against dollar early trade": "2026-12-30T09:43:29.783498+00:00",
   "rupee drifts lower muted trading oil prices and surging dollar focus": "2027-01-01T10:02:03.932586+00:00",
@@ -56487,6 +55736,7 @@
   "sonicwall warns critical sma1000 flaw targeted attacks": "2026-12-19T08:17:17.800264+00:00",
   "sonicwall warns suspected exploitation attempts targeting critical sma 1000 vuln": "2026-12-18T06:07:29.551526+00:00",
   "sonnet for another machine": "2026-12-24T09:09:28.185335+00:00",
+  "soota earns iit roorkee doctorate for cardiovascular research": "2027-01-01T21:26:39.603984+00:00",
   "sora": "2026-12-17T09:08:48.879987+00:00",
   "sora update": "2026-12-17T09:08:48.879987+00:00",
   "source alignment signal strength the value side information direction estimation": "2026-12-24T09:06:46.186162+00:00",
@@ -56733,6 +55983,7 @@
   "this day space dec 2004 cassini spacecraft saturn deploys huygens probe land tit": "2026-12-25T20:01:38.986792+00:00",
   "this day space dec 2004 nasa cassini spacecraft flies saturn walnut moon iapetus": "2026-12-31T21:00:35.616289+00:00",
   "this day space dec 2012 nasa twin grail spacecraft crash into the moon after run": "2026-12-18T06:07:29.551526+00:00",
+  "this day space jan 1801 sicilian astronomer giuseppe piazzi discovers dwarf plan": "2027-01-01T21:26:39.603984+00:00",
   "this iisc student discovery could open new doors parkinson research": "2026-12-28T12:31:00.492372+00:00",
   "this urgent moment for sam altman warns models are outsmarting humans": "2026-12-24T20:09:15.388264+00:00",
   "this urgent moment openai chief sam altman calls for greater oversight": "2026-12-24T20:53:38.356990+00:00",
@@ -57061,6 +56312,7 @@
   "will bring magical medical advances 2027 but humans run risk losing control says": "2026-12-30T23:29:45.931865+00:00",
   "will budget 2027 cut capital gains tax for foreign investors geojit thinks might": "2026-12-29T21:27:43.010833+00:00",
   "will complete acquisition ford india plant january tata motors": "2026-12-19T18:42:15.199434+00:00",
+  "will foreign investors return indian stocks 2027 ask somnath mukherjee sees two ": "2027-01-01T21:26:33.362376+00:00",
   "will leave people better off satya nadella questions technology real world impac": "2026-12-28T10:08:21.646147+00:00",
   "windscribe leaving canada": "2026-12-17T07:03:04.595038+00:00",
   "wire run deploy workflows gradio": "2026-12-17T07:02:25.150330+00:00",
@@ -57083,6 +56335,7 @@
   "xorg server": "2026-12-17T07:03:04.595038+00:00",
   "xsleep rag retrieval augmented generation for explainable sleep foundation model": "2026-12-31T09:42:42.210779+00:00",
   "yazio data breach exposes personal data million users": "2026-12-22T09:19:36.439154+00:00",
+  "year end review 2026 ministry defence": "2027-01-01T21:26:39.603984+00:00",
   "year ender 2026 from big budgets big losses biggest box office disasters 2026": "2026-12-20T08:36:25.691137+00:00",
   "year old linux glibc flaw gives hackers root most distros": "2026-12-31T09:43:01.238405+00:00",
   "year old oracle24shell database flaw lets attackers run server commands without ": "2026-12-17T07:02:25.150330+00:00",
