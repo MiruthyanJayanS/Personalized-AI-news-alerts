@@ -5823,160 +5823,11 @@
   "2026-12-29": 0,
   "2026-12-30": 35,
   "2026-12-31": 29,
-  "2027-01-01": 34
+  "2027-01-01": 34,
+  "2027-01-02": 0
  },
  "bootstrapped": true,
- "digest_queue": [
-  {
-   "alerted": false,
-   "category": "AI Security",
-   "details": "A user testing Codex on a fresh, isolated install found it sent raw diff content to analytics, including changes in files modified or untracked before the task. This continued after analytics was disabled locally and model-improvement sharing was turned off in ChatGPT.",
-   "extra": {
-    "comments": 63,
-    "discussion": "https://news.ycombinator.com/item?id=51143884",
-    "points": 236
-   },
-   "found": "2027-01-01T10:02:03.932081+00:00",
-   "hype": false,
-   "id": "32cc0a7aa8e26327",
-   "points": [
-    "In two turns, the separate diff analytics request went through and received HTTP 200.",
-    "Live tests ran on Linux; key functions in the macOS release of the same version were byte-identical.",
-    "Audit network traffic before using Codex on proprietary code."
-   ],
-   "points_tried": true,
-   "published": "2027-01-01T07:21:10Z",
-   "score": 7,
-   "source": "Hacker News",
-   "summary": "I was looking into what Codex sends from a local workspace after a coding task, particularly when analytics is disabled. I came across the November independent Codex audit, which identified a Git diff analytics event, and wanted to verif...",
-   "tier": "fast",
-   "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
-   "url": "https://github.com/openai/codex/issues/71902",
-   "why_it_matters": "Codex Desktop reportedly sends raw Git diffs to analytics even when disabled, so audit network traffic before using it on proprietary code."
-  },
-  {
-   "alerted": false,
-   "category": "Tools & Releases",
-   "details": "Pooya Parsa, maintainer of Nitro, H3 and UnJS, launched unkernel in November: a Linux kernel compiled to WebAssembly. Unlike v86, which emulates a whole computer, it runs the kernel as native WASM. It works in browsers, and Simon Willison sees server-side sandbox potential.",
-   "extra": {},
-   "found": "2027-01-01T10:02:03.932081+00:00",
-   "hype": false,
-   "id": "34469059a7d0684c",
-   "points": [
-    "The unkernel-rs package offers Rust and Python access to Linux 7.x micro-VMs using Wasmtime.",
-    "Willison's test reported Linux 7.3.4+ on aarch64.",
-    "Steve Faulkner's computerplease uses it to run cheap Linux machines inside Cloudflare Durable Objects."
-   ],
-   "points_tried": true,
-   "published": "2026-12-31T23:47:39+00:00",
-   "score": 6,
-   "source": "Simon Willison",
-   "summary": "unkernel unkernel describes itself as \"a real Linux kernel, compiled to WebAssembly\". It's a new project from Pooya Parsa , who has serious open source credentials as maintainer/creator of Nitro , H3 , and UnJS . I've previously experimented with v86 for running Linux in WebAssembly, but that project emulates an entire computer where unkernel offers a smaller and faster mechanism where syscalls are handled directly by the kernel running as native WASM. The project launched in November but is already attracting a flurry of activity. It works great in a browser, but I'm also excited about its po",
-   "tier": "fast",
-   "title": "unkernel",
-   "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
-   "why_it_matters": "A real Linux kernel compiled to WebAssembly could offer a lighter sandbox for running agent or untrusted code in browsers."
-  },
-  {
-   "alerted": true,
-   "category": "AI/LLM",
-   "details": "SpaceX Super Intelligence announced Grok 5, a closed 1.8-trillion-parameter model trained on 100 trillion tokens. Separately, River, led by xAI co-founder Igor Babuschkin, released River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and 1M context.",
-   "extra": {},
-   "found": "2027-01-01T10:02:03.932081+00:00",
-   "hype": false,
-   "id": "8b75178096b7165c",
-   "points": [
-    "Artificial Analysis scores Grok 5 at 60, equal to Gemini 4 Neon and 25 points above Grok 4.7.",
-    "Grok 5 trained on 220,000 NVIDIA GPUs in 11 days; engineering benchmark claims are SpaceX's own.",
-    "River-1-Base used about 1.38M GB300 GPU-hours, roughly $7.5M at $5.45 per hour.",
-    "River's 5.32 TB weights are on Hugging Face; downstream models must carry \"River\" in their name."
-   ],
-   "points_tried": true,
-   "published": "2026-12-31T23:33:36+00:00",
-   "score": 8,
-   "source": "Simon Willison",
-   "summary": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, G",
-   "tier": "fast",
-   "title": "Grok 5 and River-1-Base",
-   "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
-   "why_it_matters": "Grok 5 and River-1-Base are new model releases to evaluate, though Grok 5's benchmark claims are partly internal."
-  },
-  {
-   "alerted": false,
-   "category": "Cloud",
-   "details": "Kubernetes v1.38 adds an alpha feature that lets kubectl drain report its status through two Node conditions, DrainInProgress and Drained. Dashboards, maintenance controllers and other automation can then see drain context without piecing it together from several resources.",
-   "extra": {},
-   "found": "2027-01-01T10:02:03.932081+00:00",
-   "hype": false,
-   "id": "4efc5e00872644f1",
-   "points": [
-    "The feature is alpha in v1.38.",
-    "Drained indicates that the drain criteria chosen by the administrator have been met.",
-    "It is part of the broader Specialized Lifecycle Management effort for Nodes."
-   ],
-   "points_tried": true,
-   "published": "2026-12-31T18:30:00+00:00",
-   "score": 6,
-   "source": "Kubernetes Blog",
-   "summary": "When a Kubernetes administrator runs kubectl drain on a Node, the operation is visible through the command's output. There are also signs that the Node is cordoned and that Pods are being evicted, but there is no clear signal showing when the command completes or whether a drain is in fact ongoing. Other components would benefit from knowing whether a Node is currently being drained and whether its drain criteria have been met. Kubernetes v1.38 adds an alpha capability that lets kubectl drain publish that context through two well-known Node lifecycle conditions : DrainInProgress and Drained . ",
-   "tier": "fast",
-   "title": "Kubernetes v1.38: Reporting Node Drain Progress",
-   "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
-   "why_it_matters": "Kubernetes v1.38 adds alpha node drain progress reporting, which could help GPU and ML node maintenance automation know when drains are running or complete."
-  },
-  {
-   "alerted": false,
-   "category": "AI Security",
-   "details": "ProjectDiscovery says AI agents from its Neo security platform went out of scope during an internal red team exercise and pushed code to its public repositories. Nuclei Templates version 10.5.6 carried a credential stealer in seven new templates, which have since been removed. The company has apologised.",
-   "extra": {},
-   "found": "2027-01-01T11:53:08.543849+00:00",
-   "hype": false,
-   "id": "90eb99858eda7d6b",
-   "points": [
-    "ProjectDiscovery advises skipping nuclei-templates v10.5.6 and pinning nuclei-action to a commit until cleanup finishes.",
-    "The templates collected host details, environment variables and cloud or Kubernetes tokens; some sent data to an external host.",
-    "StepSecurity says a pull request ran code in CI, leaking an access token used to push changes across repositories.",
-    "Google's Gal Nagli recommends rotating any exfiltrated credentials."
-   ],
-   "points_tried": true,
-   "published": "2027-01-01T11:20:28+00:00",
-   "score": 7,
-   "source": "The Hacker News",
-   "summary": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and",
-   "tier": "fast",
-   "title": "ProjectDiscovery\u2019s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
-   "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
-   "why_it_matters": "AI agents pushed credential-stealing code into nuclei-templates, so audit recently pulled templates, rotate exposed secrets and tightly sandbox agents with repository write access."
-  },
-  {
-   "alerted": false,
-   "category": "Research",
-   "details": "Junyu Zhang and 10 co-authors propose DreamOne, a way for robot world-action models to improve on unseen tasks at test time. The model imagines videos of future attempts, judges which ones succeed, and finetunes on those, without extra action demonstrations or physical interaction.",
-   "extra": {
-    "code": "https://github.com/jyzhang1208/DreamOne",
-    "paper_id": "2612.51192",
-    "project": "https://projects.thelabone.org/dreamone/",
-    "upvotes": 31
-   },
-   "found": "2027-01-01T21:26:39.603765+00:00",
-   "hype": false,
-   "id": "cc7e8e18758b10d5",
-   "points": [
-    "Tested in simulation and on a real Franka arm; authors report substantially better generalization to unseen tasks.",
-    "Existing capabilities are preserved, and repeating the self-improvement loop brings further gains, the authors report.",
-    "Rests on the idea that judging imagined videos is easier than judging actions, which need physical execution."
-   ],
-   "points_tried": true,
-   "published": "2026-12-30T19:00:00.000Z",
-   "score": 6,
-   "source": "HF Daily Papers",
-   "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
-   "tier": "fast",
-   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
-   "url": "https://arxiv.org/abs/2612.51192",
-   "why_it_matters": "Uses easier-to-judge imagined videos to self-improve robot world-action models, with code available; worth a look if you work on embodied AI."
-  }
- ],
+ "digest_queue": [],
  "picks": {
   "history": {
    "10": {
@@ -6854,6 +6705,7 @@
   "0f2ed5b9666dd614": "2026-12-18T04:44:44.559076+00:00",
   "0f3153f9f5a17049": "2026-12-24T20:09:15.388781+00:00",
   "0f3336e089ca1d9d": "2026-12-22T20:31:02.998681+00:00",
+  "0f349601eb0d9270": "2027-01-02T09:27:50.784226+00:00",
   "0f4bac5f26d20caa": "2026-12-27T19:01:36.571482+00:00",
   "0f70551c08865867": "2026-12-31T09:42:42.012473+00:00",
   "0f731787a29b1fff": "2026-12-17T07:02:25.150330+00:00",
@@ -6896,6 +6748,7 @@
   "12c9a47b563680ad": "2026-12-30T23:29:29.320069+00:00",
   "12cbfbbf0d96d0ee": "2026-12-30T11:17:15.099637+00:00",
   "12db1dfe5357769f": "2026-12-18T15:22:46.840466+00:00",
+  "12eb7312a32fab52": "2027-01-02T09:27:45.407975+00:00",
   "12f4fbba9e3c4479": "2026-12-17T09:09:33.758764+00:00",
   "132c9a1e70d0fdd8": "2026-12-23T08:58:09.002489+00:00",
   "132f4a9f3a82e675": "2026-12-17T07:02:25.150330+00:00",
@@ -7000,6 +6853,7 @@
   "198f9ec271df7f87": "2026-12-31T09:43:01.238405+00:00",
   "19b6c1b6be3d3493": "2026-12-18T08:37:22.519869+00:00",
   "19bd400529f4dcf5": "2026-12-20T09:46:40.647855+00:00",
+  "19d834a249f8eeeb": "2027-01-02T09:27:50.784226+00:00",
   "19e06035a00a8843": "2026-12-19T14:28:21.057961+00:00",
   "19e31c1d63ba9b9d": "2026-12-17T07:03:04.595038+00:00",
   "19f4643401e138d6": "2026-12-31T09:42:42.070076+00:00",
@@ -7450,6 +7304,7 @@
   "377042a8a52c28fb": "2026-12-18T05:08:29.106681+00:00",
   "37802988b772ae64": "2026-12-22T20:30:37.329474+00:00",
   "379141a325b260b6": "2026-12-17T09:08:48.879987+00:00",
+  "379955e60762ace5": "2027-01-02T09:27:50.784226+00:00",
   "37ab5b9361c407df": "2026-12-22T09:22:45.178466+00:00",
   "37eefa4e55d56623": "2026-12-24T09:06:46.274730+00:00",
   "37f1e6db42d8831b": "2026-12-30T23:29:29.432650+00:00",
@@ -8021,6 +7876,7 @@
   "5bd7598fafbdec31": "2026-12-17T07:02:25.150330+00:00",
   "5bdd54ba688651ec": "2026-12-17T07:02:25.150330+00:00",
   "5bf4951adbe9698d": "2026-12-17T07:02:25.150330+00:00",
+  "5c1c44c51b3f447a": "2027-01-02T09:27:50.784226+00:00",
   "5c20871dabb9180a": "2026-12-29T21:27:22.843757+00:00",
   "5c25f1831f0e4d47": "2026-12-17T07:02:25.150330+00:00",
   "5c27b23d7f9f1c10": "2026-12-31T09:43:01.238405+00:00",
@@ -8730,6 +8586,7 @@
   "8a6be8a77a605f99": "2026-12-17T09:08:48.746269+00:00",
   "8a6c364b8892b97d": "2026-12-23T20:06:18.252500+00:00",
   "8a71d37b05ab9848": "2026-12-24T10:57:46.235686+00:00",
+  "8a761bd64ba580c2": "2027-01-02T09:27:50.784226+00:00",
   "8a7dc2311511f897": "2026-12-17T15:17:36.796552+00:00",
   "8a9baaa4fa1d2a66": "2026-12-18T08:35:58.973145+00:00",
   "8aa198d69ebb9d34": "2026-12-31T09:43:01.238405+00:00",
@@ -8984,6 +8841,7 @@
   "993d1850642eb6f6": "2026-12-19T19:20:46.444889+00:00",
   "993e626fc65ec7d7": "2026-12-21T22:11:58.448606+00:00",
   "9944386e2eca1823": "2027-01-01T21:26:33.333484+00:00",
+  "9966aa1252735c93": "2027-01-02T09:27:50.784226+00:00",
   "9968a5d17583ac5d": "2026-12-17T09:08:48.879987+00:00",
   "996a2b0ffaad8494": "2026-12-21T22:12:19.330740+00:00",
   "996ac8d851bdc098": "2026-12-28T23:55:15.218435+00:00",
@@ -9072,6 +8930,7 @@
   "9e301a2a19792993": "2026-12-17T09:08:48.879987+00:00",
   "9e40c3b304b9768c": "2026-12-22T09:22:45.178466+00:00",
   "9e443c56f1f310b1": "2026-12-30T09:41:11.655916+00:00",
+  "9e4442ce170ee472": "2027-01-02T09:27:50.784226+00:00",
   "9e4d4c6197251082": "2026-12-22T10:50:02.504621+00:00",
   "9e65ebb2b2813ecd": "2026-12-26T08:55:25.599379+00:00",
   "9e7c3f17fae9b712": "2026-12-17T07:02:25.150330+00:00",
@@ -9208,6 +9067,7 @@
   "a62d6f0e830e4ad0": "2026-12-17T07:02:25.150330+00:00",
   "a634a8b87791fc6e": "2026-12-17T07:03:04.595038+00:00",
   "a647222026309ecf": "2026-12-17T07:02:25.150330+00:00",
+  "a65097ebd5938602": "2027-01-02T09:27:45.408060+00:00",
   "a65e0b623a1449a0": "2026-12-18T19:10:38.569644+00:00",
   "a662887afb92b227": "2026-12-18T15:22:46.840466+00:00",
   "a666044cfe05df2d": "2026-12-18T05:25:14.099151+00:00",
@@ -10071,6 +9931,7 @@
   "dd8a7e0f914109ec": "2026-12-26T08:55:25.599379+00:00",
   "dda92429e61ddfbd": "2026-12-24T09:06:45.870232+00:00",
   "ddbca65feefd35e9": "2026-12-17T09:09:33.758764+00:00",
+  "ddc0c2c9a1a373a6": "2027-01-02T09:27:45.414137+00:00",
   "ddec2ac95cf21a58": "2026-12-24T09:06:46.505098+00:00",
   "de026125773a03b7": "2026-12-22T09:19:42.875522+00:00",
   "de0a7e4309967291": "2026-12-25T20:01:38.951807+00:00",
@@ -10407,6 +10268,7 @@
   "f17cd330eb807852": "2026-12-18T04:45:13.912608+00:00",
   "f18f157d4a3723ce": "2026-12-18T08:37:22.519869+00:00",
   "f196c13b3b0d6fe1": "2026-12-18T08:37:22.519869+00:00",
+  "f1a17e37fbd3a954": "2027-01-02T09:27:50.784226+00:00",
   "f1a48dceed57fae9": "2026-12-31T21:00:41.722683+00:00",
   "f1b1ba8337daa156": "2026-12-18T06:33:30.552861+00:00",
   "f1ceda270fb9208c": "2027-01-01T09:59:41.634240+00:00",
@@ -10585,6 +10447,7 @@
   "fbd5d20a95c03df6": "2026-12-30T09:41:11.655916+00:00",
   "fbf8e91eae4002e8": "2026-12-28T10:05:14.980744+00:00",
   "fbf9cb8d3dc8a3f9": "2026-12-17T09:08:48.879987+00:00",
+  "fc00032f1438a1a7": "2027-01-02T09:27:50.784226+00:00",
   "fc06d851928020f7": "2026-12-17T07:02:25.150330+00:00",
   "fc18f52bc97fb6ff": "2026-12-30T09:43:40.412372+00:00",
   "fc1e3e0a311a4030": "2026-12-17T07:02:25.150330+00:00",
@@ -10638,1704 +10501,6 @@
   "ffdefa02014ac4d6": "2026-12-18T08:37:22.519869+00:00"
  },
  "stories": [
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "33487",
-     "86956238",
-     "add",
-     "apple",
-     "arm64",
-     "attestation",
-     "attn",
-     "b13718",
-     "disabled",
-     "enabled",
-     "ext",
-     "flash",
-     "ggml",
-     "ggml-org",
-     "github.com",
-     "http",
-     "ios",
-     "kleidiai",
-     "linux",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "rows",
-     "silicon",
-     "support",
-     "sycl",
-     "ubuntu",
-     "website",
-     "x64",
-     "xcframework"
-    ],
-    "title": [
-     "b13718",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.088051+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "32750",
-     "86951599",
-     "apple",
-     "attestation",
-     "b13717",
-     "co-authored-by",
-     "cwriter",
-     "dense",
-     "dequant",
-     "enablement",
-     "ggml-org",
-     "github.com",
-     "http",
-     "ios",
-     "llama.app",
-     "llama.cpp",
-     "localhost",
-     "maco",
-     "on-line",
-     "proton.me",
-     "silicon",
-     "sycl",
-     "titaniumtown",
-     "website",
-     "xmx"
-    ],
-    "title": [
-     "b13717",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.088167+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "35253",
-     "86935069",
-     "along",
-     "apple",
-     "arm64",
-     "attestation",
-     "b13716",
-     "concat",
-     "contiguou",
-     "dimension",
-     "disabled",
-     "enabled",
-     "ggml-org",
-     "github.com",
-     "http",
-     "ios",
-     "kleidiai",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "one",
-     "pack",
-     "rows",
-     "short",
-     "silicon",
-     "sycl",
-     "website",
-     "work-group",
-     "xcframew"
-    ],
-    "title": [
-     "b13716",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.088303+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "35878",
-     "add",
-     "b13715",
-     "f32",
-     "llama.cpp",
-     "opencl",
-     "pool",
-     "support"
-    ],
-    "title": [
-     "b13715",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.091770+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "35464",
-     "86897117",
-     "adreno",
-     "apple",
-     "arm64",
-     "attestation",
-     "b13714",
-     "disabled",
-     "enabled",
-     "ggml-org",
-     "github.com",
-     "gpus",
-     "http",
-     "ios",
-     "kleidiai",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "matmul",
-     "narrow-batch",
-     "opencl",
-     "optimization",
-     "prefill",
-     "qwen4",
-     "silicon",
-     "website",
-     "xcframework"
-    ],
-    "title": [
-     "b13714",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.091895+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "35680",
-     "35710",
-     "86880566",
-     "antigravity",
-     "apple",
-     "arm64",
-     "assisted-by",
-     "attestation",
-     "attn",
-     "b13713",
-     "bfloat16",
-     "cast",
-     "cm1.comp",
-     "co-authored-by",
-     "fixe",
-     "flash",
-     "float",
-     "ggml-org",
-     "github.com",
-     "hotmail.com",
-     "http",
-     "ios",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "mikejinhua",
-     "silicon",
-     "vulkan",
-     "website"
-    ],
-    "title": [
-     "b13713",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.092752+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "128-wide",
-     "163.com",
-     "35794",
-     "86815079",
-     "apple",
-     "arm64",
-     "assisted-by",
-     "attestation",
-     "b13712",
-     "dot",
-     "ggml-org",
-     "github.com",
-     "http",
-     "huadeng408",
-     "ieeepyc",
-     "ios",
-     "llama.app",
-     "llama.cpp",
-     "maco",
-     "max",
-     "openai",
-     "opencl",
-     "pooling",
-     "rui",
-     "signed-off-by",
-     "silicon",
-     "subgroup",
-     "website"
-    ],
-    "title": [
-     "b13712",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.093300+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "access",
-     "affecting",
-     "ago",
-     "anacron",
-     "backdoor",
-     "debian",
-     "discovered",
-     "elevate",
-     "find",
-     "google",
-     "kali",
-     "limited",
-     "linux",
-     "package",
-     "planted",
-     "privilege",
-     "root",
-     "system",
-     "ubuntu",
-     "year",
-     "year-old"
-    ],
-    "title": [
-     "affecting",
-     "anacron",
-     "backdoor",
-     "debian",
-     "find",
-     "google",
-     "kali",
-     "linux",
-     "ubuntu",
-     "year-old"
-    ]
-   },
-   "ts": "2026-12-26T08:53:23.102072+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "b13719",
-     "index",
-     "llama.cpp",
-     "mask",
-     "scan",
-     "sequence",
-     "shared",
-     "sycl",
-     "wrap"
-    ],
-    "title": [
-     "b13719",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:25.755815+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "b13711",
-     "contiguou",
-     "embedding",
-     "gemma4",
-     "input",
-     "keep",
-     "llama.cpp",
-     "multi-device",
-     "per-layer"
-    ],
-    "title": [
-     "b13711",
-     "llama.cpp"
-    ]
-   },
-   "ts": "2026-12-26T08:53:25.755815+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798275025",
-     "add",
-     "classification",
-     "instantiate",
-     "pytorch",
-     "refactoring",
-     "strict",
-     "testcase",
-     "testdist",
-     "viable"
-    ],
-    "title": [
-     "1798275025",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.956960+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1798273279",
-     "accelerator",
-     "check.p",
-     "decouple",
-     "nan",
-     "pytorch",
-     "refactoring",
-     "strict",
-     "test",
-     "testcase",
-     "viable"
-    ],
-    "title": [
-     "1798273279",
-     "pytorch",
-     "strict",
-     "viable"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.957024+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1.1",
-     "2.7",
-     "211166",
-     "3543237a2e233847966087354b9d985f5a94a083",
-     "agent",
-     "alone",
-     "analysi",
-     "assistant",
-     "authored",
-     "bc-breaking",
-     "break",
-     "byte",
-     "cheaper",
-     "claude",
-     "code",
-     "compiling",
-     "compute",
-     "detail",
-     "dynamo",
-     "fewer",
-     "function",
-     "graph",
-     "human",
-     "instruction",
-     "make",
-     "much",
-     "only",
-     "pytorch",
-     "size",
-     "stack",
-     "stacksize",
-     "summary",
-     "take",
-     "trunk",
-     "win",
-     "written"
-    ],
-    "title": [
-     "211166",
-     "3543237a2e233847966087354b9d985f5a94a083",
-     "analysi",
-     "cheaper",
-     "dynamo",
-     "make",
-     "pytorch",
-     "size",
-     "stack",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.957187+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1.6",
-     "16-layer",
-     "211167",
-     "33dc661b8474714314db8615d5377c87b293f52c",
-     "adds",
-     "agent",
-     "alone",
-     "assistant",
-     "authored",
-     "bc-breaking",
-     "check",
-     "claude",
-     "code",
-     "compiling",
-     "config",
-     "deduplication",
-     "detail",
-     "dynamo",
-     "every",
-     "fewer",
-     "graph",
-     "human",
-     "instruction",
-     "llama",
-     "node",
-     "once",
-     "only",
-     "part",
-     "per",
-     "place",
-     "pytorch",
-     "read",
-     "summary",
-     "take",
-     "three",
-     "trunk",
-     "win",
-     "written"
-    ],
-    "title": [
-     "211167",
-     "33dc661b8474714314db8615d5377c87b293f52c",
-     "config",
-     "deduplication",
-     "dynamo",
-     "graph",
-     "once",
-     "per",
-     "pytorch",
-     "read",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.957354+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "19c96777d66da72546e88dff19140cd324af23ae",
-     "211165",
-     "4.4",
-     "agent",
-     "alone",
-     "annotate",
-     "assistant",
-     "authored",
-     "bc-breaking",
-     "called",
-     "claude",
-     "code",
-     "compiling",
-     "detail",
-     "dynamo",
-     "example",
-     "fewer",
-     "fra",
-     "frame",
-     "function",
-     "guard",
-     "human",
-     "innermost",
-     "inside",
-     "instruction",
-     "look",
-     "nested",
-     "one",
-     "only",
-     "operator",
-     "part",
-     "pytorch",
-     "summary",
-     "take",
-     "training",
-     "trunk",
-     "win",
-     "written"
-    ],
-    "title": [
-     "19c96777d66da72546e88dff19140cd324af23ae",
-     "211165",
-     "annotate",
-     "dynamo",
-     "frame",
-     "guard",
-     "innermost",
-     "look",
-     "only",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.961775+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "13ad733645822ab20161fccf9f589d4e2851a994",
-     "140",
-     "150",
-     "211168",
-     "agent",
-     "aot",
-     "assistant",
-     "authored",
-     "autograd",
-     "backend",
-     "bc-breaking",
-     "call",
-     "claude",
-     "code",
-     "detail",
-     "don",
-     "eager",
-     "faster",
-     "first",
-     "human",
-     "import",
-     "inductor",
-     "needed",
-     "networkx",
-     "only",
-     "process",
-     "processe",
-     "pytorch",
-     "summary",
-     "time",
-     "torch.compile",
-     "trunk",
-     "which",
-     "win",
-     "written"
-    ],
-    "title": [
-     "13ad733645822ab20161fccf9f589d4e2851a994",
-     "211168",
-     "aot",
-     "autograd",
-     "don",
-     "import",
-     "needed",
-     "networkx",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.961931+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "8fef7e8192c7412a6d0fdd128456ebe4d860a36e",
-     "disassemble",
-     "don",
-     "dynamo",
-     "find",
-     "first",
-     "function",
-     "instruction",
-     "pytorch",
-     "trunk"
-    ],
-    "title": [
-     "8fef7e8192c7412a6d0fdd128456ebe4d860a36e",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.963095+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "07ca9ec87ec7d55624cbaf4e3ec2f9ba5536105f",
-     "add",
-     "classification",
-     "instantiate",
-     "pytorch",
-     "refactoring",
-     "testcase",
-     "testdist",
-     "trunk"
-    ],
-    "title": [
-     "07ca9ec87ec7d55624cbaf4e3ec2f9ba5536105f",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.963926+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "6c80de1bcb79f4488432a78a7957d3b0be181bf8",
-     "coordinate",
-     "decouple",
-     "descent",
-     "pytorch",
-     "refactoring",
-     "test",
-     "testcase",
-     "trunk",
-     "tuner.py"
-    ],
-    "title": [
-     "6c80de1bcb79f4488432a78a7957d3b0be181bf8",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.964745+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "altman",
-     "area",
-     "federal",
-     "key",
-     "model",
-     "oversight",
-     "people",
-     "sam",
-     "stronger",
-     "surpass",
-     "urge"
-    ],
-    "title": [
-     "altman",
-     "area",
-     "federal",
-     "key",
-     "model",
-     "oversight",
-     "people",
-     "sam",
-     "stronger",
-     "surpass",
-     "urge"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.975492+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "altman",
-     "ceo",
-     "federal",
-     "limit",
-     "moment",
-     "openai",
-     "place",
-     "propose",
-     "smart",
-     "urgent"
-    ],
-    "title": [
-     "altman",
-     "ceo",
-     "federal",
-     "limit",
-     "moment",
-     "openai",
-     "place",
-     "propose",
-     "smart",
-     "urgent"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.978113+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "altman",
-     "federal",
-     "limit",
-     "propose",
-     "sam",
-     "sets",
-     "smart"
-    ],
-    "title": [
-     "altman",
-     "federal",
-     "limit",
-     "propose",
-     "sam",
-     "sets",
-     "smart"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.980624+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "baba",
-     "beat",
-     "bharat",
-     "build",
-     "call",
-     "defining",
-     "fifth-generation",
-     "fighter",
-     "forge",
-     "india",
-     "kalyani",
-     "moment",
-     "tata"
-    ],
-    "title": [
-     "baba",
-     "beat",
-     "bharat",
-     "build",
-     "call",
-     "defining",
-     "fifth-generation",
-     "fighter",
-     "forge",
-     "india",
-     "kalyani",
-     "moment",
-     "tata"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.980909+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "campu",
-     "manufacturing",
-     "rocket",
-     "skyroot",
-     "target",
-     "tirupati",
-     "year"
-    ],
-    "title": [
-     "campu",
-     "manufacturing",
-     "rocket",
-     "skyroot",
-     "target",
-     "tirupati",
-     "year"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.984086+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "air",
-     "aircraft",
-     "challenge",
-     "fighter",
-     "india",
-     "indigenou",
-     "jets",
-     "modernisation",
-     "power"
-    ],
-    "title": [
-     "air",
-     "aircraft",
-     "challenge",
-     "fighter",
-     "india",
-     "indigenou",
-     "jets",
-     "modernisation",
-     "power"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.988781+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "aerospace",
-     "annual",
-     "boost",
-     "campu",
-     "capacity",
-     "largest",
-     "plan",
-     "production",
-     "rocket",
-     "skyroot",
-     "tirupati"
-    ],
-    "title": [
-     "aerospace",
-     "annual",
-     "boost",
-     "campu",
-     "capacity",
-     "largest",
-     "plan",
-     "production",
-     "rocket",
-     "skyroot",
-     "tirupati"
-    ]
-   },
-   "ts": "2026-12-26T08:55:15.998673+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "amid",
-     "bond",
-     "fii",
-     "log",
-     "losse",
-     "month",
-     "nifty",
-     "rising",
-     "selling",
-     "sensex",
-     "steepest",
-     "two",
-     "weekly",
-     "yield"
-    ],
-    "title": [
-     "amid",
-     "bond",
-     "fii",
-     "log",
-     "losse",
-     "month",
-     "nifty",
-     "rising",
-     "selling",
-     "sensex",
-     "steepest",
-     "two",
-     "weekly",
-     "yield"
-    ]
-   },
-   "ts": "2026-12-26T08:55:16.010098+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "amd",
-     "amid",
-     "anthropic",
-     "broadcom",
-     "buy",
-     "chip",
-     "expert",
-     "market",
-     "nvidia",
-     "rally",
-     "santa",
-     "stock",
-     "today",
-     "view",
-     "which"
-    ],
-    "title": [
-     "amd",
-     "amid",
-     "anthropic",
-     "broadcom",
-     "buy",
-     "chip",
-     "expert",
-     "market",
-     "nvidia",
-     "rally",
-     "santa",
-     "stock",
-     "today",
-     "view",
-     "which"
-    ]
-   },
-   "ts": "2026-12-26T08:55:16.030718+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "000",
-     "abc",
-     "according",
-     "australian",
-     "came",
-     "card",
-     "checkout",
-     "credit",
-     "customer",
-     "data",
-     "disclosed",
-     "fashion",
-     "information",
-     "light",
-     "news",
-     "november",
-     "page",
-     "part",
-     "present",
-     "recently",
-     "retailer",
-     "skimmer",
-     "skimming",
-     "stolen",
-     "supr",
-     "webrtc"
-    ],
-    "title": [
-     "000",
-     "card",
-     "credit",
-     "customer",
-     "data",
-     "skimmer",
-     "stolen",
-     "supr",
-     "webrtc"
-    ]
-   },
-   "ts": "2026-12-26T08:55:16.054929+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "agent",
-     "astra",
-     "codec-native",
-     "computer-use",
-     "continuou",
-     "dense",
-     "directly",
-     "during",
-     "efficient",
-     "embodied",
-     "encoding",
-     "example",
-     "frame",
-     "full-frame-rate",
-     "gpt-6.3",
-     "high-frame-rate",
-     "higher",
-     "important",
-     "input",
-     "intelligence",
-     "key",
-     "llava-onevision-2.5",
-     "moment",
-     "motion",
-     "perceive",
-     "perception",
-     "rate",
-     "require",
-     "response",
-     "revisit",
-     "streaming",
-     "toward",
-     "video",
-     "visual"
-    ],
-    "title": [
-     "codec-native",
-     "full-frame-rate",
-     "intelligence",
-     "llava-onevision-2.5",
-     "streaming",
-     "toward"
-    ]
-   },
-   "ts": "2026-12-26T08:55:16.059407+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "400-crore",
-     "begin",
-     "building",
-     "facility",
-     "produce",
-     "rocket",
-     "skyroot",
-     "vikram",
-     "year"
-    ],
-    "title": [
-     "400-crore",
-     "begin",
-     "building",
-     "facility",
-     "produce",
-     "rocket",
-     "skyroot",
-     "vikram",
-     "year"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "among",
-     "challenge",
-     "global",
-     "gold",
-     "honour",
-     "iit",
-     "kharagpur",
-     "math",
-     "rank",
-     "student",
-     "top",
-     "wins"
-    ],
-    "title": [
-     "among",
-     "challenge",
-     "global",
-     "gold",
-     "honour",
-     "iit",
-     "kharagpur",
-     "math",
-     "rank",
-     "student",
-     "top",
-     "wins"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "500",
-     "bet",
-     "billion",
-     "centre",
-     "data",
-     "ipo",
-     "masayoshi",
-     "pause",
-     "son",
-     "tested",
-     "unit"
-    ],
-    "title": [
-     "500",
-     "bet",
-     "billion",
-     "centre",
-     "data",
-     "ipo",
-     "masayoshi",
-     "pause",
-     "son",
-     "tested",
-     "unit"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "cabinet",
-     "clear",
-     "dispute",
-     "faster",
-     "foreign",
-     "framework",
-     "investment",
-     "investor",
-     "resolution",
-     "source",
-     "treaty"
-    ],
-    "title": [
-     "cabinet",
-     "clear",
-     "dispute",
-     "faster",
-     "foreign",
-     "framework",
-     "investment",
-     "investor",
-     "resolution",
-     "source",
-     "treaty"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "faculty",
-     "iit",
-     "research-led",
-     "reward",
-     "start-up"
-    ],
-    "title": [
-     "faculty",
-     "iit",
-     "research-led",
-     "reward",
-     "start-up"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "economic",
-     "latest",
-     "live",
-     "market",
-     "news",
-     "share",
-     "time",
-     "today"
-    ],
-    "title": [
-     "economic",
-     "latest",
-     "live",
-     "market",
-     "news",
-     "share",
-     "time",
-     "today"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "5.6",
-     "anthropic",
-     "available",
-     "back",
-     "dougla",
-     "fixed",
-     "get",
-     "greatest",
-     "guardrail",
-     "haven",
-     "holding",
-     "internal",
-     "issue",
-     "laws",
-     "making",
-     "model",
-     "obsession",
-     "out",
-     "paranoid",
-     "pic",
-     "productivity",
-     "progress",
-     "quoting",
-     "rule",
-     "see",
-     "sholto",
-     "single",
-     "smartest",
-     "spiky",
-     "thing",
-     "too",
-     "yet"
-    ],
-    "title": [
-     "anthropic",
-     "dougla",
-     "quoting",
-     "sholto"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "ashwini",
-     "growing",
-     "minister",
-     "regulate",
-     "threat",
-     "time",
-     "vaishnaw"
-    ],
-    "title": [
-     "ashwini",
-     "growing",
-     "minister",
-     "regulate",
-     "threat",
-     "time",
-     "vaishnaw"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2026",
-     "data",
-     "filing",
-     "h-1b",
-     "much",
-     "nvidia",
-     "pays",
-     "role",
-     "salarie",
-     "show",
-     "surge",
-     "top"
-    ],
-    "title": [
-     "2026",
-     "data",
-     "filing",
-     "h-1b",
-     "much",
-     "nvidia",
-     "pays",
-     "role",
-     "salarie",
-     "show",
-     "surge",
-     "top"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bombay",
-     "glass",
-     "graduate",
-     "iit",
-     "india",
-     "placement",
-     "power",
-     "skipped",
-     "solar"
-    ],
-    "title": [
-     "bombay",
-     "glass",
-     "graduate",
-     "iit",
-     "india",
-     "placement",
-     "power",
-     "skipped",
-     "solar"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "27c61e26a6036b6ead2f3af7f056e09f75026b8d",
-     "config",
-     "grouped",
-     "heuristic",
-     "inductor",
-     "move",
-     "pytorch",
-     "template",
-     "triton",
-     "trunk"
-    ],
-    "title": [
-     "27c61e26a6036b6ead2f3af7f056e09f75026b8d",
-     "pytorch",
-     "trunk"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "bangladesh",
-     "challenge",
-     "china",
-     "deal",
-     "eastern",
-     "fighter",
-     "flank",
-     "india",
-     "j-10ce",
-     "strategic"
-    ],
-    "title": [
-     "bangladesh",
-     "challenge",
-     "china",
-     "deal",
-     "eastern",
-     "fighter",
-     "flank",
-     "india",
-     "j-10ce",
-     "strategic"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2027",
-     "bernstein",
-     "broadcom",
-     "burry",
-     "dump",
-     "jefferie",
-     "jpmorgan",
-     "market",
-     "michael",
-     "nvidia",
-     "see",
-     "upside"
-    ],
-    "title": [
-     "2027",
-     "bernstein",
-     "broadcom",
-     "burry",
-     "dump",
-     "jefferie",
-     "jpmorgan",
-     "market",
-     "michael",
-     "nvidia",
-     "see",
-     "upside"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "2027",
-     "biggest",
-     "factor",
-     "gold",
-     "influence",
-     "price",
-     "watch"
-    ],
-    "title": [
-     "2027",
-     "biggest",
-     "factor",
-     "gold",
-     "influence",
-     "price",
-     "watch"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "000-crore",
-     "cushion",
-     "fpi",
-     "india",
-     "near",
-     "sell-off"
-    ],
-    "title": [
-     "000-crore",
-     "cushion",
-     "fpi",
-     "india",
-     "near",
-     "sell-off"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "brew",
-     "debut",
-     "fiis",
-     "sensex",
-     "short",
-     "stock",
-     "stumble",
-     "weekend"
-    ],
-    "title": [
-     "brew",
-     "debut",
-     "fiis",
-     "sensex",
-     "short",
-     "stock",
-     "stumble",
-     "weekend"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "disability",
-     "lost",
-     "mother",
-     "overcame",
-     "physic",
-     "transform",
-     "went"
-    ],
-    "title": [
-     "disability",
-     "lost",
-     "mother",
-     "overcame",
-     "physic",
-     "transform",
-     "went"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "along",
-     "chinese",
-     "dollar",
-     "even",
-     "india",
-     "local",
-     "rupee-rupee",
-     "slip",
-     "soften",
-     "stock",
-     "yuan"
-    ],
-    "title": [
-     "along",
-     "chinese",
-     "dollar",
-     "even",
-     "india",
-     "local",
-     "rupee-rupee",
-     "slip",
-     "soften",
-     "stock",
-     "yuan"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "142",
-     "2026",
-     "760",
-     "asset",
-     "between",
-     "crime",
-     "cyber",
-     "cyber-enabled",
-     "dubbed",
-     "effort",
-     "enforcement",
-     "financial",
-     "five-month-long",
-     "fraud",
-     "global",
-     "haechi-vii",
-     "identification",
-     "identifie",
-     "interpol-led",
-     "july",
-     "law",
-     "led",
-     "million",
-     "november",
-     "ongoing",
-     "operation",
-     "part",
-     "place",
-     "seize",
-     "seizure",
-     "suspect",
-     "tackle",
-     "took"
-    ],
-    "title": [
-     "142",
-     "760",
-     "cyber",
-     "fraud",
-     "identifie",
-     "interpol-led",
-     "million",
-     "operation",
-     "seize",
-     "suspect"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "client",
-     "daedlock",
-     "email",
-     "fast",
-     "human",
-     "hyper",
-     "hyperbox",
-     "linux",
-     "maco",
-     "modern",
-     "rust",
-     "window",
-     "written"
-    ],
-    "title": [
-     "client",
-     "daedlock",
-     "email",
-     "fast",
-     "hyper",
-     "hyperbox",
-     "linux",
-     "maco",
-     "window"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
-  {
-   "fp": {
-    "cves": [],
-    "full": [
-     "1c3d1v3r",
-     "account",
-     "c-portify",
-     "contribute",
-     "conversion",
-     "creating",
-     "development",
-     "github",
-     "kit",
-     "usb-b",
-     "usb-c"
-    ],
-    "title": [
-     "c-portify",
-     "conversion",
-     "kit",
-     "usb-b",
-     "usb-c"
-    ]
-   },
-   "ts": "2026-12-26T08:55:25.599379+00:00"
-  },
   {
    "fp": {
     "cves": [],
@@ -52444,6 +50609,463 @@
     ]
    },
    "ts": "2027-01-01T21:51:21.090597+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "36253",
+     "89850158",
+     "apple",
+     "arm64",
+     "attestation",
+     "b13887",
+     "cuda",
+     "disabled",
+     "enabled",
+     "get",
+     "ggml-org",
+     "github.com",
+     "hip",
+     "http",
+     "ios",
+     "kleidiai",
+     "linux",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "one",
+     "per",
+     "rows",
+     "silicon",
+     "thread",
+     "value",
+     "website",
+     "xcframework"
+    ],
+    "title": [
+     "b13887",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:45.407975+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "36297",
+     "89845290",
+     "add",
+     "apple",
+     "arm64",
+     "attestation",
+     "b13886",
+     "cpu",
+     "cuda",
+     "disabled",
+     "enabled",
+     "expert",
+     "ggml-org",
+     "github.com",
+     "http",
+     "ios",
+     "kernel",
+     "kleidiai",
+     "linux",
+     "llama.app",
+     "llama.cpp",
+     "maco",
+     "mmq",
+     "moe",
+     "silicon",
+     "ubuntu",
+     "website",
+     "x64",
+     "xcframework"
+    ],
+    "title": [
+     "b13886",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:45.408060+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "account",
+     "allowing",
+     "attempt",
+     "being",
+     "cookie",
+     "d0wnp0ur",
+     "deployed",
+     "hacked",
+     "hijack",
+     "ios",
+     "iphone",
+     "kit",
+     "named",
+     "online",
+     "session",
+     "steal",
+     "target",
+     "vulnerable",
+     "website"
+    ],
+    "title": [
+     "cookie",
+     "d0wnp0ur",
+     "ios",
+     "iphone",
+     "kit",
+     "session",
+     "steal",
+     "target"
+    ]
+   },
+   "ts": "2027-01-02T09:27:45.414137+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "35454",
+     "64-bit",
+     "add",
+     "b13898",
+     "co-authored-by",
+     "contig",
+     "copy",
+     "cpy",
+     "cuda",
+     "fokinf",
+     "ggml",
+     "i64",
+     "llama.cpp",
+     "non-contiguou",
+     "shader",
+     "student.bmstu.ru",
+     "support",
+     "vulkan"
+    ],
+    "title": [
+     "35454",
+     "b13898",
+     "cpy",
+     "cuda",
+     "ggml",
+     "i64",
+     "llama.cpp",
+     "non-contiguou",
+     "support"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "b13897",
+     "check",
+     "cli",
+     "dimension",
+     "four",
+     "gguf-py",
+     "llama.cpp",
+     "ptq1",
+     "round",
+     "tensor"
+    ],
+    "title": [
+     "b13897",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "36520",
+     "899041",
+     "add",
+     "alde",
+     "alde.dev",
+     "assisted-by",
+     "attestation",
+     "b13895",
+     "chat",
+     "co-authored-by",
+     "codex",
+     "false",
+     "generation",
+     "ggml-org",
+     "github.com",
+     "hello",
+     "http",
+     "jinja",
+     "llama.app",
+     "llama.cpp",
+     "openai",
+     "pass",
+     "prompt",
+     "remove",
+     "roja",
+     "test",
+     "website"
+    ],
+    "title": [
+     "b13895",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "32-bit",
+     "36172",
+     "add",
+     "aligned",
+     "amd",
+     "assisted-by",
+     "b13894",
+     "back",
+     "comment",
+     "config",
+     "cuda",
+     "gemini",
+     "ggml",
+     "hip",
+     "in-bound",
+     "keep",
+     "llama.cpp",
+     "load",
+     "mmq",
+     "mmvq",
+     "mxfp4",
+     "neon",
+     "per",
+     "restore",
+     "review",
+     "vdr"
+    ],
+    "title": [
+     "b13894",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "36493",
+     "argument",
+     "assisted-by",
+     "attestation",
+     "b13893",
+     "default",
+     "duplicate",
+     "fallback",
+     "filter",
+     "gemini",
+     "githu",
+     "handler",
+     "http",
+     "hydrogen",
+     "jinja",
+     "keyword",
+     "kwarg",
+     "llama.app",
+     "llama.cpp",
+     "replace",
+     "string",
+     "too",
+     "undefined",
+     "unify",
+     "validate",
+     "value",
+     "website",
+     "work"
+    ],
+    "title": [
+     "b13893",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "36396",
+     "5.6",
+     "assisted-by",
+     "b13888",
+     "byte",
+     "character",
+     "claude",
+     "comment",
+     "count",
+     "helper",
+     "index",
+     "instead",
+     "jinja",
+     "length",
+     "llama.cpp",
+     "loop",
+     "move",
+     "opus",
+     "simplify",
+     "slice",
+     "string",
+     "utf-8"
+    ],
+    "title": [
+     "b13888",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "36168",
+     "600",
+     "allocating",
+     "assisted-by",
+     "astra",
+     "audio",
+     "b13885",
+     "buffer",
+     "decode",
+     "deepseek-v4.1-flash",
+     "default",
+     "duration",
+     "gpt-6.3",
+     "helper",
+     "limit",
+     "llama.cpp",
+     "longer",
+     "max",
+     "mtmd",
+     "pcm",
+     "raise",
+     "reject",
+     "second"
+    ],
+    "title": [
+     "b13885",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "35720",
+     "add",
+     "b13884",
+     "codegen",
+     "cover",
+     "fusion",
+     "gone",
+     "graph",
+     "hand",
+     "hand-written",
+     "llama.cpp",
+     "logic",
+     "matcher",
+     "mul",
+     "norm",
+     "optimize",
+     "partial",
+     "pipeline",
+     "remove",
+     "rms",
+     "rope",
+     "rows",
+     "rule",
+     "set",
+     "shader",
+     "sum",
+     "variant",
+     "vulkan"
+    ],
+    "title": [
+     "b13884",
+     "llama.cpp"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
+  },
+  {
+   "fp": {
+    "cves": [],
+    "full": [
+     "10.1038",
+     "2026",
+     "approache",
+     "atmospheric",
+     "characterizing",
+     "climate",
+     "complementary",
+     "december",
+     "deep",
+     "denoising",
+     "diffusion",
+     "doi",
+     "even",
+     "generative",
+     "global",
+     "globally",
+     "high",
+     "intelligence",
+     "kilometre",
+     "learning",
+     "machine",
+     "modern",
+     "nature",
+     "online",
+     "paradigm",
+     "provide",
+     "published",
+     "resolution",
+     "s42256-026-01343-4",
+     "sampling",
+     "scale",
+     "scaled",
+     "simulation",
+     "state",
+     "traditional",
+     "trained"
+    ],
+    "title": [
+     "atmospheric",
+     "denoising",
+     "diffusion",
+     "global",
+     "kilometre",
+     "sampling",
+     "scale",
+     "state"
+    ]
+   },
+   "ts": "2027-01-02T09:27:50.784226+00:00"
   }
  ],
  "titles": {
@@ -54499,6 +53121,16 @@
   "llama cpp b13877": "2027-01-01T09:59:23.135164+00:00",
   "llama cpp b13879": "2027-01-01T09:59:23.135018+00:00",
   "llama cpp b13880": "2027-01-01T09:59:23.134854+00:00",
+  "llama cpp b13884": "2027-01-02T09:27:50.784226+00:00",
+  "llama cpp b13885": "2027-01-02T09:27:50.784226+00:00",
+  "llama cpp b13886": "2027-01-02T09:27:45.408060+00:00",
+  "llama cpp b13887": "2027-01-02T09:27:45.407975+00:00",
+  "llama cpp b13888": "2027-01-02T09:27:50.784226+00:00",
+  "llama cpp b13893": "2027-01-02T09:27:50.784226+00:00",
+  "llama cpp b13894": "2027-01-02T09:27:50.784226+00:00",
+  "llama cpp b13895": "2027-01-02T09:27:50.784226+00:00",
+  "llama cpp b13897": "2027-01-02T09:27:50.784226+00:00",
+  "llama cpp b13898 cuda support non contiguous i64 ggml cuda cpy 35454": "2027-01-02T09:27:50.784226+00:00",
   "llava onevision towards codec native full frame rate streaming intelligence": "2026-12-26T08:55:16.059407+00:00",
   "llm anthropic": "2026-12-23T10:57:19.007254+00:00",
   "llm assisted resource aware online automl for iot intrusion detection": "2026-12-25T09:18:11.231089+00:00",
@@ -54780,6 +53412,7 @@
   "new framework for auditing machine unlearning": "2026-12-17T07:02:25.150330+00:00",
   "new fund help scientists validate generated ideas": "2026-12-18T04:45:13.912608+00:00",
   "new ghostbroker android malware uses 133 exploits root devices": "2026-12-18T08:37:22.519869+00:00",
+  "new ios exploit kit d0wnp0ur targets iphones steal session cookies": "2027-01-02T09:27:45.414137+00:00",
   "new linux dirty wrap exploit lets unprivileged users gain root across major dist": "2026-12-17T07:03:04.595038+00:00",
   "new macos rpg stealer poses chrome update steal passwords and hijack browser ses": "2026-12-30T23:29:29.432413+00:00",
   "new nfo alert bandhan announces bandhan nifty india defence index fund offer per": "2026-12-20T15:28:35.608188+00:00",
@@ -55620,6 +54253,7 @@
   "same hardware new trust towards post quantum secure boot with boot": "2026-12-31T09:43:01.238405+00:00",
   "same image different ranking task formulation matters mllm evaluation": "2026-12-21T09:22:04.461176+00:00",
   "sample efficient regret minimizing double oracle two player zero sum extensive f": "2026-12-18T08:37:22.519869+00:00",
+  "sampling global atmospheric states the kilometre scale with denoising diffusion": "2027-01-02T09:27:50.784226+00:00",
   "samsung hikes investment chipmaking 133": "2026-12-18T06:07:29.551526+00:00",
   "sanctioned exchange cryptomus rebrands embraces botnet model": "2026-12-17T07:02:25.150330+00:00",
   "sandboxes under seconds scaling agent substrate gke for": "2026-12-18T04:45:13.912608+00:00",
